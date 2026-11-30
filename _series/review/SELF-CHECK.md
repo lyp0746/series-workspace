@@ -20,19 +20,23 @@ PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 
 - 改过书：`cd <book> && "$PY" build_book.py --pdf`，再核页数。
 - 改过论文：`"$PY" analysis/assemble.py`（若有）→ `"$PY" generate_publication_suite.py`；无 assemble 的仓先 `cp source/paper.md <根目录成品>.md`。
-- 页数逐件核对（应等于 `inventory.tsv` 第 5 列）：
+- 页数逐件核对（应等于 `_zenodo/registry.json` 的 `页`；粗码／裂图看各自 `release/MANIFEST.txt`）：
 
 ```bash
 "$PY" - <<'EOF'
-import io,glob,os
+import json,glob,os
 from pypdf import PdfReader
-rows=[l.split('\t') for l in io.open('inventory.tsv',encoding='utf-8') if l.strip() and not l.startswith('#')]
+works=json.load(open('_zenodo/registry.json',encoding='utf-8'))['works']
 bad=[]
-for r in rows:
-    repo=r[1]; inv=int(r[4])
-    c=glob.glob(repo+'/output/book.pdf')+[x for x in glob.glob(repo+'/*.pdf') if 'ereader' not in x and 'print' not in x]
-    n=len(PdfReader(max(c,key=os.path.getmtime)).pages)
-    if n!=inv: bad.append((repo,inv,n))
+for w in works:
+    raw=str(w.get('页','')).split('/')[0]
+    if not raw.isdigit(): continue
+    repo=w['slug']
+    if not os.path.isdir(repo): continue
+    c=glob.glob(repo+'/output/book.pdf')
+    if not c: continue
+    n=len(PdfReader(c[0]).pages)
+    if n!=int(raw): bad.append((repo,int(raw),n))
 print('mismatches',bad or 0)
 EOF
 ```
@@ -63,7 +67,7 @@ EOF
 
 1. 每仓 `build_book.py --pdf` → `release.sh`；论文 `generate_publication_suite.py`。
 2. 合集两遍重建：`cd 合集 && "$PY" build_collection.py`。
-3. 每仓一个 release + 一个 tag；`inventory.tsv` 页数最后核一遍。
+3. 每仓一个 release + 一个 tag；页数最后按 `_zenodo/registry.json` 核一遍。
 4. Zenodo：先 `GET /api/records/{id}/versions` 取最新 ID，再 `_zenodo/republish_book.py`；
    发布后断言 `license`／`keywords`／`creators` 非空、`description.count("*")==0`、`version`＝真实完成日。
 5. 提交（各书仓独立；`.gitignore` 不含 `source/`）。
