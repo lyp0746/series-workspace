@@ -36,7 +36,8 @@ SNAP = "2026-11-26"
 
 BOOKS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
-         "mind-forks", "hotspot-bills"]
+         "mind-forks", "hotspot-bills",
+         "graph-fracture"]
 
 PAPERS = ["ComputingDemystified", "WorldPeriodization", "SleepingResidue", "HunanRelaySystem",
           "BureauRotationCession", "HarnessEcology", "OptimizationBoundary", "CapacityProxies",
@@ -932,6 +933,95 @@ def _f_table(t: str):
         if len(cs) >= 3 and re.match(r"^\d+$", cs[0]):
             out[cs[0]] = (cs[-2], cs[-1])
     return out
+
+
+def build_mdbook(repo: str) -> dict:
+    """md 书（《裂图》这类）：正文由 output/book-ereader.html 派生，不读 parts.json。
+
+    与 grain 模式同一套外壳、同一套三档、同一张审问卡——差别只在"从哪一章开始拆"：
+    这里的章头是 `<h1>第 N 章　…`，章内用 `<strong>一句话带走：…</strong>` 与「本章否证线」两处原表。
+    """
+    src = os.path.join(ROOT, repo, "output", "book-ereader.html")
+    t = io.open(src, encoding="utf-8").read()
+    base = os.path.getsize(src) / 1024
+
+    # ① 章切分 + 两处原文块改成可取用的 div
+    parts = re.split(r'(?=<h1>第\s*\d+\s*章)', t)
+    out = [parts[0]]
+    n_take = 0
+    for seg in parts[1:]:
+        m = re.match(r"<h1>第\s*(\d+)\s*章", seg)
+        if not m:
+            out.append(seg)
+            continue
+        no = m.group(1)
+        seg, k = re.subn(
+            r"<p><strong>一句话带走[：:]\s*(.*?)</strong></p>",
+            lambda mm: '<div class="box box-takeaway"><span class="bt">一句话带走</span>' + mm.group(1) + "</div>",
+            seg, flags=re.S)
+        n_take += k
+        seg = re.sub(
+            r"<p><strong>(本章否证线[^<]*)</strong></p>\s*<ol>(.*?)</ol>",
+            lambda mm: '<div class="note note-falsify"><b>' + mm.group(1) + "</b><ol>" + mm.group(2) + "</ol></div>",
+            seg, flags=re.S)
+        out.append(f'<div id="ch{no}">' + seg + "</div>")
+    t = "".join(out)
+
+    # ② 打脸条件：读刚标的 note 块
+    def extra(no, ch):
+        m = re.search(r'<div class="note note-falsify"><b>([^<]*)</b><ol>(.*?)</ol>', ch, re.S)
+        if not m:
+            return ""
+        items = [plain(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(2), re.S)]
+        head = plain(m.group(1))
+        picks = "；".join(x[:60] + ("……" if len(x) > 60 else "") for x in items[:2])
+        return f"{head} —— {picks}"
+
+    t, n_card, miss = _chapter_cards(t, extra=extra)
+
+    # ③ 速览卡：数字现场数（source/ 与 tables.csv），不手填
+    n_ch = len(re.findall(r'<div id="ch\d+">', t))
+    n_tab = 0
+    tf = os.path.join(ROOT, repo, "data", "derived", "tables.csv")
+    if os.path.exists(tf):
+        n_tab = sum(1 for r in csv.DictReader(io.open(tf, encoding="utf-8-sig")) if r.get("caption"))
+    n_fig = len(glob.glob(os.path.join(ROOT, repo, "source", "fig*.svg")))
+    n_fal = 0
+    for f in glob.glob(os.path.join(ROOT, repo, "source", "ch*.md")):
+        mm = re.search(r"本章否证线[^\n]*\n\n((?:\d+\. .*\n)+)", io.open(f, encoding="utf-8").read())
+        if mm:
+            n_fal += len(re.findall(r"^\d+\. ", mm.group(1), re.M))
+    cards = ('<div id="mdcards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:18px 0 6px">'
+             + "".join(f'<div style="background:#fff;border:1px solid #e2dccd;border-radius:10px;padding:9px 13px">'
+                       f'<div style="font-size:11px;color:#8c8c8c">{k}</div>'
+                       f'<div style="font-size:19px;font-weight:600;color:#1f3b57">{v}</div></div>'
+                       for k, v in (("章", n_ch), ("部", 8), ("印张表", n_tab), ("图", n_fig), ("否证线", n_fal)))
+             + '</div><p class="lede" style="margin:0 0 8px">五个数是现场数出来的（<code>source/</code> 与 '
+               '<code>data/derived/tables.csv</code>）。<b>三档只改"看见多少"</b>：骨架藏证据与推导，全展全部展开。</p>')
+    i = t.find("</header>")
+    if i < 0:
+        i = t.find('<div id="ch1">')
+    if i > 0:
+        t = t[:i] + cards + t[i:]
+
+    bar = ('<div id="rbar"><button data-m="bone">骨架</button>'
+           '<button data-m="read" class="on">阅读</button><button data-m="full">全展</button>'
+           '<span class="sep"></span>'
+           f'<a class="jump" href="{repo}-explorer.html">结构地图 →</a></div>')
+    foot = foot_block(repo,
+                      "正文：<code>source/ch*.md</code>（经 <code>output/book-ereader.html</code> 派生）；"
+                      "审问卡四行全部照抄原文。",
+                      "<code>_series/tools/make_reader.py</code>（mdbook 模式）。",
+                      ["本页只是**阅读层**：正文、表格、公式一个字未改；折叠条与审问卡都是原文摘录。",
+                       "打脸条件抄的是每章「本章否证线」的头两条，**不是本页重新判定的**。",
+                       "骨架档藏起来的是证据与推导，不是删掉——「全展」可随时看见被收起的每一张表。"])
+    t = shell(t, bar, foot)
+    t = t.replace("</body>", "<script>" + squish(JS) + "</script></body>", 1)
+    out = os.path.join(ROOT, repo, "interactive", f"{repo}-reader.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    io.open(out, "w", encoding="utf-8", newline="\n").write(t)
+    return {"out": out, "base": base, "kb": os.path.getsize(out) / 1024,
+            "ev": 0, "cards": n_card, "missing": miss}
 
 
 def build_grain() -> dict:

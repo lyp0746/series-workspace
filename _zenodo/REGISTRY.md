@@ -37,3 +37,4 @@
 | slug | 标题 | 记录 ID | 版本 DOI | 概念 DOI | 说明 |
 |---|---|---|---|---|---|
 | resolution-grain | 粗码：为什么越省力分得越粗，而核实为何总是追不上 | 24393431 | 10.5281/zenodo.24393431 | 10.5281/zenodo.24339909 | 系列第十册；作者决定不入 `inventory.tsv`、不进合集；元信息与发布记录见 `_zenodo/published_resolution-grain.json` 与 `resolution-grain.PENDING.md` |
+| graph-fracture | 裂图：切开之后，那道缝自己会怎样 | 24681386 | 10.5281/zenodo.24681386 | 10.5281/zenodo.24681385 | 系列第十一册；与《粗码》为双子篇；作者决定不入 `inventory.tsv`、不进合集 |

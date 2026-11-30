@@ -8,7 +8,7 @@
        粗码 <repo>/assets/knowledge-map.html
        合集 合集/合集-explorer.html
   投 1 <repo>/release/<repo>-explorer.html      （书的 release.sh 里已加 copy 行）
-  投 2 C:\\Users\\16103\\Downloads\\李毅芃作品集\\_可视化\\<repo>-explorer.html
+  投 2 C:\\Users\\16103\\Downloads\\李毅芃作品集\\可视化阅读台\\<repo>-explorer.html
   对账 文集/_可视化/MANIFEST.txt（字节数＋SHA256 前 16 位）
 
 用法：  "$PY" _series/tools/publish_viz.py [--check]
@@ -21,11 +21,11 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DROP = r"C:\Users\16103\Downloads\李毅芃作品集\_可视化"   # 注意：Windows 路径，不是 /mnt/c
+DROP = r"C:\Users\16103\Downloads\李毅芃作品集\可视化阅读台"   # 注意：Windows 路径，不是 /mnt/c
 
 BOOKS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
-         "mind-forks", "hotspot-bills"]
+         "mind-forks", "hotspot-bills", "graph-fracture"]
 
 # 论文：源文件（各自仓 interactive/ 下的原名）；5 篇用的是 section 名
 PAPERS = [

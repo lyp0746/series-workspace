@@ -31,7 +31,7 @@ SNAP = "2026-11-26"
 
 BOOKS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
-         "mind-forks", "hotspot-bills"]
+         "mind-forks", "hotspot-bills", "graph-fracture"]
 
 # 部色带：从墨蓝到赭石的六级，压低饱和度，避免七个颜色互抢
 PALETTE = ["#1f3b57", "#2f5677", "#4a7ba6", "#8fa8bd", "#b5651d", "#c08a4e", "#9c6b3f"]
@@ -113,21 +113,36 @@ def load_tables(repo: str):
             caption = txt(cap.group(1))
             num = re.match(r"(表\s?[A-Z]?[\d.]+)", caption)
             head = []
+            alltr = re.findall(r"<tr[^>]*>(.*?)</tr>", block, re.S)
             th = re.search(r"<thead>(.*?)</thead>", block, re.S)
+            body = re.search(r"<tbody>(.*?)</tbody>", block, re.S)
             if th:
                 head = [txt(x) for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", th.group(1))]
-            body = re.search(r"<tbody>(.*?)</tbody>", block, re.S)
+                trs = re.findall(r"<tr[^>]*>(.*?)</tr>", body.group(1), re.S) if body else alltr[1:]
+            else:
+                # 老书没有 thead/tbody：第一行若是 th 就当表头，其余都当数据行
+                if alltr and "<th" in alltr[0]:
+                    head = [txt(x) for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", alltr[0])]
+                    trs = alltr[1:]
+                else:
+                    trs = alltr
+                if body:
+                    trs = re.findall(r"<tr[^>]*>(.*?)</tr>", body.group(1), re.S)
             rows = []
-            if body:
-                for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", body.group(1), re.S):
-                    cells = [txt(x) for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr)]
-                    if any(cells):
-                        rows.append(cells)
+            for tr in trs:
+                cells = [txt(x) for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr)]
+                if any(cells):
+                    rows.append(cells)
             out.append({"n": num.group(1).replace(" ", "") if num else "",
                         "cap": re.sub(r"^表\s?[A-Z]?[\d.]+\s*", "", caption),
                         "where": where, "head": head, "rows": rows})
     return out
 
+
+def mdcell(s: str) -> str:
+    s = txt(s)
+    s = s.replace("**", "").replace("`", "")
+    return s.strip()
 
 def chapter_label(fn: str) -> str:
     m = re.match(r"ch(\d+)\.html", fn)
@@ -200,6 +215,138 @@ def book_payload(repo: str):
     return payload
 
 
+# ---------------------------------------------------------------- Markdown 书（《裂图》这类：正文是 md，没有 parts.json）
+MD_PARTS = [("一 舞台", 1, 3), ("二 个人", 4, 8), ("三 过缝的价", 9, 12), ("四 群体", 13, 17),
+            ("五 演化", 18, 23), ("六 社会", 24, 30), ("七 文明", 31, 36), ("八 边界", 37, 39)]
+
+
+def md_payload(repo: str):
+    """同一份引擎的 md 输入：只读 source/ch*.md、data/derived/tables.csv、source/fig*.svg。
+
+    位置＝真实部序，大小＝度数，颜色＝部；表与图只搬题注与首行，一行不重写。
+    """
+    src = os.path.join(ROOT, repo, "source")
+    chapters, parts = [], []
+    for pi, (pname, a, b) in enumerate(MD_PARTS):
+        chs = []
+        for n in range(a, b + 1):
+            f = os.path.join(src, f"ch{n:02d}.md")
+            if not os.path.exists(f):
+                continue
+            t = open(f, encoding="utf-8").read()
+            m = re.search(r"^#\s*第\s*\d+\s*章\u3000(.+)$", t, re.M)
+            title = (m.group(1).strip() if m else f"第 {n} 章")
+            secs = [txt(x) for x in re.findall(r"^##\s*(\d+\.\d+\u3000.+)$", t, re.M)]
+            chapters.append({"no": n, "title": title, "file": f"ch{n:02d}.md", "part": pi,
+                             "partName": pname, "sections": secs, "written": True})
+            chs.append(n)
+        parts.append({"i": pi, "name": pname, "desc": "", "chapters": chs})
+
+    # 边：正文里的「第 N 章」
+    idx = {c["no"]: c for c in chapters}
+    out = {}
+    for c in chapters:
+        t = open(os.path.join(src, c["file"]), encoding="utf-8").read()
+        targets = set()
+        for m in re.finditer(r"第\s?(\d+)\s?章", t):
+            n = int(m.group(1))
+            if n in idx and n != c["no"]:
+                targets.add(n)
+        for n in targets:
+            out[(c["no"], n)] = out.get((c["no"], n), 0) + 1
+        c["out"] = len(targets)
+    indeg = {c["no"]: 0 for c in chapters}
+    for (a_, b_) in out:
+        indeg[b_] += 1
+    for c in chapters:
+        c["deg"] = indeg[c["no"]] + c["out"]
+        c["indeg"] = indeg[c["no"]]
+    edges = [{"a": a_, "b": b_, "w": w, "cross": idx[a_]["part"] != idx[b_]["part"]}
+             for (a_, b_), w in out.items()]
+    edges.sort(key=lambda e: (-e["w"], e["a"], e["b"]))
+
+    # 表：data/derived/tables.csv（脚本生成的盘面）＋ 正文里那张表的前两行
+    tables = []
+    tf = os.path.join(ROOT, repo, "data", "derived", "tables.csv")
+    if os.path.exists(tf):
+        import csv as _csv
+        for r in _csv.DictReader(open(tf, encoding="utf-8-sig")):
+            if not r.get("caption"):
+                continue
+            fn = r["file"]
+            if re.match(r"ch\d+", fn):
+                where = "第 %d 章" % int(re.match(r"ch(\d+)", fn).group(1))
+            elif fn.startswith("appendix_"):
+                where = "附录 " + fn.split("_")[1][0].upper()
+            else:
+                where = "卷首"
+            rows, cap_txt = [], ""
+            fp = os.path.join(src, fn) if not fn[0].isdigit() else os.path.join(src, "front", fn)
+            if os.path.exists(fp):
+                lines = open(fp, encoding="utf-8").read().replace("\r\n", "\n").split("\n")
+                ln = int(r["line"])
+                # 题注：向上找最近一行「表 N　题名」（中间可能隔着一段导语）；遇到表格行就停
+                for back in range(ln - 2, max(ln - 14, -1), -1):
+                    if back < 0:
+                        break
+                    s0 = lines[back].strip()
+                    if s0.startswith("|"):
+                        break
+                    mm = re.match(r"^(?:#{1,6}\s*)?\*{0,2}表\s*[0-9A-FR][\d.]*[a-z]?\u3000(.+?)\*{0,2}\s*$", s0)
+                    if mm:
+                        cap_txt = mdcell(mm.group(1))
+                        break
+                if not cap_txt:
+                    # 兜底：最近的小标题（附录多用「## D.1　…（表 D.1）」这种写法）
+                    for back in range(ln - 2, max(ln - 16, -1), -1):
+                        if back < 0:
+                            break
+                        s0 = lines[back].strip()
+                        if s0.startswith("#"):
+                            cap_txt = re.sub(r"^[0-9A-FR][\d.]*[a-z]?\u3000", "", s0.lstrip("#").strip())
+                            cap_txt = re.sub(r"^表\s*[0-9A-FR][\d.]*[a-z]?\u3000", "", cap_txt)
+                            break
+                for x in lines[ln:ln + 5]:
+                    s = x.strip()
+                    if not s.startswith("|") or re.fullmatch(r"\|[\s|:-]+\|", s):
+                        continue
+                    rows.append([mdcell(c) for c in s.strip("|").split("|")])
+                    if len(rows) >= 3:
+                        break
+            tables.append({"n": "表" + r["caption"], "cap": cap_txt, "where": where,
+                           "head": [mdcell(x) for x in r["header"].split(" / ") if x.strip()], "rows": rows})
+
+    # 图：source/fig*.svg，内联成缩略图（全书 45 张合计不到 0.5 MB）
+    import base64
+    import glob as _glob
+    svg = []
+    for p_ in sorted(_glob.glob(os.path.join(src, "fig*.svg"))):
+        raw = open(p_, "rb").read()
+        svg.append({"n": os.path.basename(p_), "b": len(raw),
+                    "d": "data:image/svg+xml;base64," + base64.b64encode(raw).decode()})
+    title = book_title(repo)
+    return {
+        "mode": "book", "slug": repo, "title": title["title"], "sub": title["sub"],
+        "parts": parts,
+        "nodes": [{"no": c["no"], "t": c["title"], "p": c["part"], "d": c["deg"],
+                   "i": c["indeg"], "o": c["out"],
+                   "s": [s.split("\u3000")[0] if "\u3000" in s else s for s in c["sections"]][:20],
+                   "secs": len(c["sections"])} for c in chapters],
+        "edges": edges, "tables": tables,
+        "figs": {"svg": svg, "png": []},
+        "meta": {"chapters": len(chapters), "parts": len(parts), "edges": len(edges),
+                 "mentions": sum(out.values()), "pairs": len(edges),
+                 "tables": len(tables), "svg": len(svg), "png": 0,
+                 "svg_inline": len(svg),
+                 "sections": sum(len(c["sections"]) for c in chapters), "unwritten": 0,
+                 "src_line": "来源：<code>source/ch*.md</code>（章、节、章际引用）· "
+                             "<code>data/derived/tables.csv</code>（表册盘面：题注、所在章、行×列）· "
+                             "<code>source/fig*.svg</code>（图件）",
+                 "reader": os.path.exists(os.path.join(ROOT, repo, "interactive", f"{repo}-reader.html")),
+                 "snap": "2026-11-29"},
+    }
+
+
 def book_title(repo: str):
     """书名/副题：优先 source/book.json，其次 合集 的 VOLUMES。"""
     p = os.path.join(ROOT, repo, "source", "book.json")
@@ -209,6 +356,14 @@ def book_title(repo: str):
             return {"title": d.get("title", repo), "sub": d.get("subtitle", "")}
         except Exception:
             pass
+    c = os.path.join(ROOT, repo, "CITATION.cff")
+    if os.path.exists(c):
+        for ln in open(c, encoding="utf-8"):
+            if ln.startswith("title:"):
+                full = ln.split(":", 1)[1].strip().strip('"')
+                zh, _, en = full.partition(" / ")
+                tt = zh.split("：")
+                return {"title": tt[0], "sub": tt[1] if len(tt) > 1 else en}
     v = collection_meta()
     for m in v:
         if m["repo"] == repo:
@@ -369,7 +524,7 @@ JS = r"""
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const TIP=$('#tip');
 const M=DATA.meta, PARTS=DATA.parts, NODES=DATA.nodes, EDGES=DATA.edges;
-let FILTER='all', FILTERV='all';
+let FILTER='all', FILTERV=(document.querySelector('[data-f].on')||{dataset:{f:'all'}}).dataset.f;
 const PCOL=PARTS.map((p,i)=>PAL[i%PAL.length]);
 const MAXD=Math.max(1,...NODES.map(n=>n.d));
 const crossOK=e=>e.cross;
@@ -819,7 +974,7 @@ def build_html(d: dict) -> str:
 
     # 记录数：正文交叉引用
     src_line = ("来源：<code>合集/build_collection.py</code> 的 VOLUMES 与 PAPERS（部、序、题、体裁、核心、DOI）"
-                if is_coll else
+                if is_coll else d.get("meta", {}).get("src_line") or
                 "来源：<code>source/parts.json</code>（部与章）· <code>source/ch*.html</code>（正文交叉引用与节）· "
                 "<code>source/appendix_*.html</code>（表）· <code>assets/</code>（图件）")
 
@@ -850,7 +1005,7 @@ def build_html(d: dict) -> str:
             ("不能主张什么", "① 被引多不等于这一章重要，只说明它被别的章点名多；② 跨部引用多不等于部与部"
                             "关系深，只说明写的时候互相指路多；③ 部是作者编排，不是发现；"
                             "④ 台账里每一行是正文原表，本页不重算、不解释，要读解释请回原文。"),
-            ("快照", "2026-11-26 的 <code>source/</code>；改稿后重跑本页，数字会变。"),
+            ("快照", f"{d.get('meta', {}).get('snap', '2026-11-26')} 的 <code>source/</code>；改稿后重跑本页，数字会变。"),
         ]
     foot = "".join(f"<span class='lb'>{k}</span><div>{v}</div>" for k, v in bounds)
 
@@ -887,12 +1042,12 @@ def build_html(d: dict) -> str:
 <div class="cards">{card_html}</div>
 <div class="bar">{nav}
   <span class="sep"></span>
-  <button data-f="all" class="on">全部引用</button>
-  <button data-f="cross">只看跨部</button>
+  <button data-f="all"{' class="on"' if len(d["edges"]) <= 140 else ''}>全部引用</button>
+  <button data-f="cross"{' class="on"' if len(d["edges"]) > 140 else ''}>只看跨部</button>
   <button data-f="within">只看部内</button>
   <span class="sep"></span>
   <button id="spin" class="on">自动旋转</button>
-  <a class="jump" href="{d['slug']}-reader.html">正文阅读页 →</a>
+  {f'<a class="jump" href="{d["slug"]}-reader.html">正文阅读页 →</a>' if d.get("meta", {}).get("reader", True) else ''}
   <span class="hint" id="hint"></span>
 </div>
 <main>
