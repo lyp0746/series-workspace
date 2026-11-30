@@ -65,3 +65,6 @@ _series/ghtok
 # 凭据：只放仓外（~/.zenodo_token 或 ZENODO_TOKEN），不入版本
 zenodo_token.txt
 .zenodo_token
+
+# 本地 agent 记忆：不提交
+AGENTS.md
