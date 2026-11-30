@@ -61,3 +61,7 @@ _series/ghtok
 
 # 粗码是独立仓库，不纳入本仓
 /resolution-grain/
+
+# 凭据：只放仓外（~/.zenodo_token 或 ZENODO_TOKEN），不入版本
+zenodo_token.txt
+.zenodo_token

@@ -9,6 +9,7 @@
     python _zenodo/api.py publish <draft>             # 发布
 """
 import json
+import os
 import pathlib
 import sys
 import time
@@ -18,7 +19,8 @@ import urllib.request
 
 API = "https://zenodo.org/api"
 QS = "?size=1"
-TOK = pathlib.Path(__file__).resolve().parent.parent.joinpath("zenodo_token.txt").read_text(encoding="utf-8").strip()
+_TOK_FILE = pathlib.Path(os.path.expanduser("~/.zenodo_token"))
+TOK = os.environ.get("ZENODO_TOKEN") or (_TOK_FILE.read_text(encoding="utf-8").strip() if _TOK_FILE.exists() else "")
 
 
 def req(method, url, data=None, raw=None, headers=None, tries=5, timeout=600):
