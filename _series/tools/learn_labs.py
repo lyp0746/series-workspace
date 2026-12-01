@@ -192,3 +192,26 @@ LABS = {
          "verdict": "多数争论不是“谁对”，而是各方在同一格上做了不同的让出。把那一格指出来，争论就开始可谈了。"},
     ],
 }
+
+
+# 论文通用沙盘（没有专门式子的论文都用这两张）
+PAPER_LABS = [
+    {"kind": "pick", "title": "这条结论报哪一级证据",
+     "prompt": "勾出这篇论文手上真有的东西。",
+     "options": [{"label": "代码/数据可复算（A）", "w": 3},
+                 {"label": "公开数据、口径写清、快照日可查（B）", "w": 2},
+                 {"label": "只有案例与作者解释（C）", "w": 1}],
+     "verdict": "取最弱的那一项：结论强度不超过证据强度。三项都勾时，仍按最弱项报。"},
+    {"kind": "pick", "title": "这条结论是“借来的”还是“证出来的”",
+     "prompt": "按《同构的强度》的四级阶梯勾一项。",
+     "options": [{"label": "比喻：只是像", "w": 1},
+                 {"label": "伴随：两个方向都说得通", "w": 1},
+                 {"label": "函子：结构保住了", "w": 1},
+                 {"label": "严格同构：能互相翻译且不丢信息", "w": 1}],
+     "verdict": "只有后两级可以当定理用；前两级必须写条件句，并给出断裂探针（在哪个观测点上它会断）。"},
+]
+for _k in ["BureauRotationCession", "CapacityProxies", "ComputingDemystified", "DomainCrossSection",
+           "HarnessEcology", "HunanRelaySystem", "IsomorphismStrength", "LedgerReconciliation",
+           "MemoryAnchor", "MemoryStressTest", "MonarchCompetition", "OptimizationBoundary",
+           "SeamLedger", "SleepingResidue", "WorldPeriodization"]:
+    LABS.setdefault(_k, PAPER_LABS)

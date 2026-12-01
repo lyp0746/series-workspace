@@ -27,9 +27,14 @@ HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(HERE, "_series", "tools"))
 from learn_labs import LABS  # noqa: E402
 
-REPOS = ["entropy-spiral", "capacity-cascade", "distinction-evolution", "impossibility-triangle",
+BOOKS = ["entropy-spiral", "capacity-cascade", "distinction-evolution", "impossibility-triangle",
          "interpretation-tradeoff", "emergence-critical", "knowledge-tradeoffs", "mind-forks",
          "hotspot-bills", "graph-fracture", "resolution-grain"]
+PAPERS = ["BureauRotationCession", "CapacityProxies", "ComputingDemystified", "DomainCrossSection",
+          "HarnessEcology", "HunanRelaySystem", "IsomorphismStrength", "LedgerReconciliation",
+          "MemoryAnchor", "MemoryStressTest", "MonarchCompetition", "OptimizationBoundary",
+          "SeamLedger", "SleepingResidue", "WorldPeriodization"]
+REPOS = BOOKS + PAPERS
 
 KEEP = {"p", "b", "strong", "i", "em", "sup", "sub", "code", "span", "br", "blockquote",
         "table", "thead", "tbody", "tr", "th", "td", "caption", "ul", "ol", "li", "div", "hr"}
@@ -65,6 +70,18 @@ def extract_cards(path, no):
     bq = soup.find("blockquote")
     if bq:
         card["scene"] = re.sub(r"\s+", " ", bq.get_text(" ", strip=True))[:400]
+    else:
+        # 没有场景框的书（如粗码）：用作者写的主提问当卡片正面，不另编场景
+        q = soup.find("div", class_="box-question") or soup.find("div", class_="box box-question")
+        if q:
+            t = re.sub(r"\s+", " ", q.get_text(" ", strip=True))
+            t = re.sub(r"^主提问框?\s*[：:　 ]*", "", t)
+            card["scene"] = t[:300]
+    if not card["scene"]:
+        # 再退一步：用本章第一段正文（作者原话）当卡片正面
+        fp = soup.find("p", class_="lead") or soup.find("p")
+        if fp:
+            card["scene"] = re.sub(r"\s+", " ", fp.get_text(" ", strip=True))[:300]
     for div in soup.find_all("div"):
         cls = " ".join(div.get("class") or [])
         t = div.get_text(" ", strip=True)
@@ -561,11 +578,72 @@ $('#foot').textContent = '学习台 · ' + D.title + ' · 单文件离线 · 演
 </script></body></html>"""
 
 
+def build_paper(repo):
+    """论文：paper.md 是唯一来源；节 → 章，附录里的登记表 → 裁决。"""
+    import markdown as _md
+    root = os.path.join(HERE, repo)
+    src = os.path.join(root, "source", "paper.md")
+    raw = io.open(src, encoding="utf-8").read()
+    meta_t = re.search(r"^#\s+(.+)$", raw, re.M)
+    title = meta_t.group(1).strip() if meta_t else repo
+    # 按 `## ` 切节
+    parts = re.split(r"(?m)^##\s+", raw)
+    chapters, cards = [], []
+    for blk in parts[1:]:
+        head, _, body = blk.partition("\n")
+        h = head.strip()
+        if re.match(r"^附\s*录", h) or re.match(r"^参考", h):
+            continue
+        if re.match(r"^摘\s*要|^Abstract", h, re.I):
+            continue
+        html = _md.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
+        num = re.match(r"^(\d+)\s*[、.．]?", h)
+        no = num.group(1) if num else str(len(chapters) + 1)
+        ttl = re.sub(r"^\d+\s*[、.．]?\s*", "", h).strip() or h
+        chapters.append({"no": no, "title": ttl, "part": "正文", "html": html, "sections": []})
+        plain = re.sub(r"<[^>]+>", " ", html)
+        paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n{2,}", plain) if len(p.strip()) > 40]
+        cards.append({"no": no, "title": ttl,
+                      "scene": (paras[0][:220] if paras else ""),
+                      "take": (paras[-1][:220] if paras else ""), "ledger": ""})
+    # 附录里的登记表（markdown 表格，表头含“推翻/作废”）
+    verdicts = []
+    for m in re.finditer(r"(?m)^(\|.*\|\s*\n\|[-: |]+\|\s*\n(?:\|.*\|\s*\n?)+)", raw):
+        rows = [r.strip().strip("|").split("|") for r in m.group(1).strip().split("\n")]
+        head = [c.strip() for c in rows[0]]
+        kill_i = next((i for i, c in enumerate(head) if re.search(r"推翻|作废|否证|失效", c)), None)
+        if kill_i is None:
+            continue
+        claim_i = next((i for i, c in enumerate(head) if re.search(r"主张|预言|命题|断言", c)), 1)
+        for r in rows[2:]:
+            cells = [c.strip() for c in r]
+            if len(cells) <= kill_i or not cells[0]:
+                continue
+            if not re.match(r"^[FP]?\d+$|^[A-Z]\d+$", cells[0]):
+                continue
+            claim = cells[claim_i] if claim_i < len(cells) else ""
+            if len(claim) < 6:
+                continue
+            verdicts.append({"id": cells[0], "claim": claim[:220],
+                             "kill": cells[kill_i][:220], "status": cells[-1][:60]})
+    data = {"slug": repo, "title": title, "subtitle": "工作论文", "author": "李毅芃",
+            "date": "", "chapters": chapters, "cards": cards, "verdicts": verdicts,
+            "labs": LABS.get(repo, [])}
+    out = TPL.replace("__TITLE__", title).replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    dst = os.path.join(root, "assets", f"{repo}-learn.html")
+    os.makedirs(os.path.join(root, "assets"), exist_ok=True)
+    io.open(dst, "w", encoding="utf-8").write(out)
+    print(f"wrote {dst} ({len(out)//1024} KB) sections={len(chapters)} labs={len(data['labs'])} F={len(verdicts)}")
+
+
 def main():
     args = sys.argv[1:]
     repos = REPOS if (not args or "--all" in args) else [a for a in args if a in REPOS]
     for r in repos:
-        build(r)
+        if r in PAPERS:
+            build_paper(r)
+        else:
+            build(r)
 
 
 if __name__ == "__main__":
