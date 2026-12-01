@@ -25,4 +25,4 @@ impossibility-triangle-explorer.html	409	02ba078000747fbc
 interpretation-tradeoff-explorer.html	185	389fa7e27f15ab75
 knowledge-tradeoffs-explorer.html	147	4b7478a7683b78f4
 mind-forks-explorer.html	220	f93b38acf063c431
-合集-explorer.html	33	5e5e78ad265a9a39
+合集-explorer.html	33	532a654d157d0d41
