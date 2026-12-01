@@ -302,7 +302,9 @@ def r05_appendix_ratio(it):
 
 SKEL = {
     "主提问框": (r"box-takeaway", "box-takeaway"),
-    "场景开篇": (r'class="lead"', "lead"),
+    # 场景开篇：<p class="lead"> 为标准；双子卷（裂图）把场景写成 <blockquote><p><b>场景｜…</b>，
+    # 同样是一段带标签的场景开篇（2026-12-01 纳入，否则 39/39 章被误判缺项）。
+    "场景开篇": (r'class="lead"|<blockquote[^>]*>\s*<p[^>]*>\s*<b>场景', "lead"),
     "导论": (r"导论|主提问|本章追问|class=\"lead\"", "导论"),
     "本章小结": (r"本章小结|^小结|小结$", "小结"),
     "一句话带走": (r"一句话带走", "带走"),
@@ -331,6 +333,8 @@ def r06_chapter_skeleton(it):
         for name, (pat, _) in SKEL.items():
             if name in ("表", "图"):
                 continue
+            if name == "本章小结" and f == it.order[-1]:
+                continue          # 末章是收束/结语，不另设小结（2026-12-01）
             if not re.search(pat, t, re.M):
                 missing[name].append(f.replace("ch", "").replace(".html", ""))
     for name, chs in missing.items():
@@ -361,12 +365,14 @@ def r08_part_size(it):
         pass
     if not getattr(it, "parts", None):
         return []
+    # 双子卷（粗码/裂图）：AGENTS §2 明写不受 5–7 部分、3–6 章约束
+    twin = it.repo in ("resolution-grain", "graph-fracture")
     out = []
     for p in it.parts:
         n = len(p["ch"])
         if n < 3:
             out.append(Finding(it.repo, 8, "error", f"部分「{p['title'][:20]}」只有 {n} 章（规范 ≥3）"))
-        elif n > 7:
+        elif n > 7 and not twin:
             out.append(Finding(it.repo, 8, "warn", f"部分「{p['title'][:20]}」有 {n} 章（规范 ≤7）"))
     if len(it.parts) < 2:
         out.append(Finding(it.repo, 8, "error", f"全书仅 {len(it.parts)} 部分（规范 5–7）"))
@@ -437,11 +443,18 @@ CN_DIGIT = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7
 
 
 def cn2int(s):
-    """「九」「十八」「20」→ int；无法解析返回 None。"""
+    """「九」「十八」「二十三」「90」→ int；无法解析返回 None。"""
     if s.isdigit():
         return int(s)
     if s == "十":
         return 10
+    if "十" in s:
+        a, _, b = s.partition("十")
+        if a and a not in CN_DIGIT:
+            return None
+        if b and b not in CN_DIGIT:
+            return None
+        return (CN_DIGIT[a] if a else 1) * 10 + (CN_DIGIT[b] if b else 0)
     if s.startswith("十") and len(s) == 2:
         return 10 + CN_DIGIT.get(s[1], 0)
     if len(s) == 2 and s[1] == "十" and s[0] in CN_DIGIT:
@@ -498,7 +511,9 @@ def r16_banwords(it):
     for name, t in it.files.items():
         txt = strip_html(t) if it.kind == "book" else t
         for w in BAN:
-            n = txt.count(w)
+            # 书里自带的“禁词清单”（禁词。必然、注定、不可避免……）是元提及，不算使用
+            n = sum(1 for m in re.finditer(re.escape(w), txt)
+                    if "禁词" not in txt[max(0, m.start() - 60):m.start()])
             if n:
                 out.append(Finding(it.repo, 16, "warn", f"禁词「{w}」×{n}（{name}）"))
     return out
@@ -593,7 +608,25 @@ def r25_crossrefs(it):
 
 
 def r26_subsection_numbers(it):
-    """论文子节号必须与父节号一致（x.k 属于 ## x）"""
+    """子节号必须与父节号一致（x.k 属于 ## x；书的 h4 x.k.j 必须挂在 h3 x.k 下）"""
+    if it.kind == "book":
+        if not it.order:
+            return []
+        per = []
+        for f in it.order:
+            t = it.files[f]
+            h3 = {f"{a}.{b}" for a, b in re.findall(r"<h3[^>]*>\s*(\d+)\.(\d+)", t)}
+            bad = sorted({f"{a}.{b}.{c}" for a, b, c in
+                          re.findall(r"<h4[^>]*>\s*(\d+)\.(\d+)\.(\d+)", t)
+                          if f"{a}.{b}" not in h3})
+            if bad:
+                per.append((f, bad))
+        if not per:
+            return []
+        n = sum(len(b) for _, b in per)
+        return [Finding(it.repo, 26, "error",
+                        f"四级标题号与父节不符：{n} 处 / {len(per)} 章"
+                        f"（{per[0][0]} 起 {','.join(per[0][1][:3])}）")]
     if it.kind != "paper" or "paper.md" not in it.files:
         return []
     parent = None
@@ -609,6 +642,74 @@ def r26_subsection_numbers(it):
         return []
     return [Finding(it.repo, 26, "warn",
                     f"子节号与父节不一致：{len(bad)} 处（首处 {bad[0][1]} 在 ## {bad[0][2]} 下）")]
+
+
+def r27_chapter_numbers(it):
+    """书：章号唯一、连号，且与 parts.json 的章表一致"""
+    if it.kind != "book" or not it.order:
+        return []
+    out = []
+    nums, titled = [], []
+    for f in it.order:
+        got = [int(x) for x in re.findall(r'<h2 class="chapter"[^>]*>\s*第\s*(\d+)\s*章', it.files[f])]
+        if got:
+            nums.extend(got)
+            if len(got) > 1:
+                out.append(Finding(it.repo, 27, "error", f"{f} 内有 {len(got)} 个章标题（{'/'.join(map(str, got))}）"))
+        else:
+            titled.append(f)
+    if titled:
+        out.append(Finding(it.repo, 27, "warn",
+                           f"{len(titled)}/{len(it.order)} 章源文件无章标题（靠构建期注入）"))
+    dup = sorted({n for n in nums if nums.count(n) > 1})
+    if dup:
+        out.append(Finding(it.repo, 27, "error", f"章号重复：{dup}（{len(nums)} 个章标题 / {len(set(nums))} 个号）"))
+    if nums and nums != sorted(nums):
+        out.append(Finding(it.repo, 27, "error", f"章号非升序：{nums[:12]}"))
+    if nums and sorted(nums) != list(range(1, len(nums) + 1)):
+        miss = sorted(set(range(1, len(nums) + 1)) - set(nums))
+        out.append(Finding(it.repo, 27, "error", f"章号缺号：{miss}"))
+    n_parts = sum(len(p["ch"]) for p in it.parts)
+    if it.parts and n_parts != len(it.order):
+        out.append(Finding(it.repo, 27, "error",
+                           f"parts.json 章表 {n_parts} 章 ≠ 源文件 {len(it.order)} 章"))
+    if it.parts and n_parts != len(nums) and nums:
+        out.append(Finding(it.repo, 27, "warn", f"parts.json {n_parts} 章 ≠ 章标题 {len(nums)} 个"))
+    return out
+
+
+COUNT_CLAIM = re.compile(r"(全书|本书|一共|共)\s*([一二三四五六七八九十]+|\d+)\s*(?:个)?(部分|章)")
+
+
+def r28_internal_counts(it):
+    """书内计数（全书 N 部分 / N 章）必须与实物一致"""
+    if it.kind != "book" or not it.parts:
+        return []
+    n_ch = len(it.order)
+    n_pt = len(it.parts)
+    hits = Counter()
+    src = ""
+    for f in it.files:
+        if f.endswith(".html"):
+            src += strip_html(it.files[f])
+    pj = os.path.join(it.path, "source", "parts.json")
+    if os.path.exists(pj):
+        src += strip_html(read(pj))
+    for m in COUNT_CLAIM.finditer(src):
+        if src[max(0, m.start() - 1):m.start()] == "第":
+            continue
+        k = cn2int(m.group(2))
+        if k is None:
+            continue
+        if m.group(3) == "章" and k != n_ch:
+            hits[("章", k)] += 1
+        if m.group(3) == "部分" and k != n_pt:
+            hits[("部分", k)] += 1
+    out = []
+    for (unit, k), c in sorted(hits.items()):
+        out.append(Finding(it.repo, 28, "warn",
+                           f"书内计数「{k} {unit}」×{c}（实为 {n_pt} 部分 / {n_ch} 章）"))
+    return out
 
 
 def global_rules(items):
@@ -647,17 +748,34 @@ def global_rules(items):
 
 
 def load_items():
-    inv = os.path.join(ROOT, "inventory.tsv")
+    """条目源：扫工作区目录（唯一真值），标题与类型尽量取自 registry。
+
+    2026-12-01 改：此前读已退役的 inventory.tsv，文件不存在 → 全跑为 0 件，
+    r01/r06/r25/r26 长期空转。registry 只提供标题与类型；粗码/裂图不进
+    registry，也必须被扫到，所以以目录为准。
+    """
+    meta = {}
+    reg = os.path.join(ROOT, "_zenodo", "registry.json")
+    if os.path.exists(reg):
+        try:
+            for w in json.loads(read(reg)).get("works", []):
+                slug = w.get("slug")
+                if slug:
+                    meta[slug] = (w.get("类") or "", w.get("书名") or slug)
+        except Exception:
+            meta = {}
     items = []
-    if os.path.exists(inv):
-        for line in read(inv).splitlines():
-            cols = line.split("\t")
-            if len(cols) < 3 or cols[0] not in ("BOOK", "PAPER"):
-                continue
-            kind, repo, title = cols[0], cols[1], cols[2]
-            if not os.path.isdir(os.path.join(ROOT, repo)):
-                continue
-            items.append(Item.book(repo, title) if kind == "BOOK" else Item.paper(repo, title))
+    for repo in sorted(os.listdir(ROOT)):
+        path = os.path.join(ROOT, repo)
+        src = os.path.join(path, "source")
+        if not os.path.isdir(src):
+            continue
+        kind, title = meta.get(repo, ("", repo))
+        title = title or repo
+        if os.path.exists(os.path.join(src, "book.json")):
+            items.append(Item.book(repo, title))
+        elif os.path.exists(os.path.join(src, "paper.md")):
+            items.append(Item.paper(repo, title))
     return items
 
 
@@ -668,19 +786,33 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
 
-    items = load_items()
+    all_items = load_items()
+    items = all_items
     if a.item:
-        items = [it for it in items if it.repo == a.item]
+        items = [it for it in all_items if it.repo == a.item]
     only = {int(x) for x in a.rules.split(",")} if a.rules else None
-    n_books = sum(1 for it in items if it.kind == "book")
-    n_papers = sum(1 for it in items if it.kind == "paper")
+    n_books = sum(1 for it in all_items if it.kind == "book")
+    n_papers = sum(1 for it in all_items if it.kind == "paper")
+    # 系列计数以 registry 为准：粗码/裂图（双子篇）不进 registry，也不计入“九本书”。
+    reg = os.path.join(ROOT, "_zenodo", "registry.json")
+    if os.path.exists(reg):
+        try:
+            works = json.loads(read(reg)).get("works", [])
+            slugs = {w.get("slug") for w in works}
+            nb = sum(1 for it in all_items if it.repo in slugs and it.kind == "book")
+            np_ = sum(1 for it in all_items if it.repo in slugs and it.kind == "paper")
+            if nb and np_:
+                n_books, n_papers = nb, np_
+        except Exception:
+            pass
 
     findings = []
     for it in items:
         for fn in (r01_section_numbers, r02_appendix_order, r03_refs_in_appendix,
                    r04_appendix_count, r05_appendix_ratio, r06_chapter_skeleton,
                    r07_part_intro, r08_part_size, r09_unit_words, r10_dup_paragraph,
-                   r11_dup_h3, r25_crossrefs, r26_subsection_numbers):
+                   r11_dup_h3, r25_crossrefs, r26_subsection_numbers,
+                   r27_chapter_numbers, r28_internal_counts):
             findings += fn(it)
         findings += r12_series_count(it, n_books, n_papers)
         findings += r13_narrative(it) + r16_banwords(it) + r17_reverse_power(it)
