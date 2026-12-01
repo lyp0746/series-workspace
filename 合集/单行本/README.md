@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 《中道周行集》 | `中道周行集.md` | 9 | `out/中道周行集.pdf` |
 | 《得鹿梦鱼》 | `得鹿梦鱼.md` ＋ `图1—图5.jpg` | 27 | `out/得鹿梦鱼…pdf` |
-| 《风至录》 | `风至录.md` | 22 | `out/风至录：在单向时间里的日记与问对.pdf` |
+| 《风至录》 | `风至录.md` | 26 | `out/风至录：五十七天的日记与问对.pdf`（A5） |
 | 合一版（卷首＋粗码） | 上二者 ＋ 粗码 `output/book.pdf` | 809 | `../../resolution-grain/release/resolution-grain-print.pdf` |
 
 **两份源都是 md，没有 docx。** `得鹿梦鱼.md` 由 `convert_sanwen.py` 从 docx 一次性转出，
@@ -19,7 +19,7 @@
 python build_zhongdao.py              # 单行本 PDF
 python build_zhongdao.py --fragment   # 顺带重写 ../\_front_daozhou.html（合集卷首）
 python build_sanwen.py                # 散文单册（阿拉伯页码 1—）
-"$PY" build_sanwen.py --src 风至录.md --out "out/风至录：在单向时间里的日记与问对.pdf"   # 日记与问对
+"$PY" build_rizhi.py                  # 风至录（A5 日记与问对版式）
 python make_combined.py               # 合一版 → 粗码的 release/（先跑粗码 build_book --pdf）
 ```
 
@@ -78,7 +78,15 @@ python make_combined.py               # 合一版 → 粗码的 release/（先�
 
 ## 《风至录》这一版
 
-22 页。体例照《得鹿梦鱼》：`##` 分节、`P` 正文、`Q` 引语／问对应答，无图版。
+26 页，**A5**，单独一个 builder（`build_rizhi.py`）。
+
+不套《得鹿梦鱼》的版式——那本是 A4 散文、宣纸朱砂、图版落位；《风至录》是日记与问对，版式只说三件事：
+**日期先行**（每节一行等宽日期戳，朱砂，配细线）、**声音分得开**（「记」用正文，「镜像」缩进 + 左侧细线 + 朱砂小菱形 + 字压灰）、**像工作日志**（无章首装饰，页脚居中页码）。
+字体、纸色、印章仍取 `common.py`，所以三本放在一起还是一套。
+
+副题从「在单向时间里的日记与问对」改为「五十七天的日记与问对」：原副题与散文《得鹿梦鱼》的「五公里的单向时间、粗码与电子幽灵」撞了同一个词，读者会以为是同一篇的续。
+
+行标记：`##` 分节、`DATE` 日期戳、`P` 记、`Q` 镜像答话（问对）。
 
 **事实来源**：日期、页码、Zenodo 登记号、调用数与账单取自工作区 git 史、`_zenodo/registry.json` 与各卷附录；
 三场问对与“五十七天”“同构的强度”两段取自 2026-11-30 的对话记录（原声保留，只做断句）。
