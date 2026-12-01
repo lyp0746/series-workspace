@@ -1,7 +1,7 @@
 # 校阅账（lint v2）
 
 规则：`_series/spec/skeleton.md` v2　｜　对象：26 件（9 书 / 15 篇）
-**error 0　warn 11**
+**error 0　warn 8**
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
@@ -31,11 +31,6 @@
 | SeamLedger | ok | 25,087 / 1,467 | 6 |  |
 | SleepingResidue | ok | 24,320 / 2,862 | 4 |  |
 | WorldPeriodization | ok | 17,206 / 9,672 | 5 |  |
-
-## _series
-- `23` w build_book.py：11 份副本 / 3 个版本（应收敛为 1）
-- `23` w build_epub.py：11 份副本 / 3 个版本（应收敛为 1）
-- `23` w build_markdown.py：11 份副本 / 3 个版本（应收敛为 1）
 
 ## graph-fracture
 - `11` w 同名小节「自己掀：五处」出现 5 次（ch10.html,ch22.html,ch24.html,ch26.html）

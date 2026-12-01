@@ -483,3 +483,18 @@ bash release.sh
 ## 新会话启动提示（复制给下一个会话）
 
 > 在 `D:\0_Article\WorldPeriodization` 写论文《门的数目：从 476 到 1945 的六十部世界史分期》。先读 `PLAN.md` 与 `data/README.md`；按三组传统（欧洲中心、全球史、中国教材）把 30—50 部教材/通史/工具书的分期方案编码成时间轴分区（边界年＋时期名＋覆盖范围），用《区分的语言》《涌现的临界》的区分与边界做分析坐标（只借语言，不借定理）；配 8—12 幅图和 `interactive/periodization-explorer.html`；A/B/C 分级，Nature 式结构；正文不写"用户"、不写勘误；日期用真实完成日期。先出目录、图表清单与 `data/schemes.csv`，再写正文；编码手册先定，20% 独立复编由作者做并报 κ；完成后构建 PDF/HTML，暂不发布。
+
+## 2026-12-01　工具收敛（删，不归档）
+
+一次性迁移脚本（2026-10-29/11-01 的 add_*、fix_*、repair_*、regroup_*、renumber_figs/labels/appendix/distinction/all_figs、
+insert_*、normalize_*、merge_chapters、even_sections、final_warns*、part_texts、patch_part_page、rebuild_back/series_page、
+sync_back、_titles、_es_insert20、mark_popular、reduce_ruishi、unify_css、add_folios/skeleton/pdf_outline/abstract_page）已删。
+它们的作用都已在 2026-10 的重排里落进各仓 source/，git 历史可查。
+
+保留的可复用工具：`make_atlas` `make_reader` `make_index` `publish_viz` `inject_formula_lab` `figstyle`
+`html2mathml` `fogcheck` `density` `coherence_audit` `renumber_book` `renumber_sections` `svg_overlap`
+`gh_release` `update_meta` `republish_all` `sync_about` `zenodo_add_console`。
+
+同时删除：`notes/`（临时稿，2026-11-29 的审计文本与草稿）；其中仍有用的三份移到
+`_series/review/archive-notes/`（勘误、复核回应、发布前检查清单）。`_publish_rg*.py`（粗码一次性发布）已删。
+重建流程改写进新文件 `_series/BUILD.md`（旧 `notes/重建手册.md` 已随之删除，内容升级为 bookkit 版）。

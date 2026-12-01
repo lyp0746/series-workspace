@@ -353,13 +353,16 @@ def chapters_of(book):
 
 
 def appendices_of(book):
-    src = open(os.path.join(BASE, book, "build_book.py"), encoding="utf-8").read()
+    # 2026-12-01：构建配置从 build_book.py 移到 build_config.py（引擎收敛到 bookkit）
+    cfg = os.path.join(BASE, book, "build_config.py")
+    src = open(cfg, encoding="utf-8").read() if os.path.exists(cfg) \
+        else open(os.path.join(BASE, book, "build_book.py"), encoding="utf-8").read()
     m = re.search(r"BACK\s*=\s*\[(.*?)\]", src, re.S)
     if not m:
         return []
     skip = ("back_epilogue", "back_popular_guide", "back_series", "back_postscript")
     out = []
-    for title, f in re.findall(r'\("([^"]*)",\s*"([^"]*)"', m.group(1)):
+    for title, f in re.findall(r'\(["\']([^"\']*)["\'],\s*["\']([^"\']*)["\']', m.group(1)):
         if any(k in f for k in skip):
             continue
         if os.path.exists(os.path.join(BASE, book, "source", f)):

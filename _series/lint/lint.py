@@ -355,8 +355,14 @@ def r07_part_intro(it):
     if no_desc:
         out.append(Finding(it.repo, 7, "warn", f"parts.json 缺 desc：{no_desc}"))
     bf = os.path.join(it.path, "build_book.py")
-    if os.path.exists(bf) and "part-intro" not in read(bf):
-        out.append(Finding(it.repo, 7, "error", "build_book.py 未渲染 part-intro（部分导语不出现）"))
+    eng = os.path.join(ROOT, "_series", "tools", "bookkit", "book.py")
+    src = ""
+    if os.path.exists(bf):
+        src += read(bf)
+    if os.path.exists(eng) and ("bookkit" in src or not src):
+        src += read(eng)          # 薄壳：真正渲染部分页的是共享引擎
+    if src and "part-page" not in src and "part-intro" not in src:
+        out.append(Finding(it.repo, 7, "error", "未渲染部分导语（部分页不进正文）"))
     return out
 
 
