@@ -88,6 +88,19 @@ cd 合集 && "$PY" build_collection.py          # 印刷 + 电子（先量页，
 
 重建阅读页/地图后必须重跑 `publish_viz.py` 与 `make_index.py`，否则 `MANIFEST.txt` 与实物对不上。
 
+
+## 6.5 学习台（读 / 算 / 卡 / 裁决 / 问）
+
+```bash
+"$PY" _series/tools/make_learn.py --all      # 产出 <repo>/assets/<slug>-learn.html
+# 分发：assets → interactive → 可视化阅读台（+ index.html 的“学习台”按钮）
+```
+
+- 数据全部来自本仓 `source/`：章正文、场景引文、带走句、判据框、附录登记簿（按表头找“推翻/作废”列）。
+- 演算沙盘在 `_series/tools/learn_labs.py`：**只搬书里已有的式子**（v*、k=2√c、L=Vol/Cap、t*=2c/v²、R=λn/λ2、贝叶斯赔率…）；没有式子的书给判定型沙盘。
+- AI 面板不经过任何服务器：读者填 Base URL + Key + 模型名，浏览器直连；Key 只进 localStorage。另有“复制上下文”给没有 Key 的读者。
+- 改完必须重跑分发，否则阅读台里的学习台是旧版。
+
 ## 7 发布（GitHub / Zenodo）
 
 - 版本 = 真实日期；一个版本一个 tag；同名资产先删再传。

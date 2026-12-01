@@ -1,7 +1,7 @@
 # 校阅账（lint v2）
 
 规则：`_series/spec/skeleton.md` v2　｜　对象：26 件（9 书 / 15 篇）
-**error 0　warn 8**
+**error 0　warn 7**
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
@@ -9,7 +9,7 @@
 | distinction-evolution | ok | 85,079 / 6,871 | 6 |  |
 | emergence-critical | ok | 89,980 / 9,126 | 6 |  |
 | entropy-spiral | ok | 142,825 / 22,194 | 6 |  |
-| graph-fracture | ok / warn 5 | 261,758 / 14,567 | 6 | 同名小节「自己掀：五处」出现 5 次; 同名小节「自己掀：八处」出现 8 次; 同名小节「自己掀：六处」出现 8 次 |
+| graph-fracture | ok / warn 4 | 262,133 / 14,567 | 6 | 同名小节「自己掀：五处」出现 5 次; 同名小节「自己掀：八处」出现 8 次; 同名小节「自己掀：六处」出现 8 次 |
 | hotspot-bills | ok | 51,891 / 5,358 | 4 |  |
 | impossibility-triangle | ok | 79,825 / 36,349 | 5 |  |
 | interpretation-tradeoff | ok | 100,326 / 20,112 | 6 |  |
@@ -37,7 +37,6 @@
 - `11` w 同名小节「自己掀：八处」出现 8 次（ch16.html,ch29.html,ch30.html,ch35.html）
 - `11` w 同名小节「自己掀：六处」出现 8 次（ch07.html,ch09.html,ch11.html,ch14.html）
 - `17` w 反向力量句仅 0 处（建议 ≥1）
-- `27` w 39/39 章源文件无章标题（靠构建期注入）
 
 ## resolution-grain
 - `11` w 同名小节「反例与边界」出现 9 次（ch07.html,ch08.html,ch15.html,ch17.html）

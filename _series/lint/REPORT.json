@@ -19,12 +19,6 @@
  },
  {
   "item": "graph-fracture",
-  "rule": 27,
-  "sev": "warn",
-  "msg": "39/39 章源文件无章标题（靠构建期注入）"
- },
- {
-  "item": "graph-fracture",
   "rule": 17,
   "sev": "warn",
   "msg": "反向力量句仅 0 处（建议 ≥1）"
