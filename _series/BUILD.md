@@ -89,26 +89,26 @@ cd 合集 && "$PY" build_collection.py          # 印刷 + 电子（先量页，
 重建阅读页/地图后必须重跑 `publish_viz.py` 与 `make_index.py`，否则 `MANIFEST.txt` 与实物对不上。
 
 
-## 6.5 学习台（读 / 算 / 卡 / 裁决 / 问）
-
-```bash
-"$PY" _series/tools/make_learn.py --all      # 产出 <repo>/assets/<slug>-learn.html
-# 分发：assets → interactive → 可视化阅读台（+ index.html 的“学习台”按钮）
-```
-
-- 数据全部来自本仓 `source/`：章正文、场景引文、带走句、判据框、附录登记簿（按表头找“推翻/作废”列）。
-- 演算沙盘在 `_series/tools/learn_labs.py`：**只搬书里已有的式子**（v*、k=2√c、L=Vol/Cap、t*=2c/v²、R=λn/λ2、贝叶斯赔率…）；没有式子的书给判定型沙盘。
-- AI 面板不经过任何服务器：读者填 Base URL + Key + 模型名，浏览器直连；Key 只进 localStorage。另有“复制上下文”给没有 Key 的读者。
-- 改完必须重跑分发，否则阅读台里的学习台是旧版。
-
-
 ## 6.6 工作台（三合一，交付主入口）
 
 Reader / Explorer / Learn 三张页面已合成一张：`<repo>/assets/<slug>-station.html`。
 
 ```bash
-"$PY" _series/tools/make_station.py --all      # 26 件
-"$PY" D:/tmp/organize.py                       # 分发：中文名 + 分文件夹 + 作品总目录.html
+"$PY" _series/tools/make_station.py --all      # 26 件 → <repo>/assets/<slug>-station.html
+"$PY" _series/tools/publish_viz.py             # 只分发工作台，按中文名投到 工作台/
+```
+
+交付目录（一页 + 五个文件夹，**不再有 reader/explorer/learn 三套旧页**）：
+
+```
+李毅芃作品集/
+  作品总目录.html
+  工作台/            26 个中文名 html
+  专著（9本）/        9 个 PDF
+  工作论文（15篇）/   15 个 PDF
+  双子卷/            粗码、裂图
+  合集/              合集 PDF（1961 页）
+  单行本/            中道周行集、得鹿梦鱼、风至录
 ```
 
 - 左轨：读（章正文，逐章）｜图（部×章结构图，块宽＝字数，点块跳章）。

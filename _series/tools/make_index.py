@@ -4,7 +4,7 @@
 import glob, io, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DROP = r"C:\Users\16103\Downloads\李毅芃作品集\可视化阅读台"
+DROP = r"C:\Users\16103\Downloads\李毅芃作品集\工作台"
 PARENT = os.path.dirname(DROP)
 BOOKS = [("knowledge-tradeoffs","只能选两样","通俗读本"),("capacity-cascade","遗忘的边界","学术专著"),
          ("emergence-critical","涌现的临界","学术专著"),("entropy-spiral","错位的时间","学术专著"),
@@ -48,8 +48,8 @@ def card(repo, title, kind, note):
     if repo == "resolution-grain":
         ex = os.path.join(DROP, f"{repo}-explorer.html")
     btns = []
-    lr = os.path.join(DROP, f"{repo}-learn.html")
-    if os.path.exists(lr): btns.insert(0, f'<a class="b3" href="{repo}-learn.html">学习台 →</a>')
+    lr = os.path.join(DROP, f"{repo}-station.html")
+    if os.path.exists(lr): btns.insert(0, f'<a class="b3" href="{repo}-station.html">工作台 →</a>')
     if os.path.exists(rd): btns.append(f'<a class="b1" href="{repo}-reader.html">阅读页 →</a>')
     if os.path.exists(ex): btns.append(f'<a class="b2" href="{repo}-explorer.html">结构/台账 →</a>')
     pn = pdf_name(repo)
@@ -69,7 +69,7 @@ def main():
         rows.append(card(repo,title,"工作论文","总账对账"))
     rows.append('<div class="card" data-k="双子篇"><div class="k">双子篇</div><h3>粗码</h3>'
                 '<div class="m">39 章 · 8 部 · 25 行登记 + 27 条否证线</div>'
-                '<div class="acts"><a class="b3" href="resolution-grain-learn.html">学习台 →</a><a class="b1" href="resolution-grain-reader.html">阅读页 →</a>'
+                '<div class="acts"><a class="b3" href="resolution-grain-station.html">工作台 →</a><a class="b1" href="resolution-grain-reader.html">阅读页 →</a>'
                 '<a class="b2" href="resolution-grain-explorer.html">结构/台账 →</a>'
                 '<a class="b3" href="../粗码：为什么越省力分得越粗，而核实为何总是追不上.pdf">印刷版 PDF →</a></div></div>')
     rows.append(card("graph-fracture","裂图","双子篇","39 章 · 8 部 · 46 底稿 / 106 印张"))
@@ -127,7 +127,7 @@ footer code{background:#fff;border:1px solid var(--line);border-radius:4px;paddi
 · 沙盘是说明性装置（C 级）：演示式子怎么动，不预测任何具体行业或结果。<br>
 · 折叠与骨架只改"看见多少"，不改"书里写了什么"；任何被收起的内容，在「全展」里都在。</footer>
 </body></html>"""
-    out = os.path.join(r"C:\Users\16103\Downloads\李毅芃作品集\可视化阅读台", "index.html")
+    out = os.path.join(r"C:\Users\16103\Downloads\李毅芃作品集\工作台", "index.html")
     io.open(out, "w", encoding="utf-8", newline="\n").write(html)
     print("index.html", len(html)//1024, "KB ->", out)
 

@@ -21,7 +21,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DROP = r"C:\Users\16103\Downloads\李毅芃作品集\可视化阅读台"   # 注意：Windows 路径，不是 /mnt/c
+DROP = r"C:\Users\16103\Downloads\李毅芃作品集\工作台"   # 注意：Windows 路径，不是 /mnt/c
 
 BOOKS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
@@ -58,15 +58,27 @@ def sha16(p: str) -> str:
     return h.hexdigest()[:16]
 
 
+def _cn_names():
+    """中文名：交付目录只放中文名的工作台（三合一）。"""
+    import json as _json
+    p = os.path.join(ROOT, "_zenodo", "registry.json")
+    m = {}
+    if os.path.exists(p):
+        for w in _json.load(open(p, encoding="utf-8")).get("works", []):
+            m[w["slug"]] = w["题名"]
+    m["resolution-grain"] = "粗码"
+    m["graph-fracture"] = "裂图"
+    return m
+
+
 def items():
+    """只分发工作台（station）：交付目录不再放 reader / explorer / learn 三种旧页。"""
+    cn = _cn_names()
     out = []
     for b in BOOKS:
-        out.append((b, f"interactive/{b}-explorer.html", f"{b}-explorer.html"))
-        out.append((b, f"interactive/{b}-reader.html", f"{b}-reader.html"))
-    for repo, fn in PAPERS:
-        out.append((repo, f"interactive/{fn}", f"{repo}-explorer.html"))
-    out.append((GRAIN[0], GRAIN[1], f"{GRAIN[0]}-explorer.html"))
-    out.append((COLL[0], COLL[1], f"{COLL[0]}-explorer.html"))
+        out.append((b, f"assets/{b}-station.html", f"{cn.get(b, b)}.html"))
+    for repo, _fn in PAPERS:
+        out.append((repo, f"assets/{repo}-station.html", f"{cn.get(repo, repo)}.html"))
     return out
 
 
@@ -88,7 +100,7 @@ def main(argv):
             shutil.copy2(src, drop_dst)
         rows.append((name, os.path.getsize(src) / 1024, sha16(src)))
     if not check:
-        with open(os.path.join(DROP, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        with open(os.path.join(ROOT, "_series", "tools", "viz-drop-manifest.txt"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write("# 可视化对账单（2026-11-26）\n")
             fh.write("# 文件\tKB\tSHA256 前 16 位\n")
             for name, kb, h in sorted(rows):
