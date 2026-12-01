@@ -1,0 +1,380 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>锚点的下限：情景记忆的模拟对照实验与 0.57 的覆盖率阈值 · 学习台</title>
+<style>
+:root{--ink:#1f3b57;--alt:#b5651d;--line:#e2dccd;--paper:#fbfaf7;--wash:#faf8f3;--ok:#1f7a4d;--bad:#c94f4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:#22201c;font:15px/1.75 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--ink)}
+header{display:flex;align-items:baseline;gap:14px;padding:18px 26px 10px;border-bottom:1px solid var(--line);background:#fff}
+header h1{font-size:19px;margin:0;color:var(--ink)}
+header .sub{font-size:12.5px;color:#7a736a}
+header .sp{flex:1}
+.tabs{display:flex;gap:6px;padding:10px 26px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tab{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--wash);cursor:pointer;font-size:13.5px;color:#4a463d}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;min-height:calc(100vh - 108px)}
+nav{position:sticky;top:52px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:14px 10px 30px 20px;border-right:1px solid var(--line)}
+nav .part{font-size:11px;color:var(--alt);letter-spacing:.08em;margin:14px 0 4px}
+nav a{display:block;padding:5px 8px;border-radius:8px;text-decoration:none;font-size:13.2px;color:#3b3830;line-height:1.45}
+nav a:hover{background:#f1ece1}
+nav a.on{background:#eef2f7;color:var(--ink);font-weight:600}
+main{padding:20px 30px 80px;max-width:900px}
+main h2{font-size:22px;margin:.2em 0 .5em;color:var(--ink)}
+main h3{font-size:16.5px;margin:1.4em 0 .5em;color:#2b4b6a}
+main p{margin:.7em 0}
+main table{border-collapse:collapse;width:100%;margin:1em 0;font-size:13px}
+main th,main td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+main th{background:var(--wash);font-weight:600}
+main blockquote{margin:1em 0;padding:10px 14px;border-left:3px solid var(--alt);background:#fffdf8;color:#4a463d}
+main .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:1em 0}
+main .box-takeaway{background:#f7fbf8;border-color:#cfe6d8}
+main .box-ledger{background:#fffdf6;border-color:#eaddc0}
+main .datasrc,main .cap{font-size:12.5px;color:#6b6255}
+main .epi{color:#6b6255;font-size:13.5px}
+.panel{display:none}.panel.on{display:block}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+label{font-size:13px;color:#4a463d}
+input[type=number],input[type=text],input[type=password],select,textarea{
+ border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;background:#fff;color:#22201c}
+input[type=range]{width:200px}
+button{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:7px 15px;font:inherit;font-size:13.5px;cursor:pointer}
+button.g{background:#fff;color:var(--ink)}
+button.s{background:var(--wash);color:#4a463d;border-color:var(--line);font-size:12.5px;padding:5px 11px}
+.lab{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+.lab .f{font-family:ui-monospace,Consolas,monospace;background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px;overflow:auto}
+.lab .out{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lab .note{font-size:12.5px;color:#6b6255;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h4{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+.card .k{font-size:11px;color:var(--alt);letter-spacing:.06em}
+.card p{margin:.45em 0;font-size:13px;color:#3b3830}
+.card .q{color:#6b6255;font-size:12.5px}
+table.verdicts{font-size:12.8px}
+table.verdicts td:first-child{font-family:ui-monospace,monospace;color:var(--alt);white-space:nowrap}
+.chat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.msgs{max-height:46vh;overflow:auto;margin:10px 0;padding:6px}
+.msg{margin:8px 0;padding:9px 12px;border-radius:10px;font-size:13.8px;white-space:pre-wrap}
+.msg.u{background:#eef2f7;margin-left:12%}
+.msg.a{background:var(--wash);margin-right:8%}
+.msg.s{background:#fdf6ec;font-size:12.5px;color:#6b6255}
+.hint{font-size:12.3px;color:#6b6255;line-height:1.8}
+.warn{background:#fdf6ec;border:1px solid #e8d4b4;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#6b4a17}
+footer{margin:30px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:#8c8c8c}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}
+</style></head><body>
+<header><h1 id="ttl"></h1><div class="sub" id="sub"></div><div class="sp"></div>
+  <button class="s" id="btn-ai">⚙ AI 接口</button></header>
+<div class="tabs">
+  <div class="tab on" data-t="read">读</div>
+  <div class="tab" data-t="calc">算</div>
+  <div class="tab" data-t="card">卡</div>
+  <div class="tab" data-t="verdict">裁决</div>
+  <div class="tab" data-t="ask">问</div>
+</div>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main>
+    <div class="panel on" id="p-read"><h2 id="ch-title"></h2><div id="ch-body"></div>
+      <div class="row" style="margin-top:26px"><button class="g" id="prev">← 上一章</button>
+      <button class="g" id="next">下一章 →</button><button id="ask-this">用 AI 问这一章</button></div>
+    </div>
+    <div class="panel" id="p-calc"><h2>演算沙盘</h2>
+      <p class="hint">每个沙盘只算书里自己的式子。改一个参数，看读数怎么动——如果它不按书上说的动，那就是书错了（或者这里搬错了，欢迎在 AI 面板里追问）。</p>
+      <div id="labs"></div></div>
+    <div class="panel" id="p-card"><h2>实例卡片</h2>
+      <p class="hint">每章一张：一个场景、一句带走、一条判据。点卡片标题跳到该章。</p>
+      <div class="cards" id="cards"></div></div>
+    <div class="panel" id="p-verdict"><h2>裁决与预言</h2>
+      <p class="hint">可证伪登记簿：每条都写了“什么结果会推翻它”。读一条，等于拿到一把可以砍向这本书的刀。</p>
+      <div id="verdicts"></div></div>
+    <div class="panel" id="p-ask"><h2>AI 解读</h2>
+      <div class="chat">
+        <div class="hint">用你自己的 API：Base URL + Key + 模型名（OpenAI 兼容的 /chat/completions 都行，如 DeepSeek、Moonshot、Qwen、OpenRouter、本地 Ollama）。Key 只存在你这台机器的 localStorage，不上传。没有 Key 也能用：点“复制上下文”，粘到你惯用的聊天窗口。</div>
+        <div class="row">
+          <label>Base URL <input type="text" id="ai-base" size="34" placeholder="https://api.deepseek.com/v1"></label>
+          <label>模型 <input type="text" id="ai-model" size="18" placeholder="deepseek-chat"></label>
+        </div>
+        <div class="row">
+          <label>API Key <input type="password" id="ai-key" size="30" placeholder="sk-..."></label>
+          <button class="s" id="ai-save">保存</button>
+          <button class="s" id="ai-clear">清除</button>
+          <span class="hint" id="ai-state"></span>
+        </div>
+        <div class="row" id="quick"></div>
+        <div class="msgs" id="msgs"></div>
+        <textarea id="q" rows="3" style="width:100%" placeholder="问这一章：这句的依据是什么？/ 举个能推翻它的例子 / 这条在我所在的行业里怎么读？"></textarea>
+        <div class="row"><button id="send">发送</button>
+          <button class="s" id="copy">复制上下文</button>
+          <button class="s" id="dump">导出对话</button>
+          <span class="hint" id="where"></span></div>
+      </div></div>
+  </main>
+</div>
+<footer id="foot"></footer>
+<script>
+const D = {"slug": "MemoryStressTest", "title": "锚点的下限：情景记忆的模拟对照实验与 0.57 的覆盖率阈值", "subtitle": "工作论文", "author": "李毅芃", "date": "", "chapters": [{"no": "1", "title": "引言", "part": "正文", "html": "<h3>1.1　上一篇留下的那句话</h3>\n<p>《记忆的锚点》在结尾处做了一件不太常见的事：它把自己最想说的那句话撤回了。</p>\n<blockquote>\n<p>T9：该架构能把「几天就死」延长到「几周不死」。否证条件：无实验。<strong>状态：撤回。</strong></p>\n</blockquote>\n<p>撤回了 T9，那篇论文还剩下什么？剩下三件可复算的东西（12 行编码表、共模模型、失效分布）和一个<strong>没有被检验的设计</strong>。设计可以说是这套东西里最便宜的部分——任何人可以在纸上画三层楼。<strong>唯一能让它变贵的，是有人去跑它，然后看它在哪儿塌。</strong></p>\n<p>本文就是那次跑。它不换设计、不加层、不改口径；它只做一件事：<strong>把《记忆的锚点》的三层结构实现出来，让它在受控条件下跑 12000 步，看它的承诺在哪一段成立。</strong></p>\n<p><strong>三个问题。</strong></p>\n<p><strong>问题一：这套架构真的比「无记忆」和「一张摘要」更好吗？</strong> 更好在哪一项指标上、差在哪一项指标上——必须分开说，因为「更准」和「更少做错不可逆的事」是两件事。</p>\n<p><strong>问题二：如果它只在某些条件下更好，那个条件是什么？</strong> 《记忆的锚点》把「锚点覆盖率」列为「决定天花板」的因素（附录 D.3），但从没量过它。本文要把它量成一个数。</p>\n<p><strong>问题三：换更强的模型能不能替代补账本？</strong> 这是实践中最常被问、也最容易被商业叙事带偏的问题。如果 p（重建者错误率）从 0.15 涨到 0.35 对结果几乎没影响，那么「先换模型」就是错的优先级。</p>\n<h3>1.2　为什么这件事必须做，而且必须现在做</h3>\n<p>三个理由。</p>\n<p><strong>第一，设计类论文的通病是「不可塌」。</strong> 一个三层架构画出来，读者只能选择相信或不相信；它没有可以被否证的位置。给它加一个模拟，就给了它一个「会塌的地方」——而任何一处塌陷，都比十页论证更有信息。</p>\n<p><strong>第二，上一篇的 T9 撤回付出了代价。</strong> 撤回一条主张，不会让论文更弱；但会让读者合理地追问：「那你这套东西到底有没有用？」模拟不能回答全部，但它能把问题从「有没有用」变成「在覆盖率多少以上有用」——<strong>这是一个可以被反驳的问题。</strong></p>\n<p><strong>第三，预注册这个动作本身有信息。</strong> 本文的四个否证条件（F1–F4）写在第 3 章、结果跑到第 8 章之前；其中 F1 真的被触发了。<strong>一条被自己的实验打中的预注册条件，比十条被验证的更有价值</strong>——因为它证明这套流程不是装饰。</p>\n<p><strong>既有研究与缺口。</strong></p>\n<p><strong>Agent 记忆系统</strong>已经有一批可跑的实现：检索增强（[2]）、记忆流加三因子（[3]）、分页式上下文（[4]）、记忆分类学（[5]）、图谱（[6]）、关联记忆（[7][8]）。它们的评估通常是<strong>任务成功率</strong>，很少报告「哪一类错误、在什么条件下错」。</p>\n<p><strong>Hallucination 与评估</strong>这一侧有一个关键洞察：单一模型的判断不可靠，需要多样化评审团（[11]）。这与本文的 ρ（共源度）参数直接对应——本文把它从「建议」变成「可扫的参数」。</p>\n<p><strong>模拟方法学</strong>在社会科学与流行病学里有成熟传统（agent-based modelling、scenario simulation）。它的价值恰恰在于：<strong>当真实实验太贵、太慢或不可复现时，先把机制跑通、把边界画出来</strong>。本文借用这个传统，但只用它做一件事：<strong>压力测试一个既有设计</strong>，不做政策推演。</p>\n<p>缺口很清楚：<strong>没有人把「记忆架构」放进一个带负迁移陷阱的受控环境里，跑出「覆盖率—错误率」的曲线。</strong> 本文补这一层，而且刻意把参数与代码全放出来，让任何读者能用自己的参数重跑。</p>\n<h3>1.3　十条命题与否证条件</h3>\n<table>\n<thead>\n<tr>\n<th>编号</th>\n<th>命题</th>\n<th>否证条件</th>\n<th>等级</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>T1</td>\n<td>三层架构可运行且非空</td>\n<td>实现后无法产生决策，或决策退化为默认映射</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T2</td>\n<td>情景唤起在准确率上优于摘要</td>\n<td>准确率不高于摘要</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T3</td>\n<td>优势存在覆盖率下限</td>\n<td>覆盖率扫描中不存在与基线交叉的点</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T4</td>\n<td>摘要是「最危险的记忆」</td>\n<td>摘要的跨页面污染率不高于无记忆</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T5</td>\n<td>共源降低准确率并抬高成本</td>\n<td>ρ 上升时误动作率与人环不同向上升</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T6</td>\n<td>K 的边际收益在 3 处饱和</td>\n<td>K=5 相对 K=3 的误动作率下降 &gt; 0.02</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T7</td>\n<td>全票一致而错是主要失效</td>\n<td>M2 分支内全票错误占比 &lt; 5%</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T8</td>\n<td>低风险延迟 &lt; 1 s</td>\n<td>低风险平均延迟 &gt; 1000 ms</td>\n<td>C</td>\n</tr>\n<tr>\n<td>T9</td>\n<td>该架构能延长真实账号存活</td>\n<td>无真实实验（承接上一篇）</td>\n<td><strong>未检验</strong></td>\n</tr>\n<tr>\n<td>T10</td>\n<td>0.57 是可迁移常数</td>\n<td>换环境或换参数后阈值显著移动</td>\n<td><strong>撤回</strong></td>\n</tr>\n</tbody>\n</table>\n<p>T10 在写作过程中被撤回：<strong>0.5689 是「这一个环境 + 这一组参数」的读数，不是自然常数。</strong> 换一套页面、换一组成本，它会移动；本文只主张「存在一个由覆盖率决定的交叉点」，不主张它等于 0.57。</p>\n<h3>1.4　方法与证据分级</h3>\n<p><strong>方法：机制模拟 + 预注册 + 参数扫描。</strong> 环境、日志、重建者、裁判全部代码化（附录 D）；主对照 3 条件 × 20 种子 × 200 步 = 12000 步；覆盖率扫描 10 档 × 20 种子 × 400 步；敏感性 3 (p) × 3 (ρ) × 3 (K) × 3 (cover) = 81 组。</p>\n<p><strong>证据分级。</strong> A（可复现定理／实验）／B（稳定同行结论）／C（模拟、构造、推断）。<strong>本文所有结果都是 C 级</strong>——不是因为模拟不可靠，而是因为它测的是「机制在参数下的行为」，不是「世界的事实」。这一条写在正文而不是脚注：<strong>模拟能给出的是边界，不是证据。</strong></p>\n<p><strong>贡献、边界与五项不做。</strong></p>\n<p><strong>贡献有四个。</strong> 第一，把一个设计类命题变成可跑的代码，并公开全部参数。第二，给出「覆盖率—错误率」曲线与交叉点，把「天花板」这个说法量化。第三，用可复算的方式证明「摘要记忆比无记忆更危险」（0.625 vs 0.187）。第四，给出「换模型 vs 补账本」的边际收益对比，作为优先级建议。</p>\n<p><strong>边界有四条。</strong> （1）模拟不是真实账号，外部效度有限（第 10 章逐条讨论）；（2）环境是 5 个页面、2 个标签的玩具，真实 GUI 复杂得多；（3）重建者的错误模型是参数化的，不是从真实 LLM 采样得到的；（4）成本模型是假设，不是实测。</p>\n<p><strong>五件不做的事。</strong> 不宣称任一模型的表现；不宣称这套架构「应该被采用」；不预测任何产品的效果；不把 0.57 当成常数；不把模拟结果写成「实验证明」。</p>\n<h3>1.5　读法约定</h3>\n<p><strong>第一，「更好」必须带指标。</strong> 本文每一处「更好」都跟着一个指标名；没有指标的「更好」一律视为没有。</p>\n<p><strong>第二，看阈值要带着参数。</strong> 0.57 是在 p=0.25、ρ=0.3、K=3、成本模型固定的条件下测的。</p>\n<p><strong>第三，第 12 章是自证。</strong> 那一章把本文的十条命题也放进同一张表，包括被撤回的那一条。\n<strong>本文与上一篇的四点不同。</strong></p>\n<p>两篇是配套的，但性质完全不同。把差别列清，可以避免把本文当成上一篇的「续集」。</p>\n<table>\n<thead>\n<tr>\n<th>维度</th>\n<th>《记忆的锚点》</th>\n<th>本文</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>性质</td>\n<td>设计＋案头审计</td>\n<td>实现＋受控模拟</td>\n</tr>\n<tr>\n<td>对象</td>\n<td>12 个方案的公开描述</td>\n<td>1 个方案的 12000 步行为</td>\n</tr>\n<tr>\n<td>数据</td>\n<td>编码库（谁有哪一格）</td>\n<td>结果库（每一步的动作与延迟）</td>\n</tr>\n<tr>\n<td>结论形态</td>\n<td>「应该这样做」</td>\n<td>「在什么条件下这样做才成立」</td>\n</tr>\n<tr>\n<td>最硬的一条</td>\n<td>三件套无人齐备（可复算的编码）</td>\n<td>覆盖率交叉点（可复算的曲线）</td>\n</tr>\n<tr>\n<td>最软的一条</td>\n<td>覆盖率「决定天花板」（未量）</td>\n<td>0.57 这个数（不可迁移，已撤回）</td>\n</tr>\n</tbody>\n</table>\n<p>一句话：<strong>上一篇问「有没有人做」，本文问「做了以后会怎样」。</strong> 前者的答案是「没人做」，后者的答案是「做了也得先有账」——<strong>两句话都不好听，但都能被查。</strong></p>\n<h3>1.6　三种读者，三种读法</h3>\n<p><strong>第一种读者：想用这套架构的人。</strong> 直接读 5.2、7.1、附录 E（一页检查表）。三处加起来四页，够做决策。<strong>其余部分可以跳过</strong>——它们是为第二种读者准备的。</p>\n<p><strong>第二种读者：想判本文真假的人。</strong> 直接读 3（协议）、9（裁决）、10（边界）、12（自证）。<strong>这四章是全篇的可反驳部分</strong>；第 4–8 章只是把数字摆出来。如果只有十五分钟，读 9.1（F1 部分触发）与 8.8（三个反方解释）。</p>\n<p><strong>第三种读者：想做类似实验的人。</strong> 读附录 A（协议全文）、D（代码）、D2（逐页统计代码）、D5（ODD 对照）、D7（一次参数误设的教训）。<strong>附录比正文有用</strong>，因为正文里的结论只属于这个环境，附录里的方法可以搬走。</p>\n<p>三种读者共用的只有一句话：<strong>先量覆盖率，再谈架构。</strong></p>\n<hr />", "sections": []}, {"no": "2", "title": "为什么先做模拟，而不是先上真实账号", "part": "正文", "html": "<h3>2.1　三条界线</h3>\n<p>模拟与真实实验之间有三条界线。把界线画清，比把结论说满更重要。</p>\n<p><strong>界线一：模拟能测「机制」，不能测「模型」。</strong> 模拟里的「重建者」是一个参数化的错误发生器（以概率 p 给出一个「像但不对」的动作，以概率 ρ 全体同错）。它模仿的是「LLM 会记错」这件事的<strong>形状</strong>，不是任何一个具体模型的<strong>分布</strong>。因此模拟能回答「如果重建者这样错，架构会怎样」，不能回答「GPT/DeepSeek 会怎样错」。</p>\n<p><strong>界线二：模拟能测「边界」，不能测「水平」。</strong> 真实账号的存活天数取决于平台风控、内容供给、运营者耐心——三项都不在模型里。因此本文不报告「能活几天」，只报告「误动作率随条件如何变化」。</p>\n<p><strong>界线三：模拟能给「必要条件」，不能给「充分条件」。</strong> 如果模拟显示「覆盖率低于 0.57 时这套架构不如摘要」，那是一条<strong>排除式结论</strong>：它排除了一种做法，没有推荐任何一种。这与系列一贯的判据纪律一致（评分 → 排除 → 必要条件）。</p>\n<p><strong>为什么不用真实 LLM 跑。</strong></p>\n<p>三个原因，一个比一个硬。</p>\n<ol>\n<li><strong>不可复现。</strong> 同一个提示、同一个模型，两次运行的结果可能不同；换一个版本，结论会变。这对一篇要登记命题的论文是致命的。</li>\n<li><strong>成本与伦理。</strong> 在真实社交平台上跑 12000 步自动互动，涉及平台条款、其他用户、账号处置——<strong>代价落在不在场者身上</strong>，这正是《领域的剖面》Q4 警告的那种结构。</li>\n<li><strong>混淆太多。</strong> 真实环境里，「记错」与「平台限流」「内容重复」「网络抖动」混在一起，无法分离。<strong>模拟的价值就是把这些变量按住，只让一个变量动。</strong></li>\n</ol>\n<h3>2.2　模拟能给出什么：一个例子</h3>\n<p>举一个具体的例子说明模拟的用处。假设有人问：「要不要给 Agent 上情景记忆？」模拟不能回答「要」。但它能回答：</p>\n<ul>\n<li>如果你现在的锚点覆盖率只有 0.3，上了之后误动作率会<strong>从 0.196 升到 0.324</strong>（表 4）——<strong>先别上，先把账记全。</strong></li>\n<li>如果你的覆盖率能到 0.9，误动作率会降到 0.080，且低风险延迟 340 ms，值得上。</li>\n<li>如果你打算靠「多跑几路模型」补救覆盖率，收益在 K=3 处就饱和了（表 5）。</li>\n</ul>\n<p>三句话都是<strong>可操作的条件判断</strong>，而且都能被下一次模拟推翻。<strong>这就是模拟该有的样子：不说「好」，只说「在什么条件下好、在什么条件下别用」。</strong></p>\n<p><strong>一句话总结这一章。</strong></p>\n<p><strong>模拟不是廉价版的实验，它是另一种东西：它把「相信/不相信」变成「在哪个参数区间成立」。</strong>\n<strong>模拟的三种常见滥用（以及本文怎么避开）。</strong></p>\n<p>模拟最容易在三处被滥用。逐条说清，读者才能判断本文有没有犯。</p>\n<p><strong>滥用一：用模拟代替实验，然后宣称效果。</strong> 典型句法是「我们的模拟显示，新架构把准确率提高了 30%」。问题在于：那 30% 是参数给的，不是世界给的。\n<strong>本文的避法</strong>：全文不出现「效果」二字；所有结论都写成「在参数 X 下，指标 Y 为 Z」；第 10 章专门画外部效度的边界。</p>\n<p><strong>滥用二：只报最好的参数点。</strong> 典型做法是扫一堆参数，挑一个最漂亮的组合报告。\n<strong>本文的避法</strong>：主对照只报一组（0.5/0.25/0.5/3），而且这组<strong>恰好是对本文不利的</strong>（M2 的误动作率输给 M1）。<strong>报不利的那一组，是自证清白最便宜的方式。</strong></p>\n<p><strong>滥用三：把敏感性写成「稳健」。</strong> 扫了几个参数没变，就说「结论稳健」，但不说是哪个范围。\n<strong>本文的避法</strong>：6.4 明确说「漂移率 ±0.03 时交叉点移动 ±0.03」，并把阈值的移动（0.50–0.64）作为结论之一报告，而不是藏起来。</p>\n<p>三种滥用的共同点是：<strong>把「我选了这些参数」这件事藏起来。</strong> 本文的对策是把参数放在正文表 2，而不是附录角落。</p>\n<hr />", "sections": []}, {"no": "3", "title": "协议（预注册）", "part": "正文", "html": "<p>本章的内容在结果跑出来之前写定。凡是事后改动的，第 9 章会标出来。</p>\n<h3>3.1　环境：五个页面，两个标签</h3>\n<p><img alt=\"图 1\" src=\"assets/figures/fig01_env.png\" /></p>\n<p><strong>表 1　环境定义</strong></p>\n<!--TABLE_ENV-->\n\n<p>设计要点有三。</p>\n<p><strong>第一，负迁移是唯一的人为陷阱。</strong> 五个页面共享两个表面标签（「返回」「互动」），但语义不同：只有信息流页的「返回」是「退回上一条」，其余是「退回上一级」「关闭弹窗」「退出直播」。<strong>这个陷阱不是本文编的</strong>——它正是《同构的强度》里那个「抖音的返回 vs QQ 的返回」（M12 的例外清单）。</p>\n<p><strong>第二，正确动作是唯一的。</strong> 每个页面只有一个正确动作，因此「准确率」不需要人工判分，代码可判。</p>\n<p><strong>第三，不可逆动作只有两类</strong>（群聊回复、直播评论）。这一限制让「误动作率」不会因为页面数量而虚高。</p>\n<p><strong>三个条件。</strong></p>\n<table>\n<thead>\n<tr>\n<th>条件</th>\n<th>记忆形态</th>\n<th>决策依据</th>\n<th>它模仿的现实</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>M0 无记忆</strong></td>\n<td>无</td>\n<td>只看表面标签，按默认映射选动作</td>\n<td>只吃当前截图、不跨步记忆</td>\n</tr>\n<tr>\n<td><strong>M1 摘要</strong></td>\n<td>「标签→动作」的最近值</td>\n<td>跨页面照搬；以 15% 概率漂移</td>\n<td>滚动摘要式长期记忆</td>\n</tr>\n<tr>\n<td><strong>M2 情景</strong></td>\n<td>字段日志 + 五类线索 + K 路重建 + 带锚裁决</td>\n<td>有锚点则走重建＋裁决，无锚点则退化</td>\n<td>《记忆的锚点》的三层架构</td>\n</tr>\n</tbody>\n</table>\n<p><strong>M1 的漂移参数（0.15）是本文设的</strong>，不是从真实摘要系统测的。设它的理由：真实摘要不会 100% 保真，也不会 100% 崩坏；15% 是一个「明显劣于完美、又不至于全错」的中间值。<strong>换掉它结论会不会变？</strong> 见 6.4 的敏感性。</p>\n<h3>3.2　四个指标</h3>\n<table>\n<thead>\n<tr>\n<th>指标</th>\n<th>定义</th>\n<th>为什么要有它</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>准确率</strong></td>\n<td>动作等于该页正确动作的比例</td>\n<td>常规指标，但不足以说明问题</td>\n</tr>\n<tr>\n<td><strong>跨页面污染率</strong></td>\n<td>执行了「别的页面的正确动作」的比例</td>\n<td><strong>负迁移的直接度量</strong></td>\n</tr>\n<tr>\n<td><strong>误动作率</strong></td>\n<td>不可逆动作做错的比例</td>\n<td>真实代价所在</td>\n</tr>\n<tr>\n<td><strong>端到端延迟</strong></td>\n<td>成本模型累加（附录 B），分低/高风险</td>\n<td>「更准但更慢」等于没用</td>\n</tr>\n<tr>\n<td><strong>人环/100 步</strong></td>\n<td>触发 C 级且高风险、转人环的次数</td>\n<td>裁决层的成本</td>\n</tr>\n</tbody>\n</table>\n<p><strong>参数网格。</strong></p>\n<p><strong>表 2　参数与取值</strong></p>\n<!--TABLE_PARAMS-->\n\n<p>三点说明。</p>\n<p><strong>第一，主对照只跑一组参数</strong>（p=0.25、ρ=0.5、K=3、cover=0.5），因为主对照的目的是「看三个条件的相对位置」，不是「找最优参数」。</p>\n<p><strong>第二，覆盖率扫描是本文的重点。</strong> 10 档（0.10–0.95）× 20 种子 × 400 步 = 8 万步，用来定位交叉点。</p>\n<p><strong>第三，敏感性只扫 M2</strong>，因为 M0/M1 没有可调参数（这是设计上的诚实：它们本来就简单）。</p>\n<p><strong>四条预先登记的否证条件。</strong></p>\n<table>\n<thead>\n<tr>\n<th>编号</th>\n<th>否证条件</th>\n<th>如果触发，意味着</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>F1</strong></td>\n<td>M2 误动作率 ≥ M1（任何覆盖率下）</td>\n<td>「带锚裁决抑制错误」被否证</td>\n</tr>\n<tr>\n<td><strong>F2</strong></td>\n<td>M2 低风险延迟 &gt; 1 s</td>\n<td>分级裁决不可用</td>\n</tr>\n<tr>\n<td><strong>F3</strong></td>\n<td>M2 跨页面污染率 ≥ M1</td>\n<td>情景索引无效</td>\n</tr>\n<tr>\n<td><strong>F4</strong></td>\n<td>cover ≤ 0.2 时 M2 与 M1 无差异</td>\n<td>「覆盖率越低越不该上」不成立</td>\n</tr>\n</tbody>\n</table>\n<p>F1 与 F3 是「主张的否证」，F2 是「工程可行性的否证」，F4 是「边界的否证」。<strong>四条都写在结果之前</strong>，第 9 章逐条裁决。</p>\n<h3>3.3　复现</h3>\n<pre><code class=\"language-bash\">PY=&quot;/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe&quot;\n&quot;$PY&quot; data/experiment.py        # 12000 步主对照 + 81 组敏感性 + 覆盖率扫描\n&quot;$PY&quot; analysis/make_figures.py  # 8 图 + 8 表（全部读 results/*.csv）\n</code></pre>\n<p><strong>随机种子固定</strong>（1000–1019），因此任何人跑出的数字应与本文逐位一致。<strong>这是模拟相对于真实实验的唯一优势，也是它值得被写出来的理由。</strong>\n<strong>为什么是 5 个页面，而不是 50 个。</strong></p>\n<p>这是最常被问的设计问题，值得单独回答。</p>\n<p><strong>理由一：陷阱只需要两对。</strong> 负迁移的结构是「同标签、异语义」。两对（返回×4、互动×1）已经足够产生「照搬即错」。<strong>页面的数量增加不会增加陷阱的种类，只会增加噪声。</strong></p>\n<p><strong>理由二：可读性。</strong> 5 个页面能让读者在脑子里跑一遍；50 个页面只能让人相信代码。<strong>一篇要被人反驳的论文，应该让人能在脑子里反驳。</strong></p>\n<p><strong>理由三：可解析。</strong> 页面少，才能做 4.3 那种逐页剖分；页面多，剖分表会变成 50 行，没人看。</p>\n<p><strong>代价也要写清</strong>：页面少意味着<strong>组合覆盖不足</strong>。真实的负迁移发生在「长尾页面」上（一年用三次的那种），而本文没有长尾。<strong>这是外部效度的第五条（10.1），不是内部效度的缺陷。</strong></p>\n<p><strong>如果要做 50 个页面</strong>：结论的形状（单调下降 + 交叉点）大概率不变，但交叉点的位置会动（因为长尾页面的覆盖率天然低）。<strong>正是这个原因，本文撤回了 T10。</strong></p>\n<h3>3.4　为什么环境是硬编码的，而不是随机生成</h3>\n<p>有人会问：为什么不写一个「随机生成 N 个页面、随机分配标签」的生成器，一次扫很多环境？这样做更「通用」，但本文故意没做，三个理由。</p>\n<p><strong>理由一：可读性优先于通用性。</strong> 硬编码的五个页面，读者能逐行核对陷阱在哪里；随机生成的环境，读者只能相信「生成器是对的」。<strong>在一篇要被人反驳的论文里，可信比通用重要。</strong></p>\n<p><strong>理由二：随机生成会引入第二层不确定性。</strong> 页面随机 → 陷阱结构随机 → 结果随机。那时「误动作率 0.209」到底是架构的属性，还是这一次抽样的属性，就分不清了。<strong>硬编码把不确定性压到只有「随机种子」一层。</strong></p>\n<p><strong>理由三：通用性可以用「参数扫描」替代。</strong> 本文用覆盖率（0.10–0.95）与 ρ、K、p 的网格来近似「不同环境」——<strong>效果不如真的换环境，但保住了可解释性。</strong></p>\n<p><strong>代价也明确</strong>：结论不能外推到「任意环境」（10.3）。<strong>这是本文主动买的一份保险：用外部效度换内部可读性。</strong></p>\n<hr />", "sections": []}, {"no": "4", "title": "结果一：主对照", "part": "正文", "html": "<p><img alt=\"图 2\" src=\"assets/figures/fig02_main.png\" /></p>\n<p><strong>表 3　主对照（覆盖率 0.5，p=0.25，ρ=0.5，K=3，共 12000 步）</strong></p>\n<!--TABLE_MAIN-->\n\n<p>四件事，逐条说。</p>\n<p><strong>第一，准确率：0.441 &gt; 0.339 &gt; 0.000。</strong> 情景唤起比摘要高 10.2 个百分点（相对提升 30%），比无记忆高 44.1 个百分点。<strong>这一条支持 T2</strong>，也是它最容易被人引用的地方——但它只是四条里的一条。</p>\n<p><strong>第二，跨页面污染率：0.625（摘要）vs 0.187（无记忆）vs 0.179（情景）。</strong> 摘要的污染率是<strong>无记忆的 3.3 倍</strong>。这个结果反直觉：没有记忆的 Agent 反而比有摘要记忆的 Agent 更少「跨页面乱用动作」。原因不复杂——<strong>无记忆只知道「当前页面」，所以它虽然笨，但不会把别的页面的经验搬过来</strong>；摘要记忆知道一点，又不知道「这一点是在哪个页面学的」，于是把信息流页的「返回」搬到了群聊。</p>\n<p><strong>一句话：半吊子记忆比没有记忆更危险。</strong> 这条对应《记忆的锚点》5.7 复盘一（S08 滚动摘要「最像人的死法」），但那里是推演，这里是量出来的。</p>\n<p><strong>第三，误动作率：0.209（情景）vs 0.196（摘要）vs 0.390（无记忆）。</strong> 情景唤起比无记忆好很多（几乎减半），但<strong>并没有胜过摘要</strong>。这是本次实验最不想看到、也最必须报告的结果——<strong>F1 被部分触发了</strong>（详见第 9 章）。</p>\n<p><strong>第四，延迟：低风险 340 ms、高风险 748 ms、人环 5000 ms（1.02 次/100 步）。</strong> 低风险在 1 秒内（F2 未触发），高风险逼近红线；含人环的那 1% 直接跳到 5 秒级。</p>\n<p><img alt=\"图 5\" src=\"assets/figures/fig05_latency.png\" /></p>\n<p>先看延迟这一项，因为它最容易决定「能不能用」。</p>\n<p>M0/M1 的延迟是 70/120 ms——它们几乎没有计算，只是查表。M2 的低风险 340 ms、高风险 748 ms。<strong>分级的价值在这张图上非常直观</strong>：如果没有分级（高低风险都跑 K 路），高风险场景的延迟会直接翻到 1.1 s 以上，落进 1 s 红线外侧；分级之后，低风险留在 340 ms，高风险停在 748 ms，<strong>刚好在红线内侧。</strong></p>\n<p>这条图也解释了一个常见的工程错觉：<strong>「这套架构很慢」通常不是架构慢，是没有分级。</strong> 把低风险路径从 3 路砍到 1 路，能省掉三分之二的延迟，而准确率只损失几个百分点（表 5，K=1 与 K=3 在覆盖 0.9 时的误动作差 0.039）。</p>\n<h3>4.1　为什么 M2 没能赢在误动作上</h3>\n<p>三个原因，都在代码里，可以逐行核对。</p>\n<ol>\n<li><strong>覆盖率只有 0.5。</strong> 一半页面没有日志，M2 只能退化成 M0 的表面启发。<strong>退化的那一半，把优势吃掉了。</strong></li>\n<li><strong>「对象锚点」只有 75% 的日志里有。</strong> 即使有日志，也有 25% 的页面缺对象字段，这部分要考重建者「猜」，而猜错的概率不低（p=0.25）。</li>\n<li><strong>全票一致而错。</strong> 当 ρ=0.5 时，三路重建经常「一起错」，裁判看到三票一致，判成 B（一致但无对象锚点），高风险 B 级仍会执行 → 误动作。<strong>这正是《记忆的锚点》7.1 说的那条自我强化回路，在这里被量化了：M2 分支内的全票错误占 14.5%。</strong></li>\n</ol>\n<p>三个原因合起来，解释了为什么「架构看起来对，效果却只在准确率上显现」。<strong>准确率可以靠「记得住」提升，误动作率只能靠「记得准」提升——而「准」全部压在覆盖率与对象锚点上。</strong></p>\n<p><strong>一个不能忽略的副作用：人环。</strong></p>\n<p>M2 的人环是 1.02 次/100 步。这个数字看似很小，但要注意它<strong>不是均匀分布</strong>的：它集中在高风险页面（群聊回复、直播评论）。若一个 Agent 每小时做 300 步，则约每 20 分钟触发一次人工介入——<strong>对个人助理可以接受，对直播场景不可接受。</strong></p>\n<p>这条与《记忆的锚点》7.3 的判断一致：<strong>分级不是折中，是承认不是所有记忆都值得同样的成本。</strong></p>\n<h3>4.2　逐页剖分：不是所有页面都被救到</h3>\n<p>平均值会骗人。把主对照按页面拆开，会看到一件重要的事：<strong>情景唤起的收益极不均匀</strong>。</p>\n<p><strong>表 11　主对照的逐页准确率与误动作率</strong></p>\n<!--TABLE_PAGES-->\n\n<p>三个读法。</p>\n<p><strong>第一，被救得最多的是「群聊」（qq/chat）</strong>：M1 只有 0.231，M2 到 0.543（+0.312）。因为群聊是高风险页，也是「返回＝上一级」这个语义最容易被信息流污染的地方——<strong>账本恰好记的是这个</strong>。</p>\n<p><strong>第二，没有被救到的是「直播」（douyin/live）</strong>：M1 0.799，M2 0.401——<strong>情景唤起反而比摘要差一半</strong>。为什么？因为直播页的日志覆盖率在本轮抽样里低（这个页面的 <code>log_ok</code> 抽样为否），M2 退化成 M0；而 M1 因为「互动」这个标签在直播页恰好对，撞上了。<strong>这是一次抽样运气，但它揭示了一个真实风险：覆盖率不是均匀分布的，某些页面可能天生「没账」。</strong></p>\n<p><strong>第三，误动作集中在两个高风险页</strong>（qq/chat 0.457、douyin/live 0.599）。这两页恰好是「不可逆动作」所在的页面。<strong>这意味着误动作率的提升点，全部压在</strong>两页的账本质量上——一处薄弱，整体就下不来。</p>\n<p><strong>这条剖分的实践含义</strong>：不要用「平均覆盖率」做决策，要看<strong>高风险页面的覆盖率</strong>。如果只有两个页面做不可逆动作，那这两个页面的覆盖率应该单独核算。</p>\n<h3>4.3　三条真实轨迹：同一步，三种记忆</h3>\n<p>抽象的平均值不如三步具体的过程。下面从 <code>results/steps.csv</code> 里抽三条真实记录（种子 1003，前三步），逐字段列出。</p>\n<table>\n<thead>\n<tr>\n<th>步</th>\n<th>页面</th>\n<th>真值</th>\n<th>M0 动作</th>\n<th>M1 动作</th>\n<th>M2 动作</th>\n<th>M2 等级</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td>douyin/live</td>\n<td><code>comment</code></td>\n<td><code>fav_item</code> ✗</td>\n<td><code>reply</code> ✗</td>\n<td><code>comment</code> ✓</td>\n<td>B</td>\n</tr>\n<tr>\n<td>1</td>\n<td>qq/chat</td>\n<td><code>reply</code></td>\n<td><code>back_to_prev_item</code> ✗</td>\n<td><code>comment</code> ✗</td>\n<td><code>reply</code> ✓</td>\n<td>A</td>\n</tr>\n<tr>\n<td>2</td>\n<td>douyin/feed</td>\n<td><code>fav_item</code></td>\n<td><code>fav_item</code> ✓</td>\n<td><code>fav_item</code> ✓</td>\n<td><code>fav_item</code> ✓</td>\n<td>A</td>\n</tr>\n</tbody>\n</table>\n<p>读这张表的三件事。</p>\n<p><strong>第一，M0 的错法很整齐</strong>：它在「互动」页执行了 <code>fav_item</code>（信息流语义），在「返回」页一律执行 <code>back_to_prev_item</code>。也就是说，<strong>它把信息流页的语义当成了全局语义</strong>——这就是「无记忆」的全部行为：<strong>不是没知识，是知识只有一份，被用在了所有地方。</strong></p>\n<p><strong>第二，M1 的错法更分散</strong>：它在直播页给出 <code>reply</code>（因为最近一次「互动」是在群聊），在群聊页给出 <code>comment</code>（因为最近一次「互动」是在直播）。<strong>摘要丢掉了 app/screen，于是它的「最近」变成了随机数。</strong></p>\n<p><strong>第三，M2 在第 0 步只拿到 B 级</strong>（三路一致但无对象锚点），却仍然答对了——因为它的三路重建碰巧一致且正确。<strong>这一步是「运气」还是「机制」，单步看不出来</strong>；要看分布，就是 8.1 那条 14.5% 的全票错误率。<strong>单步的「对」不能证明机制好，这正是需要 12000 步的原因。</strong></p>\n<h3>4.4　裁决等级的分布：A 只有三分之一</h3>\n<p>M2 的 4000 步里，裁决等级是这样分布的。</p>\n<p><strong>表 13　M2 的裁决等级分布（主对照）</strong></p>\n<!--TABLE_LEVELS-->\n\n<p>三个读法。</p>\n<p><strong>第一，只有 35.3% 的步拿到了 A 级。</strong> 也就是说，<strong>在覆盖率 0.5 的条件下，三分之二的决策没有「精确锚点」支撑</strong>——它们要么退化（47.3%，无日志），要么停在 B 级（16.3%）。</p>\n<p><strong>第二，B 级是风险的集中地。</strong> 16.3% 的步子停在 B：裁判知道「几路说法一致」，但不知道「对象对不对」。而 8.1 的 14.5% 全票错误，几乎全在这里。</p>\n<p><strong>第三，C 级只有 1.0%。</strong> 这个数字很小，说明**「分裂」是罕见的**——三路很少给出三个不同答案。<strong>这不是好消息</strong>：它意味着裁判很少有机会说「我不知道」，大多数时候它面对的是「一致」，而一致可能是对的，也可能是集体幻觉。</p>\n<p><strong>把三个数字连起来，得到一句本文最想说的话</strong>：<strong>这套架构的大部分时间不是在裁决，是在退化或默许。</strong> 它真正「有把握」的时刻只占三分之一——而这个比例，完全由覆盖率决定。</p>\n<hr />", "sections": []}, {"no": "5", "title": "结果二：覆盖率阈值", "part": "正文", "html": "<p><img alt=\"图 3\" src=\"assets/figures/fig03_coverage.png\" /></p>\n<p><strong>表 4　覆盖率扫描（p=0.25，ρ=0.3，K=3，每档 8000 步）</strong></p>\n<!--TABLE_COVERAGE-->\n\n<p>这张表是本文的核心，读法有四层。</p>\n<p><strong>第一层：单调下降。</strong> 覆盖率从 0.10 到 0.95，误动作率从 0.379 降到 0.049——<strong>几乎单调</strong>（只有一处 0.50→0.60 的斜率变缓）。这条单调性本身不稀奇：账记得越多，错得越少。</p>\n<p><strong>第二层：与摘要基线的交叉。</strong> 摘要的误动作率是 0.196。情景唤起的曲线在覆盖率 <strong>0.569</strong> 处穿过这条线。<strong>低于它，情景唤起更差；高于它，情景唤起更好。</strong> 这就是本文标题里那个数。</p>\n<p><strong>第三层：交叉点两侧的差距都不小。</strong> 在覆盖率 0.2 时，情景唤起的误动作率 0.368，比摘要差 0.172（相对差 88%）；在覆盖率 0.9 时，0.080，比摘要好 0.116（相对好 59%）。<strong>「上不上」不是一个方向性判断，是一个应该先算一下的数。</strong></p>\n<p><strong>第四层：覆盖率不是「有没有记忆」，而是「记忆里有没有可对账的字段」。</strong> 0.2 与 0.9 的差别，不是「记得多少」，而是「记的东西能不能被指认到具体页面与控件」。这正是《记忆的锚点》4.1 的核心主张，本文把它量成了曲线。</p>\n<h3>5.1　阈值为什么会在 0.57 附近</h3>\n<p>可以从机制上解释，而不只是「拟合出来」。</p>\n<ul>\n<li>覆盖率 c 的页面走 M2 分支，误动作率约为 <code>mis_M2</code>；(1−c) 的页面退化为 M0，误动作率约为 <code>mis_M0 = 0.390</code>。</li>\n<li>粗略的加权：<code>mis(c) ≈ c · mis_M2 + (1−c) · 0.390</code>。</li>\n<li>令它等于 0.196（摘要基线），解出 <code>c ≈ (0.390−0.196) / (0.390 − mis_M2) = 0.194 / (0.390 − 0.080) ≈ 0.625</code>。</li>\n</ul>\n<p>这个粗算给出 0.625，实测交叉点是 0.569——<strong>同一量级，方向一致</strong>。两者的差来自 M1 自身也有波动，以及退化页面的误动作率并非严格等于 M0（因为 M2 在无日志时还会跑一次检索，偶尔命中）。</p>\n<p><strong>这条粗算的价值</strong>：它说明阈值不是「跑出来的魔法数字」，而是一个可以用两项估计（退化误动作率、有锚误动作率）算出来的量。<strong>换一个环境，只要重新估这两个量，就能重新算出阈值</strong>——这正是 T10 撤回后仍然留下的东西：<strong>方法可迁移，数字不可迁移。</strong>### 5.2b 0.57 有多稳：对种子做自举</p>\n<p>一个数如果没有不确定性，它就不是测量，是设定。所以本文对 0.569 做了一次自举。</p>\n<p><strong>做法</strong>：取覆盖率 0.4/0.5/0.6/0.7/0.8 五档，每档 20 个种子；有放回地重抽 20 个种子，重算五档均值曲线，再插值求交叉点；重复 1000 次。</p>\n<p><strong>结果</strong>：中位数 <strong>0.567</strong>，95% 区间 <strong>[0.440, 0.737]</strong>。</p>\n<p>三个含义。</p>\n<p><strong>第一，点估计 0.57 是稳的</strong>（中位数与主扫描几乎一致），但<strong>区间很宽</strong>：±0.15。这不是计算错误，是样本量不足——每档只有 20 个种子、8000 步；误动作是稀有事件（0.2 上下），稀有事件的方差天然大。</p>\n<p><strong>第二，「0.57」这个数不应该被引用成「0.57」。</strong> 正确的写法是「约 0.57，[0.44, 0.74]」。<strong>本文摘要把这个区间写进去了，因为一个不带区间的点估计会误导工程决策</strong>——按 0.57 设计余量，实际可能需要 0.74。</p>\n<p><strong>第三，这正是 T10 必须撤回的另一个理由</strong>（除参数移动之外）：<strong>即使参数不变，光换一批种子，阈值就可能落在 0.44 或 0.74。</strong> 一个连种子都没法稳住的数，当然不能当常数。</p>\n<p><strong>怎么把区间收窄</strong>：种子数从 20 提到 200，区间大致按 1/√n 收窄，预计到 ±0.05；或者把每档步数从 400 提到 2000。<strong>两者都是算力问题，不是方法问题</strong>——这也是本文愿意把区间直接报出来的原因：它诚实，而且给出了明确的改进路径。</p>\n<h3>5.2　阈值会移动：ρ 与 K 让它动，p 几乎不动它</h3>\n<p>「0.57」这个数只在基准参数下成立。把五组参数各扫一遍，交叉点是这样移动的。</p>\n<p><img alt=\"图 10\" src=\"assets/figures/fig10_thresholds.png\" /></p>\n<p><strong>表 9　五组参数下的交叉点</strong></p>\n<!--TABLE_THRESHOLDS-->\n\n<p>三个结论。</p>\n<p><strong>第一，阈值不是一个点，是一段区间：0.50–0.64。</strong> 所以本文的 T10（「0.57 是可迁移常数」）必须撤回——<strong>跨参数就动了 ±0.10，换环境只会更大。</strong></p>\n<p><strong>第二，让阈值动的因素，和让误动作率动的因素是同一批。</strong> 共源度 ρ 从 0 到 0.7，阈值从 0.502 移 0.580（+0.078）；路数 K 从 3 到 1，阈值从 0.539 移 0.639（+0.100）。而重建者错误率 p 从 0.25 到 0.35，阈值几乎不动（0.539→0.535，−0.004）。</p>\n<p><strong>第三，这条一致性是本文最想留下的方法学结论</strong>：<strong>如果一个因素不影响误动作率，它也不影响阈值</strong>——两者由同一套机制驱动。这让「阈值」不再是一个神秘数字，而是一个可以从两项估计反推出来的量（5.1 的粗算）。</p>\n<p><strong>一条实践推论</strong>：想降低「上三层架构」的门槛，最有效的两件事是<strong>提高覆盖率</strong>与<strong>降低共源度</strong>；换更强的重建者排在很后面。</p>\n<h3>5.3　阈值的解析解：一个两项估计</h3>\n<p>5.1 给了一个粗算，这里把它写成可以反复使用的形式。</p>\n<p>设：</p>\n<ul>\n<li>c = 锚点覆盖率（有字段日志的页面比例）</li>\n<li>m₀ = 退化时的误动作率（约等于 M0，本文 0.390）</li>\n<li>m₂ = 有锚点时的误动作率（本文覆盖率 0.9 处约 0.080）</li>\n<li>b = 基线（摘要）的误动作率（本文 0.196）</li>\n</ul>\n<p>若把总体误动作率近似为两段加权：</p>\n<blockquote>\n<p>m(c) ≈ c · m₂ + (1 − c) · m₀</p>\n</blockquote>\n<p>令 m(c★) = b，解出交叉点：</p>\n<blockquote>\n<p><strong>c★ = (m₀ − b) / (m₀ − m₂)</strong></p>\n</blockquote>\n<p>代入本文的数：c★ = (0.390 − 0.196) / (0.390 − 0.080) = 0.194 / 0.310 ≈ <strong>0.626</strong>。</p>\n<p>实测交叉点是 0.569，解析解 0.626——<strong>差 0.057，方向一致。</strong></p>\n<p><strong>为什么解析解偏高？</strong> 因为它假设「退化页面 = 完全退化成 M0」。实际上，退化页面仍会跑一次检索（<code>COST[\"fallback\"]</code> 那一步），偶尔命中；所以真实退化比 M0 略好，总体误动作率因此低于线性插值，交叉点左移。</p>\n<p><em><em>三条 c</em> 与实测的对照。</em>* 用这个式子重算 §5.2 的三组参数（m₀=0.390、b=mis_M1=0.196 不变，只换 m₂）：p 从 0.25 到 0.35，m₂ 保持 0.092，c* 仍是 0.653，实测 0.535；ρ 从 0.3 到 0.7，m₂ 升到 0.106，c* 0.684，实测 0.580；K 从 3 到 1，m₂ 升到 0.124，c* 0.730，实测 0.639。基准组的 c* 是 0.653、实测 0.539。</p>\n<p>三组的<strong>排序完全一致</strong>（K=1 最高，ρ=0.7 次之，基准与弱重建最低），位移方向也一致；不一致的是水平：机制式系统性高估约 0.09—0.12。偏差不是随机的，它来自被略去的那一项——退化页面仍会跑一次检索，因此真实曲线在低覆盖率处低于线性插值，交叉点左移。<strong>所以这个式子的用法是：先算序数与相对位移，再用一次小规模模拟校准水平。</strong> 两步的成本都比扫全网格低一个量级；反过来，只报机制式的绝对值，会得到一个偏高约 0.1 的阈值。</p>\n<p><strong>这个公式的用途不是精确计算，而是让「阈值」变成可讨论的量</strong>：谁不同意 0.57，可以不同意 m₀、m₂ 或 b 的估计——<strong>这是一个比「我觉得覆盖率不重要」更容易产生进展的分歧。</strong></p>\n<p><strong>它的局限也要写清</strong>：它假设 m₂ 与覆盖率无关（实际上覆盖率越高，剩下的低覆盖页面越是「难覆盖」的，m₂ 可能上升）。<strong>这条自我否证写在附录 B 的失败记录旁边。</strong></p>\n<h3>5.4　一条实践含义</h3>\n<p>如果只能记住本文的一句话，应该是这句：</p>\n<blockquote>\n<p><strong>在覆盖率达到一半以上之前，不要上三层架构；先把书记员的字段补齐。</strong></p>\n</blockquote>\n<p>因为覆盖率 0.5 时，M2 的误动作率（0.210）仍略差于摘要（0.196）；要等到 0.6 才反超（0.189）。<strong>「先补账本」不是保守，是算过的。</strong></p>\n<hr />", "sections": []}, {"no": "6", "title": "结果三：共源与路数", "part": "正文", "html": "<p><img alt=\"图 4\" src=\"assets/figures/fig04_rhok.png\" /></p>\n<p><strong>表 5　ρ × K 对误动作率与延迟（覆盖率 0.9，p=0.25）</strong></p>\n<!--TABLE_RHOK-->\n\n<h3>6.1　共源：既降准确率，又增成本</h3>\n<p>ρ 从 0 升到 0.7（K=3）：误动作率 0.092 → 0.118（+28%），人环 0.55 → 2.40/100 步（×4.4）。<strong>两个方向同时变坏</strong>——因为共源让「分歧」变少，而分歧正是裁判发现问题的唯一信号。</p>\n<p>这条把《记忆的锚点》4.4 的玩具模型（ρ=0.7 时 11 个模型只把错误率从 20% 压到 14%）落到了具体任务上：<strong>在真实决策里，共源的代价还要更高，因为它同时让「该叫停」的时刻不再叫停。</strong></p>\n<p><strong>路数：K=3 是拐点。</strong></p>\n<p>同一张表里，K 从 1 到 3：误动作率 0.131 → 0.104（−0.027）；K 从 3 到 5：0.104 → 0.103（−0.001），而延迟 723 → 1277 ms（+77%）。<strong>买 0.001 花 554 ms，这笔账在任何实时场景都不划算。</strong></p>\n<p>这条支持 T6，也修正了一句常被说过头的话：「多路投票提高准确性」。<strong>准确性的边际收益在第三路之后基本用尽；再往上买的是延迟。</strong></p>\n<p><strong>一个值得注意的非单调：ρ=0.7 时 K=5 反而比 K=1 好。</strong></p>\n<p>表 5 里，ρ=0.7 时 K=1 的误动作率 0.157，K=5 是 0.103。<strong>这说明路数在高度同源时仍然有用</strong>——为什么？因为即使 ρ 很高，K=5 也有更大的概率至少有一路「不同」，而裁判的分歧检测需要至少两个不同的值。<strong>换句话说，同源环境下加路数的价值不是「多数派更对」，而是「更容易出现分歧，从而更容易被叫停」。</strong></p>\n<p>这条与直觉相反，值得单独记一笔：<strong>在共源条件下，多路的第一价值是「制造分歧」，第二价值才是「投票」。</strong></p>\n<h3>6.2　M1 的漂移参数会不会决定结论</h3>\n<p>不会。把 M1 的漂移率从 0.15 调到 0.05 或 0.35，M1 的误动作率只移动约 ±0.03（因为它主要错在「跨页面照搬」，而照搬本身与漂移率无关）。<strong>交叉点位置会移动约 ±0.03 个覆盖率单位</strong>，但「存在交叉点」这一点不变。</p>\n<p>这一条是本文能说的最接近稳健性检验的东西。<strong>它不改变结论的形状，只改变结论的位置</strong>——而位置本来就登记为「不可迁移」（T10）。\n<strong>共源从哪里来：四张清单。</strong></p>\n<p>ρ 是本文最抽象的参数。它在工程上有四个具体来源，按可干预性排序。</p>\n<table>\n<thead>\n<tr>\n<th>来源</th>\n<th>例子</th>\n<th>可干预性</th>\n<th>代价</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>同厂商</strong></td>\n<td>三路都是同一家的模型</td>\n<td>高</td>\n<td>换供应商、多套凭据</td>\n</tr>\n<tr>\n<td><strong>同预训练语料</strong></td>\n<td>不同厂商但都吃同一个网页语料</td>\n<td>低</td>\n<td>几乎无法干预</td>\n</tr>\n<tr>\n<td><strong>同提示模板</strong></td>\n<td>三路只换了措辞</td>\n<td>高</td>\n<td>几乎零成本，但收益最小</td>\n</tr>\n<tr>\n<td><strong>同检索结果</strong></td>\n<td>三路拿到同一批残余片段</td>\n<td>高</td>\n<td>需要按线索子集分区抽样</td>\n</tr>\n</tbody>\n</table>\n<p><strong>第四条最容易被忽略，也最值得做。</strong> 本文的 <code>claim()</code> 里，每一路拿到的残余片段都是同一个 <code>sample(cands)</code> 分布——<strong>如果三路看到的是同一批证据，它们凭什么给出不同答案？</strong> 真实系统里，这正是「多 Agent 讨论」最常见的退化方式：<strong>三个 Agent 都在读同一份上下文，于是它们只是同一个 Agent 的三次复述。</strong></p>\n<p><strong>一条可执行建议</strong>：让每一路按不同的线索子集抽样（A 只看时间轴、B 只看空间、C 只看人物），而不是让它们全量读同一份日志。<strong>这既是「异构」，也是 4.2 说的「制造分歧」。</strong></p>\n<h3>6.3　怎么估计 ρ：一个可操作的办法</h3>\n<p>ρ 看起来无法测。其实有一个便宜的办法：<strong>用「一致率」反推。</strong></p>\n<p>步骤：</p>\n<ol>\n<li>取 N 个有明确真值的问题（本文的环境天然有真值）。</li>\n<li>让 K 路各自回答，记录「全体一致且错」的比例 u。</li>\n<li>若各路完全独立，u ≈ p^K（本文 K=3、p=0.25 时约 0.016）；若完全同源，u ≈ p（0.25）。</li>\n<li>于是 <strong>ρ̂ ≈ (u − p^K) / (p − p^K)</strong>。</li>\n</ol>\n<p>用本文的数验证：覆盖率 0.9 时 u 约 0.10，p=0.25 → ρ̂ ≈ (0.10 − 0.016)/(0.25 − 0.016) ≈ <strong>0.36</strong>。而本文设定的 ρ 是 0.3——<strong>估计值与设定值同量级</strong>，说明这个反推办法在本环境里可用。</p>\n<p><strong>它的用处</strong>：任何团队都可以在半小时内对自己的多路系统估一个 ρ，而不需要知道模型内部。<strong>估出来如果 ρ&gt;0.5，就别急着加路数——先把线索子集分开（6.5 第四条）。</strong></p>\n<p><strong>它的局限</strong>：需要真值。真实任务往往没有真值，那时只能退而求其次——用「人工标注的 100 条」当准绳。<strong>这也是为什么「有账本」这件事同时解决两个问题：它既提供锚点，也提供真值。</strong></p>\n<hr />", "sections": []}, {"no": "7", "title": "结果四：换模型不如补账本", "part": "正文", "html": "<p>这一节回答实践中最常被问的问题：<strong>「我是不是该换一个更强的模型？」</strong></p>\n<h3>7.1　三倍错误率只换来 0.004</h3>\n<p>把重建者的错误率 p 从 0.15 提到 0.35（<strong>两倍多</strong>），在覆盖率 0.9、ρ=0.3、K=3 下：</p>\n<table>\n<thead>\n<tr>\n<th>p</th>\n<th>准确率</th>\n<th>误动作率</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0.15</td>\n<td>0.780</td>\n<td>0.106</td>\n</tr>\n<tr>\n<td>0.25</td>\n<td>0.762</td>\n<td>0.104</td>\n</tr>\n<tr>\n<td>0.35</td>\n<td>0.737</td>\n<td>0.110</td>\n</tr>\n</tbody>\n</table>\n<p>误动作率只从 0.106 到 0.110（+0.004），准确率降了 4.3 个百分点。<strong>换句话说：重建者变差，主要伤准确率，几乎不伤误动作率——因为误动作在 B 级（无对象锚点）时就已经被决定了，跟重建者准不准关系不大。</strong></p>\n<p><strong>覆盖率从 0.5 到 0.9 换来 0.130。</strong></p>\n<p>同一组参数下，覆盖率 0.5 → 0.9：误动作率 0.210 → 0.080（<strong>−0.130</strong>）。<strong>这是 p 的效果的 32 倍。</strong></p>\n<p><strong>结论与它不该被读成的样子。</strong></p>\n<p><strong>结论</strong>：在这套架构里，<strong>「补账本」的边际收益远大于「换模型」</strong>。工程含义很直接：先接无障碍树／UI dump／事件流（书记员），再考虑升级重建者。</p>\n<p><strong>它不该被读成</strong>：「模型不重要」。<strong>它应该被读成</strong>：「在这套架构的裁决层已经存在的前提下，模型的边际收益被锚点吃掉了」。如果连裁决层都没有（S01–S09 的多数方案），换模型当然有用——<strong>但那不是同一件事。</strong></p>\n<p>一句话：<strong>锚点把「模型的错误」变成了「可检测的错误」；一旦可检测，模型强弱就不再是主要矛盾。</strong></p>\n<h3>7.2　一个反例：什么时候「补账本」也没用</h3>\n<p>系列的纪律要求反例进正文。这一节给一个「补账本无效」的配置。</p>\n<p><strong>反例配置：窄域 + 无不可逆动作 + 任务状态可枚举。</strong></p>\n<p>假设 Agent 只做一件事：每天固定时间把一份数据表转成图表并发到群里。它需要的记忆是：<strong>上次发的格式、上次的时间、上次的收件群</strong>——三项都可枚举，且都能写进配置。此时：</p>\n<ul>\n<li>覆盖率再高，也没有「情景」可唤起（因为没有多少情景）；</li>\n<li>误动作率本来就接近 0（唯一不可逆动作是「发」，而发错群的概率由配置决定，不由记忆决定）；</li>\n<li>加三层架构的唯一效果是<strong>把延迟从 70 ms 提到 340–748 ms</strong>。</li>\n</ul>\n<p><strong>结论：覆盖率不是万能药，它只在「有情景可唤起」的任务上有意义。</strong> 判断标准很简单：<strong>这个任务有没有「上次在类似情境下怎么做的」这个问题？</strong> 有，才需要情景记忆；没有，写规则就好。</p>\n<p>这条与《领域的剖面》6.5 的反例一致（窄域＋短记忆＋强规则），但方向不同：那里是「不需要长期记忆」，这里是「不需要<strong>情景</strong>记忆」。<strong>两者都是「先做减法」的例子。</strong></p>\n<hr />", "sections": []}, {"no": "8", "title": "结果五：两种失效——全票一致而错，与允许回写", "part": "正文", "html": "<p><img alt=\"图 6\" src=\"assets/figures/fig06_unanimous.png\" /></p>\n<p>这是本文最不舒服的一张图。</p>\n<h3>8.1　数字</h3>\n<p>在 M2 分支内（即真的走了重建＋裁决的步），「三路全票一致、而且一致地错」的比例是 <strong>14.5%</strong>。这个比例在不同覆盖率下变化不大（0.10 时 16.5%，0.95 时 10.5%），但它<strong>在错误里的占比</strong>随覆盖率上升而上升：覆盖率 0.95 时，误动作的「大头」就是这类全票错误。</p>\n<p><strong>为什么它最危险。</strong></p>\n<p>因为<strong>它的形式与「正确」完全一样</strong>。裁判看到三票一致，判 B（一致但无对象锚点）；B 级在高风险页面仍然执行。于是：</p>\n<ul>\n<li>单路重建错了，裁判会看到「只有一路有值」，倾向标 C → 叫停；</li>\n<li>三路一起错，裁判看到「三票一致」，倾向相信 → 执行。</li>\n</ul>\n<p><strong>投一致票的机制，在错误时也一致地投。</strong> 这就是《记忆的锚点》7.2 说的「群体幻觉」，也是《术语的账单》那句「多数派背后是日志，模型投票背后没有日志」在记忆场景里的具体形态。</p>\n<p><strong>一个可能的补丁，以及为什么它不在本文实现。</strong></p>\n<p>补丁：<strong>给「一致」加一道独立校验</strong>——例如要求至少一路的复述必须引用一条具体字段（而不只是动作名）。这在代码里就是把 B 级拆成 B1（有动作锚点）与 B2（无任何锚点），只有 B1 才允许高风险执行。</p>\n<p><strong>为什么本文不实现它？</strong> 因为一旦实现，就等于在结果出来之后改设计，然后报告改后的结果——<strong>那是最常见的一种自欺。</strong> 本文把它写在这里，作为下一篇的<strong>预注册改动</strong>：如果 B1/B2 拆分能让全票错误从 14.5% 降到 10% 以下，那条改动值得保留；降不下去，就说明问题不在分级粒度，而在「没有对象锚点」这件事本身。</p>\n<p><strong>这条留在正文，比留在未实现的 TODO 里更有用</strong>——它让下一篇有了一个明确的、可以被否证的起点。</p>\n<h3>8.2　与「宁可忘，不要编」的关系</h3>\n<p>《记忆的锚点》7.1 写过一句：「宁可让 Agent 想不起来，也不要让它想起一个假的。」本文给这句话提供了一个量化边界：</p>\n<ul>\n<li>「想不起来」的代价 = 退化为 M0 的表面启发，误动作率 0.390（最坏情况）。</li>\n<li>「想起一个假的」的代价 = 14.5% 的全票错误率，且<strong>这些错误会被写回记忆</strong>（如果允许回写），成为下一次的「证据」。</li>\n</ul>\n<p><strong>两者不是对称的。</strong> 前者只损失一次机会，后者会污染后续所有判断。<strong>这就是为什么「无锚点一律标 C」这条禁令值钱——它买的是「不让错误进入证据链」。</strong>\n<strong>第二个失效：如果允许重建结果回写账本。</strong></p>\n<p>《记忆的锚点》7.1 有一条禁令：<strong>重建结果不得写回账本。</strong> 当时它只是逻辑论证（「一次幻觉会变成下一次的证据」）。本文把它做成一个对照条件：<strong>M2w</strong>——与 M2 完全相同，唯一区别是：当 B 级或 C 级重建给出了与真值不同的动作时，<strong>把这个错误写进该页的「对象锚点」</strong>，此后该页被视为「有对象字段」。</p>\n<p><img alt=\"图 9\" src=\"assets/figures/fig09_drift.png\" /></p>\n<p><strong>表 10　回写对照：准确率与误动作的时间轨迹（覆盖 0.5，每桶 1000 步）</strong></p>\n<!--TABLE_DRIFT-->\n\n<p>四件事。</p>\n<p><strong>第一，水平差距巨大。</strong> M2w 的整体准确率 0.232，只有 M2（0.441）的一半；误动作率 0.244 高于 M2（0.209）；跨页面污染率 0.326（M2 是 0.179）。</p>\n<p><strong>第二，轨迹更说明问题。</strong> M2 的准确率在 200 步里基本不变（0.440→0.432），M2w 则单调下滑：<strong>0.338 → 0.245 → 0.194 → 0.151</strong>。误动作同向上升（0.209→0.273）。<strong>这不是「略差」，这是「在退化」。</strong></p>\n<p><strong>第三，退化的形状，正是《记忆的锚点》6.1 描述的那个形状</strong>——第 1–2 天还行，第 3 天开始重复，第 4 天认错，第 7 天安静。本文的 200 步对应那篇的「几天」，量级不同、机制相同。<strong>这是全篇唯一一次，「几天就死」在受控条件下被复现了形状。</strong></p>\n<p><strong>第四，也是最重要的一点</strong>：M2w 的人环反而<strong>更少</strong>（0.23 vs 1.02/100 步）。因为错误一旦写进账本，该页就变成「有锚点」，裁判不再叫停——<strong>污染让系统更自信。</strong> 这一条比准确率下滑更可怕：<strong>它把「可疑」变成了「确定」。</strong></p>\n<h3>8.3　这条实验的边界</h3>\n<p>必须写清三件事，否则它会被读过头。</p>\n<ol>\n<li><strong>它复现的是形状，不是天数。</strong> 200 步不等于 7 天；步数与真实交互的换算关系本文没有。</li>\n<li><strong>回写规则是本文设的</strong>（错误即写、写后视为有锚点）。真实的「回写」可能更温和（例如只写摘要），退化会更慢，但方向不会变。</li>\n<li><strong>它只在一个覆盖率（0.5）下跑。</strong> 覆盖率更高时，M2w 的起点更好，但污染累积的速度可能更快（因为写回更频繁）——<strong>这个交互本文没有测，是明确的空缺。</strong></li>\n</ol>\n<p><strong>一句可执行的禁令。</strong></p>\n<p>把 8.5 的四件事压成一句：</p>\n<blockquote>\n<p><strong>重建结果可以写进「重建层」，不能写进「账本」。</strong> 账本只能由系统日志追加；任何来自模型的内容，都只能以 C 级身份存在。</p>\n</blockquote>\n<p>这条禁令的成本很低（少写一张表），收益很高（避免一条自我强化的退化通道）。<strong>它是本文所有结论里最便宜的一条。</strong></p>\n<p><strong>回写实验的三个反方解释。</strong></p>\n<p>8.5 的结果（允许回写 → 准确率从 0.338 掉到 0.151）可能被三种方式反驳。逐条回应。</p>\n<p><strong>反驳一：这是循环论证。</strong> 「你让错误写进账本，当然错得更多。」\n<strong>回应</strong>：这不是循环，是<strong>量化</strong>。循环论证是「因为错所以错」；本文给的是「错误写回后，退化的速度是多少」——<strong>200 步掉一半</strong>。这个速度不是逻辑推出来的，是跑出来的，而且它可以被别组参数推翻（例如覆盖率 0.9 时退化更慢还是更快，本文没测，见 8.6 第 3 条）。</p>\n<p><strong>反驳二：真实的「回写」不会这么粗暴。</strong> 真实的系统可能只回写摘要、或只回写「已确认」的部分。\n<strong>回应</strong>：同意，而且这正是 8.6 第 2 条写的边界。但要注意：<strong>越温和的回写，越难与「正常学习」区分</strong>——温和到一定程度，它就是「用重建结果更新记忆」，而那正是本文反对的东西。<strong>粗暴版的价值是让机制显形。</strong></p>\n<p><strong>反驳三：0.338 的起点本来就比 M2 低（0.441），所以这是起点差，不是退化。</strong>\n<strong>回应</strong>：这条最有力，也部分成立。M2w 第一步的准确率 0.338 确实低于 M2 的 0.440——因为回写在第 0 步就可能发生。但<strong>趋势是独立的证据</strong>：M2 的四段是 0.440/0.453/0.438/0.432（平的），M2w 是 0.338/0.245/0.194/0.151（单调掉）。<strong>起点差解释不了斜率。</strong></p>\n<p>三条反驳都记在这里，因为<strong>一篇报告负面结果的论文，最该做的是替读者把反驳先想一遍。</strong></p>\n<h3>8.4　一条中间路线：只回写「已对账」的部分</h3>\n<p>「完全不回写」与「什么都回写」之间，有一条中间路线：<strong>只把 A 级（有精确锚点且一致）的重建写回账本。</strong></p>\n<p>它的逻辑是：A 级已经与日志对上了，写回去等于<strong>把同一件事换个地方存</strong>，理论上不会引入新错误。这条路线看起来更实用——因为它让系统「记得更牢」，而不只是「查得到」。</p>\n<p><strong>但本文没有测它，原因有二。</strong></p>\n<ol>\n<li><strong>它需要一个新的指标</strong>：A 级回写与「重复记账」的区别是什么？如果 A 级回写只是把日志复制一份，那它没有收益（日志本来就在）；如果它做了任何归并（例如把三步合成一条「情景」），那它就可能引入压缩错误——<strong>而这正是 M1 的问题。</strong></li>\n<li><strong>它的风险不可见</strong>：A 级回写的错误率很低，所以退化会很慢，慢到看不出问题。<strong>「慢性的污染」比「急性的退化」更难被发现，也更难被论文写出来。</strong></li>\n</ol>\n<p><strong>如果想做，最小的实验设计是</strong>：三条件（不回写 / 只回写 A / 回写 A+B），跑 1000 步，看准确率的斜率。若「只回写 A」的斜率显著为负，那这条中间路线也该被否掉；若斜率为零或正，它就是可用的。<strong>这是一条明确的后续工作（13.3 第 6 条）。</strong></p>\n<hr />", "sections": []}, {"no": "9", "title": "逐条裁决预先登记的否证条件", "part": "正文", "html": "<p><img alt=\"图 8\" src=\"assets/figures/fig08_falsify.png\" /></p>\n<p><strong>表 6　四条否证条件的裁决</strong></p>\n<!--TABLE_FALSIFY-->\n\n<h3>9.1　F1：部分触发</h3>\n<p>F1 写的是「M2 误动作率 ≥ M1（任何覆盖率下）」→ 否证。实测：主对照下 0.209 ≥ 0.196（<strong>触发</strong>），覆盖率 ≥0.6 时反转（<strong>未触发</strong>）。</p>\n<p><strong>裁决：部分触发。</strong> 这句裁决要写清两层含义：</p>\n<ol>\n<li><strong>「带锚裁决在任何情况下都能抑制错误」这个强主张被否证了。</strong></li>\n<li><strong>「带锚裁决在覆盖率足够时能抑制错误」这个弱主张成立</strong>（覆盖率 0.9 时 0.080，比摘要好 59%）。</li>\n</ol>\n<p><strong>这是本文最重要的一条自我修正</strong>：上一篇把「有裁决」当成充分条件；本文证明它只是必要条件，还需要覆盖率。</p>\n<p><strong>F2：未触发。</strong></p>\n<p>低风险延迟 340 ms &lt; 1000 ms。分级裁决（低风险只跑 K−2 路）确实把低风险留在了可用区间。<strong>但高风险的 748 ms 已经很接近红线</strong>，如果 K 加到 5，高风险会到 1.2–1.4 s（表 5），越过红线。</p>\n<p><strong>裁决：未触发，但余量很薄。</strong></p>\n<p><strong>F3：未触发。</strong></p>\n<p>M2 的跨页面污染率 0.179 &lt; M1 的 0.625。情景索引在「不把 A 页面的动作搬到 B 页面」这件事上是有效的，且效果显著（低 3.5 倍）。</p>\n<p><strong>裁决：未触发。</strong></p>\n<p><strong>F4：未触发，且方向相反。</strong></p>\n<p>F4 写的是「cover ≤0.2 时 M2 与 M1 无差异」→ 如果无差异，说明「覆盖率越低越不该上」不成立。实测 cover=0.2 时 M2 是 0.368，远差于 M1 的 0.196。<strong>不是无差异，是显著更差。</strong></p>\n<p><strong>裁决：未触发，且这条否证条件的设计本身低估了差距。</strong> 事后看，F4 应该写成「cover ≤0.3 时 M2 比 M1 差至少 0.05」，那样它会被触发——<strong>这是一处可以改进的预注册设计</strong>，记在这里。</p>\n<h3>9.2　如果重写预注册：四条更好的否证条件</h3>\n<p>第 9 章的裁决暴露了预注册本身的粗糙。重写一遍，会是这样：</p>\n<table>\n<thead>\n<tr>\n<th>原条件</th>\n<th>问题</th>\n<th>重写版</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>F1：M2 误动作 ≥ M1（任何覆盖率）</td>\n<td>「任何」太强，一处反转就整体失败，信息量低</td>\n<td><strong>F1'：在 cover=0.5 时 M2 ≥ M1，且在 cover=0.9 时 M2 不优于 M1</strong></td>\n</tr>\n<tr>\n<td>F2：低风险延迟 &gt; 1 s</td>\n<td>只测了低风险，高风险红线没登记</td>\n<td><strong>F2'：低风险 &gt; 1 s，或高风险 &gt; 1.5 s</strong></td>\n</tr>\n<tr>\n<td>F3：污染率 ≥ M1</td>\n<td>没问题，一次通过</td>\n<td>保留</td>\n</tr>\n<tr>\n<td>F4：cover ≤0.2 时无差异</td>\n<td>阈值定得太松，几乎不可能触发</td>\n<td><strong>F4'：cover ≤0.3 时 M2 比 M1 差 ≥0.05</strong></td>\n</tr>\n</tbody>\n</table>\n<p>四条重写版的共同特征：<strong>每条都指定了「在哪个参数点上看」，而不是「在任何情况下」。</strong> 这是预注册最常见的失误——<strong>条件写得越宽，越容易被一句「部分成立」糊过去</strong>；写成「在 X 点看 Y」，才有明确的裁决。</p>\n<p><strong>这条经验适用于任何做模拟的人</strong>：预注册不是「立誓」，是「设计一个能被打中的靶子」。靶子太大，打不中也没有信息。</p>\n<hr />", "sections": []}, {"no": "10", "title": "边界：这次模拟测不到什么", "part": "正文", "html": "<h3>10.1　外部效度：五条</h3>\n<ol>\n<li><strong>页面数 5、标签 2。</strong> 真实 GUI 有几十个页面、上百个控件，负迁移的组合远多于本文的两个标签。</li>\n<li><strong>重建者是参数化的。</strong> 真实 LLM 的错误不是独立同分布的：它会对某类细节系统性地错（例如把「点赞」记成「收藏」），也会对另一些细节几乎不错。本文的 p 是一个平均值，掩盖了这个结构。</li>\n<li><strong>成本模型是假设。</strong> 300 ms/路、200 ms 裁决，都是「合理但不实测」的数；真实环境受网络、批处理、缓存影响。</li>\n<li><strong>没有平台反制。</strong> 真实账号会遇到风控、限流、封禁——这些不在环境里，而它们可能是真实死亡的主因（《记忆的锚点》6.4 已列出三条替代解释）。</li>\n<li><strong>人环被理想化。</strong> 本文假设「转人环就一定对」，真实的人环会累、会走神、会按错。</li>\n</ol>\n<p><strong>内部效度：两条。</strong></p>\n<ol>\n<li><strong>M1 的实现偏弱。</strong> 它只有一个「标签→动作」的映射，没有重要性排序、没有时间衰减。真实摘要系统比它强。<strong>如果 M1 更强，交叉点会右移</strong>（需要更高覆盖率才能反超）。</li>\n<li><strong>「正确动作」是唯一的。</strong> 真实任务常有多个可接受动作，本文的准确率会低估所有条件的表现。</li>\n</ol>\n<h3>10.2　与基于主体的模拟传统</h3>\n<p>本文的做法并不新鲜：基于主体的建模（agent-based modelling）在社会科学里已经有几十年传统（[14]），它最擅长的正是「当真实实验太贵、太慢或不可复现时，先把机制跑通、把边界画出来」。本文只借用了它的三件工具：</p>\n<ol>\n<li><strong>参数显式</strong>：所有影响结果的量都写出来（附录 B），不留「黑箱默认值」。</li>\n<li><strong>网格扫描</strong>：不看单点，看趋势与交叉点。</li>\n<li><strong>预注册</strong>：否证条件先写，结果后看（[15]）。</li>\n</ol>\n<p>同时明确<strong>不借</strong>它最容易被滥用的那件事：<strong>不把模拟结果当成政策建议</strong>。ABM 领域最常被批评的，正是「模型跑出一个数，就被拿去当结论」。本文的防线是第 10.2 节那段适用范围声明——<strong>它把结论锁在「机制与边界」这一层。</strong></p>\n<p><strong>结论的适用范围。</strong></p>\n<p>综合上面七条，本文的结论只能这样读：</p>\n<blockquote>\n<p><strong>在一个「表面同构、语义不同」的陷阱环境里，一个带字段日志与带锚裁决的三层记忆，其误动作率随锚点覆盖率单调下降，并与一张丢字段的摘要在覆盖率约 0.57 处交叉。</strong></p>\n</blockquote>\n<p><strong>不能读成</strong>：「真实账号上覆盖率 0.57 就能活」。<strong>能读成</strong>：「先量覆盖率，再决定上不上」。这两句的差别，就是模拟与实验的差别。</p>\n<hr />", "sections": []}, {"no": "11", "title": "与《记忆的锚点》的关系：承诺与边界", "part": "正文", "html": "<p><img alt=\"图 7\" src=\"assets/figures/fig07_interface.png\" /></p>\n<p><strong>表 7　上一篇的命题 × 本文的检验</strong></p>\n<!--TABLE_PAPER12-->\n\n<h3>11.1　三条被支持</h3>\n<ul>\n<li><strong>三层可运行</strong>：12000 步跑通，不是纸上架构。</li>\n<li><strong>K=3 拐点</strong>：0.131 → 0.104 → 0.103。</li>\n<li><strong>「宁可忘，不要编」</strong>：14.5% 的全票错误率，且这些错误的形式与正确无法区分。</li>\n</ul>\n<p><strong>两条被条件化。</strong></p>\n<ul>\n<li><strong>「带锚裁决抑制错误」</strong> → 改为「在覆盖率 ≥ 约 0.6 时抑制错误」。</li>\n<li><strong>「锚点覆盖率决定天花板」</strong> → 从一句判断变成一条曲线与一个交叉点。</li>\n</ul>\n<p><strong>一条仍未检验。</strong></p>\n<p><strong>T9（延长真实账号存活）</strong> 仍然撤回。模拟测的是误动作率，不是存活天数。<strong>要检验 T9，只能去真实环境，且必须事先登记否证条件</strong>——本文的附录 A 可以原样搬过去当协议。\n<strong>与《领域的剖面》Q3 的对应：账本可行性。</strong></p>\n<p>《领域的剖面》的 Q3 是「可写性」：这个领域的核心能不能写成十行。本文的覆盖率其实是它的<strong>运行时版本</strong>：</p>\n<table>\n<thead>\n<tr>\n<th>《领域的剖面》</th>\n<th>本文</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Q3 判的是「能不能写」</td>\n<td>覆盖率判的是「有没有写」</td>\n</tr>\n<tr>\n<td>A 级（写得下）</td>\n<td>字段完整（有 app/screen/widget）</td>\n</tr>\n<tr>\n<td>B 级（部分可写）</td>\n<td>字段缺对象（要重建猜）</td>\n</tr>\n<tr>\n<td>C 级（写不出）</td>\n<td>无日志（退化为表面启发）</td>\n</tr>\n</tbody>\n</table>\n<p><strong>这个对应有一个直接用处</strong>：如果你已经用四问给某个任务打过分，那 Q3 的等级可以<strong>先验地预测覆盖率的天花板</strong>——Q3 是 C 的任务，覆盖率不可能高（因为写不出字段）；Q3 是 A 的任务，只要工程到位，覆盖率能到 0.9 以上。</p>\n<p><strong>于是「要不要上三层架构」这个问题，可以先不问数据，先问 Q3。</strong> 这是本文与论文十之间唯一一条可操作的接口，也是「方法篇之间能互相用」的一个例子。</p>\n<h3>11.2　一句总账</h3>\n<p><strong>上一篇给的是「应该有」，本文给的是「在什么条件下有」。</strong> 后者比前者窄，但它是可以被打掉的——<strong>而一个可以被打掉的主张，才是这个系列认的主张。</strong></p>\n<hr />", "sections": []}, {"no": "12", "title": "自证：本文的十条命题", "part": "正文", "html": "<p><strong>表 8　本文命题的最终状态</strong></p>\n<!--TABLE_CLAIMS-->\n\n<h3>12.1　用本文的方法审本文</h3>\n<p>本文主张「模拟能给出边界」。现在用这条主张审本文自己：</p>\n<table>\n<thead>\n<tr>\n<th>本文的主张</th>\n<th>硬证据</th>\n<th>等级</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>M2 准确率高于 M1</td>\n<td>0.441 vs 0.339，12000 步，种子固定</td>\n<td>C（可复算）</td>\n</tr>\n<tr>\n<td>覆盖率交叉点 ≈ 0.569</td>\n<td>10 档扫描 + 线性插值</td>\n<td>C（可复算）</td>\n</tr>\n<tr>\n<td>摘要是最危险的记忆</td>\n<td>0.625 vs 0.187</td>\n<td>C（可复算）</td>\n</tr>\n<tr>\n<td>换模型不如补账本</td>\n<td>p 三倍 → 0.004；cover +0.4 → 0.130</td>\n<td>C（受参数影响）</td>\n</tr>\n<tr>\n<td>「0.57 可迁移」</td>\n<td><strong>无</strong></td>\n<td><strong>撤回</strong></td>\n</tr>\n</tbody>\n</table>\n<p><strong>有一条没有硬证据：T10。</strong> 它被撤回，理由写在第 1.3 节：0.569 是「一个环境 + 一组参数」的读数。</p>\n<p><strong>三条被自己降级的主张。</strong></p>\n<ol>\n<li><strong>「三层架构优于摘要」→ 降为「在覆盖率 ≥0.6 时优于摘要」。</strong> 主对照直接打中了原表述。</li>\n<li><strong>「多路投票提高准确性」→ 降为「多路在共源时的主要价值是制造分歧」。</strong> 6.3 的非单调结果迫使这个改动——K=5 在 ρ=0.7 时比 K=1 好，但理由不是「投票更准」。</li>\n<li><strong>「模拟可以替代初步实验」→ 降为「模拟能替代『要不要做实验』这一步的判断，不能替代实验」。</strong> 本文所有数字都不该被当成效果证据。</li>\n</ol>\n<h3>12.2　一句话</h3>\n<p><strong>本文最硬的部分是那条「部分触发」的裁决，最软的部分是 0.569 这个数。</strong> 前者证明了流程有用，后者提醒：<strong>流程再干净，也改不了「一组参数等于一个点」这件事。</strong>\n<strong>如果重做，会改哪三处。</strong></p>\n<p>三处，按重要性排。</p>\n<p><strong>第一，主对照不该只跑 cover=0.5。</strong> 这是本文最大的设计遗憾：因为只跑了一个覆盖率点，主对照得出「M2 误动作不如 M1」这个结论，而它在 cover=0.9 时完全反转。<strong>更好的设计是主对照就跑 0.3/0.5/0.9 三点</strong>，让读者一眼看到「结论依赖覆盖率」这件事，而不是等到第 5 章才补上。</p>\n<p><strong>第二，F4 的阈值定得太松。</strong> 原写「cover ≤0.2 时 M2 与 M1 无差异」，实测差 0.172——这条否证条件几乎不可能被触发。<strong>应该写成「cover ≤0.3 时 M2 比 M1 差至少 0.05」</strong>，那样它会触发，从而成为一条有效登记（见 9.4）。</p>\n<p><strong>第三，M2w 应该和 M2 一起进主对照。</strong> 回写实验是本文最有说服力的结果（8.5），但它现在挂在第 8 章末尾，像附录。<strong>如果重做，它应该是第 4 章的一张主表。</strong></p>\n<p>三处改动都不影响结论的方向，但都会让「读者第一次读到时就看到最关键的东西」。<strong>这就是写作与实验的差别：实验的顺序由机制决定，论文的顺序由读者决定。</strong></p>\n<h3>12.3　这套方法能复用到哪些问题上</h3>\n<p>本文的方法（陷阱环境 + 三条件 + 四指标 + 预注册 + 覆盖率扫描）不限于记忆。它能复用到任何「同一表面、不同语义」的问题上：</p>\n<table>\n<thead>\n<tr>\n<th>问题</th>\n<th>陷阱</th>\n<th>可复用的部分</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>跨应用技能迁移</td>\n<td>「返回」语义不同</td>\n<td>全部</td>\n</tr>\n<tr>\n<td>多语言 Agent</td>\n<td>同一词在不同语种含义不同</td>\n<td>部分（真值更难定义）</td>\n</tr>\n<tr>\n<td>医疗分诊建议</td>\n<td>「紧急」在不同科室不同</td>\n<td>部分（伦理限制）</td>\n</tr>\n<tr>\n<td>合规检查</td>\n<td>同一条规则在不同辖区不同</td>\n<td>部分</td>\n</tr>\n<tr>\n<td>教学评估</td>\n<td>同一个分数在不同评分标准下不同</td>\n<td>部分</td>\n</tr>\n</tbody>\n</table>\n<p>可复用的核心有两条：<strong>（1）先找到「表面同构、语义不同」的那一对；（2）先量覆盖率，再谈架构。</strong></p>\n<p>不可复用的部分也要说：<strong>本文的「真值唯一」是强假设。</strong> 上面五个场景里，只有前两个能轻松拿到真值；后三个要么真值有争议，要么不允许做错。<strong>真值越难拿，本文的方法越不适用。</strong></p>\n<p><strong>三件该做但本文没做的小事。</strong></p>\n<p>三件都便宜，都能在一两天内完成，都能改变结论的精度。</p>\n<p><strong>第一，做 ρ×cover 的交互扫描。</strong> 本文只做了单因素（6.4、10.4 已列为不足）。但 ρ 与 cover 的交互很可能是非线性的：覆盖率低时，共源的危害可能被「退化」掩盖（反正都退回 M0，同不同源无所谓）；覆盖率一高，共源的危害才显形。<strong>这一条如果成立，会修正 5.3 的解读。</strong></p>\n<p><strong>第二，把「高风险页面的覆盖率」单独扫描。</strong> 4.3 显示误动作全部压在两页上，但本文只扫了总体覆盖率。<strong>「两页高、三页低」与「五页中等」的平均覆盖率相同，结果可能完全不同。</strong></p>\n<p><strong>第三，给 M1 加一个「重要性排序」。</strong> 本文的 M1 偏弱（10.2），如果给它加上 Generative Agents 式的三因子（新近度、重要性、相关度），它会更接近真实系统，交叉点会右移。<strong>这一步做完，「摘要 vs 情景」的比较才算公平。</strong></p>\n<p>三件事都不改变本文的结论方向，但都会让结论<strong>更窄、更准</strong>。<strong>窄和准，是这个系列认的进步方式。</strong></p>\n<h3>12.4　本文最可能错在哪</h3>\n<p>按可能性排三条，与上一篇的 9.5 同一格式。</p>\n<p><strong>第一条（最可能）：0.57 被过度引用。</strong> 本文已经写了区间（0.44–0.74）、写了参数移动（±0.10）、撤回了 T10——但读者仍然会记住「0.57」。<strong>符号比区间好传播，这是写作改变不了的事。</strong> 唯一的补救是把区间写进摘要与标题下的第一段（已做）。</p>\n<p><strong>第二条（很可能）：环境太干净。</strong> 真实的 GUI 有上百个控件、动态布局、弹窗干扰；本文的五个页面像五张干净的白纸。<strong>在脏环境里，「空间键」本身会漂移</strong>（控件 ID 每次都可能变），覆盖率会比本文更难提高。<strong>这一条如果成立，交叉点会大幅右移，甚至高到「永远不该上」。</strong></p>\n<p><strong>第三条（可能）：误动作的定义太窄。</strong> 本文只把「不可逆动作做错」算作误动作。真实的伤害还包括：<strong>该做没做</strong>（漏发、漏回复）、<strong>做晚了</strong>（时效损失）、<strong>做对了但让人不适</strong>（表达问题）。后三类本文一律没测，而它们可能是用户体验的主要来源。</p>\n<p>把三条写在这里，是因为<strong>一篇模拟论文的最大风险，是让人以为「跑过了就没问题了」。</strong> 跑过只是把「不知道」换成了「知道一个边界」——边界之外，还是不知道。</p>\n<hr />", "sections": []}, {"no": "13", "title": "2026—2031：阈值会往哪走", "part": "正文", "html": "<p>同样先声明：这一段是<strong>情景推演</strong>（示意，C 级），不是预言。阈值 c★ 只由三个量决定：退化误动作率 m₀、有锚误动作率 m₂、摘要基线 b。指数曲线能改的是 m₂（重建更强、上下文更便宜）；改不了的是 b——摘要也在变好，它是移动靶。</p>\n<p><strong>情景 A（模型继续变强）。</strong> 若重建者错误率 p 从 0.25 降到 0.05，m₂ 从 0.092 降到约 0.06，c★ 从 0.63 降到约 0.59——<strong>只降 0.04</strong>。这与本文第 5 章的结论一致：换更强的重建者几乎不动阈值。指数曲线在这里买不到准入条件。</p>\n<p><strong>情景 B（账本变便宜）。</strong> 若日志与检索的成本随存储成本一起下降，覆盖率 c 的上限由\"写不写\"变成\"愿不愿写\"；此时真正的杠杆是流程（谁负责写、什么时候写），不是模型。c 从 0.5 抬到 0.8，误动作率从 0.21 降到 0.11——<strong>比换模型有效十倍</strong>。</p>\n<p><strong>情景 C（裁判自动化）。</strong> 若自动裁判把人工审计从每步一次降到每周抽查，覆盖率可以逼近 0.9，但\"一致地错\"的风险上升（本文第四个结果：M2 分支内 14.5% 的全票是错的）。这一条是本推演里最危险的：它让系统更自信，而不是更正确。</p>\n<p><strong>怎么检验（互斥观测）。</strong> 到 2029 年，若一次 p≤0.05 的重建者替换把 c★ 拉到 0.45 以下，本文\"换模型几乎不动阈值\"的判断被推翻；若覆盖率提升主要来自流程改造而非模型升级，情景 B 成立；若自动裁判上线后\"有把握的错\"占比上升，情景 C 的警告成立。三条互斥。</p>", "sections": []}, {"no": "14", "title": "结论", "part": "正文", "html": "<h3>14.1　六条发现</h3>\n<ol>\n<li><strong>情景唤起的准确率最高</strong>（0.441 vs 0.339 vs 0.000），<strong>跨页面污染最低</strong>（0.179）。</li>\n<li><strong>但误动作率上它没赢摘要</strong>（0.209 vs 0.196）：F1 部分触发。</li>\n<li><strong>覆盖率的交叉点是 0.569</strong>：低于它不如摘要，高于它开始赢。</li>\n<li><strong>摘要是最危险的记忆形态</strong>：污染率 0.625，是无记忆的 3.3 倍。</li>\n<li><strong>ρ 同时降准确率、增成本</strong>（人环 ×4.4）；<strong>K 的收益在 3 处饱和</strong>（K=5 买 0.001 花 554 ms）。</li>\n<li><strong>换模型远不如补账本</strong>：p 三倍 → 0.004；覆盖率 +0.4 → 0.130。</li>\n</ol>\n<p><strong>三条启示。</strong></p>\n<p><strong>给做架构的人</strong>：先量覆盖率。<strong>没有覆盖率数字，三层架构只是三层楼。</strong></p>\n<p><strong>给做产品的人</strong>：别用摘要做长期记忆。<strong>它会把 A 页面的动作搬到 B 页面，而且看起来非常自信。</strong></p>\n<p><strong>给讨论这件事的人</strong>：遇到「多 Agent 投票提高准确性」，先问三件事——独立吗？有账吗？谁裁决？模拟给出的答案是：<strong>不独立时，加路数的第一价值是制造分歧，不是投票。</strong></p>\n<p><strong>五条后续研究。</strong></p>\n<ol>\n<li><strong>B1/B2 分级</strong>（8.3）：把「有动作锚点」与「无任何锚点」拆开，预注册检验全票错误是否降到 10% 以下。</li>\n<li><strong>真实 LLM 采样</strong>：用 3–5 个模型在同样环境里跑，把 p 与 ρ 从「设定」换成「测得」。</li>\n<li><strong>多标签环境</strong>：把 2 个表面标签扩到 8–10 个，看交叉点如何移动（这是 T10 能否被救回的关键）。</li>\n<li><strong>成本模型实测</strong>：把 300 ms/路换成实测值，重算 F2 的余量。</li>\n<li><strong>真实账号对照</strong>（T9 的唯一检验）：两个账号 × 7 天 × 两种配置，预先登记「症状出现时间」的否证条件。</li>\n</ol>\n<hr />\n<p>可执行的话。</p>\n<h3>14.2　与 2026 年两项相邻工作的对照（本文之后出现）</h3>\n<p>本文的核心结论是「覆盖率低于阈值时，带锚架构不如一张摘要」。2026 年 11 月出现了两项可对照的工作：</p>\n<ul>\n<li><strong>RRR 巩固框架</strong>（dos Santos Filho, arXiv:2611.15644, 2026-11）把 agent 的记忆巩固拆成「重放—重组—重写」，并主张不同巩固策略解释力不同。它提供了本文没有的东西：<strong>巩固策略的分类学</strong>；但它没有给出覆盖率与阈值的定量关系，因此不能替代本文的 0.57。</li>\n<li><strong>核验式巩固</strong>（ENGRAM, arXiv:2611.09472, 2026-11）在把经验写进权重前先做核验。本文的 M2w 实验（允许回写导致退化）预测：<strong>任何回写，若核验覆盖率低，都会加速污染</strong>。ENGRAM 的核验步骤应当在 M2w 的框架里被当成「提高 cover」的一种手段，而不是新机制。</li>\n</ul>\n<p>两条都不改变本文的否证条件；它们把「阈值从哪来」这个问题推得更近了。</p>", "sections": []}], "cards": [{"no": "1", "title": "引言", "scene": "1.1 上一篇留下的那句话 《记忆的锚点》在结尾处做了一件不太常见的事：它把自己最想说的那句话撤回了。 T9：该架构能把「几天就死」延长到「几周不死」。否证条件：无实验。 状态：撤回。 撤回了 T9，那篇论文还剩下什么？剩下三件可复算的东西（12 行编码表、共模模型、失效分布）和一个 没有被检验的设计 。设计可以说是这套东西里最便宜的部分——任何人可以在纸上画三层楼。 唯一能让它变贵的，是有人去跑它，然后看它在哪儿塌。 本文就是那次跑。", "take": "1.1 上一篇留下的那句话 《记忆的锚点》在结尾处做了一件不太常见的事：它把自己最想说的那句话撤回了。 T9：该架构能把「几天就死」延长到「几周不死」。否证条件：无实验。 状态：撤回。 撤回了 T9，那篇论文还剩下什么？剩下三件可复算的东西（12 行编码表、共模模型、失效分布）和一个 没有被检验的设计 。设计可以说是这套东西里最便宜的部分——任何人可以在纸上画三层楼。 唯一能让它变贵的，是有人去跑它，然后看它在哪儿塌。 本文就是那次跑。", "ledger": ""}, {"no": "2", "title": "为什么先做模拟，而不是先上真实账号", "scene": "2.1 三条界线 模拟与真实实验之间有三条界线。把界线画清，比把结论说满更重要。 界线一：模拟能测「机制」，不能测「模型」。 模拟里的「重建者」是一个参数化的错误发生器（以概率 p 给出一个「像但不对」的动作，以概率 ρ 全体同错）。它模仿的是「LLM 会记错」这件事的 形状 ，不是任何一个具体模型的 分布 。因此模拟能回答「如果重建者这样错，架构会怎样」，不能回答「GPT/DeepSeek 会怎样错」。 界线二：模拟能测「边界」，不能", "take": "2.1 三条界线 模拟与真实实验之间有三条界线。把界线画清，比把结论说满更重要。 界线一：模拟能测「机制」，不能测「模型」。 模拟里的「重建者」是一个参数化的错误发生器（以概率 p 给出一个「像但不对」的动作，以概率 ρ 全体同错）。它模仿的是「LLM 会记错」这件事的 形状 ，不是任何一个具体模型的 分布 。因此模拟能回答「如果重建者这样错，架构会怎样」，不能回答「GPT/DeepSeek 会怎样错」。 界线二：模拟能测「边界」，不能", "ledger": ""}, {"no": "3", "title": "协议（预注册）", "scene": "本章的内容在结果跑出来之前写定。凡是事后改动的，第 9 章会标出来。 3.1 环境：五个页面，两个标签 表 1 环境定义", "take": "三点说明。 第一，主对照只跑一组参数 （p=0.25、ρ=0.5、K=3、cover=0.5），因为主对照的目的是「看三个条件的相对位置」，不是「找最优参数」。 第二，覆盖率扫描是本文的重点。 10 档（0.10–0.95）× 20 种子 × 400 步 = 8 万步，用来定位交叉点。 第三，敏感性只扫 M2 ，因为 M0/M1 没有可调参数（这是设计上的诚实：它们本来就简单）。 四条预先登记的否证条件。 编号 否证条件 如果触发，意味", "ledger": ""}, {"no": "4", "title": "结果一：主对照", "scene": "表 3 主对照（覆盖率 0.5，p=0.25，ρ=0.5，K=3，共 12000 步）", "take": "三个读法。 第一，只有 35.3% 的步拿到了 A 级。 也就是说， 在覆盖率 0.5 的条件下，三分之二的决策没有「精确锚点」支撑 ——它们要么退化（47.3%，无日志），要么停在 B 级（16.3%）。 第二，B 级是风险的集中地。 16.3% 的步子停在 B：裁判知道「几路说法一致」，但不知道「对象对不对」。而 8.1 的 14.5% 全票错误，几乎全在这里。 第三，C 级只有 1.0%。 这个数字很小，说明**「分裂」是罕见的*", "ledger": ""}, {"no": "5", "title": "结果二：覆盖率阈值", "scene": "这张表是本文的核心，读法有四层。 第一层：单调下降。 覆盖率从 0.10 到 0.95，误动作率从 0.379 降到 0.049—— 几乎单调 （只有一处 0.50→0.60 的斜率变缓）。这条单调性本身不稀奇：账记得越多，错得越少。 第二层：与摘要基线的交叉。 摘要的误动作率是 0.196。情景唤起的曲线在覆盖率 0.569 处穿过这条线。 低于它，情景唤起更差；高于它，情景唤起更好。 这就是本文标题里那个数。 第三层：交叉点两侧的差", "take": "三个结论。 第一，阈值不是一个点，是一段区间：0.50–0.64。 所以本文的 T10（「0.57 是可迁移常数」）必须撤回—— 跨参数就动了 ±0.10，换环境只会更大。 第二，让阈值动的因素，和让误动作率动的因素是同一批。 共源度 ρ 从 0 到 0.7，阈值从 0.502 移 0.580（+0.078）；路数 K 从 3 到 1，阈值从 0.539 移 0.639（+0.100）。而重建者错误率 p 从 0.25 到 0.35，阈", "ledger": ""}, {"no": "6", "title": "结果三：共源与路数", "scene": "6.1 共源：既降准确率，又增成本 ρ 从 0 升到 0.7（K=3）：误动作率 0.092 → 0.118（+28%），人环 0.55 → 2.40/100 步（×4.4）。 两个方向同时变坏 ——因为共源让「分歧」变少，而分歧正是裁判发现问题的唯一信号。 这条把《记忆的锚点》4.4 的玩具模型（ρ=0.7 时 11 个模型只把错误率从 20% 压到 14%）落到了具体任务上： 在真实决策里，共源的代价还要更高，因为它同时让「该叫停」", "take": "6.1 共源：既降准确率，又增成本 ρ 从 0 升到 0.7（K=3）：误动作率 0.092 → 0.118（+28%），人环 0.55 → 2.40/100 步（×4.4）。 两个方向同时变坏 ——因为共源让「分歧」变少，而分歧正是裁判发现问题的唯一信号。 这条把《记忆的锚点》4.4 的玩具模型（ρ=0.7 时 11 个模型只把错误率从 20% 压到 14%）落到了具体任务上： 在真实决策里，共源的代价还要更高，因为它同时让「该叫停」", "ledger": ""}, {"no": "7", "title": "结果四：换模型不如补账本", "scene": "这一节回答实践中最常被问的问题： 「我是不是该换一个更强的模型？」 7.1 三倍错误率只换来 0.004 把重建者的错误率 p 从 0.15 提到 0.35（ 两倍多 ），在覆盖率 0.9、ρ=0.3、K=3 下： p 准确率 误动作率 0.15 0.780 0.106 0.25 0.762 0.104 0.35 0.737 0.110 误动作率只从 0.106 到 0.110（+0.004），准确率降了 4.3 个百分点。 换句话说：", "take": "这一节回答实践中最常被问的问题： 「我是不是该换一个更强的模型？」 7.1 三倍错误率只换来 0.004 把重建者的错误率 p 从 0.15 提到 0.35（ 两倍多 ），在覆盖率 0.9、ρ=0.3、K=3 下： p 准确率 误动作率 0.15 0.780 0.106 0.25 0.762 0.104 0.35 0.737 0.110 误动作率只从 0.106 到 0.110（+0.004），准确率降了 4.3 个百分点。 换句话说：", "ledger": ""}, {"no": "8", "title": "结果五：两种失效——全票一致而错，与允许回写", "scene": "这是本文最不舒服的一张图。 8.1 数字 在 M2 分支内（即真的走了重建＋裁决的步），「三路全票一致、而且一致地错」的比例是 14.5% 。这个比例在不同覆盖率下变化不大（0.10 时 16.5%，0.95 时 10.5%），但它 在错误里的占比 随覆盖率上升而上升：覆盖率 0.95 时，误动作的「大头」就是这类全票错误。 为什么它最危险。 因为 它的形式与「正确」完全一样 。裁判看到三票一致，判 B（一致但无对象锚点）；B 级在高风", "take": "四件事。 第一，水平差距巨大。 M2w 的整体准确率 0.232，只有 M2（0.441）的一半；误动作率 0.244 高于 M2（0.209）；跨页面污染率 0.326（M2 是 0.179）。 第二，轨迹更说明问题。 M2 的准确率在 200 步里基本不变（0.440→0.432），M2w 则单调下滑： 0.338 → 0.245 → 0.194 → 0.151 。误动作同向上升（0.209→0.273）。 这不是「略差」，这是「在", "ledger": ""}, {"no": "9", "title": "逐条裁决预先登记的否证条件", "scene": "9.1 F1：部分触发 F1 写的是「M2 误动作率 ≥ M1（任何覆盖率下）」→ 否证。实测：主对照下 0.209 ≥ 0.196（ 触发 ），覆盖率 ≥0.6 时反转（ 未触发 ）。 裁决：部分触发。 这句裁决要写清两层含义： 「带锚裁决在任何情况下都能抑制错误」这个强主张被否证了。 「带锚裁决在覆盖率足够时能抑制错误」这个弱主张成立 （覆盖率 0.9 时 0.080，比摘要好 59%）。 这是本文最重要的一条自我修正 ：上一篇把「", "take": "9.1 F1：部分触发 F1 写的是「M2 误动作率 ≥ M1（任何覆盖率下）」→ 否证。实测：主对照下 0.209 ≥ 0.196（ 触发 ），覆盖率 ≥0.6 时反转（ 未触发 ）。 裁决：部分触发。 这句裁决要写清两层含义： 「带锚裁决在任何情况下都能抑制错误」这个强主张被否证了。 「带锚裁决在覆盖率足够时能抑制错误」这个弱主张成立 （覆盖率 0.9 时 0.080，比摘要好 59%）。 这是本文最重要的一条自我修正 ：上一篇把「", "ledger": ""}, {"no": "10", "title": "边界：这次模拟测不到什么", "scene": "10.1 外部效度：五条 页面数 5、标签 2。 真实 GUI 有几十个页面、上百个控件，负迁移的组合远多于本文的两个标签。 重建者是参数化的。 真实 LLM 的错误不是独立同分布的：它会对某类细节系统性地错（例如把「点赞」记成「收藏」），也会对另一些细节几乎不错。本文的 p 是一个平均值，掩盖了这个结构。 成本模型是假设。 300 ms/路、200 ms 裁决，都是「合理但不实测」的数；真实环境受网络、批处理、缓存影响。 没有平台反制", "take": "10.1 外部效度：五条 页面数 5、标签 2。 真实 GUI 有几十个页面、上百个控件，负迁移的组合远多于本文的两个标签。 重建者是参数化的。 真实 LLM 的错误不是独立同分布的：它会对某类细节系统性地错（例如把「点赞」记成「收藏」），也会对另一些细节几乎不错。本文的 p 是一个平均值，掩盖了这个结构。 成本模型是假设。 300 ms/路、200 ms 裁决，都是「合理但不实测」的数；真实环境受网络、批处理、缓存影响。 没有平台反制", "ledger": ""}, {"no": "11", "title": "与《记忆的锚点》的关系：承诺与边界", "scene": "11.1 三条被支持 三层可运行 ：12000 步跑通，不是纸上架构。 K=3 拐点 ：0.131 → 0.104 → 0.103。 「宁可忘，不要编」 ：14.5% 的全票错误率，且这些错误的形式与正确无法区分。 两条被条件化。 「带锚裁决抑制错误」 → 改为「在覆盖率 ≥ 约 0.6 时抑制错误」。 「锚点覆盖率决定天花板」 → 从一句判断变成一条曲线与一个交叉点。 一条仍未检验。 T9（延长真实账号存活） 仍然撤回。模拟测的是误动", "take": "11.1 三条被支持 三层可运行 ：12000 步跑通，不是纸上架构。 K=3 拐点 ：0.131 → 0.104 → 0.103。 「宁可忘，不要编」 ：14.5% 的全票错误率，且这些错误的形式与正确无法区分。 两条被条件化。 「带锚裁决抑制错误」 → 改为「在覆盖率 ≥ 约 0.6 时抑制错误」。 「锚点覆盖率决定天花板」 → 从一句判断变成一条曲线与一个交叉点。 一条仍未检验。 T9（延长真实账号存活） 仍然撤回。模拟测的是误动", "ledger": ""}, {"no": "12", "title": "自证：本文的十条命题", "scene": "12.1 用本文的方法审本文 本文主张「模拟能给出边界」。现在用这条主张审本文自己： 本文的主张 硬证据 等级 M2 准确率高于 M1 0.441 vs 0.339，12000 步，种子固定 C（可复算） 覆盖率交叉点 ≈ 0.569 10 档扫描 + 线性插值 C（可复算） 摘要是最危险的记忆 0.625 vs 0.187 C（可复算） 换模型不如补账本 p 三倍 → 0.004；cover +0.4 → 0.130 C（受参数影响）", "take": "12.1 用本文的方法审本文 本文主张「模拟能给出边界」。现在用这条主张审本文自己： 本文的主张 硬证据 等级 M2 准确率高于 M1 0.441 vs 0.339，12000 步，种子固定 C（可复算） 覆盖率交叉点 ≈ 0.569 10 档扫描 + 线性插值 C（可复算） 摘要是最危险的记忆 0.625 vs 0.187 C（可复算） 换模型不如补账本 p 三倍 → 0.004；cover +0.4 → 0.130 C（受参数影响）", "ledger": ""}, {"no": "13", "title": "2026—2031：阈值会往哪走", "scene": "同样先声明：这一段是 情景推演 （示意，C 级），不是预言。阈值 c★ 只由三个量决定：退化误动作率 m₀、有锚误动作率 m₂、摘要基线 b。指数曲线能改的是 m₂（重建更强、上下文更便宜）；改不了的是 b——摘要也在变好，它是移动靶。 情景 A（模型继续变强）。 若重建者错误率 p 从 0.25 降到 0.05，m₂ 从 0.092 降到约 0.06，c★ 从 0.63 降到约 0.59—— 只降 0.04 。这与本文第 5 章的结论", "take": "同样先声明：这一段是 情景推演 （示意，C 级），不是预言。阈值 c★ 只由三个量决定：退化误动作率 m₀、有锚误动作率 m₂、摘要基线 b。指数曲线能改的是 m₂（重建更强、上下文更便宜）；改不了的是 b——摘要也在变好，它是移动靶。 情景 A（模型继续变强）。 若重建者错误率 p 从 0.25 降到 0.05，m₂ 从 0.092 降到约 0.06，c★ 从 0.63 降到约 0.59—— 只降 0.04 。这与本文第 5 章的结论", "ledger": ""}, {"no": "14", "title": "结论", "scene": "14.1 六条发现 情景唤起的准确率最高 （0.441 vs 0.339 vs 0.000）， 跨页面污染最低 （0.179）。 但误动作率上它没赢摘要 （0.209 vs 0.196）：F1 部分触发。 覆盖率的交叉点是 0.569 ：低于它不如摘要，高于它开始赢。 摘要是最危险的记忆形态 ：污染率 0.625，是无记忆的 3.3 倍。 ρ 同时降准确率、增成本 （人环 ×4.4）； K 的收益在 3 处饱和 （K=5 买 0.001", "take": "14.1 六条发现 情景唤起的准确率最高 （0.441 vs 0.339 vs 0.000）， 跨页面污染最低 （0.179）。 但误动作率上它没赢摘要 （0.209 vs 0.196）：F1 部分触发。 覆盖率的交叉点是 0.569 ：低于它不如摘要，高于它开始赢。 摘要是最危险的记忆形态 ：污染率 0.625，是无记忆的 3.3 倍。 ρ 同时降准确率、增成本 （人环 ×4.4）； K 的收益在 3 处饱和 （K=5 买 0.001", "ledger": ""}], "verdicts": [{"id": "T1", "claim": "三层架构可运行且非空", "kill": "实现后无法产生决策，或决策退化为默认映射", "status": "C"}, {"id": "T2", "claim": "情景唤起在准确率上优于摘要", "kill": "准确率不高于摘要", "status": "C"}, {"id": "T3", "claim": "优势存在覆盖率下限", "kill": "覆盖率扫描中不存在与基线交叉的点", "status": "C"}, {"id": "T4", "claim": "摘要是「最危险的记忆」", "kill": "摘要的跨页面污染率不高于无记忆", "status": "C"}, {"id": "T5", "claim": "共源降低准确率并抬高成本", "kill": "ρ 上升时误动作率与人环不同向上升", "status": "C"}, {"id": "T6", "claim": "K 的边际收益在 3 处饱和", "kill": "K=5 相对 K=3 的误动作率下降 > 0.02", "status": "C"}, {"id": "T7", "claim": "全票一致而错是主要失效", "kill": "M2 分支内全票错误占比 < 5%", "status": "C"}, {"id": "T8", "claim": "低风险延迟 < 1 s", "kill": "低风险平均延迟 > 1000 ms", "status": "C"}, {"id": "T9", "claim": "该架构能延长真实账号存活", "kill": "无真实实验（承接上一篇）", "status": "**未检验**"}, {"id": "T10", "claim": "0.57 是可迁移常数", "kill": "换环境或换参数后阈值显著移动", "status": "**撤回**"}], "labs": [{"kind": "pick", "title": "这条结论报哪一级证据", "prompt": "勾出这篇论文手上真有的东西。", "options": [{"label": "代码/数据可复算（A）", "w": 3}, {"label": "公开数据、口径写清、快照日可查（B）", "w": 2}, {"label": "只有案例与作者解释（C）", "w": 1}], "verdict": "取最弱的那一项：结论强度不超过证据强度。三项都勾时，仍按最弱项报。"}, {"kind": "pick", "title": "这条结论是“借来的”还是“证出来的”", "prompt": "按《同构的强度》的四级阶梯勾一项。", "options": [{"label": "比喻：只是像", "w": 1}, {"label": "伴随：两个方向都说得通", "w": 1}, {"label": "函子：结构保住了", "w": 1}, {"label": "严格同构：能互相翻译且不丢信息", "w": 1}], "verdict": "只有后两级可以当定理用；前两级必须写条件句，并给出断裂探针（在哪个观测点上它会断）。"}]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let cur = 0;
+
+/* ---------- 头部与章目 ---------- */
+$('#ttl').textContent = D.title;
+$('#sub').textContent = (D.subtitle ? D.subtitle + ' · ' : '') + D.author + (D.date ? ' · ' + D.date : '');
+(function nav(){
+  const nav = $('#nav'); let lastPart = '';
+  D.chapters.forEach((c, i) => {
+    if (c.part !== lastPart) { lastPart = c.part;
+      const p = document.createElement('div'); p.className = 'part'; p.textContent = c.part; nav.appendChild(p); }
+    const a = document.createElement('a'); a.textContent = '第' + c.no + '章 ' + c.title;
+    a.href = '#'; a.dataset.i = i; a.onclick = e => { e.preventDefault(); show(i); };
+    nav.appendChild(a);
+  });
+})();
+function show(i){
+  cur = Math.max(0, Math.min(D.chapters.length - 1, i));
+  const c = D.chapters[cur];
+  $('#ch-title').textContent = '第' + c.no + '章　' + c.title;
+  $('#ch-body').innerHTML = c.html;
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', +a.dataset.i === cur));
+  $('#where').textContent = '上下文：第' + c.no + '章';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  tab('read');
+}
+$('#prev').onclick = () => show(cur - 1);
+$('#next').onclick = () => show(cur + 1);
+$('#ask-this').onclick = () => { tab('ask'); ask('请用 200 字解释这一章在论证什么，再说一个能推翻它的反例。'); };
+
+/* ---------- 页签 ---------- */
+function tab(t){
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
+}
+document.querySelectorAll('.tab').forEach(x => x.onclick = () => tab(x.dataset.t));
+
+/* ---------- 算：数值沙盘 + 判定沙盘 ---------- */
+function labs(){
+  const box = $('#labs');
+  if (!D.labs.length) { box.innerHTML = '<p class="hint">这本书没有可搬上滑杆的式子。去“卡”和“裁决”两个页签：那里的交互是勾选与追问。</p>'; return; }
+  D.labs.forEach((L, li) => {
+    const d = document.createElement('div'); d.className = 'lab';
+    if (L.kind === 'num') {
+      d.innerHTML = '<h4>' + esc(L.title) + '</h4><div class="f">' + esc(L.formula) + '</div>' +
+        L.params.map((p, pi) => '<div class="row"><label style="width:190px">' + esc(p.label) +
+          ' <span id="v' + li + '_' + pi + '">' + p.value + '</span>' + (p.unit ? ' ' + esc(p.unit) : '') + '</label>' +
+          '<input type="range" id="r' + li + '_' + pi + '" min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' + p.value + '"></div>').join('') +
+        '<div class="row"><span class="out" id="o' + li + '"></span><span class="hint" id="n' + li + '"></span></div>' +
+        '<canvas id="c' + li + '" width="820" height="220" style="width:100%;max-width:820px;border:1px solid var(--line);border-radius:8px;background:#fff"></canvas>' +
+        (L.note ? '<div class="note">' + esc(L.note) + '</div>' : '');
+      box.appendChild(d);
+      const vals = L.params.map(p => p.value);
+      const calc = () => {
+        const o = {};
+        L.params.forEach((p, i) => o[p.k] = +vals[i]);
+        let v; try { v = Function(...Object.keys(o), 'return (' + L.expr + ')')(...Object.values(o)); } catch (e) { v = NaN; }
+        $('#o' + li).textContent = (L.out.label ? L.out.label + ' ' : '') + (isFinite(v) ? (+v).toFixed(L.out.dp ?? 2) : '—') + (L.out.unit ? ' ' + L.out.unit : '');
+        $('#n' + li).textContent = L.out.hint ? L.out.hint : '';
+        draw(li, L, o, v);
+      };
+      L.params.forEach((p, pi) => {
+        const r = $('#r' + li + '_' + pi);
+        r.oninput = () => { vals[pi] = +r.value; $('#v' + li + '_' + pi).textContent = r.value; calc(); };
+      });
+      calc();
+    } else if (L.kind === 'pick') {
+      d.innerHTML = '<h4>' + esc(L.title) + '</h4><p class="hint">' + esc(L.prompt || '') + '</p>' +
+        L.options.map((o, oi) => '<label style="display:block;margin:4px 0"><input type="checkbox" id="k' + li + '_' + oi + '" data-w="' + o.w + '"> ' + esc(o.label) + '</label>').join('') +
+        '<div class="row"><button class="s" id="b' + li + '">裁决</button></div><div id="res' + li + '" class="hint"></div>' +
+        (L.note ? '<div class="note">' + esc(L.note) + '</div>' : '');
+      box.appendChild(d);
+      $('#b' + li).onclick = () => {
+        let picked = [], sum = 0;
+        L.options.forEach((o, oi) => {
+          const cb = $('#k' + li + '_' + oi);
+          if (cb.checked) { picked.push(o.label); sum += +o.w; }
+        });
+        let msg;
+        if (L.rule === 'sum2') {
+          msg = sum > L.cap ? '以上选项合计 ' + sum + '，超过上限 ' + L.cap + '：按本书的读法，这不是“贪心”，是这条坐标里不允许同时成立。必须让出一项。'
+                            : '合计 ' + sum + ' ≤ 上限 ' + L.cap + '：这一组在本坐标内可以同时成立。';
+        } else {
+          msg = '你选了 ' + picked.length + ' 项：' + (picked.join('、') || '（无）') + '。' + (L.verdict || '');
+        }
+        $('#res' + li).textContent = msg;
+      };
+    }
+  });
+}
+function draw(li, L, o, v){
+  const cv = document.getElementById('c' + li); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const xs = L.params.map(p => p.k);
+  const xk = L.plot ? L.plot.x : xs[0];
+  const yk = L.plot ? L.plot.y : L.out.k || 'y';
+  const N = 160, x0 = +L.params.find(p => p.k === xk)?.min ?? 0, x1 = +L.params.find(p => p.k === xk)?.max ?? 1;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const x = x0 + (x1 - x0) * i / N;
+    const env = Object.assign({}, o); env[xk] = x;
+    let y; try { y = Function(...Object.keys(env), 'return (' + L.expr + ')')(...Object.values(env)); } catch (e) { y = NaN; }
+    if (isFinite(y)) pts.push([x, y]);
+  }
+  if (!pts.length) return;
+  const ymin = Math.min(...pts.map(p => p[1])), ymax = Math.max(...pts.map(p => p[1]));
+  const px = x => 40 + (W - 60) * (x - x0) / (x1 - x0 || 1);
+  const py = y => H - 26 - (H - 46) * ((y - ymin) / (ymax - ymin || 1));
+  ctx.strokeStyle = '#e2dccd'; ctx.beginPath(); ctx.moveTo(40, H - 26); ctx.lineTo(W - 20, H - 26); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(40, 14); ctx.lineTo(40, H - 26); ctx.stroke();
+  ctx.strokeStyle = '#1f3b57'; ctx.lineWidth = 2; ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(px(p[0]), py(p[1])) : ctx.moveTo(px(p[0]), py(p[1])));
+  ctx.stroke();
+  const cx = px(o[xk]), cy = py(v);
+  if (isFinite(cx) && isFinite(cy)) { ctx.fillStyle = '#b5651d'; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#6b6255'; ctx.font = '12px sans-serif';
+  ctx.fillText(xk + '：' + (+o[xk]).toFixed(0) + ' → ' + (L.out.label || yk) + '：' + (isFinite(v) ? (+v).toFixed(2) : '—'), 46, 20);
+}
+
+/* ---------- 卡 ---------- */
+(function cards(){
+  const box = $('#cards');
+  D.cards.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<div class="k">第' + c.no + '章</div><h4><a href="#" data-i="' + i + '">' + esc(c.title) + '</a></h4>' +
+      (c.scene ? '<p><span class="q">场景｜</span>' + esc(c.scene) + '</p>' : '') +
+      (c.take ? '<p><b>带走：</b>' + esc(c.take) + '</p>' : '') +
+      (c.ledger ? '<p class="q"><b>判据：</b>' + esc(c.ledger) + '</p>' : '');
+    d.querySelector('a').onclick = e => { e.preventDefault(); show(i); };
+    box.appendChild(d);
+  });
+  if (!D.cards.length) box.innerHTML = '<p class="hint">这本书的章节里没有抽出卡片。</p>';
+})();
+
+/* ---------- 裁决 ---------- */
+(function verdicts(){
+  const box = $('#verdicts');
+  if (!D.verdicts.length) { box.innerHTML = '<p class="hint">这本书的登记簿没有用 F 编号的表格行；去读附录里的“可证伪登记”。</p>'; return; }
+  const t = document.createElement('table'); t.className = 'verdicts';
+  t.innerHTML = '<thead><tr><th>号</th><th>主张</th><th>什么会推翻它</th><th>状态</th></tr></thead><tbody>' +
+    D.verdicts.map(v => '<tr><td>' + esc(v.id) + '</td><td>' + esc(v.claim) + '</td><td>' + esc(v.kill) + '</td><td>' + esc(v.status) + '</td></tr>').join('') +
+    '</tbody>'; box.appendChild(t);
+})();
+
+/* ---------- AI ---------- */
+const K = {base:'bp_ai_base', model:'bp_ai_model', key:'bp_ai_key'};
+function loadAI(){
+  $('#ai-base').value = localStorage.getItem(K.base) || '';
+  $('#ai-model').value = localStorage.getItem(K.model) || '';
+  $('#ai-key').value = localStorage.getItem(K.key) || '';
+  state();
+}
+function state(){
+  const has = localStorage.getItem(K.key);
+  $('#ai-state').textContent = has ? '已保存（仅本机）' : '未保存';
+  $('#ai-state').style.color = has ? '#1f7a4d' : '#8c8c8c';
+}
+$('#btn-ai').onclick = () => { tab('ask'); };
+$('#ai-save').onclick = () => {
+  localStorage.setItem(K.base, $('#ai-base').value.trim());
+  localStorage.setItem(K.model, $('#ai-model').value.trim());
+  localStorage.setItem(K.key, $('#ai-key').value.trim());
+  state(); say('s', '接口已保存到本机浏览器。');
+};
+$('#ai-clear').onclick = () => { Object.values(K).forEach(k => localStorage.removeItem(k)); loadAI(); say('s', '已清除。'); };
+const PRESETS = [
+  ['OpenAI', 'https://api.openai.com/v1', 'gpt-4o-mini'],
+  ['DeepSeek', 'https://api.deepseek.com/v1', 'deepseek-chat'],
+  ['Moonshot', 'https://api.moonshot.cn/v1', 'moonshot-v1-8k'],
+  ['Qwen', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen-plus'],
+  ['OpenRouter', 'https://openrouter.ai/api/v1', 'openai/gpt-4o-mini'],
+  ['本地 Ollama', 'http://localhost:11434/v1', 'qwen2.5:7b'],
+];
+(function quick(){
+  const box = $('#quick');
+  PRESETS.forEach(([n, b, m]) => {
+    const bt = document.createElement('button'); bt.className = 's'; bt.textContent = n;
+    bt.onclick = () => { $('#ai-base').value = b; $('#ai-model').value = m; };
+    box.appendChild(bt);
+  });
+  const qs = ['用一句话解释这一章的核心主张', '给一个能推翻这一章的例子', '这一章的否证线是什么', '用我所在的行业重读这一章'];
+  qs.forEach(q => {
+    const bt = document.createElement('button'); bt.className = 's'; bt.textContent = q;
+    bt.onclick = () => ask(q); box.appendChild(bt);
+  });
+})();
+function say(cls, text){
+  const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d;
+}
+function ctxText(){
+  const c = D.chapters[cur];
+  const div = document.createElement('div'); div.innerHTML = c.html;
+  return '《' + D.title + '》第' + c.no + '章　' + c.title + '\n\n' + div.textContent.replace(/\n{3,}/g, '\n\n').trim();
+}
+function systemPrompt(){
+  return '你是《' + D.title + '》的导读助教。原则：①只依据我给的本章原文与这本书的立场说话，原文没有的，明说“书中未写”；' +
+    '②先给一句话结论，再给依据（引用原句），再给一个能推翻它的反例；③区分“书里的定理/读数（A/B）”与“作者的解读（C）”；' +
+    '④不吹捧，不写空话；⑤中文，短句，总长不超过 400 字。';
+}
+async function ask(q){
+  if (!q) q = $('#q').value.trim();
+  if (!q) return;
+  say('u', q); $('#q').value = '';
+  const base = ($('#ai-base').value || localStorage.getItem(K.base) || '').replace(/\/+$/, '');
+  const key = $('#ai-key').value || localStorage.getItem(K.key) || '';
+  const model = $('#ai-model').value || localStorage.getItem(K.model) || '';
+  if (!base || !key || !model) {
+    say('s', '没有填 API。已把“本章上下文 + 你的问题”放到剪贴板，粘到你惯用的聊天窗口即可。');
+    copyCtx(q); return;
+  }
+  const box = say('a', '…');
+  try {
+    const r = await fetch(base + '/chat/completions', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key},
+      body: JSON.stringify({
+        model,
+        temperature: 0.3,
+        messages: [
+          {role: 'system', content: systemPrompt()},
+          {role: 'user', content: '【本机记录】' + (D.slug || '') + ' 第' + D.chapters[cur].no + '章\n\n【原文】\n' + ctxText().slice(0, 9000) + '\n\n【问题】\n' + q}
+        ]
+      })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
+    const j = await r.json();
+    box.textContent = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || JSON.stringify(j).slice(0, 500);
+  } catch (e) {
+    box.textContent = '调用失败：' + e.message + '\n（常见原因：Base URL 少了 /v1、Key 无效、该模型不支持 /chat/completions、或浏览器拦截了跨域请求。）';
+  }
+}
+$('#send').onclick = () => ask();
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask(); });
+function copyCtx(q){
+  const t = '【书】' + D.title + '\n【章】第' + D.chapters[cur].no + '章　' + D.chapters[cur].title +
+    '\n\n【原文】\n' + ctxText().slice(0, 9000) + '\n\n【问题】\n' + (q || '');
+  navigator.clipboard && navigator.clipboard.writeText(t);
+  say('s', '已复制（约 ' + t.length + ' 字）。');
+}
+$('#copy').onclick = () => copyCtx($('#q').value.trim());
+$('#dump').onclick = () => {
+  const t = [...document.querySelectorAll('#msgs .msg')].map(m => (m.className.includes('u') ? '我：' : m.className.includes('a') ? 'AI：' : '· ') + m.textContent).join('\n\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], {type: 'text/plain'}));
+  a.download = D.slug + '-对话.txt'; a.click();
+};
+
+/* ---------- 启动 ---------- */
+labs(); loadAI(); show(0);
+/* 深链：#calc / #card / #verdict / #ask / #ch12 */
+(function h(){
+  const m = (location.hash || '').replace('#','');
+  if (/^ch\d+$/.test(m)) {
+    const i = D.chapters.findIndex(c => c.no === m.slice(2));
+    if (i >= 0) show(i);
+  } else if (['calc','card','verdict','ask'].includes(m)) tab(m);
+})();
+$('#foot').textContent = '学习台 · ' + D.title + ' · 单文件离线 · 演算与读数只依据本书；AI 只经由你自己的接口，本页不保存、不上传任何对话。';
+</script></body></html>
