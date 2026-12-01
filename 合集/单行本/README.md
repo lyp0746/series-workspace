@@ -1,12 +1,13 @@
 # 单行本（宣纸·朱砂版）
 
-两本小书，与《粗码》《合集》同一套视觉语言：暖白宣纸底、宋体正文、楷体诗行、
+三本小书，与《粗码》《合集》同一套视觉语言：暖白宣纸底、宋体正文、楷体诗行、
 朱砂印章、章首不印页眉。A4，可直接双面打印装订。
 
 | 书 | 源 | 页数 | 产物 |
 |---|---|---|---|
 | 《中道周行集》 | `中道周行集.md` | 9 | `out/中道周行集.pdf` |
 | 《得鹿梦鱼》 | `得鹿梦鱼.md` ＋ `图1—图5.jpg` | 27 | `out/得鹿梦鱼…pdf` |
+| 《风至录》 | `风至录.md` | 22 | `out/风至录：在单向时间里的日记与问对.pdf` |
 | 合一版（卷首＋粗码） | 上二者 ＋ 粗码 `output/book.pdf` | 809 | `../../resolution-grain/release/resolution-grain-print.pdf` |
 
 **两份源都是 md，没有 docx。** `得鹿梦鱼.md` 由 `convert_sanwen.py` 从 docx 一次性转出，
@@ -18,6 +19,7 @@
 python build_zhongdao.py              # 单行本 PDF
 python build_zhongdao.py --fragment   # 顺带重写 ../\_front_daozhou.html（合集卷首）
 python build_sanwen.py                # 散文单册（阿拉伯页码 1—）
+"$PY" build_sanwen.py --src 风至录.md --out "out/风至录：在单向时间里的日记与问对.pdf"   # 日记与问对
 python make_combined.py               # 合一版 → 粗码的 release/（先跑粗码 build_book --pdf）
 ```
 
@@ -73,3 +75,13 @@ python make_combined.py               # 合一版 → 粗码的 release/（先�
 
 `得鹿梦鱼.md` 的行标记：`P` 正文、`Q` 引语（缩进墨灰）、`FIG 文件 | 图注`。
 改一段引语只改前缀，不用再靠「以引号开头」去猜。
+
+## 《风至录》这一版
+
+22 页。体例照《得鹿梦鱼》：`##` 分节、`P` 正文、`Q` 引语／问对应答，无图版。
+
+**事实来源**：日期、页码、Zenodo 登记号、调用数与账单取自工作区 git 史、`_zenodo/registry.json` 与各卷附录；
+三场问对与“五十七天”“同构的强度”两段取自 2026-11-30 的对话记录（原声保留，只做断句）。
+**写作口径**：不补写作者未发生的经历；凡本地核不到的细节（长街的具体位置、断供的起止分钟）一律不虚构，只写能核的部分。
+
+`build_sanwen.py` 新增 `--src`：一本散文一个源文件，版式仍只有 `common.py` 一份。

@@ -58,9 +58,9 @@ def parse(path):
     return meta, sections
 
 
-def build(out=None, with_cover=True, folio="arabic"):
+def build(out=None, with_cover=True, folio="arabic", src=None):
     C.register_fonts()
-    meta, sections = parse(SRC)
+    meta, sections = parse(src or SRC)
     C.CFG["title"] = meta["title"] or "得鹿梦鱼"
     C.CFG["author"] = meta["by"]
     C.CFG["folio"] = folio
@@ -144,6 +144,7 @@ def build(out=None, with_cover=True, folio="arabic"):
 if __name__ == "__main__":
     import sys
     a = sys.argv[1:]
-    build(out=(a[a.index("--out") + 1] if "--out" in a else None),
+    build(src=(a[a.index("--src") + 1] if "--src" in a else None),
+          out=(a[a.index("--out") + 1] if "--out" in a else None),
           with_cover=("--no-cover" not in a),
           folio=("roman" if "--roman" in a else "arabic"))
