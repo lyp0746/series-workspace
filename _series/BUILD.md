@@ -101,6 +101,21 @@ cd 合集 && "$PY" build_collection.py          # 印刷 + 电子（先量页，
 - AI 面板不经过任何服务器：读者填 Base URL + Key + 模型名，浏览器直连；Key 只进 localStorage。另有“复制上下文”给没有 Key 的读者。
 - 改完必须重跑分发，否则阅读台里的学习台是旧版。
 
+
+## 6.6 工作台（三合一，交付主入口）
+
+Reader / Explorer / Learn 三张页面已合成一张：`<repo>/assets/<slug>-station.html`。
+
+```bash
+"$PY" _series/tools/make_station.py --all      # 26 件
+"$PY" D:/tmp/organize.py                       # 分发：中文名 + 分文件夹 + 作品总目录.html
+```
+
+- 左轨：读（章正文，逐章）｜图（部×章结构图，块宽＝字数，点块跳章）。
+- 右轨（可拖宽；窄屏变底部抽屉）：沙盘（式子+滑杆，参数存在 `theory_os_v1_<slug>_params`）／裁决（登记簿，随章过滤）／问（读者自己的 API）。
+- 参数反注：正文里的 λ、w、T、c、L、Vol、Cap 可点，右轨对应沙盘会亮；沙盘拉到端点出现“把当前参数带进否证线去问”；“导出”生成 Markdown 质检报告。
+- **交付目录只放这一种 HTML**（中文名），旧的 `-reader` / `-explorer` / `-learn` 三种页面不再投放；仓库里保留生成器，但不再分发。
+
 ## 7 发布（GitHub / Zenodo）
 
 - 版本 = 真实日期；一个版本一个 tag；同名资产先删再传。

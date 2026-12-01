@@ -17,10 +17,9 @@ A single-author research series: nine books, fifteen working papers, one collect
 | 单行本 | 3 | `合集/单行本/`：中道周行集（9 页）、得鹿梦鱼（27 页）、风至录（26 页，A5） |
 | 规范、校阅、工具 | — | `_series/`（`spec/` `lint/` `tools/` `review/` `BUILD.md`） |
 
-## 26 件的学习台 ｜ Learning pages (26)
+## 26 件的工作台 ｜ Workstations (26)
 
-每件一个 `assets/<件>-learn.html`：五个页签——**读**（章正文）、**算**（把书里的式子搬上滑杆）、
-**卡**（每章一张：场景／带走／判据）、**裁决**（可证伪登记簿）、**问**（AI 解读）。
+每件一个 `assets/<件>-station.html`（三合一）：左轨**读**（章正文）／**图**（部×章结构图）；右轨可拖宽的检查台——**沙盘**（式子搬上滑杆）、**裁决**（可证伪登记簿）、**问**（AI 解读）。参数反注与“带去质询”已接好。
 AI 走读者自己的接口（Base URL ＋ Key ＋ 模型名，OpenAI 兼容），Key 只存本机；没有 Key 也能“复制上下文”。
 
 另有每件两个旧入口：`<件>-reader.html`（三档阅读＋章末审问卡）与 `<件>-explorer.html`（3D 章际螺旋／部×部矩阵／附录台账）。
@@ -46,7 +45,7 @@ AI 走读者自己的接口（Base URL ＋ Key ＋ 模型名，OpenAI 兼容）�
 ```bash
 PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" _series/lint/lint.py                    # 全校阅 26 件（error 必须为 0）
-"$PY" _series/tools/make_learn.py --all       # 26 个学习台
+"$PY" _series/tools/make_station.py --all     # 26 个工作台
 "$PY" _series/tools/make_atlas.py --all       # 结构地图
 "$PY" _series/tools/make_reader.py --all      # 阅读页
 "$PY" _series/tools/make_index.py             # 总入口 index.html
