@@ -8,7 +8,7 @@
 | 《中道周行集》 | `中道周行集.md` | 9 | `out/中道周行集.pdf` |
 | 《得鹿梦鱼》 | `得鹿梦鱼.md` ＋ `图1—图5.jpg` | 27 | `out/得鹿梦鱼…pdf` |
 | 《风至录》 | `风至录.md` | 26 | `out/风至录：五十七天的日记与问对.pdf`（A5） |
-| 合一版（卷首＋粗码） | 上二者 ＋ 粗码 `output/book.pdf` | 809 | `../../resolution-grain/release/resolution-grain-print.pdf` |
+
 
 **两份源都是 md，没有 docx。** `得鹿梦鱼.md` 由 `convert_sanwen.py` 从 docx 一次性转出，
 此后改字改 md；docx 已删除。
@@ -20,13 +20,12 @@ python build_zhongdao.py              # 单行本 PDF
 python build_zhongdao.py --fragment   # 顺带重写 ../\_front_daozhou.html（合集卷首）
 python build_sanwen.py                # 散文单册（阿拉伯页码 1—）
 "$PY" build_rizhi.py                  # 风至录（A5 日记与问对版式）
-python make_combined.py               # 合一版 → 粗码的 release/（先跑粗码 build_book --pdf）
 ```
 
 `--fragment` 是刻意做的：合集卷首《中道周行集》与单行本必须**同一份文字**。
 
 `build_sanwen.py` 另有三个开关：`--no-cover`（不排封面）、`--roman`（罗马页码）、
-`--out PATH`。合一版就是这三者合起来的产物。
+`--out PATH`。`build_rizhi.py` 另管《风至录》（A5、日记与问对）。
 
 ## 文件各管什么
 
@@ -37,16 +36,11 @@ python make_combined.py               # 合一版 → 粗码的 release/（先�
 - `build_zhongdao.py` —— `##` 分体，`P`／`V`／`TI`／`SIGN`／`ORN`／`FLOW` 六种行。
   四言／五言／骚体自动疏排；词与骈走左对齐（`verse_ci` 11.2pt）。`--fragment` 出合集卷首。
 - `build_sanwen.py` —— `##` 分节，`P`／`Q`（引语）／`FIG 文件 | 图注`。
-- `make_combined.py` —— 总封面 ＋ 散文（罗马页码 i—xxvi）＋ 粗码（去掉原封面，阿拉伯页码不动）。
 
-## 合一版的体例（重要）
+## 合一版已取消（2026-12-02）
 
-散文用 **罗马页码 i—xxvi**，粗码保持**原阿拉伯页码**。这是唯一不用重算的做法：
-粗码的目录、索引、节号、表图号、144 条书签全部锚在阿拉伯页码上，
-一旦整体偏移，就要重做两遍回填 ＋ 索引 ＋ 书签。
-
-代价是一处小别扭：粗码的扉页上印着「2」（它自己的第 2 页），而物理位置是全书第 28 页。
-这是能接受的——两段页码各自自洽。
+《粗码》不再附带散文：合订本让两本书的体例互相干扰（散文罗马页码、粗码阿拉伯页码，扉页上的「2」与物理页数错位）。
+现在三册单行本各自独立成书，合集也不再把《中道周行集》放卷首；三册 PDF 随合集包附上（见合集 README）。
 
 ## 《中道周行集》这一版
 

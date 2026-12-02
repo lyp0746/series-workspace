@@ -22,23 +22,8 @@ A single-author research series: nine books, fifteen working papers, one collect
 每件一个 `assets/<件>-station.html`（三合一）：左轨**读**（章正文）／**图**（部×章结构图）；右轨可拖宽的检查台——**沙盘**（式子搬上滑杆）、**裁决**（可证伪登记簿）、**问**（AI 解读）。参数反注与“带去质询”已接好。
 AI 走读者自己的接口（Base URL ＋ Key ＋ 模型名，OpenAI 兼容），Key 只存本机；没有 Key 也能“复制上下文”。
 
-另有每件两个旧入口：`<件>-reader.html`（三档阅读＋章末审问卡）与 `<件>-explorer.html`（3D 章际螺旋／部×部矩阵／附录台账）。
 **全部离线单文件、断网可开、零服务器。**
 
-| 仓库 | 章 | 工作台 | 阅读页 | 结构图 |
-|---|---|---|---|---|
-| `knowledge-tradeoffs/` | 19 | ✓ | 522 KB | 149 KB |
-| `capacity-cascade/` | 25 | ✓ | 943 KB | 206 KB |
-| `emergence-critical/` | 24 | ✓ | 747 KB | 111 KB |
-| `entropy-spiral/` | 25 | ✓ | 2737 KB | 299 KB |
-| `interpretation-tradeoff/` | 25 | ✓ | 772 KB | 185 KB |
-| `impossibility-triangle/` | 24 | ✓ | 1090 KB | 181 KB |
-| `distinction-evolution/` | 24 | ✓ | 2239 KB | 1608 KB |
-| `mind-forks/` | 24 | ✓ | 940 KB | 220 KB |
-| `hotspot-bills/` | 21 | ✓ | 450 KB | 92 KB |
-| `resolution-grain/` | 39 | ✓ | 8499 KB | 3523 KB |
-| `graph-fracture/` | 39 | ✓ | — | — |
-| 十五篇工作论文 | 6—19 节 | ✓ | — | 各自 `release/` |
 
 ## 命令 ｜ Commands
 
@@ -46,10 +31,7 @@ AI 走读者自己的接口（Base URL ＋ Key ＋ 模型名，OpenAI 兼容）�
 PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" _series/lint/lint.py                    # 全校阅 26 件（error 必须为 0）
 "$PY" _series/tools/make_station.py --all     # 26 个工作台
-"$PY" _series/tools/make_atlas.py --all       # 结构地图
-"$PY" _series/tools/make_reader.py --all      # 阅读页
-"$PY" _series/tools/make_index.py             # 总入口 index.html
-"$PY" _series/tools/publish_viz.py            # 一源三投：assets → release → 文集
+"$PY" _series/tools/publish_viz.py            # 分发工作台（中文名）→ 交付目录
 ```
 
 构建与发布的全流程见 **`_series/BUILD.md`**（引擎只有一份：`_series/tools/bookkit/`）。

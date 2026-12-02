@@ -12,7 +12,7 @@ cp README.md    "$OUT/README.md"
 cp stations.csv "$OUT/stations.csv"
 cp assets/charts/fig08.png "$OUT/fig08.png"
 cp assets/charts/fig09.png "$OUT/fig09.png"
-cp interactive/hunan-explorer.html "$OUT/hunan-explorer.html"
+# 旧页已停用（三合一）：cp interactive/hunan-explorer.html "$OUT/hunan-explorer.html"
 cp fig0*.png    "$OUT/" 2>/dev/null || true
 {
   echo "明清湘中驿道 GEPF — release manifest"

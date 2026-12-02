@@ -442,18 +442,13 @@ def assemble(mode="print", toc_pages=None, vol_pages=None, skip_cover=False):
                 f'<p><b>书名：</b>{TITLE}——{SUBTITLE}</p><p><b>作者：</b>{AUTHOR}（独立研究者）</p>'
                 f'<p><b>日期：</b>{DATE}　<b>许可：</b>内容 CC BY 4.0；代码 MIT</p>'
                 '<p>本合集收录同一系列的九本书（六本学术专著＋两本通俗读本＋一本科普专著）与十五篇工作论文，'
-                '分四部编排：第一部 九卷；第二部 实证（一—六）；第三部 方法（七—十三）；第四部 跨域（十四）；末为阶段总账（十五，覆盖一—十五）。卷首另收《中道周行集》一篇，为作者的方法论自述，非学术正文。'
+                '分四部编排：第一部 九卷；第二部 实证（一—六）；第三部 方法（七—十三）；第四部 跨域（十四）；末为阶段总账（十五，覆盖一—十五）。'
                 '每卷保留其单行本的卷首、版权页、目录、前言与结语；每篇论文保留其标题页、作者行、图表与附录，正文一字未改。'
                 '全文的章节编号、图表与证据分级均未改动。</p>'
                 '<p>书中所用材料与数据截至 2026 年 10 月。凡标注“当代／目前／当前／最近”，均指该时点。</p>'
-                '<p><b>卷首《中道周行集》。</b>它以诗、词、散、骈、赋、铭六体写成，是作者的方法自述，与本合集的方法论互为镜像：'
-                '“读观行验”对观察—抽象—建模—应用—反馈的闭环；“执两用中”对三样至多取二；“慎终如始、持满若虚”对不作宿命判断、'
-                '把每条结论都写成可被推翻的样子。它是精神自述，不承担论证，不参与分级，也不进入任何引用计数。</p>'
+                ''
                 '<p>系列工作区与外部登记库：github.com/lyp0746/series-workspace；入门读本：github.com/lyp0746/knowledge-tradeoffs；各卷的 DOI、附录与可证伪登记簿以单行本为准。</p>'
                 '<p>版式：正文宋体 + Times New Roman；目录页码由排版后回填。</p></div>')
-
-    # ---------------- 卷首：中道周行集（方法自述，不参与分级）
-    body.append(open(os.path.join(ROOT, "_front_daozhou.html"), encoding="utf-8").read())
 
     # ---------------- 总序
     body.append('<h2 class="front">总序　九本书，一个问题</h2>'
@@ -526,7 +521,7 @@ def assemble(mode="print", toc_pages=None, vol_pages=None, skip_cover=False):
     for a1, a2, a3, a4 in rows:
         tbl.append(f'<tr><td class="s">{a1}</td><td>{a2}</td><td>{a3}</td><td class="s">{a4}</td></tr>')
     tbl.append('</tbody></table>'
-               '<p style="font-size:9pt;color:#555">注：九本书的 DOI 见各卷版权页；十五篇论文的 DOI 见各篇题名页与各篇末的参考文献。卷首《中道周行集》为方法自述，无 DOI。</p>')
+               '<p style="font-size:9pt;color:#555">注：九本书的 DOI 见各卷版权页；十五篇论文的 DOI 见各篇题名页与各篇末的参考文献。</p>')
     body.append("\n".join(tbl))
 
     # ---------------- 六核心速查

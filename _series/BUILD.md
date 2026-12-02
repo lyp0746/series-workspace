@@ -14,7 +14,7 @@
 合集(1)     合集/build_collection.py → release/00-印刷版.pdf / 01-电子版.pdf / 合集.epub
 论文(15)    <篇>/source/paper.md → analysis/assemble.py → generate_publication_suite.py → release.sh
 校阅        _series/lint/lint.py → _series/lint/REPORT.md
-可视化      make_atlas / make_reader / make_index / publish_viz
+可视化      make_station / publish_viz（工作台内已含结构图）
 ```
 
 ## 1 构建引擎只有一份
@@ -76,18 +76,6 @@ cd 合集 && "$PY" build_collection.py          # 印刷 + 电子（先量页，
 "$PY" _series/tools/density.py        # 数字密度
 "$PY" _series/tools/coherence_audit.py
 ```
-
-## 6 可视化与索引
-
-```bash
-"$PY" _series/tools/make_atlas.py <书>
-"$PY" _series/tools/make_reader.py <书>
-"$PY" _series/tools/make_index.py
-"$PY" _series/tools/publish_viz.py    # 一源三投 + 哈希对账
-```
-
-重建阅读页/地图后必须重跑 `publish_viz.py` 与 `make_index.py`，否则 `MANIFEST.txt` 与实物对不上。
-
 
 ## 6.6 工作台（三合一，交付主入口）
 
