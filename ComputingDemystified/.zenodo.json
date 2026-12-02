@@ -42,34 +42,40 @@
    "scheme": "url"
   },
   {
-   "identifier": "24739556",
+   "identifier": "10.5281/zenodo.24739556",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739681",
+   "identifier": "10.5281/zenodo.24739681",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739716",
+   "identifier": "10.5281/zenodo.24739716",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739795",
+   "identifier": "10.5281/zenodo.24739795",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739872",
+   "identifier": "10.5281/zenodo.24739872",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740014",
+   "identifier": "10.5281/zenodo.24740014",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   }
  ]
 }

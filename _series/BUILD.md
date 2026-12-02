@@ -110,3 +110,23 @@ Reader / Explorer / Learn 三张页面已合成一张：`<repo>/assets/<slug>-st
 - Zenodo 元数据先写草稿 → 预留 DOI → 回填 `CITATION.cff` / `README` → PUT 内容 → PUT 元数据 → 发布。
 - 发布后断言：`rights`/`subjects`/`creators`/`related_identifiers` 非空、`description.count("*")==0`、`version` 等于日期。
 - 凭据只在 `~/.zenodo_token` 或 `ZENODO_TOKEN`；仓库里出现过的 token 只能轮换，不能只删。
+
+
+### 7.1 发新版本的顺序与引用方案（2026-12-02 起）
+
+27 件的发布顺序（每一步都等前一步落了 DOI 再走）：
+
+1. **六核心**（区分的语言、遗忘的边界、错位的时间、选择的代价、诠释的权衡、涌现的临界）→ 只关联自己的 GitHub 仓库。
+2. **三本科普**（只能选两样、心灵的分岔、热点的账单）→ 关联自己的仓库 + `cites` 六核心的最新 DOI。
+3. **十五篇论文** → 关联 `series-workspace` 仓库 + `cites` 六核心的最新 DOI。
+4. **合集** → 关联 `series-workspace` 仓库 + `cites` 前 24 件的最新 DOI。
+5. **双子卷**（粗码、裂图）→ 关联自己的仓库 + `isPartOf` work 仓库 + `cites` 前 24 件的最新 DOI。
+
+- 引用一律写**最新版本 DOI**（不是概念 DOI）；`scheme: "doi"` 在 deposit API 会被拒，DOI 条目不要带 scheme。
+- 三册单行本（中道周行集／得鹿梦鱼／风至录）**不单独建记录**，只作为合集包的三个独立 PDF 附上。
+
+```bash
+"$PY" _series/tools/zenodo_publish.py --dry --group A,B,C,D,E   # 只看计划
+"$PY" _series/tools/zenodo_publish.py --group A --publish       # 逐组发布
+"$PY" _series/tools/zenodo_publish.py --fix-meta                # 元信息就地重写（不换版本）
+```

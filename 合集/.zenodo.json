@@ -35,124 +35,148 @@
    "scheme": "url"
   },
   {
-   "identifier": "24739556",
+   "identifier": "10.5281/zenodo.24739556",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739681",
+   "identifier": "10.5281/zenodo.24739681",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739716",
+   "identifier": "10.5281/zenodo.24739716",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739795",
+   "identifier": "10.5281/zenodo.24739795",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24739872",
+   "identifier": "10.5281/zenodo.24739872",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740014",
+   "identifier": "10.5281/zenodo.24740014",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740187",
+   "identifier": "10.5281/zenodo.24740187",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740221",
+   "identifier": "10.5281/zenodo.24740221",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740306",
+   "identifier": "10.5281/zenodo.24740306",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740356",
+   "identifier": "10.5281/zenodo.24740356",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740412",
+   "identifier": "10.5281/zenodo.24740412",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740492",
+   "identifier": "10.5281/zenodo.24740492",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740530",
+   "identifier": "10.5281/zenodo.24740530",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740596",
+   "identifier": "10.5281/zenodo.24740596",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740695",
+   "identifier": "10.5281/zenodo.24740695",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740798",
+   "identifier": "10.5281/zenodo.24740798",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740844",
+   "identifier": "10.5281/zenodo.24740844",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740881",
+   "identifier": "10.5281/zenodo.24740881",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740926",
+   "identifier": "10.5281/zenodo.24740926",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24740987",
+   "identifier": "10.5281/zenodo.24740987",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24741024",
+   "identifier": "10.5281/zenodo.24741024",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24741071",
+   "identifier": "10.5281/zenodo.24741071",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24741100",
+   "identifier": "10.5281/zenodo.24741100",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   },
   {
-   "identifier": "24741125",
+   "identifier": "10.5281/zenodo.24741125",
    "relation": "cites",
-   "resource_type": "publication"
+   "resource_type": "publication",
+   "scheme": "doi"
   }
  ],
  "description": "<p><b>中文摘要。</b>九本书与十五篇工作论文装订成一册：九本书按六核心的依赖顺序排，十五篇论文分三部附后。合集只装订、不改写——每件保留自己的题名页、版权页、目录、图表、附录与可证伪登记簿。三册单行本（中道周行集、得鹿梦鱼、风至录）以独立 PDF 随包附上，<b>不并入合集正文</b>，也不占卷首。</p><p><b>核心主张。</b>看得见的世界背后都有一张看不见的账单，账单上只有三个价格——看得准、拼得上、传得下去，最多付得起两个；让出的那一个，就是每一卷要指认的东西。</p><p><b>背景与问题。</b>同一作者的独立研究系列，母题是「有限系统如何保持结构、如何变化、如何生成新结构」。合集把这套工作放在同一张桌子上，让跨件的重复、矛盾与空白第一次同时可见。</p><p><b>方法与结构。</b>全书四部：第一部九卷专著；第二部实证论文六篇；第三部方法论文；第四部跨域与阶段总账。另加总封面、总序、总目录、卷封面与卷前言、后记与版本记。</p><p><b>主要结果。</b>六个核心（看见、记住、跟上、选择、讲述、临界）不是六门学问，是同一笔账的六个项目；它们不是并列的六个词，而是「起点—约束—枢纽—元层—门槛」的五层结构。</p><p><b>贡献。</b>合集的贡献是编排与对账：把二十四件放进同一张六核心地图。</p><p><b>本版。</b>2026-12-02；印刷版 1957 页（A4）、电子版 2345 页（B5）；九本书 + 十五篇论文。卷首不再收《中道周行集》，三册单行本以独立文件附上。</p><p><b>纪律。</b>结论强度不超过证据强度（A 官方可复现／B 稳定公开估计／C 稀疏·构造·思辨）；可证伪登记簿 append-only；已发布的 DOI 与资产名不改名，修订只发新版本。</p><p><b>边界。</b>它是合订，不是新著；给坐标与工具，不给判决。引用时以各件单行本为准（含其 DOI、附录与登记簿）。</p><p><b>交付与版本。</b>印刷版 PDF、电子版 PDF、EPUB、三册单行本 PDF、MANIFEST（含 SHA256 前 16 位）。概念 DOI 10.5281/zenodo.23613406。</p><p><b>Abstract.</b>This volume binds nine books and fifteen working papers of one series into a single edition: nine books ordered by the six cores, fifteen papers in three parts. It binds without rewriting — every item keeps its own title page, figures, appendices and falsifiability register. Three chapbooks are supplied as separate PDFs and are not part of the collection body.</p><p><b>Background.</b>The series asks how finite systems keep their shape while changing.</p><p><b>Method and structure.</b>Four parts: nine monographs; six empirical papers; method papers; cross-domain work and the stage ledger, plus general front matter, afterword and version note.</p><p><b>Edition.</b>2026-12-02; 1,957 pages (print, A4) and 2,345 (e-reader, B5); nine books and fifteen papers; content CC BY 4.0; concept DOI 10.5281/zenodo.23613406.</p>"

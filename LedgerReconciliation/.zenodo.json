@@ -34,102 +34,44 @@
  "related_identifiers": [
   {
    "identifier": "https://github.com/lyp0746/series-workspace",
-   "relation": "isPartOf",
+   "relation": "isSupplementedBy",
+   "resource_type": "software",
    "scheme": "url"
   },
   {
-   "identifier": "10.5281/zenodo.24029812",
-   "relation": "isPartOf",
+   "identifier": "10.5281/zenodo.24739556",
+   "relation": "cites",
+   "resource_type": "publication",
    "scheme": "doi"
   },
   {
-   "identifier": "10.5281/zenodo.24029873",
-   "relation": "isPartOf",
+   "identifier": "10.5281/zenodo.24739681",
+   "relation": "cites",
+   "resource_type": "publication",
    "scheme": "doi"
   },
   {
-   "identifier": "10.5281/zenodo.24029909",
-   "relation": "isPartOf",
+   "identifier": "10.5281/zenodo.24739716",
+   "relation": "cites",
+   "resource_type": "publication",
    "scheme": "doi"
   },
   {
-   "identifier": "10.5281/zenodo.24029980",
-   "relation": "isPartOf",
+   "identifier": "10.5281/zenodo.24739795",
+   "relation": "cites",
+   "resource_type": "publication",
    "scheme": "doi"
   },
   {
-   "identifier": "10.5281/zenodo.24030004",
-   "relation": "isPartOf",
+   "identifier": "10.5281/zenodo.24739872",
+   "relation": "cites",
+   "resource_type": "publication",
    "scheme": "doi"
   },
   {
-   "identifier": "10.5281/zenodo.24030720",
-   "relation": "isPartOf",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030797",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030828",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030855",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030875",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030882",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030916",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030958",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030980",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24030997",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24031174",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24031308",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24031412",
-   "relation": "references",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24031457",
-   "relation": "references",
+   "identifier": "10.5281/zenodo.24740014",
+   "relation": "cites",
+   "resource_type": "publication",
    "scheme": "doi"
   }
  ]

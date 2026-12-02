@@ -22,6 +22,7 @@ import sys
 import time
 import urllib.error
 import urllib.parse
+import re
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -238,12 +239,68 @@ def publish(s, do_publish=False):
     print("   发布", st, pub.get("doi") or pub.get("err"))
 
 
+NOTES_TMPL = {
+    "book": "学术专著／读本。{pg} 页，{ch} 章，附录 {nap} 件。版本 " + VERSION
+            + "。时间线：近未来情景（2026）；公开记录不可核的条目按 C 级读。",
+    "paper": "工作论文／预印本。{pg} 页，{ch} 节，附录 {nap} 件。版本 " + VERSION
+             + "。时间线：近未来情景（2026）；公开记录不可核的条目按 C 级读。",
+    "twin": "学术专著（双子篇，{tag}）。印刷版 {pg} 页，8 部分 39 章，附录 A–F、共 6 件。版本 " + VERSION
+            + "。时间线：近未来情景（2026）；公开记录不可核的条目按 C 级读。",
+    "coll": "合集。九本书与十五篇工作论文的合订（二十四件）；另附三册单行本 PDF（中道周行集、得鹿梦鱼、风至录），"
+            "不并入合集正文。A4 1957 页 / B5 2345 页。版本 " + VERSION
+            + "。时间线：近未来情景（2026）；公开记录不可核的条目按 C 级读。",
+}
+
+
+def _counts(s):
+    src = os.path.join(ROOT, s, "source")
+    pg = (REG.get(s) or {}).get("页", "")
+    ch = nap = 0
+    if os.path.isdir(src):
+        nap = len([f for f in os.listdir(src) if f.startswith("appendix")])
+        pj = os.path.join(src, "parts.json")
+        if os.path.exists(pj):
+            ch = sum(len(p["chapters"]) for p in json.load(io.open(pj, encoding="utf-8")))
+        md = os.path.join(src, "paper.md")
+        if os.path.exists(md):
+            ch = len(re.findall(r"(?m)^##\s+\d+\s", io.open(md, encoding="utf-8").read()))
+    return pg, ch, nap
+
+
+def fix_meta_all():
+    """就地重写 27 件的 notes/版本/关系；不产生新版本。"""
+    import re as _re
+    for s in CORE6 + SCI3 + PAPERS + ["合集"] + TWINS:
+        p = os.path.join(ROOT, s, ".zenodo.json")
+        if not os.path.exists(p):
+            continue
+        m = json.load(io.open(p, encoding="utf-8"))
+        m["version"] = m["publication_date"] = VERSION
+        pg, ch, nap = _counts(s)
+        if s == "合集":
+            m["notes"] = NOTES_TMPL["coll"]
+        elif s in TWINS:
+            m["notes"] = NOTES_TMPL["twin"].format(tag="粗码" if s == "resolution-grain" else "裂图",
+                                                   pg={"resolution-grain": 786, "graph-fracture": 679}[s])
+        elif s in PAPERS:
+            m["notes"] = NOTES_TMPL["paper"].format(pg=pg, ch=ch, nap=nap)
+        else:
+            m["notes"] = NOTES_TMPL["book"].format(pg=pg, ch=ch, nap=nap)
+        m["related_identifiers"] = relations(s)
+        io.open(p, "w", encoding="utf-8", newline="").write(json.dumps(m, ensure_ascii=False, indent=1))
+        print("meta:", s, len(m["related_identifiers"]), "relations")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--group", default="A,B,C,D,E")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--fix-meta", action="store_true", help="就地重写元信息（notes/版本/关系），不换版本")
     a = ap.parse_args()
+    if a.fix_meta:
+        fix_meta_all()
+        return
     sel = [g.strip() for g in a.group.split(",") if g.strip()]
     for g in sel:
         print(f"\n########## 组 {g}")
