@@ -122,11 +122,14 @@ Reader / Explorer / Learn 三张页面已合成一张：`<repo>/assets/<slug>-st
 4. **合集** → 关联 `series-workspace` 仓库 + `cites` 前 24 件的最新 DOI。
 5. **双子卷**（粗码、裂图）→ 关联自己的仓库 + `isPartOf` work 仓库 + `cites` 前 24 件的最新 DOI。
 
-- 引用一律写**最新版本 DOI**（不是概念 DOI）；`scheme: "doi"` 在 deposit API 会被拒，DOI 条目不要带 scheme。
+- 引用一律写**最新版本 DOI**（不是概念 DOI），且必须写**完整前缀** `10.5281/zenodo.<id>`。
+  **不要写裸数字**（`24739556`）——Zenodo 会把它猜成 PMID/ISSN（显示成 `2474-0187 (ISSN)`），
+  这是 2026-12-02 第一次写关系时踩过的坑。`zenodo_meta_fix.py` 发布后会回读校验，坏条目自动重写。
 - 三册单行本（中道周行集／得鹿梦鱼／风至录）**不单独建记录**，只作为合集包的三个独立 PDF 附上。
 
 ```bash
 "$PY" _series/tools/zenodo_publish.py --dry --group A,B,C,D,E   # 只看计划
 "$PY" _series/tools/zenodo_publish.py --group A --publish       # 逐组发布
-"$PY" _series/tools/zenodo_publish.py --fix-meta                # 元信息就地重写（不换版本）
+"$PY" _series/tools/zenodo_publish.py --fix-meta                # 本地元信息（notes/版本）
+"$PY" _series/tools/zenodo_meta_fix.py                          # 线上：重写 related_identifiers（不换版本）
 ```
