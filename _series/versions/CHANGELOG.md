@@ -1,5 +1,10 @@
 # 系列级版本记
 
+## 2026-12-07　立项：`constraint-ablation/`
+
+- 反向分类从 `_series/review/` 迁入独立目录；体裁定为方法论文（理论档，15 节，C 级），不占论文序号、不入合集、不发布。
+- `docs/` 存理论长稿、测量规程、held-out、预注册干预；`assets/figures/` 存相图与 homotopy 图；`source/paper.md` 为结构稿。
+
 ## 2026-12-06（四）　公式规范落盘；lint r29
 
 - 新增 `_series/spec/FORMULAS.md`：展示式一律 MathML；正文按章编号，附录/前置不编号（避免与 A.1 小节号撞）；同书行内只留一种标记。
