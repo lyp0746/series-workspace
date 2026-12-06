@@ -10,7 +10,6 @@ cp "$SRC.md"   "$OUT/memoryanchor.md"
 cp README.md   "$OUT/README.md"
 cp fig*.png    "$OUT/" 2>/dev/null || true
 cp schemes.csv "$OUT/" 2>/dev/null || true
-cp interactive/schemes.html "$OUT/explorer.html" 2>/dev/null || true
 {
   echo "记忆的锚点：情景唤起、异构重建与日志裁决 — release manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

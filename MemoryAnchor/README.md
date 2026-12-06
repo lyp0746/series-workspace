@@ -41,7 +41,6 @@
 | `source/paper.md` | 正文源（含表占位符） |
 | `fig01`–`fig08` | 图，由 `analysis/make_figures.py` 生成 |
 | `schemes.csv` / `data/schemes.py` | 编码库（单一来源，12 方案 × 12 字段） |
-| `interactive/schemes.html` | 交互浏览（同一份 CSV，单文件） |
 | `analysis/audit.py` | 校对脚本（图表引用、数字一致性、禁用词） |
 | `PLAN.md` / `versions/CHANGELOG.md` | 计划与版本记录 |
 

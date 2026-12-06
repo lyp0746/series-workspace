@@ -59,8 +59,9 @@ _series/ghtok
 # 单行本产物（可由 md 重建）
 合集/单行本/out/
 
-# 粗码是独立仓库，不纳入本仓
+# 双子篇是独立仓库，不纳入本仓
 /resolution-grain/
+/graph-fracture/
 
 # 凭据：只放仓外（~/.zenodo_token 或 ZENODO_TOKEN），不入版本
 zenodo_token.txt

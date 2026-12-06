@@ -1,0 +1,90 @@
+# 删除记录（AGENTS §9：每次删除留一行）
+
+格式：`deleted <path> — 派生自 <source> — rebuild with <command>`
+
+deleted BureauRotationCession/assets/BureauRotationCession-learn.html — 派生自 BureauRotationCession/assets/BureauRotationCession-station.html — rebuild with: PY _series/tools/make_station.py BureauRotationCession
+deleted BureauRotationCession/interactive/BureauRotationCession-learn.html — 派生自 BureauRotationCession/assets/BureauRotationCession-station.html — rebuild with: PY _series/tools/make_station.py BureauRotationCession
+deleted capacity-cascade/assets/capacity-cascade-learn.html — 派生自 capacity-cascade/assets/capacity-cascade-station.html — rebuild with: PY _series/tools/make_station.py capacity-cascade
+deleted capacity-cascade/interactive/capacity-cascade-learn.html — 派生自 capacity-cascade/assets/capacity-cascade-station.html — rebuild with: PY _series/tools/make_station.py capacity-cascade
+deleted CapacityProxies/assets/CapacityProxies-learn.html — 派生自 CapacityProxies/assets/CapacityProxies-station.html — rebuild with: PY _series/tools/make_station.py CapacityProxies
+deleted CapacityProxies/interactive/CapacityProxies-learn.html — 派生自 CapacityProxies/assets/CapacityProxies-station.html — rebuild with: PY _series/tools/make_station.py CapacityProxies
+deleted ComputingDemystified/assets/ComputingDemystified-learn.html — 派生自 ComputingDemystified/assets/ComputingDemystified-station.html — rebuild with: PY _series/tools/make_station.py ComputingDemystified
+deleted ComputingDemystified/interactive/ComputingDemystified-learn.html — 派生自 ComputingDemystified/assets/ComputingDemystified-station.html — rebuild with: PY _series/tools/make_station.py ComputingDemystified
+deleted distinction-evolution/assets/distinction-evolution-learn.html — 派生自 distinction-evolution/assets/distinction-evolution-station.html — rebuild with: PY _series/tools/make_station.py distinction-evolution
+deleted distinction-evolution/interactive/distinction-evolution-learn.html — 派生自 distinction-evolution/assets/distinction-evolution-station.html — rebuild with: PY _series/tools/make_station.py distinction-evolution
+deleted DomainCrossSection/assets/DomainCrossSection-learn.html — 派生自 DomainCrossSection/assets/DomainCrossSection-station.html — rebuild with: PY _series/tools/make_station.py DomainCrossSection
+deleted DomainCrossSection/interactive/DomainCrossSection-learn.html — 派生自 DomainCrossSection/assets/DomainCrossSection-station.html — rebuild with: PY _series/tools/make_station.py DomainCrossSection
+deleted emergence-critical/assets/emergence-critical-learn.html — 派生自 emergence-critical/assets/emergence-critical-station.html — rebuild with: PY _series/tools/make_station.py emergence-critical
+deleted emergence-critical/interactive/emergence-critical-learn.html — 派生自 emergence-critical/assets/emergence-critical-station.html — rebuild with: PY _series/tools/make_station.py emergence-critical
+deleted entropy-spiral/assets/entropy-spiral-learn.html — 派生自 entropy-spiral/assets/entropy-spiral-station.html — rebuild with: PY _series/tools/make_station.py entropy-spiral
+deleted entropy-spiral/interactive/entropy-spiral-learn.html — 派生自 entropy-spiral/assets/entropy-spiral-station.html — rebuild with: PY _series/tools/make_station.py entropy-spiral
+deleted graph-fracture/assets/graph-fracture-learn.html — 派生自 graph-fracture/assets/graph-fracture-station.html — rebuild with: PY _series/tools/make_station.py graph-fracture
+deleted graph-fracture/interactive/graph-fracture-learn.html — 派生自 graph-fracture/assets/graph-fracture-station.html — rebuild with: PY _series/tools/make_station.py graph-fracture
+deleted HarnessEcology/assets/HarnessEcology-learn.html — 派生自 HarnessEcology/assets/HarnessEcology-station.html — rebuild with: PY _series/tools/make_station.py HarnessEcology
+deleted HarnessEcology/interactive/HarnessEcology-learn.html — 派生自 HarnessEcology/assets/HarnessEcology-station.html — rebuild with: PY _series/tools/make_station.py HarnessEcology
+deleted hotspot-bills/assets/hotspot-bills-learn.html — 派生自 hotspot-bills/assets/hotspot-bills-station.html — rebuild with: PY _series/tools/make_station.py hotspot-bills
+deleted hotspot-bills/interactive/hotspot-bills-learn.html — 派生自 hotspot-bills/assets/hotspot-bills-station.html — rebuild with: PY _series/tools/make_station.py hotspot-bills
+deleted HunanRelaySystem/assets/HunanRelaySystem-learn.html — 派生自 HunanRelaySystem/assets/HunanRelaySystem-station.html — rebuild with: PY _series/tools/make_station.py HunanRelaySystem
+deleted HunanRelaySystem/interactive/HunanRelaySystem-learn.html — 派生自 HunanRelaySystem/assets/HunanRelaySystem-station.html — rebuild with: PY _series/tools/make_station.py HunanRelaySystem
+deleted impossibility-triangle/assets/impossibility-triangle-learn.html — 派生自 impossibility-triangle/assets/impossibility-triangle-station.html — rebuild with: PY _series/tools/make_station.py impossibility-triangle
+deleted impossibility-triangle/interactive/impossibility-triangle-learn.html — 派生自 impossibility-triangle/assets/impossibility-triangle-station.html — rebuild with: PY _series/tools/make_station.py impossibility-triangle
+deleted interpretation-tradeoff/assets/interpretation-tradeoff-learn.html — 派生自 interpretation-tradeoff/assets/interpretation-tradeoff-station.html — rebuild with: PY _series/tools/make_station.py interpretation-tradeoff
+deleted interpretation-tradeoff/interactive/interpretation-tradeoff-learn.html — 派生自 interpretation-tradeoff/assets/interpretation-tradeoff-station.html — rebuild with: PY _series/tools/make_station.py interpretation-tradeoff
+deleted IsomorphismStrength/assets/IsomorphismStrength-learn.html — 派生自 IsomorphismStrength/assets/IsomorphismStrength-station.html — rebuild with: PY _series/tools/make_station.py IsomorphismStrength
+deleted IsomorphismStrength/interactive/IsomorphismStrength-learn.html — 派生自 IsomorphismStrength/assets/IsomorphismStrength-station.html — rebuild with: PY _series/tools/make_station.py IsomorphismStrength
+deleted knowledge-tradeoffs/assets/knowledge-tradeoffs-learn.html — 派生自 knowledge-tradeoffs/assets/knowledge-tradeoffs-station.html — rebuild with: PY _series/tools/make_station.py knowledge-tradeoffs
+deleted knowledge-tradeoffs/interactive/knowledge-tradeoffs-learn.html — 派生自 knowledge-tradeoffs/assets/knowledge-tradeoffs-station.html — rebuild with: PY _series/tools/make_station.py knowledge-tradeoffs
+deleted LedgerReconciliation/assets/LedgerReconciliation-learn.html — 派生自 LedgerReconciliation/assets/LedgerReconciliation-station.html — rebuild with: PY _series/tools/make_station.py LedgerReconciliation
+deleted LedgerReconciliation/interactive/LedgerReconciliation-learn.html — 派生自 LedgerReconciliation/assets/LedgerReconciliation-station.html — rebuild with: PY _series/tools/make_station.py LedgerReconciliation
+deleted MemoryAnchor/assets/MemoryAnchor-learn.html — 派生自 MemoryAnchor/assets/MemoryAnchor-station.html — rebuild with: PY _series/tools/make_station.py MemoryAnchor
+deleted MemoryAnchor/interactive/MemoryAnchor-learn.html — 派生自 MemoryAnchor/assets/MemoryAnchor-station.html — rebuild with: PY _series/tools/make_station.py MemoryAnchor
+deleted MemoryStressTest/assets/MemoryStressTest-learn.html — 派生自 MemoryStressTest/assets/MemoryStressTest-station.html — rebuild with: PY _series/tools/make_station.py MemoryStressTest
+deleted MemoryStressTest/interactive/MemoryStressTest-learn.html — 派生自 MemoryStressTest/assets/MemoryStressTest-station.html — rebuild with: PY _series/tools/make_station.py MemoryStressTest
+deleted mind-forks/assets/mind-forks-learn.html — 派生自 mind-forks/assets/mind-forks-station.html — rebuild with: PY _series/tools/make_station.py mind-forks
+deleted mind-forks/interactive/mind-forks-learn.html — 派生自 mind-forks/assets/mind-forks-station.html — rebuild with: PY _series/tools/make_station.py mind-forks
+deleted MonarchCompetition/assets/MonarchCompetition-learn.html — 派生自 MonarchCompetition/assets/MonarchCompetition-station.html — rebuild with: PY _series/tools/make_station.py MonarchCompetition
+deleted MonarchCompetition/interactive/MonarchCompetition-learn.html — 派生自 MonarchCompetition/assets/MonarchCompetition-station.html — rebuild with: PY _series/tools/make_station.py MonarchCompetition
+deleted OptimizationBoundary/assets/OptimizationBoundary-learn.html — 派生自 OptimizationBoundary/assets/OptimizationBoundary-station.html — rebuild with: PY _series/tools/make_station.py OptimizationBoundary
+deleted OptimizationBoundary/interactive/OptimizationBoundary-learn.html — 派生自 OptimizationBoundary/assets/OptimizationBoundary-station.html — rebuild with: PY _series/tools/make_station.py OptimizationBoundary
+deleted resolution-grain/assets/resolution-grain-learn.html — 派生自 resolution-grain/assets/resolution-grain-station.html — rebuild with: PY _series/tools/make_station.py resolution-grain
+deleted resolution-grain/interactive/resolution-grain-learn.html — 派生自 resolution-grain/assets/resolution-grain-station.html — rebuild with: PY _series/tools/make_station.py resolution-grain
+deleted SeamLedger/assets/SeamLedger-learn.html — 派生自 SeamLedger/assets/SeamLedger-station.html — rebuild with: PY _series/tools/make_station.py SeamLedger
+deleted SeamLedger/interactive/SeamLedger-learn.html — 派生自 SeamLedger/assets/SeamLedger-station.html — rebuild with: PY _series/tools/make_station.py SeamLedger
+deleted SleepingResidue/assets/SleepingResidue-learn.html — 派生自 SleepingResidue/assets/SleepingResidue-station.html — rebuild with: PY _series/tools/make_station.py SleepingResidue
+deleted SleepingResidue/interactive/SleepingResidue-learn.html — 派生自 SleepingResidue/assets/SleepingResidue-station.html — rebuild with: PY _series/tools/make_station.py SleepingResidue
+deleted WorldPeriodization/assets/WorldPeriodization-learn.html — 派生自 WorldPeriodization/assets/WorldPeriodization-station.html — rebuild with: PY _series/tools/make_station.py WorldPeriodization
+deleted WorldPeriodization/interactive/WorldPeriodization-learn.html — 派生自 WorldPeriodization/assets/WorldPeriodization-station.html — rebuild with: PY _series/tools/make_station.py WorldPeriodization
+deleted DomainCrossSection/_temp/ — 派生件（构建中间物）— 由各仓 scripts/build.sh 重新生成
+deleted IsomorphismStrength/_temp/ — 派生件（构建中间物）— 由各仓 scripts/build.sh 重新生成
+deleted LedgerReconciliation/_temp/ — 派生件（构建中间物）— 由各仓 scripts/build.sh 重新生成
+deleted MemoryAnchor/_temp/ — 派生件（构建中间物）— 由各仓 scripts/build.sh 重新生成
+deleted MonarchCompetition/_temp/ — 派生件（构建中间物）— 由各仓 scripts/build.sh 重新生成
+deleted SleepingResidue/_temp/ — 派生件（构建中间物）— 由各仓 scripts/build.sh 重新生成
+deleted resolution-grain/output/viz-release/resolution-grain-explorer.html — 派生自 resolution-grain/assets/resolution-grain-station.html — rebuild with: PY _series/tools/make_station.py resolution-grain
+deleted BetweenBounds/ — 工作稿《上下界之间》全仓（15 页，低于工作论文 50 页下限，作者裁定不成立）— 不重建；Zenodo 记录 24853317 由作者手动删除
+deleted _zenodo/publish_betweenbounds.py — 一次性发布脚本 — 如需重建按 _zenodo/publish_graph_fracture.py 改写
+deleted _zenodo/published_BetweenBounds-2026-12-05.json — 发布回执 — 同上
+deleted _series/review/NEXT.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/HANDOFF.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/OUTLINE.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/data.json — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/FIX-PLAN.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/COHERENCE.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/COHERENCE.json — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/EXACT-CONSTANTS.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/OPENAI-MATH-SCAN.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted _series/review/PAPER16-ESTIMABILITY.md — 过期：2026-11 会话交接/审计中间件；论文十六已撤；结论并入 AGENTS、PROGRAM 与 REPORT
+deleted DomainCrossSection/interactive/domains.html — 派生自 DomainCrossSection/assets/DomainCrossSection-station.html（三合一后唯一页面）— rebuild with: PY _series/tools/make_station.py DomainCrossSection
+deleted IsomorphismStrength/interactive/motifs.html — 派生自 IsomorphismStrength/assets/IsomorphismStrength-station.html（三合一后唯一页面）— rebuild with: PY _series/tools/make_station.py IsomorphismStrength
+deleted MemoryAnchor/interactive/schemes.html — 派生自 MemoryAnchor/assets/MemoryAnchor-station.html（三合一后唯一页面）— rebuild with: PY _series/tools/make_station.py MemoryAnchor
+deleted MemoryStressTest/interactive/steps.html — 派生自 MemoryStressTest/assets/MemoryStressTest-station.html（三合一后唯一页面）— rebuild with: PY _series/tools/make_station.py MemoryStressTest
+deleted SeamLedger/interactive/seams.html — 派生自 SeamLedger/assets/SeamLedger-station.html（三合一后唯一页面）— rebuild with: PY _series/tools/make_station.py SeamLedger
+deleted resolution-grain/data/derived/_tmp_*（4 个）— 无脚本引用 — 由 analysis/ 下脚本重跑生成
+deleted _series/review/estimability-beta.svg — 论文十六撤销后的孤儿图 — 需要时 _series/tools/estimability.py 重出
+deleted 合集/_body-*.pdf, _build-*.html, _cover-*（8 个，179 MB）— 构建中间物 — rebuild with: PY build_collection.py
+deleted ./.venv（369 MB）— 与 D:/0_Code/Iris Series/.venv 重名重内容，且无脚本引用 — rebuild with: uv venv .venv && .venv/Scripts/python -m pip install pymupdf pypdf markdown playwright
+deleted **/__pycache__（Python 缓存，可重建）
+deleted resolution-grain/analysis/HANDOFF.md — 会话中间件（零引用校验后仅剩互相引用；正文/AGENTS 不依赖）— 不重建
+deleted resolution-grain/analysis/NEXT-SESSION-PROMPT.md — 会话中间件（零引用校验后仅剩互相引用；正文/AGENTS 不依赖）— 不重建
+deleted resolution-grain/analysis/NEXT-SESSION-PROMPT-V2.md — 会话中间件（零引用校验后仅剩互相引用；正文/AGENTS 不依赖）— 不重建
+deleted resolution-grain/analysis/ROUND-PLAN-V2.md — 会话中间件（零引用校验后仅剩互相引用；正文/AGENTS 不依赖）— 不重建

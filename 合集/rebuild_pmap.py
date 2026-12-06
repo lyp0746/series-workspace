@@ -44,7 +44,14 @@ for vi, (book, *_r) in enumerate(B.VOLUMES):
         t = open(f"../{book}/source/{f}", encoding="utf-8").read()
         m = re.search(r"<h2[^>]*>(.*?)</h2>", t, re.S)
         probe = N(re.sub(r"<[^>]+>", "", m.group(1))).strip()[:18] if m else "\x00"
-        aplist.append(next((i + 1 for i in range(lo, min(hi, len(P))) if P[i].startswith(probe)), 0))
+        # 三级回退：页首匹配 → 页内出现即可 → 取下一个附录页减一（附录各自另起页）
+        pg = next((i + 1 for i in range(lo, min(hi, len(P))) if P[i].startswith(probe)), 0)
+        if not pg and probe:
+            pg = next((i + 1 for i in range(lo, min(hi, len(P))) if probe in P[i]), 0)
+        aplist.append(pg)
+    for j, v in enumerate(aplist):
+        if not v and j + 1 < len(aplist) and aplist[j + 1]:
+            aplist[j] = aplist[j + 1] - 1      # 排版把标题页吞成乱码时的兜底
     appendices.append(aplist)
 
 json.dump({"chapters": ch_pages, "appendices": appendices,

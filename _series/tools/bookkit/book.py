@@ -858,7 +858,13 @@ def build(book, parts, ereader=False, pagemap=None, indexmap=None):
                     written.append(ch["no"])
         blocks.append(build_part_summary(part))
     if any(os.path.exists(os.path.join(SOURCE, f)) for _, f, _ in BACK):
-        blocks.append(f'<h1 class="part-title">{BACK_TITLE}</h1>')
+        # 结语与附录：给一页与“部分扉页”同版式的隔页。此前直接接在“本部分小结”
+        # 后面，两者会挤在同一页（粗码 p723 曾只剩四行小结加一个标题）。
+        blocks.append(
+            '<div class="part-page back-divider"><div class="part-body">'
+            '<div class="part-kicker">BACK MATTER</div>'
+            f'<h1 class="part-title">{BACK_TITLE}</h1>'
+            '</div></div>')
     _seen_back = set()
     for title, fname, anchor in BACK:
         f = os.path.join(SOURCE, fname)

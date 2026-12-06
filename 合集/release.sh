@@ -2,11 +2,11 @@
 # 组装 release/：四种格式 + README + MANIFEST（扁平名，ASCII 安全）
 set -eu
 cd "$(dirname "$0")"
-PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
+PY="D:/0_Code/Iris Series/.venv/Scripts/python.exe"
 OUT="release"
 mkdir -p "$OUT"
 
-"$PY" build_collection.py
+[ "${SKIP_BUILD:-0}" = "1" ] || "$PY" build_collection.py
 "$PY" make_md.py
 cp _build-print.html "$OUT/02-合集.html"
 cp README.md "$OUT/README.md"

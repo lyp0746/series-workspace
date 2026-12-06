@@ -5,31 +5,31 @@
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
-| capacity-cascade | ok | 107,646 / 13,625 | 6 |  |
-| distinction-evolution | ok | 85,079 / 6,871 | 6 |  |
-| emergence-critical | ok | 89,980 / 9,126 | 6 |  |
-| entropy-spiral | ok | 142,825 / 22,194 | 6 |  |
-| graph-fracture | ok / warn 4 | 262,133 / 14,567 | 6 | 同名小节「自己掀：五处」出现 5 次; 同名小节「自己掀：八处」出现 8 次; 同名小节「自己掀：六处」出现 8 次 |
-| hotspot-bills | ok | 51,891 / 5,358 | 4 |  |
-| impossibility-triangle | ok | 79,825 / 36,349 | 5 |  |
-| interpretation-tradeoff | ok | 100,326 / 20,112 | 6 |  |
-| knowledge-tradeoffs | ok | 46,136 / 4,411 | 6 |  |
-| mind-forks | ok | 138,314 / 9,832 | 4 |  |
-| resolution-grain | ok / warn 3 | 406,453 / 21,947 | 6 | 同名小节「反例与边界」出现 9 次; 同名小节「可测边界与本章小结」出现 7 次; 反向力量句仅 0 处 |
+| capacity-cascade | ok | 107,187 / 13,532 | 5 |  |
+| distinction-evolution | ok | 85,355 / 6,944 | 4 |  |
+| emergence-critical | ok | 89,979 / 9,120 | 6 |  |
+| entropy-spiral | ok | 142,582 / 22,074 | 6 |  |
+| graph-fracture | ok / warn 4 | 262,213 / 14,548 | 6 | 同名小节「自己掀：五处」出现 5 次; 同名小节「自己掀：八处」出现 8 次; 同名小节「自己掀：六处」出现 8 次 |
+| hotspot-bills | ok | 51,891 / 5,361 | 4 |  |
+| impossibility-triangle | ok | 79,613 / 35,833 | 4 |  |
+| interpretation-tradeoff | ok | 99,954 / 19,815 | 4 |  |
+| knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
+| mind-forks | ok | 138,559 / 11,551 | 5 |  |
+| resolution-grain | ok / warn 3 | 406,589 / 22,469 | 6 | 同名小节「反例与边界」出现 9 次; 同名小节「可测边界与本章小结」出现 7 次; 反向力量句仅 0 处 |
 | BureauRotationCession | ok | 38,496 / 4,773 | 6 |  |
 | CapacityProxies | ok | 20,944 / 2,252 | 6 |  |
 | ComputingDemystified | ok | 25,774 / 1,595 | 6 |  |
-| DomainCrossSection | ok | 23,114 / 2,978 | 3 |  |
+| DomainCrossSection | ok | 22,176 / 3,916 | 5 |  |
 | HarnessEcology | ok | 20,004 / 2,333 | 6 |  |
 | HunanRelaySystem | ok | 27,393 / 2,913 | 5 |  |
-| IsomorphismStrength | ok | 21,437 / 2,628 | 3 |  |
-| LedgerReconciliation | ok | 27,210 / 2,449 | 4 |  |
-| MemoryAnchor | ok | 21,245 / 3,333 | 3 |  |
+| IsomorphismStrength | ok | 19,214 / 4,851 | 5 |  |
+| LedgerReconciliation | ok | 27,212 / 2,449 | 4 |  |
+| MemoryAnchor | ok | 19,945 / 4,633 | 5 |  |
 | MemoryStressTest | ok | 17,452 / 2,933 | 6 |  |
-| MonarchCompetition | ok | 23,873 / 2,739 | 3 |  |
+| MonarchCompetition | ok | 21,648 / 4,964 | 5 |  |
 | OptimizationBoundary | ok | 20,422 / 4,399 | 6 |  |
 | SeamLedger | ok | 25,087 / 1,467 | 6 |  |
-| SleepingResidue | ok | 24,320 / 2,862 | 4 |  |
+| SleepingResidue | ok | 22,641 / 4,541 | 6 |  |
 | WorldPeriodization | ok | 17,206 / 9,672 | 5 |  |
 
 ## graph-fracture

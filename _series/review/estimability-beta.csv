@@ -1,0 +1,10 @@
+system,repo,n_pts,model,beta,beta_low,beta_high,n_star,dbic,p_perm
+知乎话题上榜天数,hotspot-bills,13,single,0.413,NaN,NaN,NaN,-66.6,1.0
+官制条目任期,BureauRotationCession,6,single,0.466,NaN,NaN,NaN,-38.11,1.0
+史书分期数,WorldPeriodization,5,single,0.919,NaN,NaN,NaN,-38.35,1.0
+断裂参数格 K（对照）,graph-fracture,6,single,0.643,NaN,NaN,NaN,-7.28,1.0
+心理学流派（24）,—,24,singular,NaN,NaN,NaN,NaN,NaN,NaN
+史学争论（30 场）,—,30,singular,NaN,NaN,NaN,NaN,NaN,NaN
+二十个领域,—,20,singular,NaN,NaN,NaN,NaN,NaN,NaN
+四十条同构声明,—,40,singular,NaN,NaN,NaN,NaN,NaN,NaN
+被埋没案例（24）,—,24,singular,NaN,NaN,NaN,NaN,NaN,NaN

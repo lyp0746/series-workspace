@@ -29,7 +29,6 @@
 | `source/paper.md` | 正文源（含表占位符） |
 | `fig01`–`fig08` | 图，由 `analysis/make_figures.py` 生成 |
 | `seams.csv` / `data/seams.py` | 编码库（单一来源，30 条 × 15 字段） |
-| `interactive/seams.html` | 交互浏览（同一份 CSV，单文件） |
 | `versions/CHANGELOG.md` | 内部版本记录 |
 
 ## 复现

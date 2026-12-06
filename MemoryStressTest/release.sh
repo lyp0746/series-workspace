@@ -11,7 +11,6 @@ cp README.md   "$OUT/README.md"
 cp fig*.png    "$OUT/" 2>/dev/null || true
 cp results/summary.csv results/coverage.csv results/thresholds.csv results/drift.csv "$OUT/" 2>/dev/null || true
 cp data/experiment.py "$OUT/experiment.py" 2>/dev/null || true
-cp interactive/steps.html "$OUT/explorer.html" 2>/dev/null || true
 {
   echo "锚点的下限：情景记忆的模拟对照实验 — release manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

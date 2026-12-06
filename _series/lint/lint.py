@@ -208,12 +208,11 @@ def r02_appendix_order(it):
                                f"附录字母重复：{' '.join(dup)}（{f} 内，读者无法按号引用）"))
         if s != sorted(s):
             out.append(Finding(it.repo, 2, "error", f"附录字母乱序：{f} 内的 {' '.join(seq)}"))
-    # 缺号（全书按出现顺序）
+    # 缺号：2026-12-04 起**允许留空**（字母＝语义槽，缺的槽不造内容），
+    # 只要求“升序且不重复”——重复与乱序上面已判为 error。
     simple = [t for t in tags if len(t) == 1]
-    if simple:
-        want = [chr(ord(simple[0]) + i) for i in range(len(simple))]
-        if simple != want:
-            out.append(Finding(it.repo, 2, "warn", f"附录字母不连续：{' '.join(simple)}（期望 {' '.join(want)}）"))
+    if simple and simple != sorted(set(simple)):
+        out.append(Finding(it.repo, 2, "error", f"附录字母重复或乱序：{' '.join(simple)}"))
     return out
 
 

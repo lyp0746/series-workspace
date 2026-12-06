@@ -1,18 +1,18 @@
-# 归档登记（24 件 + 合集）
+# 归档登记（25 件 + 合集）
 
-更新日期：2026-12-02
+更新日期：2026-12-05
 
 | 序 | 类 | slug | 题名 | 页 | 版本 DOI | 概念 DOI | 仓库 |
 |---|---|---|---|---:|---|---|---|
 | 01 | 书 | `entropy-spiral` | 错位的时间 | 402 | 10.5281/zenodo.24739716 | 10.5281/zenodo.23217100 | lyp0746/entropy-spiral |
-| 02 | 书 | `capacity-cascade` | 遗忘的边界 | 324 | 10.5281/zenodo.24739681 | 10.5281/zenodo.23323276 | lyp0746/capacity-cascade |
-| 03 | 书 | `distinction-evolution` | 区分的语言 | 296 | 10.5281/zenodo.24739556 | 10.5281/zenodo.23345012 | lyp0746/distinction-evolution |
-| 04 | 书 | `impossibility-triangle` | 选择的代价 | 322 | 10.5281/zenodo.24739795 | 10.5281/zenodo.23388628 | lyp0746/impossibility-triangle |
+| 02 | 书 | `capacity-cascade` | 遗忘的边界 | 323 | 10.5281/zenodo.24739681 | 10.5281/zenodo.23323276 | lyp0746/capacity-cascade |
+| 03 | 书 | `distinction-evolution` | 区分的语言 | 295 | 10.5281/zenodo.24739556 | 10.5281/zenodo.23345012 | lyp0746/distinction-evolution |
+| 04 | 书 | `impossibility-triangle` | 选择的代价 | 321 | 10.5281/zenodo.24739795 | 10.5281/zenodo.23388628 | lyp0746/impossibility-triangle |
 | 05 | 书 | `interpretation-tradeoff` | 诠释的权衡 | 307 | 10.5281/zenodo.24739872 | 10.5281/zenodo.23416219 | lyp0746/interpretation-tradeoff |
 | 06 | 书 | `emergence-critical` | 涌现的临界 | 301 | 10.5281/zenodo.24740014 | 10.5281/zenodo.23440900 | lyp0746/emergence-critical |
-| 07 | 书 | `knowledge-tradeoffs` | 只能选两样 | 184 | 10.5281/zenodo.24740187 | 10.5281/zenodo.23440905 | lyp0746/knowledge-tradeoffs |
-| 08 | 书 | `mind-forks` | 心灵的分岔 | 329 | 10.5281/zenodo.24740221 | 10.5281/zenodo.23637235 | lyp0746/mind-forks |
-| 09 | 书 | `hotspot-bills` | 热点的账单 | 180 | 10.5281/zenodo.24740306 | 10.5281/zenodo.23440911 | lyp0746/hotspot-bills |
+| 07 | 书 | `knowledge-tradeoffs` | 只能选两样 | 181 | 10.5281/zenodo.24740187 | 10.5281/zenodo.23440905 | lyp0746/knowledge-tradeoffs |
+| 08 | 书 | `mind-forks` | 心灵的分岔 | 332 | 10.5281/zenodo.24740221 | 10.5281/zenodo.23637235 | lyp0746/mind-forks |
+| 09 | 书 | `hotspot-bills` | 热点的账单 | 178 | 10.5281/zenodo.24740306 | 10.5281/zenodo.23440911 | lyp0746/hotspot-bills |
 | 10 | 论文 | `ComputingDemystified` | 术语的账单 | 75 | 10.5281/zenodo.24740356 | 10.5281/zenodo.23531430 | （无仓库） |
 | 11 | 论文 | `WorldPeriodization` | 谁在切时间轴 | 68 | 10.5281/zenodo.24740412 | 10.5281/zenodo.23573011 | （无仓库） |
 | 12 | 论文 | `SleepingResidue` | 线外的残余 | 75 | 10.5281/zenodo.24740492 | 10.5281/zenodo.23601748 | （无仓库） |

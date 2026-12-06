@@ -40,7 +40,6 @@
 | `fig01`–`fig10` | 图，由 `analysis/make_figures.py` 从 `results/*.csv` 生成 |
 | `results/*.csv` | 结果（steps / summary / coverage / sensitivity / thresholds / drift） |
 | `data/experiment.py` | 模拟实现（唯一实现源） |
-| `interactive/steps.html` | 决策步浏览（1200 行抽样，单文件） |
 | `analysis/audit.py` | 校对（数字一致性、图表引用、预注册顺序、禁用词） |
 
 ## 复现

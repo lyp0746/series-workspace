@@ -29,7 +29,6 @@
 | `source/paper.md` | 正文源（含表占位符） |
 | `fig01`–`fig08` | 图，由 `analysis/make_figures.py` 生成 |
 | `domains.csv` / `data/domains.py` | 编码库（单一来源，20 领域 × 15 字段） |
-| `interactive/domains.html` | 交互浏览（同一份 CSV，单文件） |
 | `analysis/audit.py` | 校对脚本（图表引用、数字一致性、禁用词） |
 | `versions/CHANGELOG.md` | 内部版本记录 |
 

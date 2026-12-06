@@ -13,6 +13,7 @@
   * 目录：锚点 + 内部链接 + 两遍回填页码。
   * 不在 PDF 上做二次加工（pypdf 重写会破坏内部链接）。
 """
+import ast
 import base64
 import hashlib
 import json
@@ -352,6 +353,15 @@ def chapters_of(book):
     return [c for part in parts for c in part["chapters"]]
 
 
+def _unescape_title(s):
+    """build_config.py 是按文本读的，里面的 '\\u3000' 还没被 Python 解开。
+    用 literal_eval 只解转义，不执行代码；失败就原样返回。"""
+    try:
+        return ast.literal_eval("'" + s.replace("'", "\\'") + "'")
+    except Exception:
+        return s
+
+
 def appendices_of(book):
     # 2026-12-01：构建配置从 build_book.py 移到 build_config.py（引擎收敛到 bookkit）
     cfg = os.path.join(BASE, book, "build_config.py")
@@ -363,6 +373,7 @@ def appendices_of(book):
     skip = ("back_epilogue", "back_popular_guide", "back_series", "back_postscript")
     out = []
     for title, f in re.findall(r'\(["\']([^"\']*)["\'],\s*["\']([^"\']*)["\']', m.group(1)):
+        title = _unescape_title(title)
         if any(k in f for k in skip):
             continue
         if os.path.exists(os.path.join(BASE, book, "source", f)):

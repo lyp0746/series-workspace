@@ -10,7 +10,6 @@ cp "$SRC.md"   "$OUT/seamledger.md"
 cp README.md   "$OUT/README.md"
 cp seams.csv   "$OUT/seams.csv" 2>/dev/null || true
 cp assets/figures/fig*.png "$OUT/" 2>/dev/null || true
-cp interactive/seams.html "$OUT/explorer.html" 2>/dev/null || true
 {
   echo "接缝不在奇点：量子力学与广义相对论的三十道裂缝 — release manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

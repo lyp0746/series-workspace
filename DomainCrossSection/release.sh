@@ -10,7 +10,6 @@ cp "$SRC.md"   "$OUT/domaincrosssection.md"
 cp README.md   "$OUT/README.md"
 cp fig*.png    "$OUT/" 2>/dev/null || true
 cp domains.csv "$OUT/" 2>/dev/null || true
-cp interactive/domains.html "$OUT/explorer.html" 2>/dev/null || true
 {
   echo "领域的剖面：四个问题、二十个领域与八十字段的审计 — release manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

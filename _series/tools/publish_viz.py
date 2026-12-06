@@ -5,7 +5,7 @@
   源   书   <repo>/interactive/<repo>-explorer.html（结构地图）
           <repo>/interactive/<repo>-reader.html（阅读页）
        论文 <repo>/interactive/<原名>.html   （保留各自图表的原始文件，不搬走）
-       粗码 <repo>/assets/knowledge-map.html
+       粗码 <repo>/assets/resolution-grain-station.html（三合一后已并入 BOOKS）
        合集 合集/合集-explorer.html
   投 1 <repo>/release/<repo>-explorer.html      （书的 release.sh 里已加 copy 行）
   投 2 C:\\Users\\16103\\Downloads\\李毅芃作品集\\可视化阅读台\\<repo>-explorer.html
@@ -25,7 +25,8 @@ DROP = r"C:\Users\16103\Downloads\李毅芃作品集\工作台"   # 注意：Win
 
 BOOKS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
-         "mind-forks", "hotspot-bills", "graph-fracture"]
+         "mind-forks", "hotspot-bills", "graph-fracture",
+         "resolution-grain"]   # 2026-12-04 补：粗码的工作台此前从未进过分发（只发过旧的 knowledge-map.html）
 
 # 论文：源文件（各自仓 interactive/ 下的原名）；5 篇用的是 section 名
 PAPERS = [
