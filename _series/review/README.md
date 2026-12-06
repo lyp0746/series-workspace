@@ -11,6 +11,9 @@
 | `PLAN-ARCHIVE.md` | 已执行的论文 PLAN 存档 | 历史 |
 | `CITATION-AUDIT.md` | 文献抽样核对（36/468，OpenAlex／Crossref） | 历史 |
 | `OPENAI-MATH-SCAN.md` + `EXACT-CONSTANTS.md` + `evidence/` | 外部语料 openai/math 的扫描、22 条精确常数、原始 JSON | 记录（数据可复算） |
+| `ABLATION-PROTOCOL.md` | 消融分类的测量规程：参数表、判定树、台账字段、升级规则 | **现行** |
+| `ABLATION-HELDOUT.md` | 5 个 held-out 预测（读前写死，读后核） | **现行（待核）** |
+| `ABLATION-INTERVENTIONS.md` | 预注册干预表：方向、条件、谁付、失败线 | **现行** |
 | `ABLATION-2026-12.md` | 反向分类草案：真空球 → 逐条抽约束 → 塌陷签名 → 类→干预 | 草稿（C 级） |
 | `third-domain/` | 第三领域评估的三份原始对话与一次否决（含 A.8 勘误指针） | 历史（不主张） |
 | `archive-notes/` | 2025-11-25 勘误、发布前清单、复核回应 | 记录 |
