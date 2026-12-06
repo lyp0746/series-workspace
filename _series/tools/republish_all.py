@@ -14,15 +14,41 @@ import json, os, sys, urllib.request, urllib.error
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TOK = open(os.path.join(ROOT, "_series", "ghtok")).read().strip()
+def _token():
+    p = os.path.join(ROOT, "_series", "ghtok")
+    if os.path.exists(p):
+        return open(p).read().strip()
+    import subprocess
+    out = subprocess.run([os.environ.get("GIT_BIN", r"D:\Git\cmd\git.exe"), "credential", "fill"],
+                         input="protocol=https\nhost=github.com\n\n",
+                         capture_output=True, text=True,
+                         env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    for line in out.stdout.splitlines():
+        if line.startswith("password="):
+            return line.split("=", 1)[1].strip()
+    raise SystemExit("no github token")
+
+
+TOK = _token()
 H = {"Authorization": "Bearer " + TOK, "Accept": "application/vnd.github+json", "User-Agent": "pi"}
 REPOS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
-         "mind-forks", "hotspot-bills", "resolution-grain", "series-workspace"]
+         "mind-forks", "hotspot-bills", "graph-fracture", "resolution-grain", "series-workspace"]
 
 # 文集/仓库里中文名资产 → 上传用的 ASCII 名（GitHub 对中文名不稳）
 ALIAS = {"修订说明.md": "RELEASE-NOTES-zh.md", "数据缺口清单.md": "DATA-GAPS-zh.md",
-         "欢迎补充数据.md": "WANTED-DATA-zh.md", "数据缺口与边界.md": "DATA-GAPS-zh.md"}
+         "欢迎补充数据.md": "WANTED-DATA-zh.md", "数据缺口与边界.md": "DATA-GAPS-zh.md",
+         "错位的时间.html": "entropy-spiral-station.html",
+         "遗忘的边界.html": "capacity-cascade-station.html",
+         "区分的语言.html": "distinction-evolution-station.html",
+         "选择的代价.html": "impossibility-triangle-station.html",
+         "诠释的权衡.html": "interpretation-tradeoff-station.html",
+         "涌现的临界.html": "emergence-critical-station.html",
+         "只能选两样.html": "knowledge-tradeoffs-station.html",
+         "心灵的分岔.html": "mind-forks-station.html",
+         "热点的账单.html": "hotspot-bills-station.html",
+         "裂图.html": "graph-fracture-station-zh.html",
+         "粗码.html": "resolution-grain-station.html"}
 
 
 def call(url, method="GET", data=None, tries=3):
