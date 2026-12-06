@@ -12,7 +12,7 @@
 | `CITATION-AUDIT.md` | 文献抽样核对（36/468，OpenAlex／Crossref） | 历史 |
 | `OPENAI-MATH-SCAN.md` + `EXACT-CONSTANTS.md` + `evidence/` | 外部语料 openai/math 的扫描、22 条精确常数、原始 JSON | 记录（数据可复算） |
 | `../constraint-collapse/` | 研究纲领（约束的抽除）：理论、规程、held-out、干预；书骨架已建 | **现行** |
-| `third-domain/` | 第三领域评估的三份原始对话与一次否决（含 A.8 勘误指针） | 历史（不主张） |
+| `archive-notes/third-domain/` | 第三领域评估的三份原始对话与一次否决（含 A.8 勘误指针） | 历史（不主张） |
 | `archive-notes/` | 2025-11-25 勘误、发布前清单、复核回应 | 记录 |
 | `LESSONS-viz-console.md` | 可视化阅读台的工程经验（按"下次会再犯"排序） | 现行 |
 | `SELF-CHECK.md` | 大改后的自检清单（AGENTS §3-12 引用） | **现行** |

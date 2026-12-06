@@ -1,5 +1,11 @@
 # 系列级版本记
 
+## 2026-12-07（二）　_series 清理归并
+
+- `review/third-domain/` 并入 `review/archive-notes/third-domain/`，与其它历史档同组。
+- `review/figs/` 最后一张 `phase_fast.png` 迁 `constraint-collapse/assets/figures/`，空目录删除。
+- 清 `_series/tools/**/__pycache__/`；删除账已记 `review/DELETIONS.md`。
+
 ## 2026-12-07　立项：`constraint-collapse/`（研究纲领）
 
 - 反向分类从 `_series/review/` 迁入独立目录；体裁定为**研究纲领**（5 部分 17 章，C 级，豁免专著骨架），不占论文序号、不入合集、不发布。

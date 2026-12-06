@@ -88,3 +88,6 @@ deleted resolution-grain/analysis/HANDOFF.md — 会话中间件（零引用校�
 deleted resolution-grain/analysis/NEXT-SESSION-PROMPT.md — 会话中间件（零引用校验后仅剩互相引用；正文/AGENTS 不依赖）— 不重建
 deleted resolution-grain/analysis/NEXT-SESSION-PROMPT-V2.md — 会话中间件（零引用校验后仅剩互相引用；正文/AGENTS 不依赖）— 不重建
 deleted resolution-grain/analysis/ROUND-PLAN-V2.md — 会话中间件（零引用校验后仅剩互相引用；正文/AGENTS 不依赖）— 不重建
+
+- 删 `_series/review/figs/` — 图件已迁 `constraint-collapse/assets/figures/` — rebuild with `analysis/phase_*.py`（待建）。
+- 删 `_series/tools/**/__pycache__/` — Python 缓存 — 可再生。
