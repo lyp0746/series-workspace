@@ -69,3 +69,6 @@ zenodo_token.txt
 
 # 本地 agent 记忆：不提交
 AGENTS.md
+
+# 提交信息临时文件
+.commitmsg
