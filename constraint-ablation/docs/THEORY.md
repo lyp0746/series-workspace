@@ -1039,7 +1039,7 @@ S0 \xrightarrow{\kappa>1} S1 \xrightarrow{\beta>\beta^\*} S2 \xrightarrow{\rho>1
 
 **对你直觉的判断**：**七区里，四区（S0、S1、S2、S4）在最小模型里自然长出；S3 是薄区，S4a／S4b 需要不对称，S5／S6 需要额外结构。** 这不是推翻，是“最小性”结果：两码模型只能长四区，多出来的三区不是凭空，是要加结构。
 
-**图件**：`_series/review/figs/phase_slow.png`、`phase_beta_eps.png`（脚本在 `_series/review/figs/` 的生成命令里，未入库）。
+**图件**：`../assets/figures/phase_slow.png`、`../assets/figures/phase_beta_eps.png`、`../assets/figures/homotopy2.png`。
 
 **下一步**：把两码改成三码／非对称，看 S4a／S4b 是否分开；若分开，七区就不是“分类学”，是“分岔图”。
 
@@ -1129,7 +1129,7 @@ S0 \xrightarrow{\kappa>1} S1 \xrightarrow{\beta>\beta^\*} S2 \xrightarrow{\rho>1
 
 **检验一：homotopy（正）**
 
-\(\lambda:1\to0\)，\(\beta=4\lambda,\rho=0.6\lambda\)，\(\varepsilon=0.02\)。\(q\) 从全模型的 0 走到真空的 0.5；跳变在 \(\lambda\approx0.16\)。图：`figs/homotopy2.png`。塌陷不是一条平滑线，是一次跳变——这就是“反向退化”的最小样子。
+\(\lambda:1\to0\)，\(\beta=4\lambda,\rho=0.6\lambda\)，\(\varepsilon=0.02\)。\(q\) 从全模型的 0 走到真空的 0.5；跳变在 \(\lambda\approx0.16\)。图：`../assets/figures/homotopy2.png`。塌陷不是一条平滑线，是一次跳变——这就是“反向退化”的最小样子。
 
 **检验二：图的不对称（正）**
 
