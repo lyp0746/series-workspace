@@ -1,5 +1,12 @@
 # 系列级版本记
 
+## 2026-12-06（四）　公式规范落盘；lint r29
+
+- 新增 `_series/spec/FORMULAS.md`：展示式一律 MathML；正文按章编号，附录/前置不编号（避免与 A.1 小节号撞）；同书行内只留一种标记。
+- `_series/lint/lint.py` 增 **r29**：展示式无 MathML 记 error；正文展示式缺编号记 warn。
+- 同步 `academic-book-pipeline/SKILL.md` 的 Formulas 段与检查单。
+- impossibility-triangle 的 11 个纯文本展示式转 MathML；其余四本数学书已合规；其余 21 件无展示式。
+
 ## 2026-12-06（三）　第三领域评估留痕；粗码 A.8 勘误
 
 - `_series/review/third-domain/`：三份原始材料（两版 Sider 对话、17 轮评估稿）与 `INDEX.md`。只留否决理由，不立项目；原文件仍在 Downloads。

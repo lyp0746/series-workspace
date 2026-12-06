@@ -612,6 +612,20 @@ def r25_crossrefs(it):
 
 
 
+
+def r29_formulas(it):
+    """展示式：MathML + 编号。正文（ch*.html）必须有 (N.k) 号；附录/前置不编号。"""
+    out = []
+    for f, txt in it.files.items():
+        for m in re.finditer(r'<div class="eq">(.*?)</div>', txt, re.S):
+            body = m.group(1)
+            if '<math' not in body:
+                out.append(Finding(it.repo, 29, "error", "展示式未用 MathML", f))
+            elif re.match(r'ch\d+\.html$', os.path.basename(f)) and 'class="num"' not in body:
+                out.append(Finding(it.repo, 29, "warn", "正文展示式缺编号", f))
+    return out
+
+
 def r26_subsection_numbers(it):
     """子节号必须与父节号一致（x.k 属于 ## x；书的 h4 x.k.j 必须挂在 h3 x.k 下）"""
     if it.kind == "book":
@@ -816,7 +830,7 @@ def main():
         for fn in (r01_section_numbers, r02_appendix_order, r03_refs_in_appendix,
                    r04_appendix_count, r05_appendix_ratio, r06_chapter_skeleton,
                    r07_part_intro, r08_part_size, r09_unit_words, r10_dup_paragraph,
-                   r11_dup_h3, r25_crossrefs, r26_subsection_numbers,
+                   r11_dup_h3, r25_crossrefs, r26_subsection_numbers, r29_formulas,
                    r27_chapter_numbers, r28_internal_counts):
             findings += fn(it)
         findings += r12_series_count(it, n_books, n_papers)
