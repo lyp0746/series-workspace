@@ -1,8 +1,8 @@
 # 系列级版本记
 
-## 2026-12-07　立项：`constraint-ablation/`
+## 2026-12-07　立项：`constraint-collapse/`（研究纲领）
 
-- 反向分类从 `_series/review/` 迁入独立目录；体裁定为方法论文（理论档，15 节，C 级），不占论文序号、不入合集、不发布。
+- 反向分类从 `_series/review/` 迁入独立目录；体裁定为**研究纲领**（5 部分 17 章，C 级，豁免专著骨架），不占论文序号、不入合集、不发布。
 - `docs/` 存理论长稿、测量规程、held-out、预注册干预；`assets/figures/` 存相图与 homotopy 图；`source/paper.md` 为结构稿。
 
 ## 2026-12-06（四）　公式规范落盘；lint r29

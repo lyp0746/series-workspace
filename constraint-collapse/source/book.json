@@ -1,0 +1,21 @@
+{
+ "title": "约束的抽除",
+ "subtitle": "有限容量下的塌陷动力学——一份研究纲领",
+ "author": "李毅芃",
+ "email": "1610369302@qq.com",
+ "date": "2026-12-07",
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "subjects": [
+  "科学方法论 Scientific Methodology",
+  "复杂系统 Complex Systems",
+  "制度经济学 Institutional Economics",
+  "生态学 Ecology",
+  "社会理论 Social Theory",
+  "研究纲领 Research Program"
+ ],
+ "abstract": "这本书不主张“第三领域”的统一理论，只主张一种反面做法：从一个无约束的真空模型出发，逐条抽掉理想化，记录哪一条先塌。由此得到四轴（容量、反身、选择、快慢）、四开关（语义、分层/开维、不对称、操作非对易）与七个区。它给方向、条件与干预的把手，不给时刻与幅度；它是一份研究纲领，不是一部专著。",
+ "keywords": "第三领域；粗粒化；约束；塌陷；相图；容量；反身；选择；快慢；不对称；非对易；研究纲领",
+ "title_en": "Constraint Ablation",
+ "subtitle_en": "Collapse Dynamics under Finite Capacity — A Research Program"
+}

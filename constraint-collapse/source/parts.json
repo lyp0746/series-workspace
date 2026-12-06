@@ -1,0 +1,161 @@
+[
+ {
+  "part": "第一部分　真空球：从统一到分类",
+  "desc": "三章：正面统一为什么失败（1）、最小模型（2）、七条理想化与退化算子（3）。",
+  "intro": "",
+  "summary": "",
+  "chapters": [
+   {
+    "no": "1",
+    "title": "第三领域的失败：从统一到分类",
+    "file": "ch01.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "2",
+    "title": "基模型：码、世界、慢变量",
+    "file": "ch02.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "3",
+    "title": "七条理想化与退化算子",
+    "file": "ch03.html",
+    "written": false,
+    "sections": []
+   }
+  ]
+ },
+ {
+  "part": "第二部分　四轴：定位",
+  "desc": "四章：容量（4）、反身（5）、选择（6）、快慢（7）。",
+  "intro": "",
+  "summary": "",
+  "chapters": [
+   {
+    "no": "4",
+    "title": "容量：κ",
+    "file": "ch04.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "5",
+    "title": "反身：ρ",
+    "file": "ch05.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "6",
+    "title": "选择：σ̃",
+    "file": "ch06.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "7",
+    "title": "快慢：θ",
+    "file": "ch07.html",
+    "written": false,
+    "sections": []
+   }
+  ]
+ },
+ {
+  "part": "第三部分　四开关：劈分",
+  "desc": "四章：语义与分层（8）、不对称（9）、操作非对易（10）、代价归属（11）。",
+  "intro": "",
+  "summary": "",
+  "chapters": [
+   {
+    "no": "8",
+    "title": "语义 M 与分层 L/G",
+    "file": "ch08.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "9",
+    "title": "不对称 A：S4a 与 S4b 的分界",
+    "file": "ch09.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "10",
+    "title": "操作非对易 N：S3 的离散签名",
+    "file": "ch10.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "11",
+    "title": "代价归属 w：为什么它是输出",
+    "file": "ch11.html",
+    "written": false,
+    "sections": []
+   }
+  ]
+ },
+ {
+  "part": "第四部分　七区与动力学",
+  "desc": "三章：七区与嵌套（12）、动力学（13）、数值骨架与反例（14）。",
+  "intro": "",
+  "summary": "",
+  "chapters": [
+   {
+    "no": "12",
+    "title": "七区与嵌套",
+    "file": "ch12.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "13",
+    "title": "动力学：复制子、反身、慢变量",
+    "file": "ch13.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "14",
+    "title": "数值骨架、边界与反例",
+    "file": "ch14.html",
+    "written": false,
+    "sections": []
+   }
+  ]
+ },
+ {
+  "part": "第五部分　纲领：规程、检验、边界",
+  "desc": "三章：测量规程（15）、held-out 与干预（16）、边界与停止规则（17）。",
+  "intro": "",
+  "summary": "",
+  "chapters": [
+   {
+    "no": "15",
+    "title": "测量规程与案例台账",
+    "file": "ch15.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "16",
+    "title": "held-out 与预注册干预",
+    "file": "ch16.html",
+    "written": false,
+    "sections": []
+   },
+   {
+    "no": "17",
+    "title": "边界、停止规则与不做什么",
+    "file": "ch17.html",
+    "written": false,
+    "sections": []
+   }
+  ]
+ }
+]
