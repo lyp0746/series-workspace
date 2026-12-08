@@ -14,36 +14,29 @@
 5. constraint-collapse/docs/PROTOCOL.md / ZONES.md / EXTCODE.md / COVERAGE.md
 6. constraint-collapse/analysis/README.md       # tree_check.py（exit 0 为准）
 
-已完成：正文 35 章全部写完（一 3、二 6、三 6、四 5、五 5、六 6、七 4），章号连续 1—35。
-字数：机制/分类章 ≥6,000、枢纽章 ≥6,500，全部到线（32 6,121｜33 6,059｜34 6,063｜35 6,590）。
-台账：data/cases.csv 34 行；核对器 exit 0；lint **0 error 0 warn**（章节级）。
+已完成：正文 35 章（一 3、二 6、三 6、四 5、五 5、六 6、七 4），章号连续 1—35；七部分、前置 5 件、后置 6 篇、附录 A—F 六件。
+现状（2026-12-08.1，已发布 GitHub；未申请 DOI、不入合集）：
+- 字数：正文 237,484 汉字；章均 6,300—7,000。
+- 台账：`data/cases.csv` 34 行（另加 `人物账` 列作指针）；核对器一致 32／不入区 1／层图 1，exit 0。
+- 装置：图 23（含前置图版一／二）；术语表 110 行（记号／领域／外来）；索引 85 条；案例索引 42 条；失败学案卷 8 例；七处“本部分让出了什么”；35 章人物账。
+- 产物：`output/book.pdf`（505 页 A4）、`book-ereader.pdf`（657 页 B5）、`book.epub`、`book.html`、`markdown/`；`release/` 投递包（ASCII 资产名，MANIFEST 与实物一致）。
+- 工作台：`assets/constraint-collapse-station.html`（48KB、单文件、零外链）；系列同壳、真 4D、折叠与轨迹、案例叠加、移动端手势、打印回退图 9.3；十六格与 `classify.py` 逐格一致。
+- 验证口径：lint 0 error／0 warn；classify／tree_check／xref／numbers 全 exit 0；正文 11.8pt 未被整册缩放；PDF 越界 0；EPUB XML 无错。
 
-已完成（2026-12-07 收尾）：前置三件、后置四件、附录 A—F、四种产物与投递包。
-已完成（同日增补）：代数升级（6 条命题／定理：16.1、16.2、17.1、17.2、18.1、18.2）、稳定子与轨道、谱系节（25.15）、8 张内联 SVG 图、六核心×四轴表、旧作→章映射、索引 60 条、七段决策卡。
-定点补图（2026-12-07 第五轮）：图 21 张（新增 1.1、2.1、9.3、10.1、11.1、13.1、22.1）；工作台 `assets/constraint-collapse-station.html`（27KB、单文件、零外链、16 格计数与 `classify.py` 同源），已投放到 `release/真空球.html` 与作品集工作台目录；`作品总目录.html` 加“研究纲领（未发布）”一节（只链工作台）。
-收尾（2026-12-07 第四轮）：`analysis/xref.py`（0 未引用／0 区号不符）、`docs/NUMBERS.md`＋`analysis/numbers.py`（逐项核，exit 0）、七页部分导语（诗＋300—500 字）、`back_caseindex.html`（42 条案例索引）、三处漂移已核（命题数字／S3* 写法／案卷“一案一区”）。
-未做（按约定冻结）：
-1. 图：现有 14 张；其余 16 张按 `docs/VISUAL.md` 冻结为“只补高收益”，不平均补。
-2. 外部实例：`docs/CASES-EXT.md` 56 行，34 行待补（第三、五部分优先），已冻结。
-3. 后置“失败学案卷”8—10 例（挑战者号／博帕尔／福岛／737MAX／西南航空 2022／SVB／CrowdStrike 2024／Horizon），每例四行。
-4. 视觉层：部分扉页图、页边注（查证入口）、双层索引（案例带区号）。
-验证口径：lint 0／0；tree_check exit 0；PDF 越界 0；EPUB XML 通过；索引 60 条。
-- 产物：`output/book.pdf`（449 页 A4，含索引）、`book-ereader.pdf`（608 页 B5）、`book.epub`（54 条目）、`book.html`、`markdown/`；`release/` 投递包（含 MANIFEST 与三份说明）。
-- 校验：`scripts/validate.sh` EPUB XML 无错；lint 0／0；核对器 exit 0。
-- 状态：**未发布、未申请 DOI、不入合集**（既定边界）。若哪天要发布，再走 §7 的流程；本仓现在不碰。
+未做（已知缺口，不藏）：
+1. 没有第二编码者；九问没有隔周重测；`phase_model.py` 未入库。
+2. `docs/CASES-EXT.md` 56 行，34 行待补（第三、五部分优先），已冻结。
+3. 台账是横截面：只有 npm 一条全序列；口径变更史一列未建。
+4. w 的三分量没有量化；M 的造尺只做过概念描述。
 
-可选的下一步（不必做，按心情）：
-1. 补 `analysis/audit.py`：把“章数／字数／展示式／表数／失败线数”做成一次可跑的校对（现在 validate 会跳过）。
-2. 补 `analysis/phase_model.py` 入库（附录 F.1 第 5 项），把第 20 章的三条负结果变成可复跑。
-3. 给台账加“口径变更史”列（第六项里的第 1 项，最便宜）。
-4. 若要重排版式：改 `_series/tools/bookkit/book.py` 或本仓 `assets/css/`，改完重跑 `scripts/build.sh` 并量页数。
+发布流程（已执行一次，留档）：`bash scripts/release.sh` → GitHub release `2026-12-08.1` → 资产 ASCII 名（中文名会被 GitHub 规范化成 `default.html`，所以不传中文名）→ `_series/tools/publish_viz.py` 投工作台到 `release/` 与作品集目录。
 
 以下是做书清单（已执行，留作记录）——
 1. 前置：`front_preface.html`（≤4,000 字）、数据与时间线声明（2026 快照、原始快照位置）、`front_*.html` 其余（导言、读法）。
 2. 附录 A—F（每份 ≤1,200 字，按骨架 A 形式化／B 数据与复现／C 协议与稳健性／D 可证伪登记簿／E 工具与清单／F 证据与数据缺口）。
 3. 书脊件：`book.json` 定稿（副题、摘要、关键词）、封面（B5 单设）、目录与部位页。
 4. 构建：`python build_book.py --pdf` → `--ereader --pdf` → `build_epub.py` → `build_markdown.py` → `bash scripts/validate.sh` → `bash scripts/release.sh`。
-5. 发布前：跑 `_series/review/SELF-CHECK.md`；确认未发布、未申请 DOI、未进合集（本纲领的既定边界）。
+5. 发布前：跑 `_series/review/SELF-CHECK.md`；确认资产名 ASCII、MANIFEST 与实物一致；不申请 DOI、不进合集（本纲领的既定边界）。
 
 接手包（第七部分 35 章列的六项，按成本排）：①台账加“口径变更史”列；②九问编码一人隔周重测；③第二编码者重编六行；④三条公开序列（床位／鳕鱼／珊瑚）；⑤`phase_model.py` 入库；⑥术语表＋反向索引。
 先做哪三件：口径变更史 → 三条序列 → 换人重编（互为条件，不能倒序）。
