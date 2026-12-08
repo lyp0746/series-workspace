@@ -182,14 +182,22 @@ def chapters():
         fail, found = fail_of(raw)
         if not found and pfail.get(part):
             fail = "（本部分失败线）" + pfail[part]
-        out.append({
+        card = {
             "no": no, "part": part, "title": title,
             "claim": claim_of(no_person(raw))[:240],
             "sig": sig_of(raw),
             "fail": fail[:160],
             "line": line[:160],
             "tab": tab_of(raw),
-        })
+        }
+        # 卡片下限：主张＋三条签名＋失败线＋拿走，至少 120 个汉字。
+        # 不足时把本章“路线”末句补进“拿走”，不改正文。
+        txt = card["claim"] + "".join(card["sig"]) + card["fail"] + card["line"]
+        if len(re.findall(r"[\u4e00-\u9fff]", txt)) < 120:
+            mr = ROUTE.search(raw)
+            if mr:
+                card["line"] = (card["line"] + "　读法：" + strip(mr.group(1)))[:260]
+        out.append(card)
     return out
 
 
