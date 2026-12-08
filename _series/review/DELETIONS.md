@@ -91,3 +91,6 @@ deleted resolution-grain/analysis/ROUND-PLAN-V2.md — 会话中间件（零引�
 
 - 删 `_series/review/figs/` — 图件已迁 `constraint-collapse/assets/figures/` — rebuild with `analysis/phase_*.py`（待建）。
 - 删 `_series/tools/**/__pycache__/` — Python 缓存 — 可再生。
+deleted constraint-collapse/START.md — 会话启动词与交接中间件；内容已并入 CHANGELOG／docs — 不重建
+deleted _zenodo/_draft2.json, _rg_draft.json, _rg_meta_keys.txt, _rg_release.json — 一次性发布草稿/键名快照 — 不重建
+deleted **/__pycache__（Python 缓存，可重建）
