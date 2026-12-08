@@ -1052,8 +1052,10 @@ function aiHTML(){
 function aiCtx(){
   const {z,steps}=sandCompute(), info=ZMAP[z]||{name:'换图动作',desc:'整张图重画，不占区',fail:'换图不改区：旧图上的区号不再适用。',ch:24,check:'看新图上的区号是否整体重排。'};
   const p=S.params,f=S.flags;
-  const c=D.cases[S.caseIdx];
+  const c=D.cases[S.caseIdx], ch=D.chapters[S.ch];
+  const txt=ch?ch.html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,3500):'';
   return '【书】《真空球》：四轴、四开关、七区的反向分类；只给方向，不给幅度。\n'+
+  (ch?`【当前章】第${ch.no}章 ${ch.title}\n【原文节选】${txt}\n`:'')+
   `【当前参数】κ=${(+p.k).toFixed(2)}、ρ=${(+p.r).toFixed(2)}、σ̃=${(+p.s).toFixed(2)}、θ=${(+p.t).toFixed(2)}；M=${f.M}、A=${f.A}、N=${f.N}、L=${f.L}、G=${f.G}；w=${(+S.w.c).toFixed(2)}/${(+S.w.d).toFixed(2)}/${(+S.w.g).toFixed(2)}。\n`+
   `【落点】${z}（${info.name||''}）：${info.desc}\n`+
   `【三步判定】\n${steps.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n`+
@@ -1064,7 +1066,7 @@ function aiCtx(){
   (c?`【当前台账行】${c.n}（${c.z}，${c.g}）：签名 ${c.sig}；失败线 ${c.fail}；付账人 ${c.who}。\n`:'【当前台账行】未指定；在“裁决”点一行可补。\n');
 }
 function aiSys(){
-  return '你是《真空球》的导读兼质检员。规则：①只依据我给的参数、落点、三步、失败线、对应章与本区可查的样子；原文没有的写“书中未写”。②先结论、再依据、再一个能推翻它的反例。③区分判据（A/B）与作者解读（C）。④不吹捧。⑤中文短句，≤400 字。';
+  return '你是《真空球》的导读兼质检员。规则：①只依据我给的本章原文、当前参数、落点、三步、失败线与对应章；原文没有的写“书中未写”。②先结论、再依据、再一个能推翻它的反例。③区分判据（A/B）与作者解读（C）。④不吹捧。⑤中文短句，≤400 字。';
 }
 function aiSay(cls,text){
   S.chat.push({c:cls,t:text});S.chat=S.chat.slice(-40);save();
