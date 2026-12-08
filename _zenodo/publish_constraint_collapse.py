@@ -25,7 +25,7 @@ import api
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = "constraint-collapse"
 DATE = "2026-12-08"
-RID = "24973061"  # 2026-12-08 第二版草稿（工作台边界页与章卡下限）
+RID = "24977558"  # 2026-12-08 新版本草稿（工作台粗码同壳；正文未改）
 CREATOR = {"person_or_org": {"type": "personal", "name": "李毅芃",
                              "given_name": "毅芃", "family_name": "李"},
            "affiliations": [{"name": "独立研究者 / Independent Researcher"}]}
@@ -60,7 +60,7 @@ def payload(z):
         "version": DATE,
         "resource_type": {"id": "publication-book"},
         "rights": [{"id": "cc-by-4.0"}],
-        "subjects": [{"subject": s["term"]} for s in z.get("subjects", [])][:24],
+        "subjects": [{"subject": s} for s in z.get("keywords", [])],
         "languages": [{"id": "zho"}, {"id": "eng"}],
         "publisher": "独立出版 / Independently published",
         "related_identifiers": [rel(r) for r in z.get("related_identifiers", [])],
