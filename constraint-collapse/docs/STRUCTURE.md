@@ -1,6 +1,6 @@
 # 组织结构与标题（2026-12-07 定稿）
 
-> 读过的材料：`docs/` 全部；`_series/review/archive-notes/third-domain/`（INDEX＋三份原始材料）；`_series/cases/case_douyin_three_kingdoms.md`。
+> 读过的材料：`docs/` 全部；第三领域评估已否决，原始材料与样本已删（见 `_series/review/DELETIONS.md`）。
 > 三条历史禁令：**不称“第三领域”**、**不称“同调”**（除非给出链复形构造）、**不写宣言**。本纲领自己的纪律：默认 C，不追 A，只给方向。
 
 ---

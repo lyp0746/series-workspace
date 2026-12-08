@@ -94,3 +94,9 @@ deleted resolution-grain/analysis/ROUND-PLAN-V2.md — 会话中间件（零引�
 deleted constraint-collapse/START.md — 会话启动词与交接中间件；内容已并入 CHANGELOG／docs — 不重建
 deleted _zenodo/_draft2.json, _rg_draft.json, _rg_meta_keys.txt, _rg_release.json — 一次性发布草稿/键名快照 — 不重建
 deleted **/__pycache__（Python 缓存，可重建）
+
+deleted _series/content/（47 个一次性写作碎片）— 已迁入各仓 source/；无脚本引用 — 不重建
+deleted _series/review/evidence/（截图、备份、扫描 JSON/TeX）— 2026-11 审阅中间物；结论并入 REPORT-2026-11 — 不重建
+deleted _series/cases/case_douyin_three_kingdoms.md — 第三领域评估已否决，样本不再引用 — 不重建
+deleted _series/review/archive-notes/third-domain/（INDEX＋两份 Sider 对话＋范式评估）— 第三领域评估已否决 — 不重建
+deleted _series/lint/BASELINE-2026-10-28.md、WORKLOG.md — 2026-10 校阅过程账，已被当前 REPORT.md 取代 — 不重建

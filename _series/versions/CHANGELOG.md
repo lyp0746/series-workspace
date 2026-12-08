@@ -1,5 +1,11 @@
 # 系列级版本记
 
+## 2026-12-09　_series 再清理
+
+- 删 `content/`（47 个旧稿碎片）、`review/evidence/`（截图与备份）、`review/EXACT-CONSTANTS.md`、`review/OPENAI-MATH-SCAN.md`、`cases/case_douyin_three_kingdoms.md`、`review/archive-notes/third-domain/`、`lint/BASELINE-2026-10-28.md`、`lint/WORKLOG.md`。
+- 更新 `review/README.md`、`spec/PROGRAM.md`、`constraint-collapse/docs/STRUCTURE.md` 的引用；删账见 `review/DELETIONS.md`。
+- 结论留在 spec／各仓 CHANGELOG／REPORT，过程流水不留。
+
 ## 2026-12-07（二）　_series 清理归并
 
 - `review/third-domain/` 并入 `review/archive-notes/third-domain/`，与其它历史档同组。
