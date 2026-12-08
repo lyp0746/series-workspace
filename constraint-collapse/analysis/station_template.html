@@ -1,0 +1,803 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>真空球 · 工作台</title>
+<style>
+:root{--ink:#1a1a1a;--alt:#b8862f;--verm:#9c2b1f;--cyan:#2e86ab;--line:#e2dccd;--paper:#fbfaf7;--wash:#faf8f3;--muted:#6b6255;--ok:#1f7a4d;--bad:#c94f4f;--drawer:390px}
+*{box-sizing:border-box}
+html,body{height:100%;max-width:100%;overflow:hidden}
+body{margin:0;background:var(--paper);color:#22201c;font:15px/1.7 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;display:flex;flex-direction:column;height:100%}
+a{color:var(--ink)}
+.top{display:flex;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);background:#fff;height:54px}
+.top h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.top .sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;max-width:290px}
+.sp{flex:1}
+.tabs{display:flex;gap:3px;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:1px solid var(--line);background:var(--wash);border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:#4a463d;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools{display:flex;gap:4px;flex:0 0 auto}
+.tools button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 9px;font:inherit;font-size:12px;cursor:pointer;color:#4a463d}
+.tools button:hover{background:var(--wash)}
+.main{width:100%;display:grid;grid-template-columns:222px minmax(0,1fr) 4px var(--drawer);flex:1 1 auto;min-height:0;height:auto;overflow:hidden}
+.rail{overflow:auto;min-width:0;border-right:1px solid var(--line);padding:8px 8px 40px 11px;background:#fff}
+.rail .part{font-size:10.5px;color:var(--alt);letter-spacing:.06em;margin:11px 0 2px}
+.rail a{display:block;padding:3px 7px;border-radius:7px;text-decoration:none;font-size:12.4px;color:#3b3830;line-height:1.4;cursor:pointer}
+.rail a:hover{background:#f1ece1}
+.rail a.on{background:#eef2f7;color:var(--ink);font-weight:600}
+.stage{overflow:auto;min-width:0;max-width:100%;padding:14px 26px 80px;scroll-behavior:smooth;overflow-wrap:anywhere;word-break:break-word;position:relative}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:20px;margin:.1em 0 .5em;color:var(--ink)}
+h3{font-size:15.5px;margin:1.1em 0 .35em;color:#2b4b6a}
+p{margin:.55em 0}
+.small{font-size:11.5px;color:var(--muted)}
+.lead{font-size:13.5px;color:#3b3830}
+.partblk{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}
+.partblk>summary{cursor:pointer;padding:8px 12px;font-weight:600;color:var(--alt);font-size:13px;list-style:none}
+.partblk>summary::-webkit-details-marker{display:none}
+.partblk>summary:before{content:"▸ ";color:var(--muted)}
+.partblk[open]>summary:before{content:"▾ "}
+.chcard{border-top:1px dashed var(--line);padding:10px 14px 12px}
+.chcard h3{margin:.1em 0 .3em;font-size:15px;color:var(--ink)}
+.chcard .claim{font-size:13px}
+.chcard .sig{margin:.3em 0 .3em 1.1em;padding:0;font-size:12.6px;color:#333}
+.chcard .sig li{margin:.15em 0}
+.chcard .fail{font-size:12.6px;color:#7f2318}
+.chcard .line{font-size:12.8px;color:#1f5a3a}
+.chcard .acts{margin-top:6px;display:flex;gap:6px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}
+.btn.g{background:#fff;color:var(--ink)}
+.btn.s{background:var(--wash);color:#4a463d;border-color:var(--line)}
+.mapwrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#figsvg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#figsvg.drag{cursor:grabbing}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:12.5px}
+.ctl label{display:flex;gap:5px;align-items:center;white-space:normal}
+.ctl.hide{display:none}
+.figbtns{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--wash)}
+.figbtns button{border:0;background:transparent;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;color:#4a463d}
+.figbtns button.on{background:var(--ink);color:#fff}
+.figcap{font-size:12.3px;color:#333;line-height:1.65;border-left:3px solid var(--alt);padding:6px 10px;margin:8px 0;background:var(--wash)}
+.counts{font-size:12.3px;color:#333;background:var(--wash);border-left:3px solid var(--alt);padding:6px 10px;margin:8px 0}
+.counts.bad{border-left-color:var(--bad);color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.tool h4{margin:0 0 3px;font-size:13.5px}
+.tool p{margin:.25em 0;font-size:12.3px}
+.tool .rc{font-weight:600}
+.tool .ok{color:var(--ok)}.tool .bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:12.3px}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:var(--wash)}
+.sliders{display:grid;grid-template-columns:92px 1fr 50px;gap:5px 9px;align-items:center;font-size:12.8px;max-width:650px}
+input[type=range]{width:100%;accent-color:var(--alt)}
+#sandOut{font-size:14px;margin:8px 0;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#sandWhy{font-size:12.5px;color:#333;margin:5px 0 5px 18px}
+#sandFail{font-size:12.5px;color:#7f2318;border-left:3px solid var(--verm);padding:5px 9px;background:#fbf5f2}
+.row{display:grid;grid-template-columns:minmax(120px,1fr) 62px 70px;gap:7px;align-items:center;border-bottom:1px solid #eee;padding:5px 2px;font-size:12.5px;cursor:pointer}
+.row:hover{background:#f7f5ee}
+.row b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .z{color:var(--verm)}
+.filters{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.filters button{border:1px solid var(--line);background:var(--wash);border-radius:999px;padding:3px 8px;font:inherit;font-size:11.5px;cursor:pointer;color:#4a463d}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.detail{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--wash);margin:8px 0;font-size:12.8px}
+.detail h4{margin:0 0 5px;font-size:14px}
+.qrow{margin:7px 0;font-size:12.8px}
+.qrow select{margin-left:6px;font:inherit;font-size:12px;padding:2px 5px}
+#qout{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;margin:10px 0;font-size:13px}
+textarea#md{width:100%;height:44vh;font:12px/1.55 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;color:#222}
+.grab{background:var(--wash);cursor:col-resize}
+.drawer{min-width:0;border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.dtabs{display:flex;gap:5px;padding:7px 11px;border-bottom:1px solid var(--line);background:#fff}
+.dtabs button{border:1px solid var(--line);background:var(--wash);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;color:#4a463d}
+.dtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dbody{overflow:auto;padding:11px 13px 40px;flex:1;font-size:12.8px}
+.dbody h4{margin:2px 0 6px;font-size:14px}
+.dbody p{margin:.4em 0}
+.dbody .k{color:var(--muted)}
+.hover{position:fixed;z-index:60;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.14);padding:6px 9px;font-size:12px;max-width:260px;display:none}
+.hover b{color:var(--verm)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:7px 13px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
+#toast.on{opacity:.94}
+.legend{display:flex;align-items:center;gap:7px;font-size:12px;margin:3px 0}
+.sw{width:13px;height:13px;border:1px solid #555;display:inline-block;border-radius:2px}
+#printframes{display:none}
+@media (max-width:900px){
+  .main{grid-template-columns:1fr}
+  .rail{display:none}
+  .drawer{position:fixed;left:0;right:0;bottom:0;height:38%;border-left:0;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .stage{padding:11px 13px 42vh}
+  .top{gap:5px;padding:5px 8px;flex-wrap:wrap;height:auto;min-height:54px}
+  .top .sub{display:none}
+  .top h1{font-size:13px;max-width:64px;letter-spacing:0}
+  .tabs{order:1;flex:1 1 100%;overflow-x:auto;padding-bottom:1px}
+  .tools{order:2;flex:0 0 auto;margin-left:auto}
+  .tabs button{padding:4px 7px;font-size:11.5px}
+  .tools button{padding:4px 6px;font-size:11px}
+  .grid2{grid-template-columns:1fr}
+}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  .top,.main,.toast,.hover{display:none!important}
+  #printframes{display:block!important;padding:8mm}
+  #printframes figure{break-after:page;margin:0 0 8mm}
+  #printframes svg{width:100%;height:auto}
+  #printframes figcaption{font-size:9pt;color:#333}
+}
+</style></head><body>
+<div class="top">
+  <h1>真空球 · 工作台</h1>
+  <div class="sub">四轴、四开关、七区与 34 行台账 · 单文件断网可用</div>
+  <div class="sp"></div>
+  <div class="tabs" id="tabs" role="tablist">
+    <button data-t="read" class="on">读</button>
+    <button data-t="fig">图</button>
+    <button data-t="check">检查台</button>
+    <button data-t="sand">沙盘</button>
+    <button data-t="verdict">裁决</button>
+    <button data-t="ask">问</button>
+    <button data-t="export">导出</button>
+  </div>
+  <div class="tools">
+    <button id="preset" title="按顺序载入一个预置场景">预置</button>
+    <button id="save" title="保存到本机 localStorage">保存</button>
+    <button id="clear" title="清除本机保存">清除</button>
+  </div>
+</div>
+<div class="main">
+  <aside class="rail" id="rail"></aside>
+  <main class="stage" id="stage">
+    <section class="panel on" id="read">
+      <h2>读 · 35 张章卡</h2>
+      <p class="lead">一张卡一章：<b>主张一句、签名三条、失败线一条、一句话带走</b>。按七部分分组，点部分标题可收起。卡片文字从 <code>source/ch*.html</code> 抽取；签名三条是页内摘录，判据以正文表为准。</p>
+      <div class="ctl"><button class="btn s" id="openAll">展开全部</button><button class="btn s" id="closeAll">收起全部</button><span class="small">键盘：Tab 到卡片，Enter 看细节；数字 1—7 换页签。</span></div>
+      <div id="readwrap"></div>
+    </section>
+
+    <section class="panel" id="fig">
+      <h2>图 · 三张</h2>
+      <div class="ctl">
+        <div class="figbtns" id="figbtns">
+          <button data-f="cube" class="on">16 格超立方</button>
+          <button data-f="terrain">相图地形</button>
+          <button data-f="tree">谱系树</button>
+        </div>
+        <label><input type="checkbox" id="ckC"> 案例叠加</label>
+        <button class="btn s" id="spin">自动旋转</button>
+        <button class="btn s" id="resetFig">复位</button>
+      </div>
+      <div class="ctl" id="cubectl">
+        <label><input type="checkbox" id="ckA"> A：S4 劈成 S4a／S4b</label>
+        <label><input type="checkbox" id="ckN"> N：S3 劈成 S3／S3*</label>
+        <label><input type="checkbox" id="ckM"> M：掉出为并列线</label>
+        <span class="small">拖拽＝转 xy／xz；Shift＋拖拽＝转 xw／yw；滚轮／双指＝缩放。</span>
+      </div>
+      <div class="mapwrap"><svg id="figsvg" viewBox="0 0 640 460" role="img" aria-label="工作台图" tabindex="0"></svg></div>
+      <div class="figcap" id="figcap"></div>
+    </section>
+
+    <section class="panel" id="check">
+      <h2>检查台 · 四道关</h2>
+      <p class="lead">四道关各写三样：<b>它咬什么、最近一次结果、失败会长什么样</b>。结果由 <code>make_station.py</code> 在构建时现场跑回，不是手填；lint 读 <code>_series/lint/REPORT.md</code>，不重跑。</p>
+      <div class="grid2" id="checks"></div>
+      <h3>页内自检：十六格逐格</h3>
+      <div id="selfcheck"></div>
+    </section>
+
+    <section class="panel" id="sand">
+      <h2>沙盘 · 四轴四开关与一笔账</h2>
+      <div id="sandSliders" class="sliders"></div>
+      <div class="ctl">
+        <label><input type="checkbox" id="fM"> M＝1（不参与比较）</label>
+        <label><input type="checkbox" id="fA"> A＝1（身份不可换）</label>
+        <label><input type="checkbox" id="fN"> N＝1（共享状态）</label>
+        <label><input type="checkbox" id="fL"> L＝1（层图）</label>
+        <label><input type="checkbox" id="fG"> G＝1（换图）</label>
+      </div>
+      <p class="small">L 与 G 各是二值位；“L／G”是合写，不是第三个值。G＝1 记 S6（换图动作，不占区）。</p>
+      <div id="sandOut"></div>
+      <ol id="sandWhy"></ol>
+      <div id="sandFail"></div>
+      <h3>代价归属 w（三分量，归一显示）</h3>
+      <div class="grid2">
+        <div><svg id="wtri" viewBox="0 0 340 280" role="img" aria-label="代价归属三角"></svg></div>
+        <div id="wSliders" class="sliders"></div>
+      </div>
+      <div class="ctl"><button class="btn" id="toExport">把当前落点写成 Markdown</button><button class="btn s" id="sandReset">清空到零点</button></div>
+    </section>
+
+    <section class="panel" id="verdict">
+      <h2>裁决 · 34 行台账</h2>
+      <p class="lead">点一行：看编码、签名、失败线、付账人与章号；同时把沙盘参数拨到该行。<b>区号取台账首字段</b>；不可判与层图各记各的，不硬塞进七区。</p>
+      <div class="filters" id="filters"></div>
+      <div id="caselist"></div>
+    </section>
+
+    <section class="panel" id="ask">
+      <h2>问 · 九问</h2>
+      <p class="lead">九问对应九个可判字段。答完给三样：<b>暂定区、待补阈值、该读的第 N 章</b>。答不出就说“答不出”，不要用“可能”填。</p>
+      <div id="qform"></div>
+      <div class="ctl"><button class="btn" id="qgo">给出暂定区</button><button class="btn s" id="qtoSand">把答案拨到沙盘</button></div>
+      <div id="qout">尚未作答。</div>
+    </section>
+
+    <section class="panel" id="export">
+      <h2>导出 · Markdown</h2>
+      <p class="lead">导出当前参数、落点、三步、失败线与引用链；可复制，也可下载 <code>.md</code>。内容随沙盘与裁决实时重算。</p>
+      <div class="ctl"><button class="btn" id="copy">复制</button><button class="btn s" id="dl">下载 .md</button><button class="btn s" id="refresh">重算</button></div>
+      <textarea id="md" spellcheck="false"></textarea>
+    </section>
+  </main>
+  <div class="grab" id="grab" title="拖动调宽"></div>
+  <aside class="drawer">
+    <div class="dtabs" role="tablist">
+      <button data-d="detail" class="on">细节</button>
+      <button data-d="legend">图例</button>
+      <button data-d="self">自检</button>
+    </div>
+    <div class="dbody" id="dbody"></div>
+  </aside>
+</div>
+<div class="hover" id="hover"></div>
+<div id="toast"></div>
+<div id="printframes"></div>
+<script>
+window.__errs=[];window.onerror=function(m,src,l,c,e){window.__errs.push(m+" @"+l);};
+/* ===== 数据（构建时注入） ===== */
+const D = __DATA__;
+const BUILD = "__BUILD__";
+const EXPECT = {"S1":4,"S2":1,"S3":2,"S3*":2,"S4a":2,"S4b":2,"S0":1,"B1":1,"B2":1};
+const ZMAP = {}; D.zones.forEach(z => ZMAP[z.z] = z);
+
+/* ===== 树：逐行移植 analysis/classify.py ===== */
+function zone(k,r,s,t,a,n){
+  if(r===0&&k===1)return "S1";
+  if(r===0&&s===1&&t===1)return "B1";
+  if(r===0&&s===1&&t===0)return "S2";
+  if(r===1&&t===1)return a?"S4b":"S4a";
+  if(r===1&&t===0)return n?"S3":"S3*";
+  if(r===0&&s===0&&t===1)return "B2";
+  return "S0";
+}
+function cells(){
+  const out=[];
+  for(let k=0;k<2;k++)for(let r=0;r<2;r++)for(let s=0;s<2;s++)for(let t=0;t<2;t++){
+    const set=new Set();
+    for(const a of [0,1])for(const n of [0,1]) set.add(zone(k,r,s,t,a,n));
+    out.push({k:k,r:r,s:s,t:t,z:[...set]});
+  }
+  return out;
+}
+function counts(){
+  const c={};
+  cells().forEach(cell=>{cell.z.forEach(z=>{c[z]=(c[z]||0)+1/cell.z.length;});});
+  Object.keys(c).forEach(z=>{c[z]=Math.round(c[z]*100)/100;});
+  return c;
+}
+function selfOk(){
+  const c=counts();
+  return Object.keys(EXPECT).every(z=>Math.abs((c[z]||0)-EXPECT[z])<1e-9);
+}
+
+/* ===== 小工具 ===== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CJK = s => (String(s).match(/[\u4e00-\u9fff]/g)||[]).length;
+
+/* ===== 状态 / localStorage ===== */
+const KEY='cc-station-v2';
+const DEF={tab:'read',fig:'cube',params:{k:1.2,r:0.8,s:0.8,t:0.7},flags:{M:0,A:0,N:0,L:0,G:0},w:{c:0.5,d:0.25,g:0.25},caseIdx:-1,preset:0,answers:{}};
+function load(){
+  try{const x=JSON.parse(localStorage.getItem(KEY)||'null'); if(!x)return null;
+    return {...DEF,...x,params:{...DEF.params,...(x.params||{})},flags:{...DEF.flags,...(x.flags||{})},w:{...DEF.w,...(x.w||{})}};
+  }catch(e){return null;}
+}
+let S = load() || JSON.parse(JSON.stringify(DEF));
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600);}
+
+/* ===== 页签 ===== */
+const TABS=['read','fig','check','sand','verdict','ask','export'];
+function setTab(t){
+  if(!TABS.includes(t))t='read';
+  S.tab=t;save();
+  $$('#tabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id===t));
+  if(t==='fig')drawFig();
+  if(t==='check')renderCheck();
+  if(t==='sand')renderSand();
+  if(t==='verdict')renderVerdict();
+  if(t==='ask')renderAsk();
+  if(t==='export'){renderExport();}
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t);});
+$('#tabs').addEventListener('keydown',e=>{
+  const i=TABS.indexOf(S.tab); let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%TABS.length;
+  if(e.key==='ArrowLeft')j=(i-1+TABS.length)%TABS.length;
+  if(e.key==='Home')j=0; if(e.key==='End')j=TABS.length-1;
+  if(j!=null){e.preventDefault();setTab(TABS[j]);$('#tabs button[data-t="'+TABS[j]+'"]').focus();}
+});
+
+/* ===== 左栏 ===== */
+function renderRail(){
+  let html='',last='';
+  D.chapters.forEach(c=>{
+    if(c.part!==last){html+=`<div class="part">${esc(c.part)}</div>`;last=c.part;}
+    html+=`<a data-ch="${c.no}" tabindex="0">${c.no}　${esc(c.title)}</a>`;
+  });
+  $('#rail').innerHTML=html;
+  $$('#rail a').forEach(a=>{
+    const go=()=>{setTab('read');const el=$('#ch'+a.dataset.ch);if(el){el.closest('details').open=true;el.scrollIntoView({block:'center'});el.focus();}chapterDetail(+a.dataset.ch);};
+    a.onclick=go; a.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+  });
+}
+
+/* ===== 读 ===== */
+function renderRead(){
+  let html='',last='',open=true;
+  D.chapters.forEach(c=>{
+    if(c.part!==last){
+      if(last)html+='</details>';
+      html+=`<details class="partblk" open><summary>${esc(c.part)}</summary>`;
+      last=c.part;
+    }
+    html+=`<article class="chcard" id="ch${c.no}" tabindex="0" data-ch="${c.no}">
+      <h3>第 ${c.no} 章　${esc(c.title)}</h3>
+      <p class="claim"><b>主张</b>：${esc(c.claim||'—')}</p>
+      <ul class="sig">${(c.sig||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>—</li>'}</ul>
+      <p class="fail"><b>失败线</b>：${esc(c.fail||'—')}</p>
+      <p class="line"><b>拿走</b>：${esc(c.line||'—')}</p>
+      <p class="k">读法：主张 → 签名 → 失败线 → 拿走；台账相关：${(()=>{const rel=D.cases.filter(x=>x.ch.split('、').map(Number).includes(c.no)).slice(0,2).map(x=>x.n);return rel.length?rel.join('、'):'无（画法或边界章）';})()}</p>
+      <div class="acts"><button class="btn s" data-sand="${c.no}">拨到沙盘</button><button class="btn s" data-detail="${c.no}">细节</button></div>
+    </article>`;
+  });
+  if(last)html+='</details>';
+  $('#readwrap').innerHTML=html;
+  $$('#readwrap [data-sand]').forEach(b=>b.onclick=()=>{chapterToSand(+b.dataset.sand);});
+  $$('#readwrap [data-detail]').forEach(b=>b.onclick=()=>chapterDetail(+b.dataset.detail));
+  $$('#readwrap .chcard').forEach(c=>{
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('button'))chapterDetail(+c.dataset.ch);});
+  });
+}
+$('#openAll').onclick=()=>$$('.partblk').forEach(d=>d.open=true);
+$('#closeAll').onclick=()=>$$('.partblk').forEach(d=>d.open=false);
+
+function chapterDetail(n){
+  const c=D.chapters.find(x=>x.no===n); if(!c)return;
+  setDrawer(`<h4>第 ${n} 章　${esc(c.title)}</h4><p class="k">${esc(c.part)}</p>
+    <p><b>主张</b>：${esc(c.claim)}</p>
+    <p><b>签名三条</b>：</p><ul>${c.sig.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p><b>失败线</b>：${esc(c.fail)}</p><p><b>拿走</b>：${esc(c.line)}</p>
+    <p class="k">表：${esc(c.tab||'—')}　台账相关行见“裁决”。</p>`);
+}
+
+/* ===== 图：三张 ===== */
+let figMode=S.fig||'cube';
+let cube={ang:{xy:.42,xz:.18,xw:.16,yz:.10,yw:.06,zw:.09},zoom:1,px:0,py:0,spin:false,fold:{A:0,N:0,M:0},target:{A:0,N:0,M:0}};
+const CX=320,CY=232,R=150;
+function proj(v){
+  let [x,y,z,w]=v, a=cube.ang;
+  let c=Math.cos(a.xy),s=Math.sin(a.xy); [x,y]=[x*c-y*s,x*s+y*c];
+  c=Math.cos(a.xz);s=Math.sin(a.xz); [x,z]=[x*c-z*s,x*s+z*c];
+  c=Math.cos(a.xw);s=Math.sin(a.xw); [x,w]=[x*c-w*s,x*s+w*c];
+  c=Math.cos(a.yz);s=Math.sin(a.yz); [y,z]=[y*c-z*s,y*s+z*c];
+  c=Math.cos(a.yw);s=Math.sin(a.yw); [y,w]=[y*c-w*s,y*s+w*c];
+  c=Math.cos(a.zw);s=Math.sin(a.zw); [z,w]=[z*c-w*s,z*s+w*c];
+  const f=1/(2.05-w*0.55);
+  const X=x*f,Y=y*f,Z=z*f, g=1/(2.35-Z*0.42);
+  return {x:CX+X*R*2.05*g*cube.zoom+cube.px, y:CY+Y*R*2.05*g*cube.zoom+cube.py, d:w};
+}
+const V=[]; for(let i=0;i<16;i++)V.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1,(i&8)?1:-1]);
+const E=[]; for(let i=0;i<16;i++)for(let b=0;b<4;b++){const j=i^(1<<b);if(j>i)E.push([i,j]);}
+const bits=v=>[v[0]>0?1:0,v[1]>0?1:0,v[2]>0?1:0,v[3]>0?1:0];
+const vz=v=>{const b=bits(v);return zone(b[0],b[1],b[2],b[3],1,1);};
+const SHADE={"S0":"#fff","S1":"#3a3a3a","S2":"#8a8a8a","S3":"#1f1f1f","S4a":"#a8a8a8","S4b":"#5f5f5f","B1":"#c9c9c9","B2":"#ededed","S3*":"#dcdcdc"};
+
+function drawFig(){
+  const svg=$('#figsvg');
+  $$('#figbtns button').forEach(b=>b.classList.toggle('on',b.dataset.f===figMode));
+  $('#cubectl').classList.toggle('hide',figMode!=='cube');
+  if(figMode==='cube'){svg.setAttribute('viewBox','0 0 640 460');drawCube();}
+  else if(figMode==='terrain'){svg.setAttribute('viewBox','0 0 640 440');drawTerrain();}
+  else {svg.setAttribute('viewBox','0 0 640 380');drawTree();}
+}
+$$('#figbtns button').forEach(b=>b.onclick=()=>{figMode=b.dataset.f;S.fig=figMode;save();drawFig();});
+
+function drawCube(){
+  const svg=$('#figsvg');
+  const flags={A:$('#ckA').checked?1:0,N:$('#ckN').checked?1:0,M:$('#ckM').checked?1:0};
+  const pts=V.map(v=>{
+    const p=proj(v), z=vz(v);
+    if(flags.M){return [{x:320,y:CY+150,d:p.d,z:'S5'}];}
+    const out=[];
+    if(flags.A&&(z==='S4a'||z==='S4b')){
+      out.push({x:p.x-30,y:p.y-8,d:p.d,z:'S4a'});
+      out.push({x:p.x+30,y:p.y+8,d:p.d,z:'S4b'});
+    } else if(flags.N&&(z==='S3'||z==='S3*')){
+      out.push({x:p.x-26,y:p.y-7,d:p.d,z:'S3'});
+      out.push({x:p.x+26,y:p.y+7,d:p.d,z:'S3*'});
+    } else out.push({x:p.x,y:p.y,d:p.d,z});
+    return out;
+  });
+  const pts0=V.map(proj);
+  let s='<rect x="0" y="0" width="640" height="460" fill="none"/>';
+  s+='<text x="12" y="20" font-size="11" fill="#555" font-family="serif">四维旋转：xy／xz／xw／yz／yw／zw 六个平面；投影含 w 与 z 两层透视</text>';
+  E.forEach(([i,j])=>{const a=pts0[i],b=pts0[j];
+    s+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${(a.d+b.d)/2<0?'#c9c5b9':'#e3dfd3'}" stroke-width="${(a.d+b.d)/2<0?1.1:.8}"/>`;});
+  if($('#ckC').checked){
+    const cen={}; pts.flat().forEach(p=>{(cen[p.z]=cen[p.z]||[]).push(p);});
+    Object.keys(cen).forEach(z=>{
+      const ps=cen[z], x=ps.reduce((a,p)=>a+p.x,0)/ps.length, y=ps.reduce((a,p)=>a+p.y,0)/ps.length;
+      const cs=D.cases.filter(c=>c.z===z);
+      cs.forEach((c,ci)=>{
+        const ang=(ci/cs.length)*Math.PI*2, rr=9+4*Math.floor(ci/8);
+        const px=x+Math.cos(ang)*rr, py=y+Math.sin(ang)*rr;
+        s+=`<circle class="cd" data-i="${D.cases.indexOf(c)}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="#9c2b1f" opacity=".85"/>`;
+      });
+    });
+  }
+  let nid=0;
+  pts.forEach((arr,i)=>{
+    arr.forEach(p=>{
+      const z=p.z, id=nid++;
+      s+=`<circle class="vx" data-i="${i}" data-z="${z}" data-n="${id}" tabindex="0" role="button" aria-label="${z}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${flags.M?'#dedede':(SHADE[z]||'#888')}" stroke="${(z==='S4b'||z==='S2')?'#9c2b1f':'#333'}" stroke-width="1.3"/>`;
+    });
+  });
+  if(flags.M)s+=`<line x1="40" y1="430" x2="600" y2="430" stroke="#9c2b1f" stroke-width="2" stroke-dasharray="7 4"/><text x="40" y="420" font-size="11" fill="#9c2b1f">M＝1：掉出为一条并列线，排序失效</text>`;
+  svg.innerHTML=s;
+  svg.querySelectorAll('.vx').forEach(c=>{
+    c.addEventListener('pointerenter',e=>{const i=+c.dataset.i,b=bits(V[i]),z=c.dataset.z;
+      showHover(`<b>${z}</b>　${ZMAP[z]?ZMAP[z].desc:''}<br>κ${b[0]?'>1':'≤1'}、ρ${b[1]?'>1':'≤1'}、σ̃${b[2]?'>1':'≤1'}、θ${b[3]?'>θ*':'≤θ*'}<br><span class="k">第 ${ZMAP[z]?ZMAP[z].ch:'—'} 章</span>`,e);});
+    c.addEventListener('pointermove',moveHover); c.addEventListener('pointerleave',hideHover);
+    c.addEventListener('click',()=>chapterDetail((ZMAP[c.dataset.z]||{}).ch||18));
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
+  });
+  svg.querySelectorAll('.cd').forEach(c=>{
+    c.addEventListener('pointerenter',e=>{const d=D.cases[+c.dataset.i];showHover(`<b>${esc(d.n)}</b>　${d.z}<br>章 ${esc(d.ch)}｜${esc(d.g)}`,e);});
+    c.addEventListener('pointermove',moveHover); c.addEventListener('pointerleave',hideHover);
+    c.addEventListener('click',()=>caseDetail(+c.dataset.i));
+  });
+  const c=counts(), ok=selfOk();
+  $('#figcap').innerHTML=`<b>图一　16 格超立方</b>：四个轴符号（κ、ρ、σ̃、θ 各取过线／没过线）是四维超立方体的 16 个顶点；A 把 S4 劈成 a／b，N 把 S3 劈成有／无签名，M 把整块压成一条并列线。本页复现 S1 ${c.S1}｜S2 ${c.S2}｜S3 ${(c.S3||0)+(c['S3*']||0)}（S3* ${c['S3*']||0}）｜S4a ${c.S4a}｜S4b ${c.S4b}｜S0 ${c.S0}｜B1 ${c.B1}｜B2 ${c.B2}；与 <code>classify.py</code> ${ok?'一致 ✓':'不一致 ✗'}。拖拽旋转，滚轮缩放，双指缩放；勾“案例叠加”把台账行按区放上去。`;
+}
+
+function drawTerrain(){
+  const svg=$('#figsvg');
+  let s='<rect x="0" y="0" width="640" height="440" fill="#fff"/>';
+  s+='<text x="14" y="22" font-size="13" font-family="serif" fill="#1a1a1a">相图地形：横轴 ρ，纵轴 θ；κ 与 σ̃ 作面标记（示意）</text>';
+  s+='<rect x="70" y="60" width="500" height="320" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>';
+  s+='<line x1="320" y1="60" x2="320" y2="380" stroke="#888" stroke-width="0.8" stroke-dasharray="5 4"/>';
+  s+='<line x1="70" y1="220" x2="570" y2="220" stroke="#888" stroke-width="0.8" stroke-dasharray="5 4"/>';
+  s+='<text x="66" y="399" font-size="11" font-family="serif">ρ＝0</text><text x="306" y="399" font-size="11" font-family="serif">ρ＝1</text><text x="540" y="399" font-size="11" font-family="serif">ρ→2</text>';
+  s+='<text x="30" y="72" font-size="11" font-family="serif">θ 大</text><text x="22" y="224" font-size="11" font-family="serif">θ*＝1</text><text x="30" y="372" font-size="11" font-family="serif">θ 小</text>';
+  const box=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#b9b5a8" stroke-width="0.6"/>`;
+  s+=box(70,60,70,320,'#f0ede6')+box(140,60,90,160,'#faf8f2')+box(140,220,90,160,'#f6f4ee')+box(230,60,90,160,'#fbf8f1')+box(230,220,90,160,'#f7f5ef');
+  s+=box(320,60,125,160,'#f7f3e8')+box(445,60,125,160,'#f5f1e5')+box(320,220,125,160,'#f6f4ec')+box(445,220,125,160,'#f4f2ea');
+  const lab=(x,y,z,sub)=>{const m=ZMAP[z]||{name:z,desc:''};return `<text x="${x}" y="${y}" font-size="14" font-family="serif" fill="#1a1a1a">${z}</text><text x="${x}" y="${y+15}" font-size="9" font-family="serif" fill="#555">${esc(m.name)}</text>`;};
+  s+=lab(80,88,'S1')+lab(150,88,'B2')+lab(240,88,'B1')+lab(150,248,'S0')+lab(240,248,'S2')+lab(330,88,'S4a')+lab(455,88,'S4b')+lab(330,248,'S3')+lab(455,248,'S3*');
+  s+='<circle cx="306" cy="326" r="14" fill="none" stroke="#666" stroke-dasharray="3 3"/><text x="300" y="330" font-size="8" fill="#444">B1</text>';
+  s+='<circle cx="342" cy="326" r="14" fill="none" stroke="#666" stroke-dasharray="3 3"/><text x="336" y="330" font-size="8" fill="#444">B2</text>';
+  s+='<text x="70" y="60" font-size="9" font-family="serif" fill="#2e86ab">G＝1：整图重画（S6 是动作，不占区）</text>';
+  s+='<path d="M574,60 L582,90 L574,120 L582,150 L574,180 L582,210 L574,240 L582,270 L574,300 L582,330 L574,360" fill="none" stroke="#9c2b1f" stroke-width="2"/>';
+  s+='<text x="592" y="220" font-size="10" fill="#9c2b1f" transform="rotate(90 592,220)">M＝1 悬崖</text>';
+  const base={'S0':[185,300],'S1':[105,300],'S2':[275,300],'S3':[370,300],'S4a':[370,140],'S4b':[500,140],'B1':[275,140],'B2':[185,140]};
+  const seen={};
+  D.cases.forEach((c,i)=>{
+    const b=base[c.z]; if(!b)return; const n=seen[c.z]=(seen[c.z]||0)+1;
+    const x=b[0]+((n*17)%50)-25, y=b[1]+((n*13)%50)-25;
+    s+=`<circle class="cd" data-i="${i}" cx="${x}" cy="${y}" r="3.4" fill="#9c2b1f" opacity=".85"/>`;
+  });
+  s+='<text x="70" y="424" font-size="10" fill="#555" font-family="serif">圆点是台账示例，位置只保方向；空区不硬填。数据：第 9.1、18 章；等级 C。</text>';
+  svg.innerHTML=s;
+  svg.querySelectorAll('.cd').forEach(c=>{
+    c.addEventListener('pointerenter',e=>{const d=D.cases[+c.dataset.i];showHover(`<b>${esc(d.n)}</b>　${d.z}<br>章 ${esc(d.ch)}｜${esc(d.g)}`,e);});
+    c.addEventListener('pointermove',moveHover);c.addEventListener('pointerleave',hideHover);
+    c.addEventListener('click',()=>caseDetail(+c.dataset.i));
+  });
+  $('#figcap').innerHTML='<b>图二　相图地形</b>：横轴反身 ρ、纵轴快慢 θ；左半是 ρ≤1，右半是 ρ>1；A 把 S4 劈成 a／b，N 把 S3 劈成有／无签名。S1 在左缘先截一道（κ>1），σ̃ 再分 B1／B2／S2／S0；B1 与 B2 是两个坑，不是两块地——B1 有实例不设机制，B2 可证为空。右缘的 M＝1 是悬崖：跨过去不是换格，是掉出可排序的世界；G＝1 是换图，整张图重画（S6 是动作，不占区）。本图是示意，位置只保方向，不是测绘图；等级 C。';
+}
+
+function drawTree(){
+  const svg=$('#figsvg');
+  let s='<rect x="0" y="0" width="640" height="380" fill="#fff"/>';
+  s+='<text x="14" y="22" font-size="13" font-family="serif" fill="#1a1a1a">谱系树：三个领域的三代（起点 → 让出 → 回响）</text>';
+  const xs=[130,320,510];
+  ['第一代','第二代','第三代'].forEach((t,i)=>{s+=`<text x="${xs[i]-24}" y="350" font-size="10" font-family="serif" fill="#555">${t}</text>`;});
+  D.tree.forEach((row,ri)=>{
+    const y=80+ri*100;
+    s+=`<text x="16" y="${y-12}" font-size="12" font-family="serif" fill="#1a1a1a">${esc(row.domain.split(' ')[0])}</text>`;
+    s+=`<text x="16" y="${y+4}" font-size="9" font-family="serif" fill="#555">${esc(row.from)}</text>`;
+    for(let i=0;i<2;i++)s+=`<line x1="${xs[i]}" y1="${y}" x2="${xs[i+1]}" y2="${y}" stroke="#333" stroke-width="1.6"/>`;
+    const nodes=[
+      {x:xs[0],t:row.from},
+      {x:xs[1],t:'让出'},
+      {x:xs[2],t:'回响'}
+    ];
+    nodes.forEach((n,i)=>{
+      s+=`<rect x="${n.x-42}" y="${y-16}" width="84" height="32" rx="4" fill="#fff" stroke="#333" stroke-width="0.9"/>`;
+      s+=`<text x="${n.x-36}" y="${y-3}" font-size="10" font-family="serif" fill="#1a1a1a">${esc(n.t.slice(0,12))}</text>`;
+      s+=`<text x="${n.x-36}" y="${y+10}" font-size="8" font-family="serif" fill="#555">${i===0?esc(row.from):(i===1?'w 转移':'A＝1')}</text>`;
+    });
+    s+=`<path d="M${xs[1]},${y+16} C${xs[1]+30},${y+38} ${xs[2]-30},${y+38} ${xs[2]},${y+16}" fill="none" stroke="#9c2b1f" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    s+=`<text x="${xs[1]+10}" y="${y+34}" font-size="9" font-family="serif" fill="#9c2b1f">回响：名字回来不算，账回来才算</text>`;
+    s+=`<text x="16" y="${y+26}" font-size="9" font-family="serif" fill="#555">今日：${esc(row.now.slice(0,30))}</text>`;
+  });
+  s+='<text x="14" y="372" font-size="9.5" fill="#555" font-family="serif">判据：至少一次 w 转移或一次 A 翻转，才够记一代；否则只是漂移。数据：第 25.15 节表 25.5；等级 C。</text>';
+  svg.innerHTML=s;
+  $('#figcap').innerHTML='<b>图三　谱系树</b>：横轴是时间，不是余量。三个领域各三代：挪威语言（1917→1938→1981／2005，S4b）、评级业（1970s→1990s→2008 后，S3）、心理学流派（1913→1950s→1980s 后，S3 候选）。实线是让出：w 的分量转移而区不变；朱色虚线是回响：被埋没的码回来且 A＝1；名字回来而身份没回，是复刻，不算回响。看这三行：区可以一直不变，变的是 w 的地盘与被埋没的码——所以谱系不能从相图上看出来，只能另记。判据：至少一次 w 转移或一次 A 翻转，才够记一代；三代都没有，就只是漂移。数据：第 25.15 节表 25.5；等级 C。';
+}
+
+$('#ckA').onchange=$('#ckN').onchange=$('#ckM').onchange=()=>{drawCube();};
+$('#ckC').onchange=()=>{if(figMode==='cube')drawCube();else if(figMode==='terrain')drawTerrain();};
+$('#spin').onclick=function(){
+  cube.spin=!cube.spin;this.textContent=cube.spin?'停止旋转':'自动旋转';
+  if(cube.spin){const loop=()=>{if(!cube.spin)return;cube.ang.xy+=.006;cube.ang.zw+=.004;cube.ang.xw+=.003;drawCube();requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+};
+$('#resetFig').onclick=()=>{cube={ang:{xy:.42,xz:.18,xw:.16,yz:.10,yw:.06,zw:.09},zoom:1,px:0,py:0,spin:false,fold:{A:0,N:0,M:0},target:{A:0,N:0,M:0}};$('#spin').textContent='自动旋转';$('#ckA').checked=$('#ckN').checked=$('#ckM').checked=$('#ckC').checked=false;drawFig();};
+
+/* 立方体交互 */
+let drag=null,pointers=new Map(),pinch=null;
+const svgEl=$('#figsvg');
+svgEl.addEventListener('pointerdown',e=>{
+  if(figMode!=='cube')return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});svgEl.setPointerCapture(e.pointerId);
+  if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cube.zoom};drag=null;return;}
+  drag={x:e.clientX,y:e.clientY,shift:e.shiftKey};svgEl.classList.add('drag');
+});
+svgEl.addEventListener('pointermove',e=>{
+  if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pointers.size===2){const [a,b]=[...pointers.values()];cube.zoom=Math.max(.5,Math.min(2.4,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));drawCube();return;}
+  if(!drag||figMode!=='cube')return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(drag.shift){cube.ang.xw+=dx*.006;cube.ang.yw+=dy*.006;}else{cube.ang.xy+=dx*.007;cube.ang.xz+=dy*.007;}
+  drag={x:e.clientX,y:e.clientY,shift:drag.shift};drawCube();
+});
+function endP(e){pointers.delete(e.pointerId);if(pointers.size<2)pinch=null;if(!pointers.size){drag=null;svgEl.classList.remove('drag');}}
+svgEl.addEventListener('pointerup',endP);svgEl.addEventListener('pointercancel',endP);
+svgEl.addEventListener('wheel',e=>{if(figMode!=='cube')return;e.preventDefault();cube.zoom=Math.max(.5,Math.min(2.4,cube.zoom*(e.deltaY>0?.92:1.08)));drawCube();},{passive:false});
+svgEl.addEventListener('keydown',e=>{
+  if(figMode!=='cube')return;
+  let hit=true;
+  if(e.key==='ArrowLeft')cube.ang.xy-=.07;else if(e.key==='ArrowRight')cube.ang.xy+=.07;
+  else if(e.key==='ArrowUp')cube.ang.xz-=.07;else if(e.key==='ArrowDown')cube.ang.xz+=.07;
+  else if(e.key==='+'||e.key==='=')cube.zoom=Math.min(2.4,cube.zoom*1.08);
+  else if(e.key==='-')cube.zoom=Math.max(.5,cube.zoom*.92);else hit=false;
+  if(hit){e.preventDefault();drawCube();}
+});
+
+function showHover(html,e){const h=$('#hover');h.innerHTML=html;h.style.display='block';moveHover(e);}
+function moveHover(e){const h=$('#hover');h.style.left=Math.min(innerWidth-270,e.clientX+13)+'px';h.style.top=Math.min(innerHeight-110,e.clientY+13)+'px';}
+function hideHover(){$('#hover').style.display='none';}
+
+/* ===== 检查台 ===== */
+function renderCheck(){
+  $('#checks').innerHTML=D.tools.map(t=>`<div class="tool"><h4>${esc(t.name)}</h4>
+    <p><b>它咬什么</b>：${esc(t.bite)}</p>
+    <p><b>最近一次</b>：<span class="rc ${t.rc===0?'ok':'bad'}">${esc(t.last)}</span></p>
+    <p><b>失败长什么样</b>：${esc(t.fail)}</p>
+    <p class="k"><code>${esc(t.cmd)}</code></p></div>`).join('');
+  const c=counts(), ok=selfOk();
+  let rows=Object.keys(EXPECT).map(z=>`<tr><td>${z}</td><td>${(c[z]||0).toFixed(2)}</td><td>${EXPECT[z]}</td><td>${Math.abs((c[z]||0)-EXPECT[z])<1e-9?'✓':'✗'}</td></tr>`).join('');
+  $('#selfcheck').innerHTML=`<div class="counts ${ok?'':'bad'}">页内枚举：${ok?'与 analysis/classify.py 逐格一致 ✓':'与 classify.py 不一致 ✗'}　（十六格 × A／N 归一）</div>
+    <table><thead><tr><th>格</th><th>本页</th><th>classify.py</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="small">tree_check 最近一次：${esc((D.tools.find(t=>t.name==='tree_check')||{}).last||'—')}。JS 的 zone() 是 classify.py 的逐行移植；改树要同时改脚本与模板，并重跑四道关。</p>`;
+}
+
+/* ===== 沙盘 ===== */
+function renderSand(){
+  const p=S.params,f=S.flags;
+  $('#sandSliders').innerHTML=[['k','κ 容量紧度'],['r','ρ 反身增益'],['s','σ̃ 选择强度'],['t','θ 快慢比']].map(([id,n])=>`<label for="sl-${id}">${n}</label><input id="sl-${id}" type="range" min="0" max="2" step="0.02" value="${p[id]}"><output id="so-${id}">${(+p[id]).toFixed(2)}</output>`).join('');
+  ['k','r','s','t'].forEach(id=>{$('#sl-'+id).oninput=e=>{S.na='';S.params[id]=+e.target.value;$('#so-'+id).textContent=S.params[id].toFixed(2);sandOut();save();};});
+  $('#fM').checked=!!f.M;$('#fA').checked=!!f.A;$('#fN').checked=!!f.N;$('#fL').checked=!!f.L;$('#fG').checked=!!f.G;
+  ['M','A','N','L','G'].forEach(k=>{$('#f'+k).onchange=e=>{S.na='';S.flags[k]=e.target.checked?1:0;sandOut();save();};});
+  $('#wSliders').innerHTML=[['c','编码'],['d','延迟'],['g','协调']].map(([id,n])=>`<label for="w-${id}">w ${n}</label><input id="w-${id}" type="range" min="0" max="1" step="0.02" value="${S.w[id]}"><output id="wo-${id}">${(+S.w[id]).toFixed(2)}</output>`).join('');
+  ['c','d','g'].forEach(id=>{$('#w-'+id).oninput=e=>{S.w[id]=+e.target.value;$('#wo-'+id).textContent=S.w[id].toFixed(2);drawTri();save();};});
+  sandOut();drawTri();
+}
+function sandCompute(){
+  const p=S.params,f=S.flags,steps=[];
+  if(f.M){steps.push('步 1：M＝1 → S5（总闸，后面不必问）');return {z:'S5',steps};}
+  if(f.G){steps.push('G＝1：换图动作 S6（不占区，整张图重画）');return {z:'S6',steps};}
+  if(f.L){steps.push('L＝1：层图，不落单区（每层各自判）');return {z:'层图',steps};}
+  if(S.na){steps.push('台账记 '+S.na+'：这一行没有可执行的区');return {z:S.na,steps};}
+  const k=p.k>1?1:0,r=p.r>1?1:0,s=p.s>1?1:0,t=p.t>1?1:0;
+  let z='S0';
+  if(r===0&&k===1){z='S1';steps.push('步 3：ρ≤1 且 κ>1 → S1（容量击穿，无论快慢）');}
+  else if(r===0&&s===1&&t===1){z='B1';steps.push('步 4：ρ≤1、σ̃>1、θ>θ* → B1（有实例、不设机制）');}
+  else if(r===0&&s===1&&t===0){z='S2';steps.push('步 5：ρ≤1、σ̃>1、θ≤θ* → S2（阈值判决）');}
+  else if(r===1&&t===1){z=f.A?'S4b':'S4a';steps.push(f.A?'步 6：ρ>1、θ>θ*、A＝1 → S4b（锁定迟滞）':'步 7：ρ>1、θ>θ*、A＝0 → S4a（反馈迟滞）');}
+  else if(r===1&&t===0){z=f.N?'S3':'S3*';steps.push(f.N?'步 8：ρ>1、θ≤θ*、N＝1 → S3（操作非对易）':'步 9：ρ>1、θ≤θ*、N＝0 → S3*（签名存疑）');}
+  else if(r===0&&s===0&&t===1){z='B2';steps.push('步 10：ρ≤1、σ̃≤1、θ>θ* → B2（可证为空）');}
+  else {steps.push('步 11：其余 → S0（真空）');}
+  if(f.L)steps.push('L＝1：不落区，按层画图（每层各自判）');
+  return {z,steps};
+}
+function sandOut(){
+  const EXTRA={
+    'S6':{name:'换图动作',desc:'整张图重画，不占区',fail:'换图不改区：旧图上的区号不再适用。',ch:24},
+    '层图':{name:'层图',desc:'层数固定，每层一张图、两条通道',fail:'把两层读数放进一张表排队：单位不同，“更严重”是假的。',ch:13},
+    'N/A':{name:'闸外',desc:'准入不过（无边界事件）',fail:'把没有事件的系统硬塞进 S0：S0 成了垃圾桶。',ch:19},
+    '不可判':{name:'闸外',desc:'阈值未声明',fail:'阈值没写就记区：把“没测”写成“测到了”。',ch:19}
+  };
+  const {z,steps}=sandCompute(), info=ZMAP[z]||EXTRA[z]||EXTRA['S6'];
+  $('#sandOut').innerHTML=`落点：<b>${z}</b>${z==='S6'?'（换图动作，不占区）':''}　<span class="small">${esc(info.name||'')}　对应章：第 ${info.ch} 章</span>`;
+  const why=[steps[0]||'步：按树逐层判','判据：'+info.desc,'位置：第 '+info.ch+' 章'];
+  $('#sandWhy').innerHTML=why.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#sandFail').textContent='该区失败线：'+info.fail;
+}
+function drawTri(){
+  const sum=S.w.c+S.w.d+S.w.g||1, p=[S.w.c/sum,S.w.d/sum,S.w.g/sum];
+  const P=[[170,40],[60,230],[280,230]];
+  const x=p[0]*P[0][0]+p[1]*P[1][0]+p[2]*P[2][0], y=p[0]*P[0][1]+p[1]*P[1][1]+p[2]*P[2][1];
+  $('#wtri').innerHTML=`<path d="M170,40 L60,230 L280,230 Z" fill="none" stroke="#333"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#9c2b1f"/><text x="158" y="30" font-size="11">编码 ${p[0].toFixed(2)}</text><text x="20" y="248" font-size="11">延迟 ${p[1].toFixed(2)}</text><text x="230" y="248" font-size="11">协调 ${p[2].toFixed(2)}</text>`;
+}
+$('#sandReset').onclick=()=>{S.params={k:0.6,r:0.6,s:0.6,t:0.6};S.flags={M:0,A:0,N:0,L:0,G:0};S.caseIdx=-1;S.na='';renderSand();save();toast('已回到零点附近');};
+$('#toExport').onclick=()=>{setTab('export');};
+
+/* ===== 裁决 ===== */
+let zfilter='全部';
+function renderVerdict(){
+  const zs=['全部',...D.zones.map(z=>z.z),'L=1','N/A'];
+  $('#filters').innerHTML=zs.map(z=>`<button data-z="${z}" class="${z===zfilter?'on':''}">${z}</button>`).join('');
+  $$('#filters button').forEach(b=>b.onclick=()=>{zfilter=b.dataset.z;renderVerdict();});
+  const rows=D.cases.map((c,i)=>({c,i})).filter(x=>zfilter==='全部'||x.c.z===zfilter);
+  $('#caselist').innerHTML=rows.map(({c,i})=>`<div class="row" data-i="${i}" tabindex="0"><b>${esc(c.n)}</b><span class="z">${esc(c.z)}</span><span class="k">章 ${esc(c.ch)}｜${esc(c.g)}</span></div>`).join('')||'<p class="small">此区没有台账行；空区不是错。</p>';
+  $$('#caselist .row').forEach(r=>{
+    const go=()=>{caseDetail(+r.dataset.i);applyCase(+r.dataset.i,false);};
+    r.onclick=go; r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+  });
+}
+function caseDetail(i){
+  const c=D.cases[i]; if(!c)return;
+  setDrawer(`<h4>${esc(c.n)}</h4><p>区：<span style="color:#9c2b1f">${esc(c.z)}</span>　等级：${esc(c.g)}</p>
+    <p><b>编码</b>：κ${c.p.k>1?'>1':'≤1'}、ρ${c.p.r>1?'>1':'≤1'}、σ̃${c.p.s>1?'>1':'≤1'}、θ${c.p.t>1?'>θ*':'≤θ*'}；M=${c.f.M}、A=${c.f.A}、N=${c.f.N}、L/G=${c.f.L}/${c.f.G}</p>
+    <p><b>签名</b>：${esc(c.sig||'—')}</p><p><b>失败线</b>：${esc(c.fail||'—')}</p>
+    <p><b>付账人</b>：${esc(c.who||'—')}</p>
+    <p class="k">主要章节：第 ${esc(c.ch)} 章　来源：${esc(c.src||'—')}</p>
+    <button class="btn" id="applyNow">拨到沙盘</button>`);
+  const b=$('#applyNow'); if(b)b.onclick=()=>{applyCase(i,true);};
+}
+function applyCase(i,go){
+  const c=D.cases[i]; if(!c)return;
+  S.params={...c.p}; S.flags={...c.f};
+  S.na=(c.z==='N/A')?((c.rawz||'').includes('不可判')?'不可判':'N/A'):'';
+  if(c.z==='S5')S.flags.M=1; if(c.z==='S6')S.flags.G=1;
+  S.caseIdx=i; save();
+  if(go)setTab('sand'); else {renderSand();toast('已拨到沙盘：'+c.n);}
+}
+
+/* ===== 问 ===== */
+function renderAsk(){
+  $('#qform').innerHTML=D.nine.map((q,i)=>`<div class="qrow">${i+1}. ${esc(q.q)}　<span class="k">（判 ${esc(q.field)}）</span><br>
+    <select id="q${i}"><option value="">—</option><option value="1">是</option><option value="0">否</option><option value="na">N/A</option></select>
+    <span class="k">答不出：${esc(q.miss||'记 N/A')}</span></div>`).join('');
+  D.nine.forEach((q,i)=>{const el=$('#q'+i);if(el&&S.answers[i]!=null)el.value=S.answers[i];});
+  if(Object.keys(S.answers).length)askShow();
+}
+function askAnswers(){const a={};D.nine.forEach((q,i)=>{a[i]=$('#q'+i)?$('#q'+i).value:'';});S.answers=a;save();return a;}
+function askCompute(){
+  const a=askAnswers(), miss=[];
+  const chmap=[5,6,7,8,11,12,10,24,14];
+  if(a[7]==='1')return {z:'S5',miss,ch:10,note:'M＝1：只能并列'};
+  if(a[8]==='1')return {z:'S6',miss,ch:24,note:'G＝1：换图动作，不占区'};
+  if(a[0]!=='1')return {z:'N/A',miss:['准入：无边界事件'],ch:19,note:'不进图'};
+  if(a[2]==='na'||a[2]==='')miss.push('σ* 未声明');
+  if(a[3]==='na'||a[3]==='')miss.push('θ* 未声明');
+  if(a[2]==='na'||a[2]===''||a[3]==='na'||a[3]==='')return {z:'不可判',miss,ch:19,note:'阈值未声明'};
+  const k=a[0]==='1'?1:0,r=a[1]==='1'?1:0,s=a[2]==='1'?1:0,t=a[3]==='1'?1:0,A=a[4]==='1'?1:0,N=a[5]==='1'?1:0;
+  const z=zone(k,r,s,t,A,N);return {z,miss,ch:(ZMAP[z]||{}).ch||18,note:''};
+}
+function askShow(){
+  const r=askCompute();
+  const chs=[5,6,7,8,11,12,10,24,14];
+  const need=[];D.nine.forEach((q,i)=>{const v=$('#q'+i)?$('#q'+i).value:'';if(v===''||v==='na')need.push(chs[i]);});
+  const first=need.length?Math.min(...need):r.ch;
+  $('#qout').innerHTML=`<p><b>暂定区</b>：${r.z}　${r.note?esc(r.note):''}</p>
+    <p><b>待补阈值</b>：${r.miss.length?esc(r.miss.join('、')):'无（σ*/θ* 已声明）'}</p>
+    <p><b>该读</b>：第 ${first} 章${need.length?'（先补这一问）':''}</p>
+    <p class="k">答不出就记 N/A；不要把“可能”填成“是”。</p>`;
+}
+$('#qgo').onclick=askShow;
+$('#qtoSand').onclick=()=>{
+  const a=askAnswers();S.flags.M=a[7]==='1'?1:0;S.flags.G=a[8]==='1'?1:0;S.flags.A=a[4]==='1'?1:0;S.flags.N=a[5]==='1'?1:0;
+  S.params={k:a[0]==='1'?1.5:.6,r:a[1]==='1'?1.5:.6,s:a[2]==='1'?1.5:.7,t:a[3]==='1'?1.5:.7};
+  setTab('sand');toast('九问已拨到沙盘');
+};
+
+/* ===== 导出 ===== */
+function buildMd(){
+  const {z,steps}=sandCompute(), info=ZMAP[z]||{desc:z==='层图'?'层图（不落单区）':z==='S6'?'换图动作（不占区）':'闸外值',fail:'见该章失败线。',ch:z==='层图'?13:(z==='S6'?24:19)};
+  const c=D.cases[S.caseIdx];
+  const p=S.params,f=S.flags;
+  let md=`# 真空球 · 工作台导出\n\n- 版本：${BUILD}\n- 时间：${new Date().toISOString().slice(0,16).replace('T',' ')}\n- 页签：${S.tab}\n\n`;
+  md+=`## 1 当前参数\n\n| 量 | 值 |\n|---|---|\n| κ 容量紧度 | ${(+p.k).toFixed(2)}（${p.k>1?'>1':'≤1'}） |\n| ρ 反身增益 | ${(+p.r).toFixed(2)}（${p.r>1?'>1':'≤1'}） |\n| σ̃ 选择强度 | ${(+p.s).toFixed(2)}（${p.s>1?'>1':'≤1'}） |\n| θ 快慢比 | ${(+p.t).toFixed(2)}（${p.t>1?'>θ*':'≤θ*'}） |\n| M／A／N／L／G | ${f.M}／${f.A}／${f.N}／${f.L}／${f.G} |\n| w 编码／延迟／协调 | ${(+S.w.c).toFixed(2)}／${(+S.w.d).toFixed(2)}／${(+S.w.g).toFixed(2)}（归一） |\n\n`;
+  md+=`## 2 落点\n\n**${z}**${z==='S6'?'（换图动作，不占区）':''}　${info.desc}\n\n`;
+  md+=`## 3 三步\n\n${steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\n`;
+  md+=`## 4 失败线\n\n${info.fail}\n\n`;
+  md+=`## 5 引用链\n\n第 ${info.ch} 章 → 表 ${info.ch}.1 → 台账${c?`「${c.n}」（${c.z}，${c.g}）`:'（未指定行；在“裁决”点一行可补）'}\n\n`;
+  if(c)md+=`## 6 当前行\n\n- 案例：${c.n}\n- 区：${c.z}（等级 ${c.g}）\n- 签名：${c.sig}\n- 失败线：${c.fail}\n- 付账人：${c.who}\n- 来源：${c.src}\n\n`;
+  const ans=Object.keys(S.answers||{}).length?S.answers:null;
+  if(ans){md+='## 7 九问\n\n| # | 答 |\n|---|---|\n'+D.nine.map((q,i)=>`| ${i+1} | ${ans[i]==='1'?'是':ans[i]==='0'?'否':ans[i]==='na'?'N/A':'—'}｜${q.field} |`).join('\n')+'\n\n';}
+  md+=`> 本导出由工作台生成；判据与失败线以正文为准。单文件、断网可用。\n`;
+  return md;
+}
+function renderExport(){$('#md').value=buildMd();}
+$('#refresh').onclick=renderExport;
+$('#copy').onclick=async()=>{const t=$('#md');try{await navigator.clipboard.writeText(t.value);toast('已复制');}catch(e){t.select();document.execCommand('copy');toast('已复制（兼容模式）');}};
+$('#dl').onclick=()=>{const b=new Blob([$('#md').value],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='真空球-工作台-'+new Date().toISOString().slice(0,10)+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+
+/* ===== 预置 / 保存 / 清除 ===== */
+const PRESETS=[
+  {name:'医院床位（S1）',p:{k:1.15,r:.5,s:.6,t:.6},f:{M:0,A:0,N:0,L:0,G:0}},
+  {name:'npm 锁定（S4b）',p:{k:.6,r:1.4,s:1.2,t:1.5},f:{M:0,A:1,N:1,L:0,G:0}},
+  {name:'法律翻译（S5）',p:{k:.6,r:.6,s:.8,t:.6},f:{M:1,A:0,N:0,L:0,G:0}},
+  {name:'鳕鱼迟滞（S4a）',p:{k:.8,r:1.2,s:1.1,t:1.6},f:{M:0,A:0,N:0,L:0,G:0}},
+  {name:'法人开维（S6）',p:{k:.6,r:1.2,s:1.2,t:1.2},f:{M:0,A:0,N:0,L:0,G:1}},
+];
+$('#preset').onclick=()=>{S.preset=(S.preset||0)%PRESETS.length;const p=PRESETS[S.preset];S.params={...p.p};S.flags={...p.f};S.caseIdx=-1;S.na='';S.preset++;save();setTab('sand');toast('预置：'+p.name);};
+$('#save').onclick=()=>{save();toast('已保存到本机 localStorage');};
+$('#clear').onclick=()=>{S=JSON.parse(JSON.stringify(DEF));renderRead();renderSand();setTab('read');try{localStorage.removeItem(KEY);}catch(e){}toast('已清除本机保存');};
+
+/* ===== 右栏 ===== */
+function setDrawer(html){$('#dbody').innerHTML=html;}
+$$('.dtabs button').forEach(b=>b.onclick=()=>{
+  $$('.dtabs button').forEach(x=>x.classList.toggle('on',x===b));
+  if(b.dataset.d==='legend')setDrawer(legendHTML());
+  else if(b.dataset.d==='self')setDrawer(selfHTML());
+  else setDrawer('<p class="small">点章卡、顶点或台账行，细节显示在这里。</p>');
+});
+function legendHTML(){
+  return '<h4>图例</h4>'+D.zones.map(z=>`<div class="legend"><span class="sw" style="background:${SHADE[z.z]||'#ddd'}"></span><b>${z.z}</b>　${esc(z.name)}：${esc(z.desc)}</div>`).join('')+
+  '<p class="small">灰度承担不了区分，颜色只作强调：朱色＝失败线／已触发，青色＝数据／轨迹，赭色＝选中。S5 是并列值，S6 是换图动作（不占区）；B1／B2 是窟窿。</p>';
+}
+function selfHTML(){
+  const c=counts(),ok=selfOk();
+  return `<h4>自检</h4><p class="${ok?'':'bad'}">十六格枚举：${ok?'与 analysis/classify.py 逐格一致 ✓':'与 classify.py 不一致 ✗'}</p>`+
+  '<table><tr><th>格</th><th>本页</th><th>classify.py</th></tr>'+Object.keys(EXPECT).map(z=>`<tr><td>${z}</td><td>${(c[z]||0).toFixed(2)}</td><td>${EXPECT[z]}</td></tr>`).join('')+'</table>'+
+  '<p class="small">tree_check：'+esc((D.tools.find(t=>t.name==='tree_check')||{}).last||'—')+'</p>';
+}
+
+/* ===== 打印回退：三张静帧 ===== */
+function printFrames(){
+  const cubePts=V.map(v=>{const p=proj(v);return {x:p.x,y:p.y,z:vz(v)};});
+  let c1='<svg viewBox="0 0 640 460"><rect width="640" height="460" fill="#fff"/>';
+  E.forEach(([i,j])=>{c1+=`<line x1="${cubePts[i].x.toFixed(1)}" y1="${cubePts[i].y.toFixed(1)}" x2="${cubePts[j].x.toFixed(1)}" y2="${cubePts[j].y.toFixed(1)}" stroke="#b9b5a8" stroke-width="0.9"/>`;});
+  cubePts.forEach((p,i)=>{c1+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${SHADE[p.z]||'#888'}" stroke="#333" stroke-width="1.1"/><text x="${(p.x+7).toFixed(1)}" y="${(p.y-7).toFixed(1)}" font-size="9" font-family="serif" fill="#333">${p.z}</text>`;});
+  c1+='<text x="14" y="24" font-size="12" font-family="serif" fill="#1a1a1a">静帧一　16 格超立方（固定视角）</text></svg>';
+  const tmp=document.createElement('div');tmp.innerHTML='';
+  // terrain static
+  let c2='<svg viewBox="0 0 640 440"><rect width="640" height="440" fill="#fff"/><text x="14" y="22" font-size="12" font-family="serif">静帧二　相图地形（示意）</text>';
+  c2+='<rect x="70" y="60" width="500" height="320" fill="none" stroke="#1a1a1a"/>';
+  c2+='<line x1="320" y1="60" x2="320" y2="380" stroke="#888" stroke-dasharray="5 4"/><line x1="70" y1="220" x2="570" y2="220" stroke="#888" stroke-dasharray="5 4"/>';
+  const b2=[['S1',80,88],['B2',150,88],['B1',240,88],['S0',150,248],['S2',240,248],['S4a',330,88],['S4b',455,88],['S3',330,248],['S3*',455,248]];
+  b2.forEach(([z,x,y])=>{c2+=`<text x="${x}" y="${y}" font-size="13" font-family="serif">${z}</text>`;});
+  c2+='<text x="70" y="410" font-size="10" fill="#555" font-family="serif">M＝1 悬崖在右缘；B1／B2 是两个坑；G＝1 换图（S6 不占区）。</text></svg>';
+  // tree static
+  let c3='<svg viewBox="0 0 640 380"><rect width="640" height="380" fill="#fff"/><text x="14" y="22" font-size="12" font-family="serif">静帧三　谱系树（三代）</text>';
+  D.tree.forEach((row,ri)=>{const y=80+ri*100;c3+=`<text x="16" y="${y}" font-size="11" font-family="serif">${row.domain.split(' ')[0]}</text>`;c3+=`<line x1="130" y1="${y}" x2="510" y2="${y}" stroke="#333"/>`;c3+=`<circle cx="130" cy="${y}" r="4"/><circle cx="320" cy="${y}" r="4"/><circle cx="510" cy="${y}" r="4"/>`;c3+=`<text x="240" y="${y+18}" font-size="9" fill="#9c2b1f">回响：A＝1</text>`;});
+  c3+='<text x="14" y="368" font-size="9" fill="#555" font-family="serif">实线让出，朱色回响；区不变，w 与 A 在变。</text></svg>';
+  $('#printframes').innerHTML=`<figure>${c1}<figcaption>图一　16 格超立方</figcaption></figure><figure>${c2}<figcaption>图二　相图地形</figcaption></figure><figure>${c3}<figcaption>图三　谱系树</figcaption></figure>`;
+}
+
+/* ===== 拖拽调宽 ===== */
+(function(){
+  const g=document.getElementById('grab'); if(!g)return;
+  let sx=null,sw=0;
+  g.addEventListener('pointerdown',e=>{sx=e.clientX;sw=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--drawer'))||390;g.setPointerCapture(e.pointerId);});
+  g.addEventListener('pointermove',e=>{if(sx==null)return;const w=Math.max(260,Math.min(620,sw-(e.clientX-sx)));document.documentElement.style.setProperty('--drawer',w+'px');});
+  g.addEventListener('pointerup',()=>{sx=null;});
+})();
+
+/* ===== 键盘 ===== */
+document.addEventListener('keydown',e=>{
+  if(/^(INPUT|SELECT|TEXTAREA|OPTION)$/.test(e.target.tagName))return;
+  if(e.key>='1'&&e.key<='7'){e.preventDefault();setTab(TABS[+e.key-1]);}
+  if(e.key==='Escape'){hideHover();}
+});
+
+/* ===== 启动 ===== */
+renderRail(); renderRead(); renderSand(); renderVerdict(); renderCheck(); setTab(S.tab||'read'); printFrames();
+setDrawer('<p class="small">点章卡、顶点或台账行，细节显示在这里；点“图例”看七区灰度，点“自检”看十六格逐格比对。</p>');
+</script></body></html>
