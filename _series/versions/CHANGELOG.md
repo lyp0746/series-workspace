@@ -1,5 +1,11 @@
 # 系列级版本记
 
+## 2026-12-09（二）　各产物文件夹清理
+
+- 删各书 `notes/` 与 `.commitmsg`；删 15 篇论文根目录 133 个重复 `fig*.png`；删 6 篇论文 `_temp/_combined.html`。
+- 删合集 `_body-*`／`_build-*`／`_cover-*` 中间物与 `_build_print.py`／`_build_ereader.py`；删单行本一次性转换脚本。
+- 各 release `MANIFEST.txt` 补工作台条目；删账见 `review/DELETIONS.md`。
+
 ## 2026-12-09　_series 再清理
 
 - 删 `content/`（47 个旧稿碎片）、`review/evidence/`（截图与备份）、`review/EXACT-CONSTANTS.md`、`review/OPENAI-MATH-SCAN.md`、`cases/case_douyin_three_kingdoms.md`、`review/archive-notes/third-domain/`、`lint/BASELINE-2026-10-28.md`、`lint/WORKLOG.md`。
