@@ -100,6 +100,14 @@ textarea#md{width:100%;height:44vh;font:12px/1.55 ui-monospace,Consolas,monospac
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:7px 13px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
 #toast.on{opacity:.94}
 .legend{display:flex;align-items:center;gap:7px;font-size:12px;margin:3px 0}
+.aif{display:grid;grid-template-columns:62px 1fr;gap:4px 7px;align-items:center;margin:4px 0;font-size:12px}
+.aif input,.aif select{font:12px/1.4 inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;min-width:0;width:100%;background:#fff}
+.msgs{max-height:26vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff;margin:6px 0}
+.msg{margin:4px 0;padding:4px 7px;border-radius:7px;font-size:12px;white-space:pre-wrap;line-height:1.55}
+.msg.u{background:#eef2f7}.msg.a{background:#f7fbf8}.msg.e{background:#fbf5f2;color:#9c2b1f}.msg.s{background:#faf8f3;color:#555}
+#q{width:100%;font:12px/1.5 inherit;border:1px solid var(--line);border-radius:7px;padding:6px;margin:4px 0;resize:vertical}
+.quick{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.quick button{border:1px solid var(--line);background:var(--wash);border-radius:999px;padding:3px 7px;font:inherit;font-size:11px;cursor:pointer;color:#4a463d}
 .sw{width:13px;height:13px;border:1px solid #555;display:inline-block;border-radius:2px}
 #printframes{display:none}
 @media (max-width:900px){
@@ -234,6 +242,7 @@ textarea#md{width:100%;height:44vh;font:12px/1.55 ui-monospace,Consolas,monospac
       <button data-d="detail" class="on">细节</button>
       <button data-d="legend">图例</button>
       <button data-d="self">自检</button>
+      <button data-d="ai">伴读</button>
     </div>
     <div class="dbody" id="dbody"></div>
   </aside>
@@ -287,7 +296,7 @@ const CJK = s => (String(s).match(/[\u4e00-\u9fff]/g)||[]).length;
 
 /* ===== 状态 / localStorage ===== */
 const KEY='cc-station-v2';
-const DEF={tab:'read',fig:'cube',params:{k:1.2,r:0.8,s:0.8,t:0.7},flags:{M:0,A:0,N:0,L:0,G:0},w:{c:0.5,d:0.25,g:0.25},caseIdx:-1,preset:0,answers:{}};
+const DEF={tab:'read',fig:'cube',params:{k:1.2,r:0.8,s:0.8,t:0.7},flags:{M:0,A:0,N:0,L:0,G:0},w:{c:0.5,d:0.25,g:0.25},caseIdx:-1,preset:0,answers:{},chat:[]};
 function load(){
   try{const x=JSON.parse(localStorage.getItem(KEY)||'null'); if(!x)return null;
     return {...DEF,...x,params:{...DEF.params,...(x.params||{})},flags:{...DEF.flags,...(x.flags||{})},w:{...DEF.w,...(x.w||{})}};
@@ -720,6 +729,7 @@ function buildMd(){
   if(c)md+=`## 6 当前行\n\n- 案例：${c.n}\n- 区：${c.z}（等级 ${c.g}）\n- 签名：${c.sig}\n- 失败线：${c.fail}\n- 付账人：${c.who}\n- 来源：${c.src}\n\n`;
   const ans=Object.keys(S.answers||{}).length?S.answers:null;
   if(ans){md+='## 7 九问\n\n| # | 答 |\n|---|---|\n'+D.nine.map((q,i)=>`| ${i+1} | ${ans[i]==='1'?'是':ans[i]==='0'?'否':ans[i]==='na'?'N/A':'—'}｜${q.field} |`).join('\n')+'\n\n';}
+  if(S.chat&&S.chat.length){md+='## 对话\n\n';S.chat.forEach(m=>{md+=(m.c==='u'?'**我**：':m.c==='a'?'**AI**：':'· ')+m.t+'\n\n';});}
   md+=`> 本导出由工作台生成；判据与失败线以正文为准。单文件、断网可用。\n`;
   return md;
 }
@@ -742,11 +752,125 @@ $('#clear').onclick=()=>{S=JSON.parse(JSON.stringify(DEF));renderRead();renderSa
 
 /* ===== 右栏 ===== */
 function setDrawer(html){$('#dbody').innerHTML=html;}
+
+/* ===== AI 伴读（粗码同款：OpenAI 兼容接口；只换上下文） ===== */
+const AK={base:'cc-ai-base',model:'cc-ai-model',key:'cc-ai-key'};
+const AI_SERVICES=[
+  ['DeepSeek','https://api.deepseek.com/v1','deepseek-chat'],
+  ['OpenRouter','https://openrouter.ai/api/v1','openai/gpt-4o-mini'],
+  ['DashScope','https://dashscope.aliyuncs.com/compatible-mode/v1','qwen-plus'],
+  ['OpenAI','https://api.openai.com/v1','gpt-4o-mini'],
+  ['Moonshot','https://api.moonshot.cn/v1','moonshot-v1-8k'],
+];
+function aiFields(){
+  if(!$('#ai-base'))return;
+  $('#ai-base').value=localStorage.getItem(AK.base)||'';
+  $('#ai-model').value=localStorage.getItem(AK.model)||'';
+  $('#ai-key').value=localStorage.getItem(AK.key)||'';
+  $('#aistate').textContent=localStorage.getItem(AK.key)?'已保存（仅本机）':'未保存';
+}
+function aiHTML(){
+  return '<h4>AI 伴读</h4><p class="small">OpenAI 兼容接口：<code>fetch(base + \'/chat/completions\')</code>。Key 只存本机 localStorage，文件里不出现。</p>'+
+  '<div class="aif"><label>服务</label><select id="ai-preset"><option value="">自定义</option>'+AI_SERVICES.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')+'</select></div>'+
+  '<div class="aif"><label>Base</label><input id="ai-base" placeholder="https://api.deepseek.com/v1"></div>'+
+  '<div class="aif"><label>模型</label><input id="ai-model" placeholder="deepseek-chat"></div>'+
+  '<div class="aif"><label>Key</label><input id="ai-key" type="password" placeholder="粘贴 Key（只存本机）"></div>'+
+  '<div class="ctl"><button class="btn s" id="ai-save">保存</button><button class="btn s" id="ai-clear">清除</button><span id="aistate" class="small"></span></div>'+
+  '<label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="ai-stream"> 流式（SSE）</label>'+
+  '<div id="msgs" class="msgs"></div>'+
+  '<textarea id="q" rows="2" placeholder="问这一格：为什么？反例是什么？"></textarea>'+
+  '<div class="ctl"><button class="btn" id="send">发送</button><button class="btn s" id="copyCtx">复制上下文</button></div>'+
+  '<div id="quick" class="quick"></div>';
+}
+function aiCtx(){
+  const {z,steps}=sandCompute(), info=ZMAP[z]||{name:'换图动作',desc:'整张图重画，不占区',fail:'换图不改区：旧图上的区号不再适用。',ch:24,check:'看新图上的区号是否整体重排。'};
+  const p=S.params,f=S.flags,a=S.answers||{};
+  const miss=[];
+  if(a[2]===undefined||a[2]===''||a[2]==='na')miss.push('σ*');
+  if(a[3]===undefined||a[3]===''||a[3]==='na')miss.push('θ*');
+  const c=D.cases[S.caseIdx];
+  return '【书】《真空球》：四轴、四开关、七区的反向分类；只给方向，不给幅度。\n'+
+  `【当前参数】κ=${(+p.k).toFixed(2)}、ρ=${(+p.r).toFixed(2)}、σ̃=${(+p.s).toFixed(2)}、θ=${(+p.t).toFixed(2)}；M=${f.M}、A=${f.A}、N=${f.N}、L=${f.L}、G=${f.G}；w=${(+S.w.c).toFixed(2)}/${(+S.w.d).toFixed(2)}/${(+S.w.g).toFixed(2)}。\n`+
+  `【落点】${z}（${info.name||''}）：${info.desc}\n`+
+  `【三步判定】\n${steps.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n`+
+  `【该区失败线】${info.fail}\n`+
+  `【对应章号】第 ${info.ch} 章\n`+
+  `【待补阈值】${miss.length?miss.join('、')+' 未声明':'σ*、θ* 已声明（按九问）'}\n`+
+  `【本区可查的样子】${info.check||'查该区台账行与失败线。'}\n`+
+  (c?`【当前台账行】${c.n}（${c.z}，${c.g}）：签名 ${c.sig}；失败线 ${c.fail}；付账人 ${c.who}。\n`:'【当前台账行】未指定；在“裁决”点一行可补。\n');
+}
+function aiSys(){
+  return '你是《真空球》的导读兼质检员。规则：①只依据我给的参数、落点、三步、失败线、对应章与本区可查的样子；原文没有的写“书中未写”。②先结论、再依据、再一个能推翻它的反例。③区分判据（A/B）与作者解读（C）。④不吹捧。⑤中文短句，≤400 字。';
+}
+function aiSay(cls,text){
+  S.chat.push({c:cls,t:text});S.chat=S.chat.slice(-40);save();
+  const box=$('#msgs');if(box){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;box.appendChild(d);box.scrollTop=1e9;}
+}
+function aiRenderChat(){
+  const box=$('#msgs');if(!box)return;box.innerHTML='';
+  (S.chat||[]).forEach(m=>{const d=document.createElement('div');d.className='msg '+m.c;d.textContent=m.t;box.appendChild(d);});
+  box.scrollTop=1e9;
+}
+async function callAI(userMsg){
+  const base=($('#ai-base')?.value||'').replace(/\/+$/,'');
+  const key=$('#ai-key')?.value||'';
+  const model=$('#ai-model')?.value||'';
+  if(!base||!key||!model){aiSay('s','没有填 API：已把“上下文＋问题”复制到剪贴板。');copyCtx(userMsg);return;}
+  localStorage.setItem(AK.base,base);localStorage.setItem(AK.model,model);localStorage.setItem(AK.key,key);
+  const box=document.createElement('div');box.className='msg a';box.textContent='…';
+  const msgs=$('#msgs');if(msgs){msgs.appendChild(box);msgs.scrollTop=1e9;}
+  const stream=!!$('#ai-stream')?.checked;
+  try{
+    const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model,temperature:0.3,stream,messages:[{role:'system',content:aiSys()},{role:'user',content:'【上下文】\n'+aiCtx()+'\n\n【问题】\n'+userMsg}]})});
+    if(!r.ok){const t=await r.text();const e=new Error('HTTP '+r.status+' '+t.slice(0,160));e.status=r.status;throw e;}
+    let txt='';
+    if(stream&&r.body){
+      const reader=r.body.getReader(),dec=new TextDecoder();
+      while(true){const {done,value}=await reader.read();if(done)break;
+        for(const line of dec.decode(value,{stream:true}).split('\n')){
+          const ss=line.trim();if(!ss.startsWith('data:'))continue;const data=ss.slice(5).trim();if(data==='[DONE]')continue;
+          try{const j=JSON.parse(data);txt+=(j.choices?.[0]?.delta?.content||'');box.textContent=txt||'…';}catch(e){}
+        }}
+    } else {
+      const j=await r.json();txt=j.choices?.[0]?.message?.content||JSON.stringify(j).slice(0,400);
+    }
+    box.textContent=txt;
+    S.chat=S.chat.filter(x=>x.t!=='…');S.chat.push({c:'a',t:txt});S.chat=S.chat.slice(-40);save();
+  }catch(e){
+    S.chat=S.chat.filter(x=>x.t!=='…');
+    let msg;
+    if(e.status===401||e.status===403)msg='鉴权失败（HTTP '+e.status+'）：检查 Key 是否有效、是否与 Base 匹配。';
+    else if(/Failed to fetch|NetworkError|Load failed|network|fetch/i.test(e.message))msg='网络错误：'+e.message+'（断网、跨域被拦或 Base 不可达）';
+    else msg='调用失败：'+e.message+'（常见：Base URL 少 /v1、Key 无效、跨域被拦）';
+    box.className='msg e';box.textContent=msg;S.chat.push({c:'e',t:msg});S.chat=S.chat.slice(-40);save();
+  }
+}
+function askAI(q){
+  if(!q)q=$('#q')?.value.trim();if(!q)return;
+  aiSay('u',q);if($('#q'))$('#q').value='';callAI(q);
+}
+function copyCtx(q){
+  const t=aiCtx()+'\n\n【问题】\n'+(q||'');
+  try{navigator.clipboard.writeText(t);toast('上下文已复制');}catch(e){}
+}
+function aiBind(){
+  aiFields();aiRenderChat();
+  $('#ai-preset').onchange=e=>{const i=e.target.value;if(i==='')return;const x=AI_SERVICES[+i];$('#ai-base').value=x[1];$('#ai-model').value=x[2];};
+  $('#ai-save').onclick=()=>{['base','model','key'].forEach(k=>localStorage.setItem(AK[k],$('#ai-'+k).value.trim()));$('#aistate').textContent='已保存（仅本机）';toast('AI 配置已保存');};
+  $('#ai-clear').onclick=()=>{['base','model','key'].forEach(k=>localStorage.removeItem(AK[k]));aiFields();toast('AI 配置已清除');};
+  $('#send').onclick=()=>askAI();
+  $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAI();}});
+  $('#copyCtx').onclick=()=>copyCtx($('#q')?.value.trim());
+  const qs=['解释这个落点','给一个能推翻它的例子','这一步为什么会这样','本区可查的样子怎么核'];
+  qs.forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>askAI(q);$('#quick').appendChild(b);});
+}
 $$('.dtabs button').forEach(b=>b.onclick=()=>{
   $$('.dtabs button').forEach(x=>x.classList.toggle('on',x===b));
   if(b.dataset.d==='legend')setDrawer(legendHTML());
   else if(b.dataset.d==='self')setDrawer(selfHTML());
-  else setDrawer('<p class="small">点章卡、顶点或台账行，细节显示在这里。</p>');
+  else if(b.dataset.d==='ai'){setDrawer(aiHTML());aiBind();}
+  else setDrawer('<p class="small">点章卡、顶点或台账行，细节显示在这里；点“伴读”开 AI。</p>');
 });
 function legendHTML(){
   return '<h4>图例</h4>'+D.zones.map(z=>`<div class="legend"><span class="sw" style="background:${SHADE[z.z]||'#ddd'}"></span><b>${z.z}</b>　${esc(z.name)}：${esc(z.desc)}</div>`).join('')+

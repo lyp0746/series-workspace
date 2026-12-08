@@ -67,3 +67,15 @@ python analysis/tree_check.py                               # 必须 exit 0
 - 第五部分三条判据可直接复用：跳跃=同层余量翻号且区变；漂移=区不变而余量单调缩；解除=Δπ>C 且 s≤s*。三式都写在正文里，抄用时连口径与阈值一起抄。
 - 修订纪律照旧：改树要一次改三处（表、树、措辞），门槛是“第二个同类案例”；被自己否掉的猜想（λ₂ 序参量、算子非对易、拆补撤销）留在文档里，不顺手改掉。
 - 旧章缺展示式：第 1、3、4、9、15 章为 0 条（16—20 各一条，合规矩）。要补就一次补齐并统一编号，别在增量里补。
+
+## 第五轮（待执行）：工作台照粗码壳重写；可选方法论注记；Zenodo 发布
+
+1. 工作台：以 `resolution-grain/assets/resolution-grain-station.html` 为底稿（不要自造壳）。
+   删：其 39 章数据、其文案、AI/问答块。
+   留：七页签（读/图/检查台/沙盘/裁决/问/导出）、localStorage 预置/保存/清除、打印回退。
+   换：DATA（chapters 35／zones 9／cases 34／tools 4／nine 9）、三图（16 格超立方／相图地形／谱系树）、四道校次面板、w 三角。
+   验收：七页各有字、页内汉字 ≥8,000、16 格与 classify.py 一致、断网可用、打印回退 3 页、≤400KB。
+2. 可选（默认采纳）：ch18 末尾加半页「方法论注记（C）」——只写三句：本书只做边界（准入闸、失败线、代价归属），不做内部拟合；这是方法选择，不是定理；要形式化先给出 ω 的定义，本书没有做。不加公式、不写 Stokes/Langlands 之名。
+3. Zenodo（token: ~/.zenodo_token）：建草稿→预留 DOI→写 CITATION/README→上传 GitHub release 同套 16 件→commit→PUT 元数据→publish。
+   元数据：publication/book；CC-BY-4.0；languages zho,eng；publisher 独立出版；version 2026-12-08；subjects/keywords 中英；related_identifiers isSupplementTo=GitHub repo；标题含 " / " 且 >60 字符；描述十段中文＋英文；断言 description.count("*")==0。
+4. 收尾：把 DOI 写回 CITATION.cff／README／GitHub release 说明；文集 PDF 与总目录页数（506）核对。

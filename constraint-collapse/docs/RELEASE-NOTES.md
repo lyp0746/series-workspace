@@ -4,6 +4,14 @@
 - **状态**：已发布（GitHub）；未申请 DOI、不进合集。系列之外的研究纲领。
 - **资产名**：一律 ASCII（`constraint-collapse-*`）；旧资产先删后传。
 
+## 本版（.5）做了什么：AI 伴读接进七页签壳
+
+- 从 `resolution-grain` 工作台原样移植 AI 伴读块：OpenAI 兼容接口，`fetch(base + '/chat/completions')`；服务预置 DeepSeek／OpenRouter／DashScope／OpenAI／Moonshot；model 与 key 只存 localStorage；保存／清除／清空对话照旧。
+- 只换上下文：当前参数、落点、三步判定、该区失败线、对应章号、待补阈值、本区可查的样子，另附当前台账行。
+- 保留非流式处理，另加 SSE 流式开关；401／403 报“鉴权失败”，断网报“网络错误”，不静默。
+- 导出 Markdown 增加 `## 对话`（AI 摘要），与粗码一致。
+- 页内汉字 11,759；单文件 116 KB；打印回退仍 3 页；正文与 PDF 未改。
+
 ## 本版（.4）做了什么：工作台修正
 
 - 修案例叠加与 A／N 折叠同时打开时的坐标：先摊平顶点节点，再按区取质心；22 个有案例的区、25 个案例点，无 NaN。
