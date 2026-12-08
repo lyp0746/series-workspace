@@ -4,7 +4,7 @@
 
 - 删各书 `notes/` 与 `.commitmsg`；删 15 篇论文根目录 133 个重复 `fig*.png`；删 6 篇论文 `_temp/_combined.html`。
 - 删合集 `_body-*`／`_build-*`／`_cover-*` 中间物与 `_build_print.py`／`_build_ereader.py`；删单行本一次性转换脚本。
-- 各 release `MANIFEST.txt` 补工作台条目；删账见 `review/DELETIONS.md`。
+- 各 release `MANIFEST.txt` 补工作台条目；删 12 个 `output/` 构建缓存（约 333 MB，release/ 已有成品）。删账见 `review/DELETIONS.md`。
 
 ## 2026-12-09　_series 再清理
 
