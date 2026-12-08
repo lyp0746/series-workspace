@@ -5,7 +5,7 @@
 *Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*
 
 > **系列**：研究纲领（系列之外的第十二册；不入合集、不占九书席位）
-> **本版 DOI**：[10.5281/zenodo.24972267](https://doi.org/10.5281/zenodo.24972267)　·　**概念 DOI**：[10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)
+> **本版 DOI**：[10.5281/zenodo.24973061](https://doi.org/10.5281/zenodo.24973061)　·　**概念 DOI**：[10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)
 > **版本**：2026-12-08　·　35 章 / 7 部分 / 23 图（含 2 张整页图版）/ 238,287 汉字
 > **付印**：印刷版 506 页 A4　·　电阅版 657 页 B5　·　EPUB 3 / 网页版 / Markdown / 单文件工作台齐备
 > **许可**：正文与图 CC BY 4.0　·　代码（`analysis/`、`scripts/`）MIT　·　**下载**：见 [Releases](../../releases)
@@ -90,6 +90,6 @@ bash scripts/validate.sh && bash scripts/release.sh
 
 ## 引用 / Cite
 
-李毅芃（2026）。*真空球：把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类*。Zenodo。版本 DOI [10.5281/zenodo.24972267](https://doi.org/10.5281/zenodo.24972267)；概念 DOI [10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)。
+李毅芃（2026）。*真空球：把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类*。Zenodo。版本 DOI [10.5281/zenodo.24973061](https://doi.org/10.5281/zenodo.24973061)；概念 DOI [10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)。
 
-Li Yipeng (2026). *The Vacuum Sphere: Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*. Zenodo. https://doi.org/10.5281/zenodo.24972267 (concept DOI 10.5281/zenodo.24972266).
+Li Yipeng (2026). *The Vacuum Sphere: Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*. Zenodo. https://doi.org/10.5281/zenodo.24973061 (concept DOI 10.5281/zenodo.24972266).

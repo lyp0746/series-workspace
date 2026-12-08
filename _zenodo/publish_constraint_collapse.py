@@ -25,7 +25,7 @@ import api
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = "constraint-collapse"
 DATE = "2026-12-08"
-RID = "24972267"  # 已建草稿（空 metadata，DOI 已预留）
+RID = "24973061"  # 2026-12-08 第二版草稿（工作台边界页与章卡下限）
 CREATOR = {"person_or_org": {"type": "personal", "name": "李毅芃",
                              "given_name": "毅芃", "family_name": "李"},
            "affiliations": [{"name": "独立研究者 / Independent Researcher"}]}
@@ -108,6 +108,7 @@ def files():
         if os.path.isfile(p):
             out.append((f, p))
     out.append(("CITATION.cff", os.path.join(ROOT, SLUG, "CITATION.cff")))
+    out.append(("LICENSE", os.path.join(ROOT, SLUG, "LICENSE")))
     return out
 
 
