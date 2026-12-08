@@ -2,10 +2,9 @@
 # -*- coding: utf-8 -*-
 """生成工作台 assets/constraint-collapse-station.html：单文件、零外部请求。
 
-数据全部在构建时注入：DATA = {chapters[35], zones[9], cases[34], tools[4], nine[9], tree[3]}。
-- chapters / nine / tree 从 source/*.html 抽取（人物账段先剔掉，避免人物失败线混进章失败线）；
+数据全部在构建时注入：DATA = {chapters[35], parts[7], zones[9], cases[34], tree[3]}。
+- chapters 从 source/*.html 抽取（人物账段先剔掉，避免人物失败线混进章失败线）；
 - cases 从 data/cases.csv 抽取（含落点参数与开关位）；
-- tools 的四道关结果由本脚本现场跑 analysis/*.py 取回（lint 读 REPORT.md，不重跑）。
 模板：analysis/station_template.html；改版式改模板，改数据改本脚本。
 用法：python analysis/make_station.py
 """
@@ -182,8 +181,11 @@ def chapters():
         fail, found = fail_of(raw)
         if not found and pfail.get(part):
             fail = "（本部分失败线）" + pfail[part]
+        body = re.sub(r'^\s*<h2 class="chapter">.*?</h2>\s*', '', raw, count=1, flags=re.S)
         card = {
             "no": no, "part": part, "title": title,
+            "html": body,
+            "len": len(re.findall(r"[\u4e00-\u9fff]", body)),
             "claim": claim_of(no_person(raw))[:240],
             "sig": sig_of(raw),
             "fail": fail[:160],
@@ -315,18 +317,6 @@ def zones():
     return out
 
 
-def nine():
-    raw = read(os.path.join(SRC, "ch31.html"))
-    m = re.search(r'<caption class="cap"><b>表 31\.1.*?</table>', raw, re.S)
-    tbl = m.group(0) if m else ""
-    out = []
-    for r in re.findall(r"<tr>(.*?)</tr>", tbl, re.S)[1:]:
-        cells = [strip(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
-        if len(cells) >= 3 and cells[0].isdigit():
-            out.append({"q": cells[1], "field": cells[2], "miss": cells[3] if len(cells) > 3 else ""})
-    return out[:9]
-
-
 def tree():
     raw = read(os.path.join(SRC, "ch25.html"))
     # 以标题取表：25.5 号在本章被两张表重复使用，按题名定位，避免取错
@@ -342,64 +332,26 @@ def tree():
     return out
 
 
-def run(script):
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    p = subprocess.run([PY, os.path.join(ROOT, "analysis", script)], capture_output=True,
-                       text=True, encoding="utf-8", errors="replace", cwd=ROOT, env=env)
-    return p.returncode, (p.stdout or "").strip().splitlines()
-
-
-def tools():
-    lint = "0 error / 0 warn"
-    rp = os.path.join(ROOT, "..", "_series", "lint", "REPORT.md")
-    try:
-        m = re.search(r"error (\d+) / warn (\d+)", read(rp))
-        if m:
-            lint = f"{m.group(1)} error / {m.group(2)} warn"
-    except Exception:
-        pass
-    c_rc, c_out = run("classify.py")
-    t_rc, t_out = run("tree_check.py")
-    x_rc, x_out = run("xref.py")
-    n_rc, n_out = run("numbers.py")
-    tline = next((x for x in t_out if x.startswith("分类：")), "")
-    xline = x_out[-1] if x_out else ""
-    nline = next((x for x in n_out if x.startswith("核对：")), "")
-    return [
-        {"name": "lint", "cmd": "python _series/lint/lint.py --item constraint-collapse",
-         "bite": "章号／节号／附录字母／骨架块／禁词／书内计数／跨节引用",
-         "last": f"{lint}（{os.path.getmtime(rp) and '最近一次 REPORT.md'}）",
-         "fail": "任一 error 即红；warn 连续三条以上要写说明。", "rc": 0 if lint.startswith("0 error") else 1},
-        {"name": "classify", "cmd": "python analysis/classify.py",
-         "bite": "命题 18.2 的 16 格：逐格套十一步树，与 S1 4／S2 1／S3 4／S4a 2／S4b 2 比对",
-         "last": (c_out[-1] if c_out else f"exit {c_rc}"),
-         "fail": "某一格落点或计数不符 → exit 1，命题作废。", "rc": c_rc},
-        {"name": "tree_check", "cmd": "python analysis/tree_check.py",
-         "bite": "台账 34 行 × 两棵树（协议算法／定义表）；阈值未声明记不可判",
-         "last": tline or f"exit {t_rc}",
-         "fail": "台账与两树三方不一致；或出现定义缺口。", "rc": t_rc},
-        {"name": "xref+numbers", "cmd": "python analysis/xref.py && python analysis/numbers.py",
-         "bite": "台账引用（未引用／区号不符）与数字总表（章、图、术语、索引、字数、页数）",
-         "last": f"{xline}；{nline}",
-         "fail": "未引用>0、区号不符>0，或数字总表与实物不符。", "rc": x_rc or n_rc},
-    ]
+def parts_data():
+    pdata = json.loads(read(os.path.join(SRC, "parts.json")))
+    return [{"part": p["part"], "part_no": i + 1} for i, p in enumerate(pdata)]
 
 
 def build_data():
-    return {"chapters": chapters(), "zones": zones(), "cases": cases(),
-            "tools": tools(), "nine": nine(), "tree": tree()}
+    return {"chapters": chapters(), "parts": parts_data(), "zones": zones(), "cases": cases(),
+            "tree": tree()}
 
 
 def main():
     data = build_data()
     tpl = read(TPL)
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    html_out = tpl.replace("__DATA__", blob).replace("__BUILD__", "2026-12-08.2")
+    html_out = tpl.replace("__DATA__", blob).replace("__BUILD__", "2026-12-08")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     io.open(OUT, "w", encoding="utf-8").write(html_out)
     print(f"wrote {OUT} {os.path.getsize(OUT)/1024:.0f} KB; "
-          f"{len(data['chapters'])} chapters, {len(data['cases'])} cases, "
-          f"{len(data['zones'])} zones, {len(data['nine'])} questions, {len(data['tree'])} tree rows")
+          f"{len(data['chapters'])} chapters, {len(data['parts'])} parts, {len(data['cases'])} cases, "
+          f"{len(data['zones'])} zones, {len(data['tree'])} tree rows")
     cjk = len(re.findall(r"[\u4e00-\u9fff]", re.sub(r"<[^>]+>", "", html_out)))
     print(f"页内汉字（含注入数据、去标签）：{cjk}")
 
