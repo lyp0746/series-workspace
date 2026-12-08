@@ -100,3 +100,8 @@ deleted _series/review/evidence/（截图、备份、扫描 JSON/TeX）— 2026-
 deleted _series/cases/case_douyin_three_kingdoms.md — 第三领域评估已否决，样本不再引用 — 不重建
 deleted _series/review/archive-notes/third-domain/（INDEX＋两份 Sider 对话＋范式评估）— 第三领域评估已否决 — 不重建
 deleted _series/lint/BASELINE-2026-10-28.md、WORKLOG.md — 2026-10 校阅过程账，已被当前 REPORT.md 取代 — 不重建
+deleted entropy-spiral/notes/, capacity-cascade/notes/, distinction-evolution/notes/ — 临时草稿、旧章备份与重排脚本；结论已在 source/ 与 git 历史 — 不重建
+deleted 15 篇论文根目录 fig*.png（133 个）— 与 assets/figures/ 同哈希的重复生成物 — rebuild with analysis/make_figures.py
+deleted 6 篇论文 _temp/_combined.html — 合并中间物 — rebuild with generate_publication_suite.py
+deleted 合集/_body-*.pdf、_build-*.html、_cover-* — 合集构建中间物 — rebuild with PY build_collection.py
+deleted 各书仓 .commitmsg — 一次性 commit message 临时文件 — 不重建
