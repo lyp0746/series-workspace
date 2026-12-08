@@ -1,0 +1,55 @@
+<h2 class="chapter">附录 C　协议与稳健性</h2>
+
+<p class="lead">本附录收三样东西：编码前必须填的模板、阈值换一档的敏感性、以及“外部编码”的盲度审计。<b>三样都用表格，不展开论证；论证在正文第 7、17、19 章。</b></p>
+
+<h3 id="secC-1">C.1　阈值声明模板</h3>
+
+<pre><code>案例：
+观测层：规范层／存量层／场／平台层／包层
+σ* = ____；依据的判决规则 = ____（AIC=2／t=1.96／AQL／预算影子价／中性保留比／其他）
+声明日期 = ____
+θ = τ_recover / τ_decide；θ* = 1
+    τ_recover = ____（恢复半衰期／换版周期／代际替换）
+    τ_decide  = ____（配额年度／发布周期／会议间隔）
+A = 0/1；判据：交换两码身份，支付／意义是否变 → ____
+N = 0/1；判据：先 A 后 B 与先 B 后 A，结果是否相同 → ____
+若 σ* 或 θ* 任一行写不出 → 区记“不可判”，不进图。
+</code></pre>
+
+<p><b>三条纪律</b>：先写阈值、后看案例；换阈值等于换分类，必须单列一行敏感性；模板不追溯（已冻结的预测不用今天的模板回填）。</p>
+
+<h3 id="secC-2">C.2　敏感性：换一档会怎样</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 C.1　四类阈值各换一档</b></caption>
+<thead><tr><th class="l">阈值</th><th class="l">换档</th><th class="l">结果</th><th class="l">处置</th></tr></thead><tbody>
+<tr><td class="l"><i>σ</i><sup>∗</sup>（模型选择）</td><td class="l">ΔAIC＝3，<i>σ</i><sup>∗</sup> 由 1 改 2</td><td class="l">该行回 S1（选择不够强）</td><td class="l">单列敏感性；不因此改区</td></tr>
+<tr><td class="l"><i>σ</i><sup>∗</sup>（验收抽样）</td><td class="l">AQL 1.5%→2.5%</td><td class="l">同一批货由拒收变接收（翻面，不换区）</td><td class="l">约定区成立；要附敏感性表</td></tr>
+<tr><td class="l"><i>θ</i><sup>∗</sup></td><td class="l">由 1 改 1.5</td><td class="l">边界带内的行从“迟滞”变为“边界”，不换区</td><td class="l">阈值旁边写“约定值”</td></tr>
+<tr><td class="l"><i>κ</i>＝1</td><td class="l">改 0.85／0.9（按惯例）</td><td class="l">部分 S1 行回 S0／S2</td><td class="l">惯例值须给来源（85%、v/c＝1、15%）</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>第 7、19 章；等级 B：换档可复算。</div>
+
+<h3 id="secC-3">C.3　外部编码与盲度</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 C.2　外部工具与盲度（15 行审计的快照）</b></caption>
+<thead><tr><th class="l">盲度</th><th class="l">含义</th><th class="l">行数</th></tr></thead><tbody>
+<tr><td class="l">盲</td><td class="l">只见过工具阈值，未见过案例事实</td><td class="l">0</td></tr>
+<tr><td class="l">半盲</td><td class="l">见过工具文本，案例未逐条读</td><td class="l">5</td></tr>
+<tr><td class="l">非盲</td><td class="l">先读案例后写预测</td><td class="l">10</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>外部编码第 3 节与理论文档 4.41 节；等级 B。</div>
+
+<p><b>读法</b>：外部编码提高的是可复核性，<b>不是</b>把单编码者变成双编码者。补法是“第二人按映射规则重编六行”，若 ≥2 行换区，则映射规则错（可打掉的线，见附录 F.1 第 3 项）。</p>
+
+<h3 id="secC-4">C.4　三种状态</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 C.3　区的三种状态与判据</b></caption>
+<thead><tr><th class="l">状态</th><th class="l">判据</th><th class="l">现有</th></tr></thead><tbody>
+<tr><td class="l">成立（动力学区）</td><td class="l">两例独立读数，或 1 读数＋1 次样本外</td><td class="l">S1、S4a、S4b、S6</td></tr>
+<tr><td class="l">成立（约定区）</td><td class="l">2 个独立判决规则＋阈值可查＋敏感性表</td><td class="l">S2、S5</td></tr>
+<tr><td class="l">暂定／方向</td><td class="l">单例、只有方向、或读数在边界带</td><td class="l">S3</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>第 19 章；等级 B。</div>

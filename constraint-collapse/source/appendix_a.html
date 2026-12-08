@@ -1,0 +1,87 @@
+<h2 class="chapter">附录 A　形式化与证明</h2>
+
+<p class="lead">本附录只做三件事：把参数定义钉死，给出正文用到的三处短证明（双稳、划分、幂等），并把三条演化判据写成可核的形式。<b>不重复正文的论证，只补“式子从哪来”。</b>所有展示式在本附录内不编号（附录不编号，见本书体例）。</p>
+
+<h3 id="secA-1">A.1　参数定义与阈值</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 A.1　参数、定义、阈值与 N/A 条件</b></caption>
+<thead><tr><th class="l">符号</th><th class="l">定义</th><th class="l">阈值</th><th class="l">N/A 条件</th></tr></thead><tbody>
+<tr><td class="l"><i>κ</i></td><td class="l">|<i>q</i>|<i>c</i>／<i>K</i>；网络用 <i>Vol</i>／<i>Cap</i></td><td class="l">1</td><td class="l">需求或容量不可分</td></tr>
+<tr><td class="l"><i>ρ</i></td><td class="l">脉冲响应比 |<i>h</i><sub>1</sub>|／|<i>h</i><sub>0</sub>|</td><td class="l">1</td><td class="l">无可辨识冲击</td></tr>
+<tr><td class="l"><i>σ̃</i></td><td class="l"><i>σ</i>／<i>σ</i><sup>∗</sup>，<i>σ</i>＝|<i>Δπ</i>|／<i>ε</i></td><td class="l">1</td><td class="l"><i>σ</i><sup>∗</sup> 无法声明</td></tr>
+<tr><td class="l"><i>θ</i></td><td class="l"><i>τ</i><sub>slow</sub>／<i>τ</i><sub>fast</sub></td><td class="l"><i>θ</i><sup>∗</sup>＝1</td><td class="l">两类时间不可分</td></tr>
+<tr><td class="l"><i>A</i></td><td class="l">交换两码身份，支付是否变</td><td class="l">0／1</td><td class="l">身份不可判</td></tr>
+<tr><td class="l"><i>N</i></td><td class="l">两操作是否共享状态</td><td class="l">0／1</td><td class="l">操作不相交</td></tr>
+<tr><td class="l"><i>M</i></td><td class="l">是否存在保序可逆换算</td><td class="l">0／1</td><td class="l">只有普通多义</td></tr>
+<tr><td class="l"><i>L</i>／<i>G</i></td><td class="l">层数固定／新层出现</td><td class="l">0／1 各一</td><td class="l">无层／层数不变</td></tr>
+<tr><td class="l"><i>w</i></td><td class="l">编码／延迟／协调三份额，和为 1</td><td class="l">和为 1</td><td class="l">付账人不可识别</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>测量规程第 1 节；等级 B：定义可核，取值多缺。</div>
+
+<h3 id="secA-2">A.2　双稳：两个内点与一个不稳定点</h3>
+
+<p>把两套码的支付差写成线性：<i>Δ</i>(<i>q</i>)＝<i>a</i>＋<i>b</i>(2<i>q</i>−1)。<i>q</i>＝0、<i>q</i>＝1 是吸收态；内点由 <i>Δ</i>＝0 给出。</p>
+
+<div class="eq"><span class="body">
+<math display="block">
+<msup><mi>q</mi><mo>∗</mo></msup><mo>=</mo>
+<mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow>
+<mo>,</mo><mspace width="0.6em"/>
+<mo>|</mo><mi>a</mi><mo>|</mo><mo>&lt;</mo><mi>b</mi>
+<mspace width="0.4em"/><mo>⇔</mo><mspace width="0.4em"/>
+<msup><mi>q</mi><mo>∗</mo></msup><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo>
+</math>
+</span></div>
+
+<p><b>证明要点</b>：复制子 <i>q̇</i>＝<i>βq</i>(1−<i>q</i>)<i>Δ</i>(<i>q</i>) 在 <i>q</i>＝0 处的导数符号为 <i>Δ</i>(0)＝<i>a</i>−<i>b</i>，故 <i>a</i>&lt;<i>b</i> 时稳定；在 <i>q</i>＝1 处符号为 <i>Δ</i>(1)＝<i>a</i>＋<i>b</i>，故 <i>a</i>&gt;−<i>b</i> 时稳定；内点处导数为 <i>βq</i><sup>∗</sup>(1−<i>q</i><sup>∗</sup>)·2<i>b</i>&gt;0，故不稳定。三式合起来：|<i>a</i>|＜<i>b</i> ⟺ 两端稳定、内点不稳 ⟺ 双稳。<b>它不管什么</b>：不管 <i>β</i>（<i>β</i> 决定走多快与离散更新下的显影），也不管慢变量（那是迟滞）。</p>
+
+<h3 id="secA-3">A.3　划分：带优先级的不交并</h3>
+
+<p>判区映射 <i>Z</i> 的定义域是“（系统，观测层）”对，值域是七区加两窟窿，再加两个闸外值。划分只在不含闸外值的 <i>D</i> 上成立。</p>
+
+<div class="eq"><span class="body">
+<math display="block">
+<mi>D</mi><mo>=</mo>
+<munder><mo>⨆</mo><mrow><mi>z</mi><mo>∈</mo><mi>Ω</mi></mrow></munder>
+<msup><mi>Z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>z</mi><mo>)</mo>
+<mo>,</mo><mspace width="0.5em"/>
+<msup><mi>Z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>∩</mo><msup><mi>Z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><msup><mi>z</mi><mo>′</mo></msup><mo>)</mo><mo>=</mo><mi>∅</mi>
+</math>
+</span></div>
+
+<p><b>三条件</b>：单值（十一步先命中先落）、覆盖 <i>D</i>、不交（块由树序排除，不由共同性质定义）。<b>它不是格</b>：∨ 在含 S5 的对上无定义；∧ 在 S1⊕S2 上无落点；树序不对称。<b>B2 为空</b>：<i>ρ</i>≤1、<i>σ̃</i>≤1、<i>κ</i>≤1 三者皆无咬合，无边界事件，准入闸把它挡在门外，故 B2∩<i>D</i>＝∅。</p>
+
+<h3 id="secA-4">A.4　结构、稳定子与分类命题</h3>
+
+<p>三条命题与两行证明，正文里已给（16.1、16.2、17.1、18.1、18.2）；这里只把记号与依赖排一遍，便于引用。</p>
+
+<table class="nat">
+<caption class="cap"><b>表 A.3　五条命题的依赖</b></caption>
+<thead><tr><th class="l">命题</th><th class="l">内容</th><th class="l">依赖</th><th class="l">可证伪线</th></tr></thead><tbody>
+<tr><td class="l">16.1</td><td class="l">(<i>D</i>,∘) 是带单位元的幂等半群，<i>D</i><sub>⊥</sub> 吸收；交换只在商上</td><td class="l">极限定义；式 16.1 的残余</td><td class="l">终点不同（残余≠0）；<i>D</i><sub>⊥</sub> 不吸收</td></tr>
+<tr><td class="l">16.2</td><td class="l">无逆元（幂等＋非平凡 ⟹ 非群）</td><td class="l">16.1 的幂等</td><td class="l">构造出 <i>D</i><sub><i>i</i></sub><sup>−1</sup></td></tr>
+<tr><td class="l">17.1</td><td class="l"><i>K</i>(<i>s</i>) 是子幺半群；<i>r</i>＝|<i>K</i>|／|<i>A</i>|、<i>p</i>＝|<i>O</i>|</td><td class="l">作用 <i>a</i>·<i>s</i> 与 <i>Z</i></td><td class="l"><i>a</i>∈<i>K</i> 而换格；<i>K</i> 不含 id</td></tr>
+<tr><td class="l">18.1</td><td class="l">商是半格（∧ 有、∨ 不必有）；B1／B2 未占据</td><td class="l">“余量被吃到阈值”的偏序</td><td class="l">作用域内某对区无 ∧；B2 出实例</td></tr>
+<tr><td class="l">18.2</td><td class="l">作用域内像只有五类（S1／S2／S3 含 S3<sup>∗</sup>／S4a／S4b）</td><td class="l">三十四行穷举＋16 组合覆盖</td><td class="l">S1 直达 S5 而不经 <i>M</i>＝1</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>第 16—18 章；等级 B：命题可核，证明两行。</div>
+
+<p><b>记号约定</b>：<i>A</i> 是允许操作集（由案例给定，换一套 <i>A</i> 则 <i>r</i>、<i>p</i> 变）；<i>s</i> 是“（系统，观测层）”对；<i>Z</i>(<i>a</i>·<i>s</i>) 仍按第 18 章的十一步判。两个读数都要与 <i>A</i> 同报，否则不可比。</p>
+
+<p><b>为什么把“无逆元”写成推论而不是感想</b>：因为它是<b>结构</b>的结论——幂等＋非平凡 ⟹ 非群。只要承认退化是投影，就不存在“反退化算子”；这一条支撑了第 8 章的不可逆、第 14 章的 <i>C</i>、第 23 章的双动。</p>
+
+<h3 id="secA-5">A.5　幂等与无逆元</h3>
+
+<p>退化算子把某参数推到极限；推到极限之后再推一次，值不再变，故 <i>D</i><sub><i>i</i></sub>∘<i>D</i><sub><i>i</i></sub>＝<i>D</i><sub><i>i</i></sub>。<b>推论</b>：不存在 <i>D</i><sub><i>i</i></sub><sup>−1</sup>——极限是投影，投影丢信息（<i>ρ</i> 推到零之后，原来的增益值不可恢复；<i>ε</i> 推到无穷之后，存量年数不可恢复）。<b>这不是算子写得不好，是极限的定义。</b>对易残余 <mo>‖</mo><i>D</i><sub><i>i</i></sub><i>D</i><sub><i>j</i></sub><i>q</i><sup>∗</sup>−<i>D</i><sub><i>j</i></sub><i>D</i><sub><i>i</i></sub><i>q</i><sup>∗</sup><mo>‖</mo>／<mo>‖</mo><i>q</i><sup>∗</sup><mo>‖</mo> 对 (<i>ρ</i>,<i>θ</i>) 为零，是三模型上的数值结果（B）。</p>
+
+<h3 id="secA-6">A.6　三条演化判据</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 A.2　判据的形式与失效</b></caption>
+<thead><tr><th class="l">判据</th><th class="l">形式</th><th class="l">失效</th></tr></thead><tbody>
+<tr><td class="l">跳跃</td><td class="l">[<i>Z</i>(<i>t</i><sup>+</sup>)≠<i>Z</i>(<i>t</i><sup>−</sup>)] ∧ [<i>m</i>(<i>t</i><sup>−</sup>)·<i>m</i>(<i>t</i><sup>+</sup>)＜0]</td><td class="l">换层；只有余量翻号而区不变</td></tr>
+<tr><td class="l">漂移</td><td class="l">[<i>Z</i>(<i>t</i>)＝<i>Z</i>(<i>t</i>+1)] ∧ [<i>m</i><sub><i>t</i>+1</sub>／<i>m</i><sub><i>t</i></sub>＜1]</td><td class="l">绝对量；均值；采样间隔大于变化尺度</td></tr>
+<tr><td class="l">解除</td><td class="l">(<i>Δπ</i>＞<i>C</i>) ∧ (<i>s</i>≤<i>s</i><sup>∗</sup>)</td><td class="l">只动一项；收益差不足（迟滞带内）</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>第 21—23 章；等级 B：判据可核。</div>

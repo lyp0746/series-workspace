@@ -1,0 +1,51 @@
+<h2 class="chapter">附录 F　证据与数据缺口</h2>
+
+<p class="lead">本附录把“没做完”写成清单：六项交接缺口、五条公开数据源、每部分的缺口，以及缺口的三种性质。<b>写缺口不是自谦，是给接手的人一张地图。</b></p>
+
+<h3 id="secF-1">F.1　六项交接缺口</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 F.1　缺口、性质、补法</b></caption>
+<thead><tr><th class="l" style="width:6%">#</th><th class="l">缺口</th><th class="l">性质</th><th class="l">补法</th></tr></thead><tbody>
+<tr><td class="l">1</td><td class="l">台账无“口径变更史”</td><td class="l">工时</td><td class="l">六行各写两百字：谁改的、何时、新旧对照</td></tr>
+<tr><td class="l">2</td><td class="l">九问编码未重测</td><td class="l">工时</td><td class="l">五领域各写一行，隔周再写一次，比差异</td></tr>
+<tr><td class="l">3</td><td class="l">无第二编码者</td><td class="l">制度＋工时</td><td class="l">按映射规则重编六行；≥2 行换区则规则错</td></tr>
+<tr><td class="l">4</td><td class="l">无时间序列</td><td class="l">工时</td><td class="l">三条公开序列（见表 F.2）</td></tr>
+<tr><td class="l">5</td><td class="l"><code>phase_model.py</code> 未入库</td><td class="l">工时</td><td class="l">参数、扫描、种子、图件路径四样写死</td></tr>
+<tr><td class="l">6</td><td class="l">无术语表与反向索引</td><td class="l">工时</td><td class="l">合并各章记号框；加章节号</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>第 35 章；等级 C。</div>
+
+<h3 id="secF-2">F.2　五条公开数据源</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 F.2　数据源、用它查什么、口径注意</b></caption>
+<thead><tr><th class="l">数据</th><th class="l">查什么</th><th class="l">口径注意</th></tr></thead><tbody>
+<tr><td class="l">NHS 床位季度报表</td><td class="l">低谷序列是否吃穿 85%；漂移还是季节过载</td><td class="l">午夜计数／日均计数不可混用</td></tr>
+<tr><td class="l">NAFO／DFO 鳕鱼评估</td><td class="l">恢复半衰期；<i>θ</i> 的分子</td><td class="l">参考点（历史峰值 vs 可持续产量）一换，结论变</td></tr>
+<tr><td class="l">AIMS 珊瑚长期监测</td><td class="l">覆盖率余量；恢复时间是否变长</td><td class="l">断面更换会造成假漂移</td></tr>
+<tr><td class="l">npm 公开 API</td><td class="l">替代份额与保留比</td><td class="l">绝对量不可用；只看份额</td></tr>
+<tr><td class="l">ENTSO-E 与各国调度年报</td><td class="l">备用率与失负荷事件</td><td class="l">“名义容量减检修”可被口径操纵</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>附录 B.4 与第 25 章；等级 B。</div>
+
+<h3 id="secF-3">F.3　每部分的缺口</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 F.3　七部分各缺什么</b></caption>
+<thead><tr><th class="l">部分</th><th class="l">缺口</th></tr></thead><tbody>
+<tr><td class="l">一</td><td class="l">九条理想化与八项参数的不对称（七条推出八项）已写明，但未重推</td></tr>
+<tr><td class="l">二</td><td class="l">每条轴的独立读数仍少；<i>θ</i> 依附于 <i>ρ</i></td></tr>
+<tr><td class="l">三</td><td class="l"><i>M</i> 的“造尺”只做过概念描述；<i>w</i> 无三分量估算</td></tr>
+<tr><td class="l">四</td><td class="l">第二编码者；同族的机制置换实验；划分无机器可查块结构</td></tr>
+<tr><td class="l">五</td><td class="l">四章判据都要两期，台账一行没有；口径变更史未建</td></tr>
+<tr><td class="l">六</td><td class="l">五个领域的读数都在别人手里；九问一致性未测</td></tr>
+<tr><td class="l">七</td><td class="l">反例清单只覆盖写下来的；缺术语表与反向索引</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>各章自检表；等级 C。</div>
+
+<h3 id="secF-4">F.4　缺口的三种性质</h3>
+
+<p><b>工时型</b>：数据公开、方法明确，缺的是几天到几周的人力（F.1 的 1、2、4、5、6）。<b>制度型</b>：需要另一个人、另一套授权（F.1 的 3）。<b>结构型</b>：有些代价无法计价（注意力、照护、尊严），再多的工时也补不上，只能承认它在账外。</p>
+
+<p>第三种最容易被混进前两种。<b>把结构型缺口写成“待取数”，会让读者以为补上数据就完整了；实际那部分永远不会进 <i>ΔNB</i>、不会进预算、不会进指标。</b>本书能做的，是把它单列一行，而不是假装它能被解决。</p>

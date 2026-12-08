@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1414" width="1000" height="1414">
+<rect width="1000" height="1414" fill="#f7f4ec"/><rect x="0" y="0" width="1000" height="10" fill="#b8862f"/>
+<circle cx="742" cy="470" r="150" fill="none" stroke="#d8cfbc" stroke-width="1.2"/>
+<circle cx="742" cy="470" r="188" fill="none" stroke="#d8cfbc" stroke-width="0.8" opacity="0.7"/>
+<circle cx="742" cy="470" r="226" fill="none" stroke="#d8cfbc" stroke-width="0.6" opacity="0.45"/>
+<line x1="520" y1="352" x2="964" y2="588" stroke="#9c2b1f" stroke-width="2.2"/>
+<text x="742" y="486" font-size="15" fill="#8a6d2f" text-anchor="middle" letter-spacing="6">空</text>
+<style>text{font-family:"Times New Roman","SimSun",serif}</style>
+<text x="72" y="120" font-size="19" fill="#8a6d2f" letter-spacing="3">研究纲领　A RESEARCH PROGRAM</text>
+<text x="72" y="330" font-size="96" font-weight="700" fill="#1c1c1c">真空球</text>
+<text x="74" y="392" font-size="20" fill="#8a6d2f" letter-spacing="2">THE VACUUM SPHERE</text>
+<line x1="76" y1="600" x2="620" y2="600" stroke="#b8862f" stroke-width="2"/>
+<text x="76" y="655" font-size="27" fill="#3a3a3a">把理想一条条抽掉，看真实世界先塌在哪里</text>
+<text x="76" y="700" font-size="22" fill="#5a5a5a">四轴、四开关与七区的反向分类——一份只给方向的纲领</text>
+<text x="76" y="742" font-size="15" fill="#8a6d2f" letter-spacing="1">ABLATING THE IDEALIZATIONS, ONE BY ONE</text>
+<text x="72" y="1150" font-size="30" fill="#1c1c1c">李毅芃　著</text>
+<text x="72" y="1370" font-size="16" fill="#8a6d2f">2026 · CC BY 4.0</text>
+</svg>

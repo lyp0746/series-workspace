@@ -26,7 +26,7 @@ DROP = r"C:\Users\16103\Downloads\李毅芃作品集\工作台"   # 注意：Win
 BOOKS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
          "mind-forks", "hotspot-bills", "graph-fracture",
-         "resolution-grain"]   # 2026-12-04 补：粗码的工作台此前从未进过分发（只发过旧的 knowledge-map.html）
+         "resolution-grain", "constraint-collapse"]   # 2026-12-08 入册：研究纲领《真空球》的工作台   # 2026-12-04 补：粗码的工作台此前从未进过分发（只发过旧的 knowledge-map.html）
 
 # 论文：源文件（各自仓 interactive/ 下的原名）；5 篇用的是 section 名
 PAPERS = [
@@ -69,6 +69,7 @@ def _cn_names():
             m[w["slug"]] = w["题名"]
     m["resolution-grain"] = "粗码"
     m["graph-fracture"] = "裂图"
+    m["constraint-collapse"] = "真空球"   # 未进 registry（不发布），在此显式给中文名
     return m
 
 
@@ -93,7 +94,10 @@ def main(argv):
             missing.append(f"{repo}/{rel}")
             continue
         rel_dir = os.path.join(ROOT, repo, "release")
-        rel_dst = os.path.join(rel_dir, name)
+        # constraint-collapse：GitHub release 资产名一律 ASCII（2026-12-08 定），
+        # 交付目录仍用中文名；其余各件维持原名。
+        rel_name = f"{repo}-station.html" if repo == "constraint-collapse" else name
+        rel_dst = os.path.join(rel_dir, rel_name)
         drop_dst = os.path.join(DROP, name)
         if not check:
             os.makedirs(rel_dir, exist_ok=True)

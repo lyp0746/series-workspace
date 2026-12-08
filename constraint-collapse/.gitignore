@@ -1,0 +1,4 @@
+output/
+release/
+.env.build
+__pycache__/

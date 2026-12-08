@@ -111,3 +111,32 @@ table.nat thead { break-after: avoid; page-break-after: avoid; }
   margin-bottom: .35em; color: #8a6d2f;
 }
 .part-summary p { margin: 0 0 .45em; text-indent: 2em; }
+/* 本章路线（2026-11 审阅轮）：一段导览，不抢正文 */
+.route { border-left: 2px solid #b8862f; padding: 1mm 0 1mm 5mm; margin: 4mm 0 5mm;
+         font-size: 9.4pt; line-height: 1.75; color: #3f3f3f; }
+.route b { color: #7a5a1e; }
+
+/* ---- 人物账 / 本部分让出了什么（2026-12-08 续修） ---- */
+.box-person {
+  background: #fdfaf3; border: 1px solid #e7dcc3; border-left: 5px solid #b8862f;
+  padding: 9pt 12pt; font-size: 9.6pt; line-height: 1.62;
+}
+.box-person p { margin: 0 0 .5em; text-indent: 0; }
+.box-person p:last-child { margin-bottom: 0; }
+.box-person .t, .box-yield .t {
+  display: block; font-weight: 700; margin: 0 0 5px;
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  color: #7a5a1e; letter-spacing: .3px;
+}
+.box-yield {
+  background: #fbf5f2; border: 1px solid #e6d2cb; border-left: 5px solid #9c2b1f;
+  padding: 9pt 12pt; font-size: 9.8pt; line-height: 1.7;
+  break-inside: avoid;
+}
+.box-yield .t { color: #7f2318; }
+.box-yield p { margin: 0; text-indent: 0; }
+
+/* ---- 整页图版（前置） ---- */
+figure.plate { break-before: page; break-inside: avoid; margin: 0; }
+figure.plate svg { width: 100%; height: auto; display: block; }
+figure.plate .cap { font-size: 9pt; }

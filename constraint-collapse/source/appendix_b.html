@@ -1,0 +1,94 @@
+<h2 class="chapter">附录 B　数据与复现</h2>
+
+<p class="lead">本附录只做复现：台账长什么样、三十四行怎么分布、三份读数由哪个脚本算出、怎么在本地重跑。<b>能复跑的部分才谈得上被核；不能复跑的，等级在正文里已经封顶。</b></p>
+
+<h3 id="secB-1">B.1　台账的结构</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 B.1　<code>data/cases.csv</code> 的列</b></caption>
+<thead><tr><th class="l">列组</th><th class="l">列</th><th class="l">约定</th></tr></thead><tbody>
+<tr><td class="l">标识</td><td class="l">案例、观测层、领域</td><td class="l">观测层先写；两层区不同则拆两行</td></tr>
+<tr><td class="l">轴</td><td class="l"><i>κ</i>、<i>ρ</i>、<i>σ̃</i>、<i>θ</i>（各带值／代理／等级）</td><td class="l">阈值先声明；写不出记 N/A</td></tr>
+<tr><td class="l">开关</td><td class="l"><i>A</i>、<i>N</i>、<i>M</i>、<i>L</i>／<i>G</i></td><td class="l">每格带判据，不只带值</td></tr>
+<tr><td class="l">输出</td><td class="l"><i>w</i></td><td class="l">付账人可识别但未量化也照写</td></tr>
+<tr><td class="l">判读</td><td class="l">区、签名、边界、反例</td><td class="l">没有边界的不算边界案例</td></tr>
+<tr><td class="l">溯源</td><td class="l">来源、等级、核验</td><td class="l">口头记忆不算来源</td></tr>
+<tr><td class="l">编码</td><td class="l">外部编码、盲度</td><td class="l">盲／半盲／非盲，如实标</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>测量规程第 4 节；等级 B。</div>
+
+<h3 id="secB-2">B.2　三十四行的分布</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 B.2　行数与可判性（快照 2026-12-07）</b></caption>
+<thead><tr><th class="l">块</th><th class="l">行数</th><th class="l">树判</th></tr></thead><tbody>
+<tr><td class="l">S0 真空</td><td class="l">1</td><td class="l">只核前条件</td></tr>
+<tr><td class="l">S1 稀缺</td><td class="l">4</td><td class="l">能</td></tr>
+<tr><td class="l">S2 选择</td><td class="l">3</td><td class="l">能（约定区）</td></tr>
+<tr><td class="l">S3 反身</td><td class="l">4</td><td class="l">能</td></tr>
+<tr><td class="l">S4a 反馈迟滞</td><td class="l">3</td><td class="l">能</td></tr>
+<tr><td class="l">S4b 锁定迟滞</td><td class="l">9</td><td class="l">能</td></tr>
+<tr><td class="l">S5 不可通约</td><td class="l">3</td><td class="l">能</td></tr>
+<tr><td class="l">S6 开维</td><td class="l">3</td><td class="l">能</td></tr>
+<tr><td class="l">B1 半空</td><td class="l">1</td><td class="l">能</td></tr>
+<tr><td class="l">B2 空块</td><td class="l">0</td><td class="l">不该有</td></tr>
+<tr><td class="l">闸外：层图</td><td class="l">1</td><td class="l">不判区</td></tr>
+<tr><td class="l">闸外：不可判／不入区</td><td class="l">2</td><td class="l">不该判</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>台账与核对器输出；等级 B：可复跑。合计 34 行。</div>
+
+<h3 id="secB-3">B.3　三份读数</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 B.3　脚本、输入、输出与等级</b></caption>
+<thead><tr><th class="l">脚本</th><th class="l">输入</th><th class="l">输出（可复算）</th><th class="l">等级</th></tr></thead><tbody>
+<tr><td class="l"><code>classify.py</code></td><td class="l">无（枚举 16 格）</td><td class="l">S1 4／S2 1／S3 4（含 S3<sup>∗</sup> 2）／S4a 2／S4b 2／S0 1／B1 1／B2 1，exit 0</td><td class="l">B</td></tr>
+<tr><td class="l"><code>tree_check.py</code></td><td class="l">台账 34 行</td><td class="l">两棵树判定、一致 32／不入区 1／层图 1，exit 0</td><td class="l">B</td></tr>
+<tr><td class="l"><code>cod_recovery.py</code></td><td class="l">1%→10%、2010 比 2007 恢复 69%</td><td class="l">倍增 5.8 年；回半约 14 年（量级，不作预报）</td><td class="l">B</td></tr>
+<tr><td class="l"><code>npm_base.py</code></td><td class="l">npm 日下载量 4,351 天</td><td class="l">事件后 −74%；替代份额 27.2%；保留比 2.7</td><td class="l">B</td></tr>
+<tr><td class="l"><code>openalex_direction.py</code></td><td class="l">OpenAlex 检索</td><td class="l">S1／S3 各一条方向句（原文一并记）</td><td class="l">C</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b><code>analysis/README.md</code>；等级 B/C。</div>
+
+
+<h3 id="secB-5">B.5　旧作 → 章：借什么、等级、缺项</h3>
+
+<p>系列共二十六件旧作（九书＋十五篇＋双子篇两部）。本表只列<b>“哪一章借了它什么”</b>，不评优劣；<b>没有借到的写 N/A</b>，因为“没用上”本身是信息。</p>
+
+<table class="nat">
+<caption class="cap"><b>表 B.4　旧作 → 章</b></caption>
+<thead><tr><th class="l">旧作</th><th class="l">借到哪几章</th><th class="l">借的是什么</th><th class="l">等级</th></tr></thead><tbody>
+<tr><td class="l">《只能选两样》</td><td class="l">1、2、34</td><td class="l">取舍六核与“至多取二”的形状</td><td class="l">C</td></tr>
+<tr><td class="l">《区分的语言》</td><td class="l">16、17、24</td><td class="l">区分／合并算子；同构与同族的分层</td><td class="l">C</td></tr>
+<tr><td class="l">《遗忘的边界》</td><td class="l">5、26</td><td class="l">容量与记忆的同一组约束</td><td class="l">C</td></tr>
+<tr><td class="l">《错位的时间》</td><td class="l">8、22</td><td class="l">时间错配与 θ 的代理</td><td class="l">C</td></tr>
+<tr><td class="l">《选择的代价》</td><td class="l">7、10</td><td class="l">三维权衡与不可通约的边界</td><td class="l">C</td></tr>
+<tr><td class="l">《诠释的权衡》</td><td class="l">10、30</td><td class="l">判等三档与并列报告</td><td class="l">C</td></tr>
+<tr><td class="l">《涌现的临界》</td><td class="l">18、20、24</td><td class="l">临界、划分与开维</td><td class="l">C</td></tr>
+<tr><td class="l">《心灵的分岔》</td><td class="l">11、17、25、27</td><td class="l">标签与身份；让出／回响装置（第 25 章）</td><td class="l">C</td></tr>
+<tr><td class="l">《热点的账单》</td><td class="l">14、27</td><td class="l">代价归属与标签账单</td><td class="l">C</td></tr>
+<tr><td class="l">《粗码》（双子篇）</td><td class="l">13、16、20、25</td><td class="l">四层与两条通道；退化算子；相图要按层画</td><td class="l">B/C</td></tr>
+<tr><td class="l">《裂图》（双子篇）</td><td class="l">12、16、18、20</td><td class="l">拆补非对易；λ₂ 的否证；级联</td><td class="l">B/C</td></tr>
+<tr><td class="l">十五篇工作论文</td><td class="l">N/A（未逐篇映射）</td><td class="l">未逐篇读，不硬填；各章末“本书内部”只列真用到的</td><td class="l">N/A</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>`_zenodo/registry.json` 与 `_series/registry/series.json`；等级 C：映射为本书构造。十五篇的逐篇映射待补（附录 F.1 未列，属新增缺口）。</div>
+
+<p><b>为什么十五篇留 N/A</b>：没有逐篇读就写映射，等于把“可能相关”写成“借了”。<b>本书宁可留空，也不把书目关系写成证据关系。</b>补法：逐篇读摘要与方法段，按“借形状／借数据／只作对照”三类填。</p>
+<h3 id="secB-4">B.4　复跑</h3>
+
+<pre><code># 1 核对器（台账 vs 两棵树），exit 0 为自洽
+python analysis/tree_check.py
+
+# 2 鳕鱼的两点算术
+python analysis/cod_recovery.py
+
+# 3 npm 的份额与保留比（缓存 data/npm_daily.csv）
+python analysis/npm_base.py
+
+# 4 若脚本用中文输出，Windows 控制台先设：
+set PYTHONIOENCODING=utf-8
+</code></pre>
+
+<p><b>同源声明</b>：工作台 <code>assets/constraint-collapse-station.html</code> 里的判定树与 <code>classify.py</code> 同源（同一组 if 分支），页面直接显示“16 格计数”以便与脚本对照；沙盘只算落点，不替你填读数。</p>
+
+<p><b>注意</b>：`phase_model.py`（相图与三条负结果）尚未入库，因此第二十章的图与三条负结果<b>不可复跑</b>，等级封顶 C。这是本书最明确的一处“可复现缺口”，补法见附录 F.1 第 5 项。</p>

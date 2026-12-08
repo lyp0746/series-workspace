@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 [ -f .env.build ] && . ./.env.build
-PY="${PYTHON:-python}"
+PY="${PYTHON:-${PY:-python}}"
 BASE="${BASE:-constraint-collapse}"
 
 echo "== 构建最新产物 =="
@@ -20,7 +20,8 @@ copy output/book.epub         "$REL/$BASE.epub"
 copy output/book.html         "$REL/$BASE.html"
 copy output/book-ereader.html "$REL/$BASE-ereader.html"
 copy output/markdown/book.md  "$REL/$BASE.md"
-copy assets/svg/cover.svg     "$REL/cover.svg"
+copy assets/constraint-collapse-station.html "$REL/$BASE-station.html"
+copy assets/svg/cover.svg     "$REL/$BASE-cover.svg"
 # 旧页已停用（三合一）：copy assets/mind-forks-explorer.html  "$REL/mind-forks-explorer.html"
 # 旧页已停用（三合一）：copy assets/mind-forks-reader.html    "$REL/mind-forks-reader.html"
 
@@ -37,9 +38,9 @@ PY
   echo "  + $BASE-markdown.zip"
 fi
 copy README.md              "$REL/README.md"
-copy docs/RELEASE-NOTES.md   "$REL/修订说明.md"
-copy docs/DATA-GAPS.md       "$REL/数据缺口清单.md"
-copy docs/OPEN-CONTRIBUTION.md "$REL/欢迎补充数据.md"
+copy docs/RELEASE-NOTES.md   "$REL/RELEASE-NOTES.md"
+copy docs/DATA-GAPS.md       "$REL/DATA-GAPS.md"
+copy docs/OPEN-CONTRIBUTION.md "$REL/CONTRIBUTING-DATA.md"
 
 cat > "$REL/MANIFEST.txt" <<EOF
 $BASE — 发布包清单
@@ -50,8 +51,9 @@ $BASE.epub         EPUB 3
 $BASE.html         网页版
 $BASE.md           合并 Markdown
 $BASE-markdown/    分文件 Markdown（含 assets）
-cover.svg          封面
-数据缺口清单.md   本书的缺口、边界与可改写条件
+$BASE-station.html 工作台（单文件，断网可用）
+$BASE-cover.svg   封面矢量
+数据缺口清单（DATA-GAPS.md）  本书的缺口、边界与可改写条件
 明确不包含：analysis/ 脚本、data/ 原始数据、source/ 源文件、*.py。
 EOF
 

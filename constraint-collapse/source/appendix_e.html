@@ -1,0 +1,95 @@
+<h2 class="chapter">附录 E　工具与清单</h2>
+
+<p class="lead">本附录是“拿起来就能用”的部分：九问清单、十一步判定树、改树流程、三条停线、接手包。<b>全是清单与表，不解释；解释在各章。</b></p>
+
+<h3 id="secE-1">E.1　九问清单（快速档只问 1、2、7）</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 E.1　九问与速查</b></caption>
+<thead><tr><th class="l" style="width:6%">#</th><th class="l">问</th><th class="l">记什么</th></tr></thead><tbody>
+<tr><td class="l">1</td><td class="l">谁被切？切法贵不贵？</td><td class="l"><i>κ</i>（含阈值来源）</td></tr>
+<tr><td class="l">2</td><td class="l">有没有反馈？</td><td class="l"><i>ρ</i>；无则记 ≤1</td></tr>
+<tr><td class="l">3</td><td class="l">选择压多大？</td><td class="l"><i>σ̃</i> 与 <i>σ</i><sup>∗</sup> 依据</td></tr>
+<tr><td class="l">4</td><td class="l">慢变量多慢？</td><td class="l"><i>θ</i>（两类时间）</td></tr>
+<tr><td class="l">5</td><td class="l">码能不能换？</td><td class="l"><i>A</i></td></tr>
+<tr><td class="l">6</td><td class="l">操作共不共享状态？</td><td class="l"><i>N</i></td></tr>
+<tr><td class="l">7</td><td class="l">有没有共同量度？</td><td class="l"><i>M</i>；缺则记 1</td></tr>
+<tr><td class="l">8</td><td class="l">有没有新层？</td><td class="l"><i>G</i>；缺则记 0</td></tr>
+<tr><td class="l">9</td><td class="l">谁付这笔账？</td><td class="l"><i>w</i>（三列：预算／工时／法规）</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>第 31 章；等级 B。</div>
+
+<h3 id="secE-2">E.2　十一步判定树</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 E.2　两闸＋十一步</b></caption>
+<thead><tr><th class="l" style="width:8%">步</th><th class="l">判据</th><th class="l">落点</th></tr></thead><tbody>
+<tr><td class="l">闸一</td><td class="l">无边界事件</td><td class="l">N/A</td></tr>
+<tr><td class="l">闸二</td><td class="l"><i>σ</i><sup>∗</sup>／<i>θ</i><sup>∗</sup> 未声明</td><td class="l">不可判</td></tr>
+<tr><td class="l">1</td><td class="l"><i>M</i>＝1</td><td class="l">S5</td></tr>
+<tr><td class="l">2</td><td class="l"><i>G</i>＝1</td><td class="l">S6</td></tr>
+<tr><td class="l">3</td><td class="l"><i>ρ</i>≤1 且 <i>κ</i>&gt;1</td><td class="l">S1</td></tr>
+<tr><td class="l">4</td><td class="l"><i>ρ</i>≤1、<i>σ̃</i>&gt;1、<i>θ</i>&gt;<i>θ</i><sup>∗</sup></td><td class="l">B1</td></tr>
+<tr><td class="l">5</td><td class="l"><i>ρ</i>≤1、<i>σ̃</i>&gt;1、<i>θ</i>≤<i>θ</i><sup>∗</sup></td><td class="l">S2</td></tr>
+<tr><td class="l">6</td><td class="l"><i>ρ</i>&gt;1、<i>θ</i>&gt;<i>θ</i><sup>∗</sup>、<i>A</i>＝1</td><td class="l">S4b</td></tr>
+<tr><td class="l">7</td><td class="l"><i>ρ</i>&gt;1、<i>θ</i>&gt;<i>θ</i><sup>∗</sup>、<i>A</i>＝0</td><td class="l">S4a</td></tr>
+<tr><td class="l">8</td><td class="l"><i>ρ</i>&gt;1、<i>θ</i>≤<i>θ</i><sup>∗</sup>、<i>N</i>＝1</td><td class="l">S3</td></tr>
+<tr><td class="l">9</td><td class="l"><i>ρ</i>&gt;1、<i>θ</i>≤<i>θ</i><sup>∗</sup>、<i>N</i>＝0</td><td class="l">S3（存疑）</td></tr>
+<tr><td class="l">10</td><td class="l"><i>ρ</i>≤1、<i>σ̃</i>≤1、<i>θ</i>&gt;<i>θ</i><sup>∗</sup></td><td class="l">B2</td></tr>
+<tr><td class="l">11</td><td class="l">其余</td><td class="l">S0</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>测量规程第 3 节；等级 B。</div>
+
+<h3 id="secE-3">E.3　改树流程</h3>
+
+<ol>
+<li><b>收反例</b>：写清它推翻的是判据、编码，还是只是待验（第 32 章三类）。</li>
+<li><b>验门槛</b>：改结构要“第二个同类案例”；改条件可以一次就改。</li>
+<li><b>一次改三处</b>：表、树、措辞；改一半等于没改。</li>
+<li><b>跑核对器</b>：`python analysis/tree_check.py`，exit 0；不一致处逐条处置。</li>
+<li><b>留痕</b>：旧值不删；写编码日期、依据、改后值。</li>
+<li><b>补失败线</b>：新判据配一条“看到什么算错”，并放进附录 D。</li>
+</ol>
+
+<h3 id="secE-4">E.4　三条停线与三种动作</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 E.3　停线、判据、动作</b></caption>
+<thead><tr><th class="l">线</th><th class="l">判据</th><th class="l">动作</th></tr></thead><tbody>
+<tr><td class="l">区饱和</td><td class="l">某区连续 10 个新案例无新签名</td><td class="l">停：不再加行</td></tr>
+<tr><td class="l">轴共线</td><td class="l">某轴连续 6 个案例与另一轴完全共线</td><td class="l">降：降为门槛或合并</td></tr>
+<tr><td class="l">开关并回</td><td class="l">某开关在 10 个案例上与四轴强共线</td><td class="l">并：并回区定义</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>测量规程第 6 节；等级 C。</div>
+
+
+<h3 id="secE-6">E.6　六核心 × 四轴：位置表（允许空格）</h3>
+
+<p>六核心（看见、记住、跟上、选择、讲述、临界）是《心灵的分岔》的提问装置，不是本书的参数；本表只标“每个核心主要落在哪条轴上”。<b>主＝该核心的主要约束，次＝副约束，—＝不落。</b>同名不同物已核：<b>“记住”不等于 κ，“临界”不等于 θ</b>，故表里用主／次标注，不做等号。</p>
+
+<table class="nat">
+<caption class="cap"><b>表 E.5　六核心与四轴</b></caption>
+<thead><tr><th class="l">核心</th><th class="l">κ 容量</th><th class="l">ρ 反身</th><th class="l">σ̃ 选择</th><th class="l">θ 快慢</th></tr></thead><tbody>
+<tr><td class="l">看见</td><td class="l">主（分辨率／容量）</td><td class="l">—</td><td class="l">次（看见什么被留）</td><td class="l">—</td></tr>
+<tr><td class="l">记住</td><td class="l">次（存得住多少）</td><td class="l">—</td><td class="l">—</td><td class="l">主（记忆的时间尺度）</td></tr>
+<tr><td class="l">跟上</td><td class="l">—</td><td class="l">次（追不上就衰减）</td><td class="l">—</td><td class="l">主（快慢比）</td></tr>
+<tr><td class="l">选择</td><td class="l">—</td><td class="l">—</td><td class="l">主（阈值判决）</td><td class="l">次（换选周期）</td></tr>
+<tr><td class="l">讲述</td><td class="l">—</td><td class="l">主（叙事反馈）</td><td class="l">次（谁被讲进去）</td><td class="l">—</td></tr>
+<tr><td class="l">临界</td><td class="l">次（容量面）</td><td class="l">主（自持反馈）</td><td class="l">—</td><td class="l">主（迟滞）</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>《心灵的分岔》六核心（外部装置）与本书第 5—9 章；等级 C：映射为本书构造，未逐核验证。</div>
+
+<p><b>读法</b>：一行最多两个“主”，说明六核对四轴是<b>多对多</b>，不是一一对应；表里空格处不是“没有”，是“这一问不落在这一轴上”。<b>凡把某个核心与某条轴画等号的，都按同名不同物处理</b>（例如“临界＝θ”错：临界还要 ρ＞1）。</p>
+<h3 id="secE-5">E.5　接手包</h3>
+
+<table class="nat">
+<caption class="cap"><b>表 E.4　六项待办与成本</b></caption>
+<thead><tr><th class="l" style="width:6%">#</th><th class="l">项</th><th class="l">成本</th></tr></thead><tbody>
+<tr><td class="l">1</td><td class="l">台账加“口径变更史”列</td><td class="l">低</td></tr>
+<tr><td class="l">2</td><td class="l">九问编码（一人隔周重测）</td><td class="l">中</td></tr>
+<tr><td class="l">3</td><td class="l">第二编码者（换人重编六行）</td><td class="l">中高</td></tr>
+<tr><td class="l">4</td><td class="l">三条公开序列（床位／鳕鱼／珊瑚）</td><td class="l">中</td></tr>
+<tr><td class="l">5</td><td class="l"><code>phase_model.py</code> 入库</td><td class="l">低</td></tr>
+<tr><td class="l">6</td><td class="l">术语表＋反向索引</td><td class="l">低</td></tr>
+</tbody></table>
+<div class="datasrc"><b>数据来源：</b>第 35 章；等级 C。建议次序：1→4→3。</div>

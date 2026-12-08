@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 [ -f .env.build ] && . ./.env.build
-PY="${PYTHON:-python}"
+PY="${PYTHON:-${PY:-python}}"
 
 
 echo "== 1/5 插图与封面（暂缺，跳过）=="

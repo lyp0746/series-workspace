@@ -1,0 +1,18 @@
+# License
+
+本仓库包含两类内容，分别适用不同许可：
+
+- **正文、图、表、数据编码**（`source/`、`assets/`、`docs/`、`data/`）：CC BY 4.0
+  <https://creativecommons.org/licenses/by/4.0/>
+- **代码**（`analysis/*.py`、`scripts/*.sh`、`build_*.py`）：MIT License
+
+引用请用 `CITATION.cff`。正文与元数据中的结论强度以 A/B/C 等级为准；转载时请连同失败线与作用域一起转载。
+
+---
+
+This repository contains two kinds of material under two licenses:
+
+- **Text, figures, tables, coded data** (`source/`, `assets/`, `docs/`, `data/`): CC BY 4.0.
+- **Code** (`analysis/*.py`, `scripts/*.sh`, `build_*.py`): MIT.
+
+Please cite via `CITATION.cff`. When quoting, carry the A/B/C grades, the failure lines and the scope statement along with the claim.

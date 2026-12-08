@@ -380,19 +380,26 @@ def build_title_page(book):
 <div class="book-title">{book.get('title','')}</div>
 <div class="book-subtitle">{book.get('subtitle','')}</div>
 <div class="author">{book.get('author','')}</div>
-<div class="aff">{book.get('email','')}　·　科普专著　·　{today}</div>
+<div class="aff">{book.get('email','')}　·　{book.get('genre','科普专著')}　·　{today}</div>
 </div>
 """
 
 
 def build_abstract_page(book):
-    """内容提要与关键词独立成页（扉页只留书名，避免溢出产生空白页）。"""
+    """内容提要与关键词独立成页（扉页只留书名，避免溢出产生空白页）。
+
+    2026-12-08：摘要里的空行分段。此前 \n\n 被 HTML 折叠成一段，
+    《真空球》三段式提要（做什么／四层得到什么／不做什么）因此挤成一块。
+    """
     ab = book.get("abstract", "")
     if not ab:
         return ""
+    paras = [p.strip() for p in re.split(r"\n\s*\n", ab) if p.strip()]
+    body = ("".join(f'<p class="abp">{p}</p>' for p in paras)
+            if len(paras) > 1 else ab)
     kw = (f'<div class="kw"><b>关键词：</b>{book["keywords"]}</div>'
           if book.get("keywords") else "")
-    return f'<div class="abstract-page"><div class="abstract"><span class="abt">内容提要</span>　{ab}{kw}</div></div>'
+    return f'<div class="abstract-page"><div class="abstract"><span class="abt">内容提要</span>　{body}{kw}</div></div>'
 
 
 
