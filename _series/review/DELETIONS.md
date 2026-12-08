@@ -105,3 +105,5 @@ deleted 15 篇论文根目录 fig*.png（133 个）— 与 assets/figures/ 同�
 deleted 6 篇论文 _temp/_combined.html — 合并中间物 — rebuild with generate_publication_suite.py
 deleted 合集/_body-*.pdf、_build-*.html、_cover-* — 合集构建中间物 — rebuild with PY build_collection.py
 deleted 各书仓 .commitmsg — 一次性 commit message 临时文件 — 不重建
+deleted 合集/_build_print.py、_build_ereader.py — 一次性分册构建壳；build_collection.py 已同时构建两版 — 不重建
+deleted 合集/单行本/convert_sanwen.py — docx→md 一次性转换脚本，docx 已删 — 不重建
