@@ -143,7 +143,7 @@ textarea#md{width:100%;height:44vh;font:12px/1.55 ui-monospace,Consolas,monospac
     <button data-t="check">检查台</button>
     <button data-t="sand">沙盘</button>
     <button data-t="verdict">裁决</button>
-    <button data-t="ask">问</button>
+    <button data-t="ask">边界</button>
     <button data-t="export">导出</button>
   </div>
   <div class="tools">
@@ -222,11 +222,9 @@ textarea#md{width:100%;height:44vh;font:12px/1.55 ui-monospace,Consolas,monospac
     </section>
 
     <section class="panel" id="ask">
-      <h2>问 · 九问</h2>
-      <p class="lead">九问对应九个可判字段。答完给三样：<b>暂定区、待补阈值、该读的第 N 章</b>。答不出就说“答不出”，不要用“可能”填。</p>
-      <div id="qform"></div>
-      <div class="ctl"><button class="btn" id="qgo">给出暂定区</button><button class="btn s" id="qtoSand">把答案拨到沙盘</button></div>
-      <div id="qout">尚未作答。</div>
+      <h2>边界 · 停线、失败线与九问缩表</h2>
+      <p class="lead">这一页不是问卷，是“什么时候停”。三条停线给停的条件；七区失败线给每条判据的推翻条件；九问缩表三行说清怎么用。九问全文见第 31 章。</p>
+      <div id="boundary"></div>
     </section>
 
     <section class="panel" id="export">
@@ -677,43 +675,25 @@ function applyCase(i,go){
   if(go)setTab('sand'); else {renderSand();toast('已拨到沙盘：'+c.n);}
 }
 
-/* ===== 问 ===== */
+/* ===== 边界 ===== */
 function renderAsk(){
-  $('#qform').innerHTML=D.nine.map((q,i)=>`<div class="qrow">${i+1}. ${esc(q.q)}　<span class="k">（判 ${esc(q.field)}）</span><br>
-    <select id="q${i}"><option value="">—</option><option value="1">是</option><option value="0">否</option><option value="na">N/A</option></select>
-    <span class="k">答不出：${esc(q.miss||'记 N/A')}</span></div>`).join('');
-  D.nine.forEach((q,i)=>{const el=$('#q'+i);if(el&&S.answers[i]!=null)el.value=S.answers[i];});
-  if(Object.keys(S.answers).length)askShow();
+  const stop=[
+    ['停线一','某区连续 10 个新案例无新签名','该区判据可能已饱和：停，不再加案例。'],
+    ['停线二','某轴连续 6 个案例与另一轴完全共线','两轴可能是一根轴：先拆轴，别硬判。'],
+    ['停线三','某开关在 10 个案例上与四轴强共线','开关可能只是轴的影子：记共线，不记独立开关。'],
+  ];
+  const zones=(D.zones||[]).map(z=>`<tr><td>${esc(z.z)} ${esc(z.name||'')}</td><td>${esc(z.fail||'—')}</td><td>第 ${z.ch} 章</td></tr>`).join('');
+  $('#boundary').innerHTML=
+    `<h3>三条停线</h3><table><thead><tr><th>停线</th><th>条件</th><th>怎么用</th></tr></thead><tbody>`+
+    stop.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`</tbody></table>`+
+    `<h3>七区失败线</h3><p class="small">看到什么算错：每条失败线都是可被推翻的条件，不是形容词。</p>`+
+    `<table><thead><tr><th>区</th><th>失败线（看到什么算错）</th><th>该读</th></tr></thead><tbody>${zones}</tbody></table>`+
+    `<h3>九问缩表（三行）</h3><table><thead><tr><th>三步</th><th>问什么</th><th>怎么用</th></tr></thead><tbody>`+
+    `<tr><td>一 准入</td><td>有边界事件吗：击穿、翻转、锁定、不可逆？</td><td>没有就记 N/A，不进图；不要硬找“现实的 S0”。</td></tr>`+
+    `<tr><td>二 定层</td><td>规范层、存量层、场、平台层，还是包层？</td><td>两层区不同就拆两行；同区不同出口写进签名。</td></tr>`+
+    `<tr><td>三 量度</td><td>两边有共同的尺吗？σ*、θ* 声明了吗？</td><td>没有共同的尺记 M＝1，只能并列；阈值未声明记不可判。</td></tr>`+
+    `</tbody></table><p class="small">九问全文见第 31 章；本表只给用法。答不出就记 N/A，不要把“可能”填成“是”。</p>`;
 }
-function askAnswers(){const a={};D.nine.forEach((q,i)=>{a[i]=$('#q'+i)?$('#q'+i).value:'';});S.answers=a;save();return a;}
-function askCompute(){
-  const a=askAnswers(), miss=[];
-  const chmap=[5,6,7,8,11,12,10,24,14];
-  if(a[7]==='1')return {z:'S5',miss,ch:10,note:'M＝1：只能并列'};
-  if(a[8]==='1')return {z:'S6',miss,ch:24,note:'G＝1：换图动作，不占区'};
-  if(a[0]!=='1')return {z:'N/A',miss:['准入：无边界事件'],ch:19,note:'不进图'};
-  if(a[2]==='na'||a[2]==='')miss.push('σ* 未声明');
-  if(a[3]==='na'||a[3]==='')miss.push('θ* 未声明');
-  if(a[2]==='na'||a[2]===''||a[3]==='na'||a[3]==='')return {z:'不可判',miss,ch:19,note:'阈值未声明'};
-  const k=a[0]==='1'?1:0,r=a[1]==='1'?1:0,s=a[2]==='1'?1:0,t=a[3]==='1'?1:0,A=a[4]==='1'?1:0,N=a[5]==='1'?1:0;
-  const z=zone(k,r,s,t,A,N);return {z,miss,ch:(ZMAP[z]||{}).ch||18,note:''};
-}
-function askShow(){
-  const r=askCompute();
-  const chs=[5,6,7,8,11,12,10,24,14];
-  const need=[];D.nine.forEach((q,i)=>{const v=$('#q'+i)?$('#q'+i).value:'';if(v===''||v==='na')need.push(chs[i]);});
-  const first=need.length?Math.min(...need):r.ch;
-  $('#qout').innerHTML=`<p><b>暂定区</b>：${r.z}　${r.note?esc(r.note):''}</p>
-    <p><b>待补阈值</b>：${r.miss.length?esc(r.miss.join('、')):'无（σ*/θ* 已声明）'}</p>
-    <p><b>该读</b>：第 ${first} 章${need.length?'（先补这一问）':''}</p>
-    <p class="k">答不出就记 N/A；不要把“可能”填成“是”。</p>`;
-}
-$('#qgo').onclick=askShow;
-$('#qtoSand').onclick=()=>{
-  const a=askAnswers();S.flags.M=a[7]==='1'?1:0;S.flags.G=a[8]==='1'?1:0;S.flags.A=a[4]==='1'?1:0;S.flags.N=a[5]==='1'?1:0;
-  S.params={k:a[0]==='1'?1.5:.6,r:a[1]==='1'?1.5:.6,s:a[2]==='1'?1.5:.7,t:a[3]==='1'?1.5:.7};
-  setTab('sand');toast('九问已拨到沙盘');
-};
 
 /* ===== 导出 ===== */
 function buildMd(){
@@ -727,8 +707,7 @@ function buildMd(){
   md+=`## 4 失败线\n\n${info.fail}\n\n`;
   md+=`## 5 引用链\n\n第 ${info.ch} 章 → 表 ${info.ch}.1 → 台账${c?`「${c.n}」（${c.z}，${c.g}）`:'（未指定行；在“裁决”点一行可补）'}\n\n`;
   if(c)md+=`## 6 当前行\n\n- 案例：${c.n}\n- 区：${c.z}（等级 ${c.g}）\n- 签名：${c.sig}\n- 失败线：${c.fail}\n- 付账人：${c.who}\n- 来源：${c.src}\n\n`;
-  const ans=Object.keys(S.answers||{}).length?S.answers:null;
-  if(ans){md+='## 7 九问\n\n| # | 答 |\n|---|---|\n'+D.nine.map((q,i)=>`| ${i+1} | ${ans[i]==='1'?'是':ans[i]==='0'?'否':ans[i]==='na'?'N/A':'—'}｜${q.field} |`).join('\n')+'\n\n';}
+  md+=`## 7 边界\n\n**三条停线**：某区连续 10 个新案例无新签名；某轴连续 6 个案例与另一轴完全共线；某开关在 10 个案例上与四轴强共线。\n\n**九问缩表**：准入（有边界事件吗）→ 定层（哪一层）→ 量度（共同的尺与阈值）；答不出记 N/A。全文见第 31 章。\n\n`;
   if(S.chat&&S.chat.length){md+='## 对话\n\n';S.chat.forEach(m=>{md+=(m.c==='u'?'**我**：':m.c==='a'?'**AI**：':'· ')+m.t+'\n\n';});}
   md+=`> 本导出由工作台生成；判据与失败线以正文为准。单文件、断网可用。\n`;
   return md;
@@ -784,10 +763,7 @@ function aiHTML(){
 }
 function aiCtx(){
   const {z,steps}=sandCompute(), info=ZMAP[z]||{name:'换图动作',desc:'整张图重画，不占区',fail:'换图不改区：旧图上的区号不再适用。',ch:24,check:'看新图上的区号是否整体重排。'};
-  const p=S.params,f=S.flags,a=S.answers||{};
-  const miss=[];
-  if(a[2]===undefined||a[2]===''||a[2]==='na')miss.push('σ*');
-  if(a[3]===undefined||a[3]===''||a[3]==='na')miss.push('θ*');
+  const p=S.params,f=S.flags;
   const c=D.cases[S.caseIdx];
   return '【书】《真空球》：四轴、四开关、七区的反向分类；只给方向，不给幅度。\n'+
   `【当前参数】κ=${(+p.k).toFixed(2)}、ρ=${(+p.r).toFixed(2)}、σ̃=${(+p.s).toFixed(2)}、θ=${(+p.t).toFixed(2)}；M=${f.M}、A=${f.A}、N=${f.N}、L=${f.L}、G=${f.G}；w=${(+S.w.c).toFixed(2)}/${(+S.w.d).toFixed(2)}/${(+S.w.g).toFixed(2)}。\n`+
@@ -795,7 +771,7 @@ function aiCtx(){
   `【三步判定】\n${steps.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n`+
   `【该区失败线】${info.fail}\n`+
   `【对应章号】第 ${info.ch} 章\n`+
-  `【待补阈值】${miss.length?miss.join('、')+' 未声明':'σ*、θ* 已声明（按九问）'}\n`+
+  `【待补阈值】σ*、θ* 按正文口径（1）；本页只给边界，不做阈值问答。\n`+
   `【本区可查的样子】${info.check||'查该区台账行与失败线。'}\n`+
   (c?`【当前台账行】${c.n}（${c.z}，${c.g}）：签名 ${c.sig}；失败线 ${c.fail}；付账人 ${c.who}。\n`:'【当前台账行】未指定；在“裁决”点一行可补。\n');
 }

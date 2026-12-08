@@ -67,7 +67,7 @@ python analysis/xref.py && python analysis/numbers.py    # 未引用 0／区号�
 
 ## 工作台 / Workbench
 
-`assets/constraint-collapse-station.html`：单文件、零外链、断网可用，与系列同壳（顶栏 54px、rail／stage／drawer、七页签）。中心展品是 **16 格超立方**（命题 18.2 的实物）：真 4D 旋转、A／N 劈分与 M 折叠、缩放平移、参数点轨迹、案例叠加、移动端手势；另有相图地形、谱系树、四轴滑块沙盘、34 行台账、AI 伴读。JS 树逐行移植 `analysis/classify.py`，页内自检显示十六格逐格比对；打印回退为三张静帧。
+`assets/constraint-collapse-station.html`：单文件、零外链、断网可用，与系列同壳（顶栏 54px、rail／stage／drawer、七页签）。中心展品是 **16 格超立方**（命题 18.2 的实物）：真 4D 旋转、A／N 劈分与 M 折叠、缩放平移、参数点轨迹、案例叠加、移动端手势；另有相图地形、谱系树、四轴滑块沙盘、34 行台账、边界页与 AI 伴读。JS 树逐行移植 `analysis/classify.py`，页内自检显示十六格逐格比对；打印回退为三张静帧。
 
 ## 重建 / Build
 
