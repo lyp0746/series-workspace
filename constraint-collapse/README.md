@@ -1,11 +1,14 @@
 # 真空球 · The Vacuum Sphere
 
-> **把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类**
->
-> **Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones (A Direction-Only Program)**
->
-> 35 章 / 7 部分 / 23 图（含 2 张整页图版）/ 238,224 汉字 · 印刷版 506 页 A4 · 电阅版 657 页 B5
-> 状态：已发布（GitHub）；DOI 未申请。前置 5 件（总纲、导论、怎么读、速查、时间线）。
+**把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类**
+
+*Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*
+
+> **系列**：研究纲领（系列之外的第十二册；不入合集、不占九书席位）
+> **本版 DOI**：[10.5281/zenodo.24972267](https://doi.org/10.5281/zenodo.24972267)　·　**概念 DOI**：[10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)
+> **版本**：2026-12-08　·　35 章 / 7 部分 / 23 图（含 2 张整页图版）/ 238,287 汉字
+> **付印**：印刷版 506 页 A4　·　电阅版 657 页 B5　·　EPUB 3 / 网页版 / Markdown / 单文件工作台齐备
+> **许可**：正文与图 CC BY 4.0　·　代码（`analysis/`、`scripts/`）MIT　·　**下载**：见 [Releases](../../releases)
 
 ---
 
@@ -15,7 +18,7 @@
 
 **第一，先造一个没有约束的真空球（S0），把九条理想化一条条抽掉。** 抽除是组合，不是一章扎一个洞；每一次抽除都要回答两句：抽掉的是哪一条？哪条预言先破？
 
-**第二，把落点写成图。** 容量、反身、选择、快慢四条轴，不可通约、不对称、非对易、层级四个开关，加上代价归属向量，给出七个区与两个空白格；上界统计力学与下界美学之间的领域，因此不是被同一个机制解释，而是在同一张相图上各居其位。
+**第二，把落点写成图。** 容量（κ）、反身（ρ）、选择（σ̃）、快慢（θ）四条轴，不可通约（M）、不对称（A）、非对易（N）、层级（L/G）四个开关，加上代价归属向量（w），给出七个区与两个空白格；上界统计力学与下界美学之间的领域，因此不是被同一个机制解释，而是在同一张相图上各居其位。
 
 **第三，把这张图变成可判的东西。** 一条判定树、一个能跑的核对器、一条事先写下的失败线。
 
@@ -51,34 +54,42 @@ What it does not do. No unified theory, no prediction, no prescription, no manif
 | 六 前沿 | 26—31 | 大模型与 Agent、推荐、供应链、稳定币、医疗 AI、九问 |
 | 七 边界与收束 | 32—35 | 反例清单、同名不同物、不主张什么、停止与接手 |
 
-前置 5 件（总纲、导论、读法、速查、时间线）；后置 5 篇（结语、失败学案卷、术语表、案例索引、参考文献）；附录 A—F（形式化与证明、数据与复现、协议与稳健性、可证伪登记簿、工具与清单、证据与数据缺口）。
+前置 5 件（总纲、导论、读法、速查、时间线）；后置 6 篇（失败学案卷、结语、后记、术语表、案例索引、参考文献）；附录 A—F（形式化与证明、数据与复现、协议与稳健性、可证伪登记簿、工具与清单、证据与数据缺口）。
 
-## 校次（四道可跑的关）/ Four runnable checks
+## 四道校次 / Four runnable checks
 
 ```bash
-python _series/lint/lint.py --item constraint-collapse   # 0 error 0 warn
-python analysis/tree_check.py                            # 台账 vs 两棵判定树
-python analysis/classify.py                              # 命题 18.2：16 格逐格比对
-python analysis/xref.py && python analysis/numbers.py    # 引用与数字一致性
+python _series/lint/lint.py --item constraint-collapse   # 0 error / 0 warn
+python analysis/classify.py                              # 命题 18.2：16 格逐格比对，exit 0
+python analysis/tree_check.py                            # 台账 vs 两棵判定树，exit 0
+python analysis/xref.py && python analysis/numbers.py    # 未引用 0／区号不符 0；数字总表一致，exit 0
 ```
 
 ## 工作台 / Workbench
 
-`assets/constraint-collapse-station.html`：单文件、零外链、断网可用。与系列同壳（顶栏 54px、三栏全屏）。中心展品是 **16 格超立方**（命题 18.2 的实物）：六個旋转平面的真 4D、开关折叠动画、缩放平移、参数点轨迹、案例叠加、移动端手势；另有四轴滑块沙盘、34 行台账、九问清单。JS 树逐行移植 `analysis/classify.py`，页内自检显示十六格逐格比对；打印回退为图 9.3 静帧。
+`assets/constraint-collapse-station.html`：单文件、零外链、断网可用，与系列同壳（顶栏 54px、rail／stage／drawer、七页签）。中心展品是 **16 格超立方**（命题 18.2 的实物）：真 4D 旋转、A／N 劈分与 M 折叠、缩放平移、参数点轨迹、案例叠加、移动端手势；另有相图地形、谱系树、四轴滑块沙盘、34 行台账、AI 伴读。JS 树逐行移植 `analysis/classify.py`，页内自检显示十六格逐格比对；打印回退为三张静帧。
 
 ## 重建 / Build
 
 ```bash
-python build_book.py --pdf        # 印刷版 A4
-python build_book.py --ereader --pdf
+python build_book.py --pdf            # 印刷版 A4
+python build_book.py --ereader --pdf  # 电子阅读版 B5
 python build_epub.py && python build_markdown.py
 bash scripts/validate.sh && bash scripts/release.sh
 ```
 
 ## 边界 / Scope
 
-只覆盖共享状态的塌陷；不相交系统记 N/A。不称“第三领域”、不称“同调”、不写宣言、不追 A 级证据。
+只覆盖共享状态的塌陷；不相交系统记 N/A。不称“第三领域”、不称“同调”、不写宣言、不追 A 级证据。七区不是格：M＝1 是并列值，B1／B2 是窟窿，S6 是换图动作，不占区。
 
 ## 许可 / License
 
-正文与图：CC BY 4.0；代码（`analysis/`、`scripts/`）：MIT。见 `LICENSE`。
+正文与图：CC BY 4.0；代码（`analysis/`、`scripts/`）：MIT。见 `LICENSE`、`LICENSE-MIT`。
+
+---
+
+## 引用 / Cite
+
+李毅芃（2026）。*真空球：把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类*。Zenodo。版本 DOI [10.5281/zenodo.24972267](https://doi.org/10.5281/zenodo.24972267)；概念 DOI [10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)。
+
+Li Yipeng (2026). *The Vacuum Sphere: Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*. Zenodo. https://doi.org/10.5281/zenodo.24972267 (concept DOI 10.5281/zenodo.24972266).

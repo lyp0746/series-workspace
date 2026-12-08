@@ -13,7 +13,7 @@
 术语的账单.html	148	fee7384d8fd31d3f
 涌现的临界.html	501	4220bca94728c7b9
 热点的账单.html	302	7d3c450b3dac1288
-真空球.html	113	3023284a601485f8
+真空球.html	113	f9c4127fdf28ad97
 粗码.html	1786	ae3c6c061a1c6008
 线外的残余.html	143	409a8f5e375eee01
 被点燃的生态.html	128	556545b6305b9730
