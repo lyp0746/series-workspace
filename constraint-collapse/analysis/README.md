@@ -13,6 +13,8 @@
 
 - `cod_recovery.py`：鳕鱼恢复的两点算术（1%→10%，倍增 5.8 年，回半约 14 年）。明确的界线：**算术，不是预测**；恒速外推已被“生活史恢复 84 年”的估计部分否证，这正是它不能当预报用的理由。
 
+- `make_station.py`：生成 `assets/constraint-collapse-station.html`（单文件、断网可用）。模板 `station_template.html` 照《粗码》同壳；数据构建时注入：35 章原文、7 部分、9 区、34 行台账、3 行谱系。用法：`python analysis/make_station.py`。
+
 - `npm_base.py`：left-pad 事件的基座读数。抓 npm 下载量（18 个月窗口拼接），算事件前后变化、替代品 `pad-left` 的份额、保留比。缓存 `data/npm_daily.csv`（4351 天）。**口径**：绝对下载量＝生态规模×依赖数，不可用于判锁定；只报份额。
 
 ## 待建
