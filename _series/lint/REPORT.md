@@ -6,14 +6,14 @@
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
 | capacity-cascade | ok | 107,187 / 13,532 | 5 |  |
-| constraint-collapse | ok | 238,287 / 5,320 | 6 |  |
+| constraint-collapse | ok | 238,624 / 5,320 | 6 |  |
 | distinction-evolution | ok | 85,355 / 6,944 | 4 |  |
 | emergence-critical | ok | 89,979 / 9,120 | 6 |  |
 | entropy-spiral | ok | 142,582 / 22,074 | 6 |  |
 | graph-fracture | ok / warn 4 | 262,213 / 14,548 | 6 | 同名小节「自己掀：五处」出现 5 次; 同名小节「自己掀：八处」出现 8 次; 同名小节「自己掀：六处」出现 8 次 |
 | hotspot-bills | ok | 51,891 / 5,361 | 4 |  |
 | impossibility-triangle | ok | 79,613 / 35,833 | 4 |  |
-| interpretation-tradeoff | ok | 99,954 / 19,815 | 4 |  |
+| interpretation-tradeoff | ok | 102,481 / 19,815 | 4 |  |
 | knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
 | mind-forks | ok | 138,559 / 11,551 | 5 |  |
 | resolution-grain | ok / warn 3 | 406,589 / 22,469 | 6 | 同名小节「反例与边界」出现 9 次; 同名小节「可测边界与本章小结」出现 7 次; 反向力量句仅 0 处 |

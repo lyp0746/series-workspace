@@ -19,7 +19,7 @@
 | 案卷例 | 8 | `source/back_failures.html` |
 | 案例索引条 | 42 | `source/back_caseindex.html`（台账 34＋案卷 8） |
 | 外部实例 | 56 | `docs/CASES-EXT.md`（★20／☆3／○33） |
-| 正文汉字 | 238287 | 各章去标签计数 |
+| 正文汉字 | 238624 | 各章去标签计数 |
 | 印刷页 | 506 | `output/book.pdf`（A4） |
 | 电子页 | 657 | `output/book-ereader.pdf`（B5） |
 

@@ -36,6 +36,10 @@ PAPERS = ["BureauRotationCession", "CapacityProxies", "ComputingDemystified", "D
           "HarnessEcology", "HunanRelaySystem", "IsomorphismStrength", "LedgerReconciliation",
           "MemoryAnchor", "MemoryStressTest", "MonarchCompetition", "OptimizationBoundary",
           "SeamLedger", "SleepingResidue", "WorldPeriodization"]
+# 手写工作台：外壳与交互件为定制品，不许被 build() 覆盖；改正文后跑
+#   "$PY" _series/tools/refresh_station_data.py <repo>
+# 只刷数据块（章节文本、卡片、结构），外壳与交互图一律不动。
+CUSTOM = {"constraint-collapse": "相位图交互为手写件（2026-12-08），不走 build()"}
 REPOS = BOOKS + PAPERS
 
 KEEP = {"p", "b", "strong", "i", "em", "sup", "sub", "code", "span", "br", "blockquote",
@@ -656,7 +660,11 @@ if (S.view === 'map') renderMap();
 
 def main():
     args = sys.argv[1:]
-    repos = REPOS if (not args or "--all" in args) else [a for a in args if a in REPOS]
+    repos = REPOS if (not args or "--all" in args) else [a for a in args if a in REPOS or a in CUSTOM]
+    skipped = [r for r in repos if r in CUSTOM]
+    for r in skipped:
+        print(f"skip {r}：{CUSTOM[r]}（用 refresh_station_data.py）")
+    repos = [r for r in repos if r not in CUSTOM]
     for r in repos:
         build(r)
 

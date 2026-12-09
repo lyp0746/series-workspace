@@ -697,6 +697,36 @@ def r27_chapter_numbers(it):
     return out
 
 
+def r30_book_section_gaps(it):
+    """书：节号必须连号；确有删节留下的空号，须在 versions/CHANGELOG.md 留一行「空号」说明"""
+    if it.kind != "book" or not it.order:
+        return []
+    log = ""
+    p = os.path.join(it.path, "versions", "CHANGELOG.md")
+    if os.path.exists(p):
+        log = read(p)
+    out = []
+    for f in it.order:
+        m = re.match(r"ch(\d+)\.html", f)
+        if not m:
+            continue
+        ch = int(m.group(1))
+        nums = {int(b) for a, b in re.findall(r"<h3[^>]*>\s*(\d+)\.(\d+)", it.files[f])
+                if int(a) == ch}
+        if not nums:
+            continue
+        for k in range(1, max(nums) + 1):
+            if k in nums:
+                continue
+            tag = f"{ch}.{k}"
+            if any("空号" in line and tag in line for line in log.splitlines()):
+                out.append(Finding(it.repo, 30, "info", f"节号空号已登记：{tag}", f))
+            else:
+                out.append(Finding(it.repo, 30, "warn",
+                                   f"节号缺号：{tag}（目录与正文一致，读者会读成漏页或删节）", f))
+    return out
+
+
 COUNT_CLAIM = re.compile(r"(全书|本书|一共|共)\s*([一二三四五六七八九十]+|\d+)\s*(?:个)?(部分|章)")
 
 
@@ -831,7 +861,7 @@ def main():
                    r04_appendix_count, r05_appendix_ratio, r06_chapter_skeleton,
                    r07_part_intro, r08_part_size, r09_unit_words, r10_dup_paragraph,
                    r11_dup_h3, r25_crossrefs, r26_subsection_numbers, r29_formulas,
-                   r27_chapter_numbers, r28_internal_counts):
+                   r27_chapter_numbers, r28_internal_counts, r30_book_section_gaps):
             findings += fn(it)
         findings += r12_series_count(it, n_books, n_papers)
         findings += r13_narrative(it) + r16_banwords(it) + r17_reverse_power(it)

@@ -72,7 +72,7 @@ def _cn(n):
 
 # 副标题按实际条目动态生成：加件/减件时封面不会写错
 AUTHOR = "李毅芃"
-DATE = "2026-12-02"
+DATE = "2026-12-10"
 
 
 PAPERS = [
@@ -785,9 +785,55 @@ def build_epub(out_path):
     print("wrote", out_path, os.path.getsize(out_path)//1024, "KB", "| docs", len(files), "| images", len(assets))
 
 
+def build_web():
+    """单文件 HTML（reader 版）＋ EPUB 3 ＋ MANIFEST＋图件包。
+
+    2026-12-10 补：此前 release/ 里的 02-合集.html / 合集.epub / MANIFEST.txt
+    来自已删除的一次性壳（commit 369704d 删掉了它们），只剩 PDF 会被重建。
+    这两个构建函数一直还在本文件里（assemble / build_epub），只是没人调用。
+    """
+    import shutil
+    from datetime import datetime, timezone
+    web, assets = assemble("print")
+    dst_html = os.path.join(OUT, "02-合集.html")
+    shutil.copyfile(web, dst_html)
+    print("wrote", dst_html, round(os.path.getsize(dst_html) / 1e6, 1), "MB")
+    dst_epub = os.path.join(OUT, "合集.epub")
+    build_epub(dst_epub)
+
+    # 图件包（assets/ 目录打包）
+    src_assets = os.path.join(OUT, "assets")
+    if os.path.isdir(src_assets):
+        zp = os.path.join(OUT, "04-assets.zip")
+        with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+            for dirpath, _, files in os.walk(src_assets):
+                for f in sorted(files):
+                    full = os.path.join(dirpath, f)
+                    z.write(full, os.path.relpath(full, OUT))
+        print("wrote", zp, round(os.path.getsize(zp) / 1e6, 1), "MB")
+
+    # MANIFEST：只列 release/ 顶层文件，字节数取实侧
+    rows = []
+    for f in sorted(os.listdir(OUT)):
+        full = os.path.join(OUT, f)
+        if os.path.isfile(full) and f != "MANIFEST.txt":
+            rows.append((f, os.path.getsize(full)))
+    with open(os.path.join(OUT, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("有限系统的取舍 — 合集 manifest\n")
+        fh.write("生成时间: %s\n" % datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        fh.write("条目: 九本书 + 十五篇工作论文，附四册单行本\n\n")
+        for name, size in rows:
+            human = f"{size/1e6:.0f}M" if size >= 1e6 else f"{size/1e3:.0f}K"
+            fh.write(f"{name:<40s}{human:>6s}\n")
+    print("wrote", os.path.join(OUT, "MANIFEST.txt"), len(rows), "条")
+
+
 if __name__ == "__main__":
     import pymupdf
     os.makedirs(OUT, exist_ok=True)
+    if "--web" in sys.argv:
+        build_web()
+        raise SystemExit(0)
     for mode, name in (("print", "00-合集-印刷版.pdf"), ("ereader", "01-合集-电子版.pdf")):
         # 封面
         ch = os.path.join(ROOT, f"_cover-{mode}.html")
@@ -805,3 +851,4 @@ if __name__ == "__main__":
         doc.save(out, garbage=3, deflate=True)
         doc.close()
         print("merged ->", out, round(os.path.getsize(out)/1e6, 1), "MB")
+    build_web()
