@@ -48,11 +48,18 @@ def assets():
         src = max(cands, key=os.path.getmtime)
         out.append((src, f"{p}.pdf"))
     rel = os.path.join(ROOT, "合集", "release")
-    for name in ["00-合集-印刷版.pdf", "01-合集-电子版.pdf", "合集.epub", "02-合集.html",
-                 "03-合集.md", "04-assets.zip", "MANIFEST.txt", "README.md"]:
+    # 资产名一律 ASCII：GitHub 会把中文名规范化（00-合集-印刷版.pdf → 00-.-.pdf）
+    ASCII = {"00-合集-印刷版.pdf": "collection-print.pdf",
+             "01-合集-电子版.pdf": "collection-ereader.pdf",
+             "合集.epub": "collection.epub",
+             "02-合集.html": "collection.html",
+             "03-合集.md": "collection.md",
+             "04-assets.zip": "collection-assets.zip",
+             "MANIFEST.txt": "MANIFEST.txt", "README.md": "README.md"}
+    for name, ascii_name in ASCII.items():
         src = os.path.join(rel, name)
         if os.path.exists(src):
-            out.append((src, name))
+            out.append((src, ascii_name))
     return out
 
 
