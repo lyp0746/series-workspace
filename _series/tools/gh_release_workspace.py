@@ -48,7 +48,8 @@ def assets():
         src = max(cands, key=os.path.getmtime)
         out.append((src, f"{p}.pdf"))
     rel = os.path.join(ROOT, "合集", "release")
-    for name in ["00-合集-印刷版.pdf", "01-合集-电子版.pdf", "合集.epub", "03-合集.md"]:
+    for name in ["00-合集-印刷版.pdf", "01-合集-电子版.pdf", "合集.epub", "02-合集.html",
+                 "03-合集.md", "04-assets.zip", "MANIFEST.txt", "README.md"]:
         src = os.path.join(rel, name)
         if os.path.exists(src):
             out.append((src, name))
