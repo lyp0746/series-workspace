@@ -2,6 +2,16 @@
 
 > 一行一期：日期 ＋ 改了什么。不建目录副本，不写 v1/v2 目录。
 
+## 2026-12-11 · 流水线改造（多片共用一套引擎）
+
+- **目录改为多片**：`films/<片目标题>/` 一片一目录（film.json／shots.json／narration.md／bgm／materials／docs／notes／out）；共享件上移为 `src/`（渲染器）、`pipeline/`（脚本）、`assets/fonts`、`assets/bgm/bed.mp3`、`docs/rhythm.md`。
+- **新增 `pipeline/use.py`**：切换片目 → 生成 `src/current.ts`（内联 film+shots）＋把片目 BGM 拷到稳定路径 `assets/bgm/bed.mp3`。**渲染器不再读任何片目文件**，片名/刀号/呼吸点/BGM/样片刀序/breakbeat 全部来自 `film.json`。
+- **脚本参数化**：`check_shots.py`／`build_bgm.sh`／`make_narration.py` 接受片目；新增 `render.sh`（use→check→render→切片，一条命令）与 `cut_clips.sh`（三段 100 s，重编码切）。
+- **命名**：产物 `<标题>-wide.mp4`／`-douyin.mp4`／`-douyin-1..3.mp4`；素材 `<来源>-<内容>.<ext>`；版本只写本文件。
+- `src/Root.tsx` 去掉三处片目硬编码（BGM 路径、`MUTE` 的刀号、`SAMPLE` 刀序），改由 `film.json` 的 `audio.breakbeat`／`audio.mute_sec`／`audio.breath_db`／`sample` 驱动。
+- deleted 影视基地/out/*.mp4（6 件，v2/v3 旧产物）— 派生自 films/<片目>/out，产物按片目存放 — rebuild: bash pipeline/render.sh
+- Smoke test：`npx remotion still` 第 90 帧渲染通过（109 KB）。
+
 ## 2026-12-11 · v3《三种世家：从秦到宋的一千五百年》
 
 - **片名改口径**：秦到宋是 −221→1279 的一千五百年，不是三百年（v1/v2 的副题写错）。标题、0.1 副题、README、档案同步。

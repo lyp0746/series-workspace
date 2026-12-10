@@ -12,7 +12,7 @@ OUT="films/$FILM/out"; mkdir -p "$OUT"
 "$PY" pipeline/use.py "$FILM"
 "$PY" pipeline/check_shots.py "$FILM" || { echo "check 未过，停。"; exit 1; }
 
-run() { "$PY" -m remotion.cli render src/index.tsx "$1" "$2" --concurrency=6; }
+run() { npx remotion render src/index.tsx "$1" "$2" --concurrency=6; }
 [ "$WHAT" = "wide" -o "$WHAT" = "all" ]   && run Wide   "$OUT/$TITLE-wide.mp4"
 [ "$WHAT" = "douyin" -o "$WHAT" = "all" ] && run Douyin "$OUT/$TITLE-douyin.mp4"
 [ "$WHAT" = "sample" -o "$WHAT" = "all" ] && run Sample30 "$OUT/$TITLE-sample30.mp4"
