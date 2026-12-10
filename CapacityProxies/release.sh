@@ -9,7 +9,6 @@ cp "$SRC.html" "$OUT/capacityproxies.html"
 cp "$SRC.md"   "$OUT/capacityproxies.md"
 cp README.md   "$OUT/README.md"
 # 旧页已停用（三合一）：cp interactive/capacity-proxies-explorer.html "$OUT/capacity-proxies-explorer.html"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 cp ledger.csv cases.csv "$OUT/" 2>/dev/null || true
 {
   echo "容量的三个代理：分期槽位、编码槽位与标签槽位 — release manifest"

@@ -1207,7 +1207,7 @@
       }
      ],
      "caps": [
-      "两汉：甲类立起来了",
+      "甲类有了自己的解释权",
       "乙丙仍在编制里，甲已经在家"
      ],
      "year": 220,
@@ -2394,6 +2394,14 @@
        "x": 0.0,
        "y": 0.6,
        "size": 42,
+       "c": "sub"
+      },
+      {
+       "k": "text",
+       "t": "BGM：Kevin MacLeod — Echoes of Time v2（incompetech.com）CC BY 4.0",
+       "x": 0.0,
+       "y": 0.9,
+       "size": 22,
        "c": "sub"
       }
      ],

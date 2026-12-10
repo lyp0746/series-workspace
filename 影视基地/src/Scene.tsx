@@ -218,7 +218,8 @@ export const BeatView: React.FC<{
                 <g key={i} opacity={o}>
                   <rect x={x} y={y} width={Math.max(0, w - gap)} height={h} fill={col} opacity={base} />
                   <text x={x + S(18)} y={y + h / 2 + S(11)} fontFamily={T.fontSerif}
-                    fontSize={S(30)} fill={T.paper} opacity={clamp01(w / S(120))}>
+                    fontSize={S(30)} fill={mix(T.paper, T.sub, clamp01((0.72 - base) / 0.4))}
+                    opacity={clamp01(w / S(120))}>
                     {e.t}
                   </text>
                   {e.brk !== undefined && brkP > 0 && (

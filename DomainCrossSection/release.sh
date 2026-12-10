@@ -8,7 +8,6 @@ cp "$SRC.pdf"  "$OUT/00-domaincrosssection.pdf"
 cp "$SRC.html" "$OUT/domaincrosssection.html"
 cp "$SRC.md"   "$OUT/domaincrosssection.md"
 cp README.md   "$OUT/README.md"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 cp domains.csv "$OUT/" 2>/dev/null || true
 {
   echo "领域的剖面：四个问题、二十个领域与八十字段的审计 — release manifest"

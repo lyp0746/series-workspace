@@ -14,7 +14,6 @@ cp "$SRC.html" "$OUT/who-cuts-the-timeline.html"
 cp "$SRC.md"   "$OUT/who-cuts-the-timeline.md"
 cp README.md   "$OUT/README.md"
 # 旧页已停用（三合一）：cp interactive/periodization-explorer.html "$OUT/periodization-explorer.html"
-cp assets/figures/fig??.png "$OUT/"
 cp data/schemes.csv "$OUT/schemes.csv"
 
 {

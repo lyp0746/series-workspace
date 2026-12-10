@@ -10,7 +10,6 @@ cp "$SRC.html" "$OUT/monarchcompetition.html"
 cp "$SRC.md"   "$OUT/monarchcompetition.md"
 cp README.md   "$OUT/README.md"
 # 旧页已停用（三合一）：cp interactive/monarch-competition-explorer.html "$OUT/monarch-competition-explorer.html"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 {
   echo "开明君主与两层竞争：agent 价目表上的执行、方向与代价承担者 — release manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

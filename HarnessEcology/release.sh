@@ -10,7 +10,6 @@ cp "$SRC.pdf"  "$OUT/00-harness-ecology.pdf"
 cp "$SRC.html" "$OUT/harness-ecology.html"
 cp "$SRC.md"   "$OUT/harness-ecology.md"
 cp README.md   "$OUT/README.md"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 # 旧页已停用（三合一）：cp interactive/harness-explorer.html "$OUT/harness-explorer.html" 2>/dev/null || true
 {
   echo "被点燃的生态 — release manifest"

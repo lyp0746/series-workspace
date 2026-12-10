@@ -1,15 +1,14 @@
 # -*- coding: utf-8 -*-
-"""把每件的「结构化地图」投递到三处：仓内 assets/（已在生成时写好）、release/、文集。
+"""把每件的「工作台」投递到三处：仓内 assets/（生成时写好）、release/、文集。
 
 一源三投，一次生成，一处对账：
-  源   书   <repo>/interactive/<repo>-explorer.html（结构地图）
-          <repo>/interactive/<repo>-reader.html（阅读页）
-       论文 <repo>/interactive/<原名>.html   （保留各自图表的原始文件，不搬走）
-       粗码 <repo>/assets/resolution-grain-station.html（三合一后已并入 BOOKS）
-       合集 合集/合集-explorer.html
-  投 1 <repo>/release/<repo>-explorer.html      （书的 release.sh 里已加 copy 行）
-  投 2 C:\\Users\\16103\\Downloads\\李毅芃作品集\\可视化阅读台\\<repo>-explorer.html
-  对账 文集/_可视化/MANIFEST.txt（字节数＋SHA256 前 16 位）
+  源    <repo>/assets/<repo>-station.html   （三合一：读 / 图 / 沙盘 / 裁决 / 问）
+  投 1  <repo>/release/<中文名>.html
+  投 2  C:\\Users\\16103\\Downloads\\李毅芃作品集\\工作台\\<中文名>.html
+  对账  _series/tools/viz-manifest.txt 与 viz-drop-manifest.txt（字节数＋SHA256 前 16 位）
+
+**已停用**（2026-12-04 起，生成器仍在仓里但不再分发）：`-explorer`（结构地图）、`-reader`（阅读页）、`-learn`（学习台）三种旧页。
+交付目录只放中文名的工作台一页；`PAPERS` 列表的第二列（旧 explorer 文件名）保留只为兼容旧脚本，不再使用。
 
 用法：  "$PY" _series/tools/publish_viz.py [--check]
 """

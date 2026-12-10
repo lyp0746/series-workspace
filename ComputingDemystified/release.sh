@@ -10,7 +10,6 @@ cp "$SRC.pdf"  "$OUT/00-term-bills-paper.pdf"
 cp "$SRC.html" "$OUT/term-bills-paper.html"
 cp "$SRC.md"   "$OUT/term-bills-paper.md"
 cp README.md   "$OUT/README.md"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 cp data/concepts.csv "$OUT/concepts.csv"
 # 旧页已停用（三合一）：cp interactive/term-explorer.html "$OUT/term-explorer.html" 2>/dev/null || true
 {

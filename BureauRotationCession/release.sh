@@ -18,7 +18,6 @@ cp data/control_tangsong.csv "$OUT/control_tangsong.csv"
 cp data/rupture_events.csv   "$OUT/rupture_events.csv"
 cp data/event_leadlag.csv    "$OUT/event_leadlag.csv"
 # 旧页已停用（三合一）：cp interactive/control-explorer.html "$OUT/control-explorer.html"
-cp assets/figures/fig??.png "$OUT/"
 
 {
   echo "轮换的让渡 / The Rotation of Concessions — release manifest"

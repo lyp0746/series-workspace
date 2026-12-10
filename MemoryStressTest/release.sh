@@ -8,7 +8,6 @@ cp "$SRC.pdf"  "$OUT/00-anchorfloor.pdf"
 cp "$SRC.html" "$OUT/anchorfloor.html"
 cp "$SRC.md"   "$OUT/anchorfloor.md"
 cp README.md   "$OUT/README.md"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 cp results/summary.csv results/coverage.csv results/thresholds.csv results/drift.csv "$OUT/" 2>/dev/null || true
 cp data/experiment.py "$OUT/experiment.py" 2>/dev/null || true
 {

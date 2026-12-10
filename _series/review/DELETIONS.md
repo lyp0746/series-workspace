@@ -109,3 +109,4 @@ deleted 合集/_build_print.py、_build_ereader.py — 一次性分册构建壳�
 deleted 合集/单行本/convert_sanwen.py — docx→md 一次性转换脚本，docx 已删 — 不重建
 deleted */output/（12 个构建缓存，约 333 MB）— 派生自 source/，release/ 已有成品 — rebuild with build_book.py / build_collection.py
 deleted _zenodo/draft_ExternalVerification.json — 《隔验》草稿指针；已于 2026-12-10 发布（25059714），该文件里的 doi 是发布前的空值 — 不重建
+deleted 15 篇论文 release/ 下的图件副本（143 张，21.0 MB）— 图件唯一来源是各仓 assets/figures/，发布 HTML 已 base64 内联 — 不重建；同时删去各 release.sh 里的 `cp ... fig*.png` 行

@@ -8,7 +8,6 @@ cp "$SRC.pdf"  "$OUT/00-memoryanchor.pdf"
 cp "$SRC.html" "$OUT/memoryanchor.html"
 cp "$SRC.md"   "$OUT/memoryanchor.md"
 cp README.md   "$OUT/README.md"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 cp schemes.csv "$OUT/" 2>/dev/null || true
 {
   echo "记忆的锚点：情景唤起、异构重建与日志裁决 — release manifest"

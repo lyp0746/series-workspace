@@ -9,7 +9,6 @@ cp "$SRC.html" "$OUT/optimizationboundary.html"
 cp "$SRC.md"   "$OUT/optimizationboundary.md"
 cp README.md   "$OUT/README.md"
 # 旧页已停用（三合一）：cp interactive/optimization-boundary-explorer.html "$OUT/optimization-boundary-explorer.html"
-cp fig*.png    "$OUT/" 2>/dev/null || true
 cp ledger.csv cases.csv "$OUT/" 2>/dev/null || true
 {
   echo "优化的边界：目标函数、搜索空间与六核心的停止规则 — release manifest"
