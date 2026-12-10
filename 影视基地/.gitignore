@@ -1,4 +1,6 @@
 node_modules/
+films/*/out/
 out/
 *.mp4
-*.wav
+src/current.ts
+assets/bgm/bed.mp3

@@ -4,15 +4,14 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.tsx",
-    "render:douyin": "remotion render src/index.tsx Douyin out/douyin.mp4 --concurrency=6",
-    "render:wide": "remotion render src/index.tsx Wide out/wide.mp4 --concurrency=6",
-    "still": "remotion still src/index.tsx Douyin out/still.png --frame=60",
-    "check": "python scripts/check_shots.py",
-    "render:clips": "bash scripts/cut_clips.sh",
-    "sample": "remotion render src/index.tsx Sample30 out/sample30.mp4 && remotion render src/index.tsx Sample30v out/sample30v.mp4",
-    "audio:report": "python scripts/audio_report.py out/wide.mp4 audio-report.txt",
-    "audio:bgm": "bash scripts/build_bgm.sh",
-    "narration": "python scripts/make_narration.py"
+    "use": "python pipeline/use.py",
+    "check": "python pipeline/check_shots.py",
+    "render": "bash pipeline/render.sh",
+    "render:wide": "bash pipeline/render.sh \"\" wide",
+    "render:douyin": "bash pipeline/render.sh \"\" douyin",
+    "sound": "bash pipeline/build_bgm.sh",
+    "narration": "python pipeline/make_narration.py",
+    "audio:report": "python pipeline/audio_report.py"
   },
   "dependencies": {
     "@remotion/captions": "4.0.549",

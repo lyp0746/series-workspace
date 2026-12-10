@@ -3,7 +3,8 @@
 import json, io, sys
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-P = "D:/0_Article/影视基地/shots/shots.json"
+import sys
+P = f"D:/0_Article/影视基地/films/{sys.argv[1] if len(sys.argv)>1 else '三种世家-秦到宋的一千五百年'}/shots.json"
 d = json.load(io.open(P, encoding="utf-8"))
 acts = d["acts"]
 

@@ -7,7 +7,19 @@
 import json, os, re, sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT = os.path.join(BASE, "shots", "shots.json")
+FILMS = os.path.join(BASE, "films")
+
+def film_dir(argv):
+    ds = sorted(d for d in os.listdir(FILMS) if os.path.isdir(os.path.join(FILMS, d)))
+    if not argv:
+        return os.path.join(FILMS, ds[0]) if ds else FILMS
+    p = os.path.join(FILMS, argv[0])
+    if not os.path.isdir(p):
+        raise SystemExit("片目不存在：" + argv[0])
+    return p
+
+DIR = film_dir([a for a in os.sys.argv[1:] if not a.startswith("-")])
+SHOT = os.path.join(DIR, "shots.json")
 PAL = {"paper", "ink", "sub", "gold", "line", "grey", "a", "b", "c"}
 OK_TYPE = {"title", "sub", "text", "band", "grey", "box", "num", "chart", "arrow", "grid"}
 BODY = {"text", "band", "grey", "box", "num", "arrow"}

@@ -1,12 +1,12 @@
 import React from "react";
 import { AbsoluteFill, Audio, Composition, Series } from "remotion";
-import shots from "../shots/shots.json";
+import { FILM, SHOTS } from "./current";
 import { BeatView, type Act, type Beat, type Meta } from "./Scene";
 import { FPS } from "./theme";
-import bgm from "../assets/bgm/bed-v3.mp3";
+import bgm from "../assets/bgm/bed.mp3";
 
-const META = (shots as any).meta as Meta;
-const ACTS = (shots as any).acts as Act[];
+const META = (SHOTS as any).meta as Meta;
+const ACTS = (SHOTS as any).acts as Act[];
 const ALL: Beat[] = ACTS.flatMap((a) => a.beats);
 
 // 每刀在全片中的起始秒（时间轴标记按这个落）
@@ -23,14 +23,15 @@ const total = ALL.reduce((s, b) => s + Math.round(b.sec * FPS), 0);
 // ── 音频自动化（v3）──────────────────────────────────────────
 // 呼吸处：−6 dB，前后各 0.25 s 斜坡，只压 1.2 s（不再整刀静音）
 // 声断：全片只留一次，在 450 国史案折断那一刻，0.25 s
-const DUCK = Math.pow(10, -6 / 20);
+const DUCK = Math.pow(10, (((FILM as any).audio?.breath_db ?? -6) / 20));
 const BREATH = ALL.filter((b) => b.breathe)
   .map((b) => {
     const s0 = GSTART[b.id];
     const mid = s0 + b.sec / 2;
     return { a: mid - 0.6, b: mid + 0.6 };
   });
-const MUTE = { a: GSTART["3.6"] + 2.6, b: GSTART["3.6"] + 2.85 };
+const BREAK = (FILM as any).audio?.breakbeat ?? Object.keys(GSTART)[0];
+const MUTE = { a: GSTART[BREAK] + 2.6, b: GSTART[BREAK] + 2.6 + ((FILM as any).audio?.mute_sec ?? 0.25) };
 const ramp = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const bgmVol = (f: number) => {
   const t = f / FPS;
@@ -85,7 +86,7 @@ const Pick: React.FC<{ ids: string[]; W: number; H: number }> = ({ ids, W, H }) 
   </AbsoluteFill>
 );
 
-const SAMPLE = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.1"];
+const SAMPLE = ((FILM as any).sample as string[]) ?? [ALL[0].id];
 const sampleLen = SAMPLE.reduce((s, id) => s + fr(ALL.find((b) => b.id === id)!.sec), 0);
 
 export const RemotionRoot: React.FC = () => (

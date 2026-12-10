@@ -12,7 +12,9 @@ set -euo pipefail
 FF="${FF:-ffmpeg}"
 SRC_URL="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Echoes%20of%20Time%20v2.mp3"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$HERE/assets/bgm/bed-v3.mp3"
+FILM="${1:-三种世家-秦到宋的一千五百年}"
+OUT="$HERE/films/$FILM/bgm/bed.mp3"
+mkdir -p "$HERE/films/$FILM/bgm"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
 curl -sL "$SRC_URL" -o "$TMP/src.mp3"
