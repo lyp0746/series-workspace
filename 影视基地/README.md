@@ -68,6 +68,22 @@ python scripts/check_shots.py          # 分镜自检（时长、字数、颜色
 
 **改进四条**：① 一镜只让一个量动，每镜 ≥2.5 秒；② 字幕由 `shots.json` 的秒数驱动，不信 TTS 时间戳；③ 段落切换对齐 BGM 小节线（`beat` 字段）；④ 灰条＝说不出，敢留白。
 
+## 五之二 现状（2026-12-10）
+
+**骨架已就位，依赖未装**（按作者要求"先别做"）：
+
+| 文件 | 状态 |
+|---|---|
+| `package.json`／`tsconfig.json`／`remotion.config.ts` | 已写（remotion **4.0.549**，Douyin 1080×1920／Wide 1920×1080） |
+| `src/theme.ts` | 已写（纸面／金线／宋体＋Times／Okabe–Ito；`enter 350`／`exit 250`／`stagger 60`） |
+| `src/Scene.tsx` | 已写（读 `shots.json` → SVG；支持 title／text／band／axis／dot／grey／arrow；页脚带快照日） |
+| `src/Root.tsx` | 已写（`Series` 串 8 段，两个 Composition） |
+| `shots/shots.json` | **已写 8 段 90.1 秒**，每段带 `cuts`（2–4） |
+| `scripts/check_shots.py` | 已写，**exit 0**（段长／刀长／同长／呼吸点／颜色／数字） |
+| `assets/bgm/` | 空（选曲标准已写，待选） |
+
+**首次开工只需三行**：`npm i` → `npm run check` → `npx remotion studio`。
+
 ## 六 现成件（复用，不重写）
 
 - `D:\0_Code\deepseek-md-exporter\deepseek-promo\`：已跑通的 Remotion 工程（`package.json`、`remotion.config.ts`、`src/`、`subtitles.srt`、`gen_bgm.py`、`make_voiceover.py`）。**以它为底板复制到本目录**，不另起新工程。
