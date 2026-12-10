@@ -3,257 +3,323 @@ import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
 import { T, FPS } from "./theme";
 
 /**
- * 渲染器：shots.json → SVG。
- * 两级结构（docs/rhythm.md §13）：段（sec）／刀（sec/cuts）／动作（enter）／脉冲（2 帧）。
- * 一镜只让一个量动；灰条＝说不出；不写判决句。
+ * v2 渲染器：shots.json → SVG。
+ * 结构：幕（act）／刀（beat）／动作（enter）／脉冲（2 帧）。
+ * 常驻：12 列栅格、时间轴（−221→1279）、幕标、出处、字幕。
+ * 一镜（刀）只让一个量动；灰＝说不出；不写判决句。
  */
 
 type El = {
-  type: "title" | "text" | "band" | "axis" | "dot" | "grey" | "arrow";
-  text?: string;
-  at?: number;          // 秒，段内绝对
-  dur?: number;         // 入场毫秒
-  x?: number; y?: number; w?: number; h?: number;   // 1080×1920 规范坐标
-  color?: keyof typeof T | string;
-  size?: number;
-  strikeAt?: number;    // 划掉线起笔（秒）
-  fadeAt?: number;      // 划掉后淡出
-  fadeTo?: number;      // 默认 0
-  dimAt?: number;       // 退成描述（秒）
-  dim?: number;         // 默认 0.2
-  litAt?: number;       // 亮一格（秒）
-  litFrom?: number;
-  litTo?: number;
+  k: "title" | "sub" | "text" | "band" | "grey" | "box" | "num" | "chart" | "arrow";
+  t?: string;
+  x?: number; y?: number; w?: number; h?: number;   // 内容盒内归一坐标
+  size?: number; c?: keyof typeof T | string;
+  frm?: number;   // 条带从哪一段长起
+  brk?: number;   // 条带在哪一段折断
+  op?: number;    // 基础不透明度
+  on?: boolean;   // 框：点亮
+  focus?: number; // 剖面图：已亮到第几个
+  x1?: number; y1?: number; x2?: number; y2?: number;
 };
 
-type Cap = { t: number; text: string };
-
-export type Shot = {
-  id: string; sec: number; beat: number;
-  cuts?: number;
-  title?: string; note?: string;
-  elements: El[];
-  caps?: Cap[];
-  credits?: boolean;
-  breathe?: "still" | "blank" | "silence" | null;
+export type Beat = {
+  id: string; sec: number; src: string; year?: number;
+  breathe?: "still" | "blank"; caps: string[]; els: El[];
   interrupt?: {
-    scales: number[]; hold_frames: number; last_hold: number;
-    pulse: [number, number];
-    jumps?: number[];    // 三档起跳时刻（秒）；缺省按 cuts 均分
-    origin?: [number, number]; // 三档钉同一个 origin（规范坐标）
+    scales: number[]; jumps: number[]; hold_frames: number; last_hold: number;
+    pulse: [number, number]; origin: [number, number];
   };
+};
+export type Act = { id: string; title: string; sec: number; beats: Beat[] };
+export type Scholar = { name: string; book: string; yield: string; x: number; y: number };
+export type Meta = {
+  title: string; snapshot: string; source: string;
+  timeline: { from: number; to: number; marks: { year: number; label: string; at: string }[] };
+  scholars: Scholar[];
 };
 
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
-const easeIn = Easing.linear;
-
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
-
 const CJK = /[\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF]/;
 const textW = (s: string, size: number) => {
   let w = 0;
   for (const ch of s) w += (CJK.test(ch) ? size : size * 0.56) + 1;
   return w;
 };
-
-/** 两个 theme 色之间的插值（不引第三方库；颜色仍只从 theme 取） */
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a: string, b: string, p: number) => {
   const x = rgb(a), y = rgb(b);
   return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], p))).join(",")})`;
 };
 
-/** 规范画布 1080×1920 → 目标画幅。竖版恒等；横版把 content 盒映射进中间一栏。 */
-type Lay = { sx: number; sy: number; ox: number; oy: number; fs: number };
-const getLayout = (W: number, H: number): Lay => {
-  if (H >= W) return { sx: 1, sy: 1, ox: 0, oy: 0, fs: 1 };
-  const bx0 = 440, bw = 1040, by0 = 90, bh = 890;   // 内容盒（规范 90..990 / 300..1600）
-  const sx = bw / 900, sy = bh / 1300;
-  return { sx, sy, ox: bx0 - 90 * sx, oy: by0 - 300 * sy, fs: 0.74 };
+/** 两套版式：横版主发，竖版重排（字号不按等比缩，否则竖版看不清）。 */
+type Prof = {
+  W: number; H: number; left: number; cw: number; fs: number; capFs: number;
+  tagY: number; titleY: number; subY: number; z0: number; z1: number;
+  capY: number; lineY: number; srcY: number;
+};
+const prof = (W: number, H: number): Prof => {
+  if (H < W) {
+    return { W, H, left: 96, cw: W - 192, fs: 0.72, capFs: 42, tagY: 58, titleY: 152,
+      subY: 218, z0: 250, z1: 720, capY: 812, lineY: 936, srcY: 1006 };
+  }
+  return { W, H, left: 96, cw: W - 192, fs: 1.16, capFs: 46, tagY: 152, titleY: 262,
+    subY: 330, z0: 400, z1: 1180, capY: 1268, lineY: 1420, srcY: 1500 };
 };
 
-export const Scene: React.FC<{ shot: Shot; W: number; H: number; t0?: number }> = ({
-  shot, W, H, t0 = 0,
-}) => {
-  const local = useCurrentFrame();
-  const frame = local + Math.round(t0 * FPS);
+export const BeatView: React.FC<{
+  beat: Beat; act: Act; meta: Meta; W: number; H: number;
+  gStart: number;           // 本刀在全片的起始秒
+  markDrop: Record<string, number>;  // 时间轴标记落下时刻（全片秒）
+  t0?: number;
+}> = ({ beat, act, meta, W, H, gStart, markDrop, t0 = 0 }) => {
+  const P = prof(W, H);
+  const frame = useCurrentFrame() + Math.round(t0 * FPS);
   const t = frame / FPS;
-  const L = getLayout(W, H);
-  const X = (v = 0) => L.ox + v * L.sx;
-  const Y = (v = 0) => L.oy + v * L.sy;
-  const S = (v: number) => v * L.fs;
+  const X = (x = 0) => P.left + x * P.cw;
+  const Wd = (w = 1) => w * P.cw;
+  const Y = (y = 0) => P.z0 + y * (P.z1 - P.z0);
+  const S = (v: number) => v * P.fs;
+  const snap = (x: number) => Math.round(x * 12) / 12;   // 12 列栅格
 
-  // ── 打断式三档（全片只此一处：镜 05–07） ──────────────────────────
-  const iv = shot.interrupt;
-  const jumps = iv ? (iv.jumps ?? []) : [];
-  let rank = 0;
-  for (let k = 0; k < jumps.length; k++) if (t >= jumps[k] - 1e-6) rank = k;
-  const zoom = iv ? iv.scales[Math.min(rank, iv.scales.length - 1)] : 1;
-  let pulse = 1;
-  for (const j of jumps) {
-    const f = frame - Math.round(j * FPS);
-    if (f >= 0 && f < (iv?.pulse?.[1] ?? 2)) pulse = Math.min(pulse, iv?.pulse?.[0] ?? 0.92);
+  // ── 打断式三档（全片唯一） ─────────────────────────────
+  const iv = beat.interrupt;
+  let zoom = 1, pulse = 1;
+  if (iv) {
+    let rank = 0;
+    for (let i = 0; i < iv.jumps.length; i++) if (t >= iv.jumps[i] - 1e-6) rank = i;
+    zoom = iv.scales[Math.min(rank, iv.scales.length - 1)];
+    for (const j of iv.jumps) {
+      const f = frame - Math.round(j * FPS);
+      if (f >= 0 && f < iv.pulse[1]) pulse = Math.min(pulse, iv.pulse[0]);
+    }
   }
-  const [ox, oy] = iv?.origin ?? [540, 960];
+  const [ox, oy] = iv?.origin ?? [0.5, 0.5];
 
-  // ── 呼吸：留白 ────────────────────────────────────────────────
-  const gFade = shot.breathe === "blank" ? 1 - clamp01((t - (shot.sec - 1.1)) / 0.35) : 1;
-
-  const ent = (el: El) => easeOut(clamp01((t - (el.at ?? 0)) / ((el.dur ?? T.enter) / 1000)));
-  const dimF = (el: El) =>
-    el.dimAt === undefined ? 1 : lerp(1, el.dim ?? 0.2, clamp01((t - el.dimAt) / 0.4));
-  const opac = (el: El, skipDim = false) => {
-    let o = ent(el);
-    if (!skipDim && el.dimAt !== undefined) o *= dimF(el);
-    if (el.fadeAt !== undefined) o *= lerp(1, el.fadeTo ?? 0, clamp01((t - el.fadeAt) / 0.25));
-    return o * gFade;
+  const gFade = beat.breathe === "blank" ? 1 - clamp01((t - (beat.sec - 0.9)) / 0.35) : 1;
+  const opac = (e: El, at = 0) => {
+    const p = easeOut(clamp01((t - at) / (T.enter / 1000)));
+    return p * gFade;
   };
 
-  const capList = shot.caps ?? [];
-  let cap: Cap | undefined;
-  for (const c of capList) if (t >= c.t) cap = c;
+  // 时间轴
+  const { from, to } = meta.timeline;
+  const tx = (year: number) => X(0) + ((year - from) / (to - from)) * P.cw;
+  const dropped = meta.timeline.marks.filter(
+    (m) => (markDrop[m.at] ?? Infinity) <= gStart + t
+  );
 
-  const end = !!shot.credits;
-  const footL = H >= W ? 90 : 440;
-  const footB = H >= W ? 56 : 34;
+  // 字幕：一刀切成 n 个等长槽
+  const n = Math.max(1, beat.caps.length);
+  const slot = beat.sec / n;
+  const ci = Math.min(n - 1, Math.floor(t / slot));
+  const capT = t - ci * slot;
 
   return (
     <AbsoluteFill style={{ background: T.paper, filter: `brightness(${pulse})` }}>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute" }}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        {/* 幕标 */}
+        <g opacity={clamp01(t / 0.3)}>
+          <rect x={X(0)} y={P.tagY - S(11)} width={S(22)} height={S(3)} fill={T.gold} />
+          <text x={X(0) + S(30)} y={P.tagY} fontFamily={T.fontSans} fontSize={S(26)}
+            fill={T.sub} letterSpacing={3}>
+            {`幕 ${act.id} · ${act.title}`}
+          </text>
+        </g>
+
+        {/* 常驻时间轴 −221 → 1279 */}
+        <g>
+          <line x1={X(0)} y1={P.lineY} x2={X(1)} y2={P.lineY} stroke={T.line} strokeWidth={1.5} />
+          {[from, to].map((yr) => (
+            <g key={yr}>
+              <line x1={tx(yr)} y1={P.lineY - S(6)} x2={tx(yr)} y2={P.lineY + S(6)}
+                stroke={T.sub} strokeWidth={1.5} opacity={0.6} />
+              <text x={tx(yr)} y={P.lineY + S(30)} fontFamily={T.fontSans} fontSize={S(20)}
+                fill={T.sub} textAnchor={yr === from ? "start" : "end"} opacity={0.75}>
+                {yr < 0 ? `−${-yr}` : `${yr}`}
+              </text>
+            </g>
+          ))}
+          {dropped.map((m) => (
+            <g key={m.label}>
+              <circle cx={tx(m.year)} cy={P.lineY} r={S(5)} fill={
+                Math.abs((beat.year ?? 1e9) - m.year) < 0.5 ? T.gold : T.sub} />
+            </g>
+          ))}
+          {beat.year !== undefined && (
+            <g>
+              <line x1={tx(beat.year)} y1={P.lineY - S(46)} x2={tx(beat.year)} y2={P.lineY}
+                stroke={T.gold} strokeWidth={1.5} />
+              <text x={tx(beat.year)} y={P.lineY - S(52)} fontFamily={T.fontSans}
+                fontSize={S(24)} fill={T.gold} textAnchor="middle">
+                {beat.year < 0 ? `−${-beat.year}` : `${beat.year}`}
+              </text>
+            </g>
+          )}
+        </g>
+
+        {/* 内容 */}
         <g transform={`translate(${X(ox)} ${Y(oy)}) scale(${zoom}) translate(${-X(ox)} ${-Y(oy)})`}>
-          {shot.elements.map((el, i) => {
-            const o = opac(el);
+          {beat.els.map((e, i) => {
+            const col = ((e.c && (T as any)[e.c]) as string) || T.ink;
+            const o = opac(e, 0.05 + i * (T.stagger / 1000));
             if (o <= 0.001) return null;
-            const col = ((el.color && (T as any)[el.color]) as string) || el.color || T.ink;
 
-            if (el.type === "title") {
-              const x = X(el.x ?? 90), y = Y(el.y ?? 220) + (1 - ent(el)) * 10;
-              const size = S(el.size ?? 84);
-              const w = Math.min(textW(el.text ?? "", size), (990 - 90) * L.sx);
+            if (e.k === "title") {
+              const size = S(e.size ?? 92);
               return (
-                <g key={i} opacity={o}>
-                  <text x={x} y={y} fontFamily={T.fontSans} fontSize={size} fontWeight={700}
-                    fill={col} letterSpacing={1.5}>{el.text}</text>
-                  <line x1={x} y1={y + S(20)} x2={x + w} y2={y + S(20)}
-                    stroke={T.gold} strokeWidth={S(3)} opacity={0.75} />
-                </g>
+                <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0) + size * 0.8} opacity={o}
+                  fontFamily={T.fontSans} fontSize={size} fontWeight={700} fill={T.ink}
+                  letterSpacing={1}>
+                  {e.t}
+                </text>
               );
             }
-
-            if (el.type === "text") {
-              const x = X(el.x ?? 90), y = Y(el.y ?? 380) + (1 - ent(el)) * S(8);
-              const size = S(el.size ?? 40);
-              const strike = el.strikeAt !== undefined && t >= el.strikeAt;
-              const sp = strike ? easeIn(clamp01((t - (el.strikeAt ?? 0)) / 0.28)) : 0;
-              const w = textW(el.text ?? "", size) * 1.02;
+            if (e.k === "sub") {
+              const size = S(e.size ?? 44);
+              return (
+                <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.13)} opacity={o}
+                  fontFamily={T.fontSerif} fontSize={size} fill={(T as any)[e.c ?? "sub"]}
+                  letterSpacing={1}>
+                  {e.t}
+                </text>
+              );
+            }
+            if (e.k === "text") {
+              const size = S(e.size ?? 52);
+              return (
+                <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.4)} opacity={o}
+                  fontFamily={T.fontSerif} fontSize={size} fill={col} letterSpacing={1}>
+                  {e.t}
+                </text>
+              );
+            }
+            if (e.k === "num") {
+              const size = S(e.size ?? 140);
+              return (
+                <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.3) + size * 0.75} opacity={o}
+                  fontFamily={T.fontSans} fontSize={size} fontWeight={700} fill={col}
+                  letterSpacing={2}>
+                  {e.t}
+                </text>
+              );
+            }
+            if (e.k === "band") {
+              const x = X(snap(e.x ?? 0)), y = Y(e.y ?? 0.3);
+              const h = S(56) * (e.h ?? 0.075) / 0.075;
+              const wMax = Wd(e.w ?? 0.5);
+              const g = easeOut(clamp01((t - 0.1) / 0.7));
+              const w = lerp(wMax * (e.frm ?? 1), wMax, g);
+              const base = e.op ?? 0.9;
+              const brkP = e.brk !== undefined ? easeOut(clamp01((t - 0.55) / 0.35)) : 0;
+              const gap = brkP * Wd(0.03);
               return (
                 <g key={i} opacity={o}>
-                  <text x={x} y={y} fontFamily={T.fontSerif} fontSize={size} fill={col}
-                    letterSpacing={1}>{el.text}</text>
-                  {strike && (
-                    <line x1={x - S(4)} y1={y - size * 0.30} x2={x - S(4) + w * sp}
-                      y2={y - size * 0.30 + S(7) * sp} stroke={T.ink}
-                      strokeWidth={Math.max(2, size * 0.055)} strokeLinecap="round" opacity={0.8} />
+                  <rect x={x} y={y} width={Math.max(0, w - gap)} height={h} fill={col} opacity={base} />
+                  <text x={x + S(18)} y={y + h / 2 + S(11)} fontFamily={T.fontSerif}
+                    fontSize={S(30)} fill={T.paper} opacity={clamp01(w / S(120))}>
+                    {e.t}
+                  </text>
+                  {e.brk !== undefined && brkP > 0 && (
+                    <rect x={x + w * (e.brk ?? 0.5) - gap / 2} y={y - S(10)}
+                      width={gap} height={h + S(20)} fill={T.paper} />
                   )}
                 </g>
               );
             }
-
-            if (el.type === "band") {
-              const x = X(el.x ?? 90), y = Y(el.y ?? 500);
-              const h = S(el.h ?? 46);
-              const wMax = (el.w ?? 600) * L.sx;
-              const w = lerp(0, wMax, easeOut(clamp01((t - (el.at ?? 0)) / 0.7)));
-              const base = el.litAt !== undefined
-                ? lerp(el.litFrom ?? 0.35, el.litTo ?? 0.92, clamp01((t - el.litAt) / 0.35))
-                : 0.85;
-              const d = dimF(el);
-              // 退回描述时：色块退回背景，标签转成正文色（仍可读）
-              const lp = clamp01((1 - d) / 0.82);
+            if (e.k === "grey") {
               return (
-                <g key={i} opacity={opac(el, true)}>
-                  <rect x={x} y={y} width={w} height={h} fill={col} opacity={base * d} rx={S(2)} />
-                  {w > S(40) && (
-                    <text x={x + S(18)} y={y + h / 2 + S(10)} fontFamily={T.fontSerif}
-                      fontSize={S(28)} fill={mix(T.paper, T.sub, lp)} letterSpacing={1}
-                      opacity={clamp01((w - S(40)) / S(120)) * lerp(1, 0.9, lp)}>
-                      {el.text}
-                    </text>
-                  )}
+                <rect key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.5)} width={Wd(e.w ?? 0.34)}
+                  height={S(26) * (e.h ?? 0.022) / 0.022} fill={T.grey} opacity={o} />
+              );
+            }
+            if (e.k === "box") {
+              const x = X(snap(e.x ?? 0)), y = Y(e.y ?? 0.3);
+              const w = Wd(e.w ?? 0.4), h = S(56) * (e.h ?? 0.14) / 0.075;
+              return (
+                <g key={i} opacity={o}>
+                  <rect x={x} y={y} width={w} height={h} fill="none"
+                    stroke={e.on ? T.ink : T.line} strokeWidth={e.on ? S(2.4) : S(1.4)} />
+                  <text x={x + S(20)} y={y + h / 2 + S(10)} fontFamily={T.fontSerif}
+                    fontSize={S(34)} fill={e.on ? T.ink : T.sub}>{e.t}</text>
                 </g>
               );
             }
-
-            if (el.type === "axis") {
-              const x = X(el.x ?? 90), y = Y(el.y ?? 1200);
-              const p = easeOut(clamp01((t - (el.at ?? 0)) / ((el.dur ?? 900) / 1000)));
-              const w = (el.w ?? 900) * L.sx * p;
+            if (e.k === "arrow") {
+              return (
+                <line key={i} x1={X(e.x1 ?? 0.1)} y1={Y(e.y1 ?? 0.3)} x2={X(e.x2 ?? 0.6)}
+                  y2={Y(e.y2 ?? 0.3)} stroke={col} strokeWidth={S(2.5)} opacity={o} />
+              );
+            }
+            if (e.k === "chart") {
+              const focus = e.focus ?? 0;
+              const cz0 = Y(0.32), cz1 = Y(0.90);
+              const cy = (v: number) => cz0 + v * (cz1 - cz0);
+              const cols = [
+                { x: 0.16, t: "甲 经学律学" },
+                { x: 0.50, t: "乙 军事武人" },
+                { x: 0.84, t: "丙 坞堡胥吏" },
+              ];
               return (
                 <g key={i} opacity={o}>
-                  <line x1={x} y1={y} x2={x + w} y2={y} stroke={T.gold} strokeWidth={S(2.5)}
-                    strokeLinecap="round" />
-                  {[0, 0.25, 0.5, 0.75, 1].filter((q) => q <= p + 0.001).map((q, k) => (
-                    <line key={k} x1={x + (el.w ?? 900) * L.sx * q} y1={y - S(9)}
-                      x2={x + (el.w ?? 900) * L.sx * q} y2={y + S(9)}
-                      stroke={T.gold} strokeWidth={S(2)} opacity={0.8} />
+                  <line x1={X(0)} y1={cz1 + S(16)} x2={X(1)} y2={cz1 + S(16)}
+                    stroke={T.line} strokeWidth={1.5} />
+                  {["强", "中", "弱"].map((lab, k) => (
+                    <g key={lab}>
+                      <line x1={X(0)} y1={cy(0.14 + k * 0.32)} x2={X(1)} y2={cy(0.14 + k * 0.32)}
+                        stroke={T.line} strokeWidth={1} opacity={0.7} />
+                      <text x={X(0) - S(12)} y={cy(0.14 + k * 0.32) + S(8)} fontFamily={T.fontSans}
+                        fontSize={S(20)} fill={T.sub} textAnchor="end">{lab}</text>
+                    </g>
                   ))}
+                  {cols.map((c) => (
+                    <text key={c.t} x={X(c.x)} y={cz1 + S(48)} fontFamily={T.fontSans}
+                      fontSize={S(22)} fill={T.sub} textAnchor="middle">{c.t}</text>
+                  ))}
+                  <text x={X(0)} y={cz0 - S(16)} fontFamily={T.fontSans} fontSize={S(18)}
+                    fill={T.grey}>纵轴 C：能锚定因果的强弱，不是评价高低</text>
+                  {meta.scholars.map((s, k) => {
+                    if (k > focus) return null;
+                    const on = k === focus;
+                    const p = on ? easeOut(clamp01((t - 0.15) / 0.45)) : 1;
+                    const left = s.x > 0.62;
+                    const lx = X(s.x) + (left ? -S(18) : S(18));
+                    return (
+                      <g key={s.name} opacity={p}>
+                        <circle cx={X(s.x)} cy={cy(s.y)} r={S(on ? 12 : 8)} fill={on ? T.gold : T.ink}
+                          opacity={on ? 1 : 0.5} />
+                        <text x={lx} y={cy(s.y) + S(7)} fontFamily={T.fontSans}
+                          fontSize={S(on ? 28 : 21)} fill={on ? T.ink : T.sub}
+                          textAnchor={left ? "end" : "start"}>
+                          {on ? s.name + "　让出" + s.yield : s.name}
+                        </text>
+                      </g>
+                    );
+                  })}
                 </g>
-              );
-            }
-
-            if (el.type === "dot") {
-              const p = easeOut(clamp01((t - (el.at ?? 0)) / 0.3));
-              return (
-                <circle key={i} cx={X(el.x ?? 600)} cy={Y(el.y ?? 600)} r={S(11) * p}
-                  fill={col} opacity={o} />
-              );
-            }
-
-            if (el.type === "grey") {
-              return (
-                <rect key={i} x={X(el.x ?? 90)} y={Y(el.y ?? 1500)}
-                  width={(el.w ?? 300) * L.sx} height={S(el.h ?? 18)} fill={T.grey} opacity={o} />
-              );
-            }
-
-            if (el.type === "arrow") {
-              return (
-                <line key={i} x1={X(el.x ?? 200)} y1={Y(el.y ?? 900)}
-                  x2={X((el.x ?? 200) + (el.w ?? 200))} y2={Y((el.y ?? 900) + (el.h ?? 0))}
-                  stroke={col} strokeWidth={S(3)} opacity={o} />
               );
             }
             return null;
           })}
         </g>
 
-        {/* 字幕：默片＋字幕；一行 ≥1.2 s，每行 ≤16 字 */}
-        {cap && (
-          <g opacity={clamp01((t - cap.t) / 0.25) * gFade}>
-            <rect x={X(78)} y={Y(1560) - S(34)} width={S(4)} height={S(44)} fill={T.gold} opacity={0.8} />
-            <text x={X(94)} y={Y(1560)} fontFamily={T.fontSans} fontSize={S(42)} fill={T.sub}
-              letterSpacing={1}>{cap.text}</text>
+        {/* 字幕（一次一行；槽长 = 刀长 / 行数） */}
+        {beat.caps[ci] && (
+          <g opacity={clamp01(capT / 0.25) * gFade}>
+            <rect x={X(0) - S(18)} y={P.capY - S(34)} width={S(4)} height={S(44)} fill={T.gold} />
+            <text x={X(0)} y={P.capY} fontFamily={T.fontSans} fontSize={P.capFs} fill={T.ink}
+              letterSpacing={1}>{beat.caps[ci]}</text>
           </g>
         )}
-      </svg>
 
-      {/* 页脚：快照日 + 出处（纪律 3；片尾放大成来源行） */}
-      <div style={{
-        position: "absolute", left: footL, bottom: footB, color: T.sub,
-        fontFamily: T.fontSans, lineHeight: 1.5,
-      }}>
-        {end ? (
-          <>
-            <div style={{ fontSize: 30, color: T.sub }}>数据快照 2026-12-10</div>
-            <div style={{ fontSize: 24, color: T.grey, marginTop: 6 }}>
-              出处 ExternalVerification：§3 两分量｜§8 批判双方｜§15 结论
-            </div>
-          </>
-        ) : (
-          <div style={{ fontSize: 24 }}>隔验 · 快照 2026-12-10</div>
-        )}
-      </div>
+        {/* 出处（每一刀都有） */}
+        <text x={X(1)} y={P.srcY} fontFamily={T.fontSans} fontSize={S(20)} fill={T.grey}
+          textAnchor="end">{`出处：${beat.src}`}</text>
+        <text x={X(0)} y={P.srcY} fontFamily={T.fontSans} fontSize={S(20)} fill={T.grey}>
+          {`隔验 · 快照 ${meta.snapshot}`}
+        </text>
+      </svg>
     </AbsoluteFill>
   );
 };

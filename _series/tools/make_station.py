@@ -39,8 +39,10 @@ PAPERS = ["BureauRotationCession", "CapacityProxies", "ComputingDemystified", "D
 # 手写工作台：外壳与交互件为定制品，不许被 build() 覆盖；改正文后跑
 #   "$PY" _series/tools/refresh_station_data.py <repo>
 # 只刷数据块（章节文本、卡片、结构），外壳与交互图一律不动。
+# 论外·连接件（论文体例，单 source/paper.md），走 collect_paper
+OUTSIDE = ["ExternalVerification"]
 CUSTOM = {"constraint-collapse": "相位图交互为手写件（2026-12-08），不走 build()"}
-REPOS = BOOKS + PAPERS
+REPOS = BOOKS + PAPERS + OUTSIDE
 
 KEEP = {"p", "b", "strong", "i", "em", "sup", "sub", "code", "span", "br", "blockquote",
         "table", "thead", "tbody", "tr", "th", "td", "caption", "ul", "ol", "li", "div", "hr"}
@@ -223,6 +225,15 @@ def collect_paper(repo):
                 continue
             verdicts.append({"id": cells[0], "claim": claim[:240],
                              "kill": cells[kill_i][:240], "status": cells[-1][:60]})
+    # 补充：若正文用「**否证线。**」体例（如论外·连接件），逐条取成裁决卡
+    if not verdicts:
+        for cm in re.finditer(r"(?m)^\*\*否证线。\*\*(.{10,260})", raw):
+            txt = re.sub(r"\s+", " ", cm.group(1)).strip()
+            ch = None
+            for c in chapters:
+                pass
+            verdicts.append({"id": f"F{len(verdicts)+1:02d}", "claim": txt[:120],
+                             "kill": txt[:240], "status": "在册"})
     return {
         "slug": repo, "kind": "paper", "title": title, "subtitle": "工作论文",
         "author": "李毅芃", "date": "", "chapters": chapters, "cards": cards,
