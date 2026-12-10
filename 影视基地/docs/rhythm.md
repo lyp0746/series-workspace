@@ -93,3 +93,60 @@
 ## 十 一句话
 
 > **节奏不是把话说快，是让对方在你说完之前就知道你要说什么，然后你晚半拍说。**
+
+---
+
+## 十一 生态里的做法（2026-12-10 从 GitHub 取的，有出处）
+
+GitHub 上已有一批"给 AI agent 用的视频／动效技能"，里面带**参数表**，可直接借数。取了三份，各取一条。
+
+### 1 LottieFiles/motion-design-skill —— 时长与缓动的硬表
+
+`skills/motion-design/reference/timing-easing-tables.md`、`skills/motion-design/director/narrative-structure.md`
+
+| 我们的用法 | 它给的值 | 本文档因此改的 |
+|---|---|---|
+| 进场 350 ms | Premium：quick 350／standard 500／slow 800 ms | 保持 350 ms（第一条） |
+| 出场 250 ms | **出场 = 进场的 65–75%** | 改为 **0.25 s（=350×0.71）**，有据 |
+| 禁用 spring 回弹 | **Premium 的 overshoot = 0%**（success 5–10、celebration 15–25） | 不再只是"不喜欢"，是"书＝premium 气质，overshoot 应为 0" |
+| 元素错峰 | **标准 50–100 ms，总错峰 <500 ms** | 新增：同屏三元素错峰 60 ms，总 <400 ms |
+| 动效之间留白 | **每次动效后 100–200 ms** | 与"叙事级呼吸 1.2–1.5 s"分开写：前者是帧级，后者是段落级 |
+
+它还给了一条四幕比例：Anticipation 10–20% ／ Action 30–50% ／ Reaction 10–20% ／ Resolution 20–30%——与本文档"钩承转合"同构，但那是**单次动效**的比例，不是全片的，别混。
+
+### 2 Vincentwei1021/video-shotcraft —— "怎么断"也是节奏器
+
+`gallery/source/rhythm-interrupt-moves.md`、`gallery/source/type-rhythm-sync.md`
+
+它把节奏卡分成两类：**beat-cut（怎么切、切多密）** 与 **rhythm-interrupt（怎么断）**。后者的参数可以直接搬到镜 5–7 的"划掉"：
+
+- **三档跳切推近**：`1.0 → 1.6 → 2.6`，**各档 hold ≥35 帧**（30 fps ≈ 1.17 s），**末档 ≥45 帧真静止**（=1.5 s，正好是本文档的呼吸点）。
+- **每次跳变帧加 2 帧亮度脉冲**（0.92）——否则观众读作"丢帧"，不是"打断"。
+- 铁律：三档必须**钉同一个 origin**；每档重新构图就是三个镜头，不是跳切。
+
+这条给镜 5–7 一个新选项：**不做淡入淡出，做三档硬跳**。全片只此一处，与"只允许一次不整齐"正好对上。
+
+它还给了字幕的一条：**词间留 4–10 帧停顿（换气）**；长词给更长的读窗（demo 里 33 帧 vs 18 帧）。我们无配音时按**行**推算：每行 ≤16 字、**每字 ≥4 帧**、行间留 6–10 帧。
+
+### 3 iart-ai/motion-skills —— 结构清单（只取方法论）
+
+`skills/explainer-video/`（script-to-screen 工作流）：先 script → shot list → 每镜一卡片 → 渲染。**与我们"镜头是数据"的做法一致**，不另取参数。
+
+### 三条因此落进 `shots.json` 的字段
+
+```json
+{"id":"05","sec":12.0,"beat":4,
+ "stagger":60,            // 元素错峰（ms）
+ "enter":350,"exit":250,  // ms；exit = enter × 0.71
+ "interrupt":{"scales":[1.0,1.6,2.6],"hold_frames":35,"last_hold":45,"pulse":[0.92,2]}}
+```
+
+## 十二 参考（可复查）
+
+- LottieFiles/motion-design-skill — https://github.com/LottieFiles/motion-design-skill
+- Vincentwei1021/video-shotcraft — https://github.com/Vincentwei1021/video-shotcraft
+- iart-ai/motion-skills — https://github.com/iart-ai/motion-skills
+- Vincentwei1021/anything2explainer — https://github.com/Vincentwei1021/anything2explainer
+- Alisa0808/vox-director（Vox 风拼贴解说，未取参数）— https://github.com/Alisa0808/vox-director
+
+**取用纪律**：只借参数与结构，不借模板；每借一条在本文档标出处；与"Premium 气质"冲突的一律不借（例如回弹、粒子、蹦迪式字重脉冲）。
