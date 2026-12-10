@@ -151,21 +151,24 @@ def fig06():
 
 
 def fig07():
-    """五阶段与十二个节点（示意时间轴）。"""
+    """五阶段与十二个节点（示意时间轴；标签错层排，避免压字）。"""
     stages = [("一 经学垄断", 79, 220), ("二 大乱初起", 196, 280),
               ("三 南朝出清", 317, 589), ("四 北方重组", 450, 589), ("五 隋唐合流", 589, 907)]
     nodes = [(79, "白虎观"), (150, "马融郑玄"), (196, "屯田"), (215, "李典"),
              (220, "九品中正"), (317, "流民帅"), (330, "陶侃"), (399, "孙恩卢循"),
-             (465, "典签"), (450, "国史案"), (486, "均田三长"), (581, "关陇禅代")]
-    fig, ax = plt.subplots(figsize=(6.8, 2.6))
+             (450, "国史案"), (465, "典签"), (486, "均田三长"), (581, "关陇禅代")]
+    fig, ax = plt.subplots(figsize=(6.8, 3.4))
     for i, (name, a, b) in enumerate(stages):
-        ax.add_patch(plt.Rectangle((a, i * .55), b - a, .34, facecolor=PALETTE["blue"],
+        ax.add_patch(plt.Rectangle((a, i * .5), b - a, .3, facecolor=PALETTE["blue"],
                                    alpha=.16, edgecolor="none"))
-        ax.text(a + 6, i * .55 + .17, name, fontsize=8, va="center", color="#1f3b57")
-    for y, t in nodes:
-        ax.plot([y], [2.9], "o", ms=4.5, color=PALETTE["vermillion"])
-        ax.text(y, 3.05, t, rotation=45, fontsize=7, ha="left", va="bottom")
-    ax.set_xlim(60, 940); ax.set_ylim(-.2, 4.2)
+        ax.text(a + 6, i * .5 + .15, name, fontsize=8, va="center", color="#1f3b57")
+    for k, (y, lab) in enumerate(nodes):
+        ax.plot([y], [3.0], "o", ms=5, color=PALETTE["vermillion"])
+        dy = [0.12, 0.62, 1.12][k % 3]
+        ax.annotate(lab, xy=(y, 3.0), xytext=(y - 18, 3.0 + dy), fontsize=7,
+                    ha="right", va="bottom", rotation=55,
+                    arrowprops=dict(arrowstyle="-", lw=.5, color="#999"))
+    ax.set_xlim(60, 940); ax.set_ylim(-.2, 5.4)
     ax.set_yticks([]); ax.set_xlabel("年份")
     for s in ("left", "right", "top"):
         ax.spines[s].set_visible(False)
@@ -292,8 +295,8 @@ def fig14():
     ax.step(range(len(seq)), [v for _, v in seq], where="mid", color=PALETTE["blue"], lw=1.4)
     ax.plot(range(len(seq)), [v for _, v in seq], "o", ms=5, color=PALETTE["vermillion"])
     ax.set_xticks(range(len(seq)))
-    ax.set_xticklabels([f"{n}\n{y}" for n, (y, _) in zip(names, seq)], fontsize=6.5)
-    ax.set_yticks([1, 2, 3, 4]); ax.set_yticklabels(["Ⅳ", "Ⅲ", "Ⅱ", "Ⅰ"][::-1][::-1])
+    ax.set_xticklabels([f"{n}" for n in names], fontsize=6.2, rotation=40, ha="right")
+    ax.set_yticks([1, 2, 3, 4]); ax.set_yticklabels(["Ⅳ", "Ⅲ", "Ⅱ", "Ⅰ"])
     ax.set_ylabel("档位（数值越大越分离）")
     ax.set_ylim(.5, 4.6)
     savefig(os.path.join(FIG, "fig14_nodes_level.png"))
