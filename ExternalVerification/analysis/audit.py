@@ -2,7 +2,7 @@
 """五查：节数、每节否证线、禁词、只写章号、声明在场。exit 0 = 全过。
 
 这是论文的 lint，不是书的 lint（书用 _series/lint/lint.py）。规则只四条半：
-  1 节数 = 12，编号 1—12 连号（一条结果一节）
+  1 节数 12—16，编号 1—N 连号（一条结果一节）
   2 第 1—8 节每节含「否证线」
   3 禁词（voice.md）
   4 引用只写章号：不许出现「第 N.M 节」
@@ -27,8 +27,9 @@ def main() -> int:
 
     secs = re.findall(r"(?m)^##\s+(\d+)[　\s]", text)
     nums = [int(s) for s in secs]
-    if nums != list(range(1, 13)):
-        bad.append(f"节数／编号不对：{nums}（应为 1—12 连号）")
+    sec_only=[n for n in nums]
+    if sec_only != list(range(1, len(sec_only) + 1)) or not (12 <= len(sec_only) <= 16):
+        bad.append(f"节数／编号不对：{nums}（应为 1—N 连号，且 12 ≤ N ≤ 16）")
 
     bodies = re.split(r"(?m)^##\s+\d+[　\s]", text)[1:]
     for i, body in enumerate(bodies[:8], 1):

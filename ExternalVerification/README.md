@@ -22,13 +22,13 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | 0.1（骨架，2026-12-10） |
-| 体例 | 论文：12 节，一条结果一节；附录 A—C；无部分、无章 |
-| 节数 | 12（一条结果一节） |
-| 正文 | 骨架：每节一句主张、一个判例、一条否证线；散文待写 |
-| 数据 | `data/cases.csv` 列定义已定，先导 20 例未编 |
-| 图 | 0（图件只进 `assets/figures/`） |
+| 版本 | 0.6（2026-12-10） |
+| 体例 | 论文：14 节，一条结果一节；附录 A—F；无部分、无章 |
+| 篇幅 | 正文 **28,074 汉字**；印刷 **81 页**（A4）；**17 图 / 11 表** |
+| 数据 | `data/cases.csv` 60 例（判断）＋`data/cases_external.csv` 60 例（文献转译） |
+| 图 | 17（只进 `assets/figures/`；`analysis/make_figures.py` 一次重画）|
 | 证据 | 判例一 C（构造）＋B（材料分布）；判例二 C（单次观察，带快照日）；判例三 B（公开论文与公开评测） |
+| 一致率 | 两套 60 例 60/60（同源，不是信度）；主判据＝规则复现／分离效度／反例仍在 |
 
 ## 目录契约（论文体例，不是书）
 
@@ -50,8 +50,10 @@ release.sh                      打包到 release/（先构建再打包）
 ```bash
 PY="D:/0_Code/Iris Series/.venv/Scripts/python.exe"
 
-"$PY" analysis/assemble.py          # data/*.md + assets/figures → 根目录 .md
+"$PY" analysis/make_figures.py      # 17 张图（从 cases.csv 与手写小表现算）
+"$PY" analysis/assemble.py          # data/table_*.md + 图 → 根目录合并稿
 "$PY" analysis/audit.py             # 五查；有 error 退出码 1
+"$PY" analysis/crosscheck.py        # 两套 60 例的一致率与 κ
 "$PY" generate_publication_suite.py # .md → .html → .pdf
 bash release.sh                     # release/：主文件 + 图件 + MANIFEST
 ```
