@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>外验：粗码与裂图之间的那一层</title>
+<style>
+@page { size: A4; margin: 26mm 30mm 28mm 30mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Times New Roman", "SimSun", "Songti SC", "STSong", serif;
+  font-size: 12.5pt; line-height: 2.15; color: #1d1d1f; margin: 0 auto; max-width: 150mm;
+  text-align: justify; hyphens: auto;
+}
+h1 { font-size: 21pt; line-height: 1.4; text-align: center; margin: 0 0 .3em;
+     font-weight: 700; letter-spacing: .02em; }
+h1 + h3 { text-align: center; font-size: 12.5pt; font-weight: 500; color: #444;
+          margin: 0 0 1.2em; line-height: 1.6; }
+h2 { font-size: 15pt; margin: 1.9em 0 .7em; padding-bottom: .25em;
+     border-bottom: 1.5px solid #b3261e; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 1.4em 0 .5em; color: #1f1f1f; page-break-after: avoid; }
+h4 { font-size: 11pt; margin: 1.1em 0 .4em; page-break-after: avoid; }
+p { margin: .55em 0; orphans: 2; widows: 2; }
+strong { color: #111; font-weight: 700; }
+em { font-style: normal; color: #555; }
+blockquote { margin: .9em 0; padding: .5em 1em; border-left: 3px solid #d8c9a8;
+             background: #fbf8f1; color: #333; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 1.6em 0; }
+ul, ol { margin: .5em 0 .5em 1.2em; padding-left: 1em; }
+li { margin: .22em 0; }
+table { border-collapse: collapse; width: 100%; margin: .9em 0; font-size: 8.8pt;
+        page-break-inside: auto; line-height: 1.5; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { background: #f2ede3; border: .6px solid #c9c0ad; padding: 5px 6px;
+     font-weight: 700; text-align: center; }
+td { border: .6px solid #d8d2c4; padding: 4px 6px; vertical-align: top; }
+td code { font-size: 7.9pt; }
+td:first-child, th:first-child { white-space: nowrap; }
+td { word-break: normal; overflow-wrap: break-word; }
+tr:nth-child(even) td { background: #fcfbf8; }
+img { max-width: 100%; height: auto; display: block; margin: 1em auto .4em;
+      page-break-inside: avoid; }
+pre { background: #f6f6f4; border: .6px solid #ddd; border-radius: 3px;
+      padding: 9px 11px; font-size: 8.6pt; line-height: 1.55; overflow-x: auto;
+      page-break-inside: avoid; white-space: pre-wrap; }
+code { font-family: "Consolas", "Menlo", monospace; font-size: 8.8pt;
+       background: #f2f2f0; padding: 0 3px; border-radius: 2px; }
+pre code { background: none; padding: 0;
+           font-family: "Consolas", "Menlo", "SimHei", monospace; }
+p.caption { font-size: 8.9pt; color: #555; margin: .1em 0 1.3em; line-height: 1.6; }
+a { color: #1f4e79; text-decoration: none; }
+</style>
+</head><body><h1>外验：粗码与裂图之间的那一层</h1>
+<h3>验证的分离、协议层垄断与三个判例</h3>
+<p><strong>李毅芃</strong></p>
+<p><em>完成日期：2026-12-10　·　状态 0.1（骨架）</em></p>
+<hr />
+<blockquote>
+<p><strong>时间线与数据声明。</strong> 本文的时间线设在 2026 年。三处判例各有自己的快照：判例二（评论区）的快照日为 <strong>2026-12-08</strong>，样本为抖音某历史话题下的一场持续三周的论战（截图与转述存于 <code>data/</code>，不点名、不给 ID）；判例三（RLVR）以 2025 年公开论文与公开评测为准，正文锁定引用版本；判例一（中古）以所列史学研究为准，不给页码级引证，只给作品与年份。凡定量结论都给出分母；凡在公开记录里核不到的，按 C 级读，不按 A 级读。</p>
+</blockquote>
+<h2>摘要</h2>
+<p>「封闭系统终将退化」这句话，用一个变量说了一百年：信息不足。本文指出这个变量是错的，并给出替代它的那个：<strong>Γ——纠错穿透率，即生成者与验证者的分离度。</strong> 数学、形式系统、普通法这三种常被拿来做反例的封闭系统，并没有更多信息，它们有的是<strong>一个不与被检验对象同源的验证者</strong>；反过来，那些确实退化的系统（近亲评议、自证的门阀、被奖励函数反噬的训练环）失败的地方，也正是验证者被生成者吸收的地方。所以被击穿的是旧变量，不是那条直觉。</p>
+<p>本文的第二个断言是：<strong>门阀不是阶层，是协议层的垄断。</strong> 在高验证成本、低带宽的条件下，"四世三公"这类粗码是降本的信任算法；同一套粗码一旦被一批人收取，验证就从独立变成自证。按这个写法，"门阀化"的判据不是"有没有大族"，而是"验证者与生成者是不是同一批人"。这条判据把中古的制度史、2026 年评论区的结盟、以及大模型的可验证奖励训练，放在同一个变量上比较——不是类比，是同一个量的三次取值。</p>
+<p>本文做三件事：给 Γ 一个可操作的定义与四档；用三个判例把它压到台面上；把否证条件写在结论前面。本文不做的事也写在同一页：<strong>不替中古史断案，不给年份，不给幅度，不把三处判例合成一个理论。</strong></p>
+<p><strong>关键词</strong>：验证分离；纠错穿透率；协议层垄断；门阀；粗码；接缝；可证伪</p>
+<hr />
+<h2>Abstract</h2>
+<p>The sentence "closed systems inevitably decay" has been argued for a century with a single variable: insufficient information. This paper argues that the variable is wrong, and offers the one that replaces it: <strong>Γ, the penetration of correction — the degree to which the validator is separated from the generator.</strong> Mathematics, formal systems and the common law are not closed systems with more information; they have <strong>a validator that does not share a source with the object being validated</strong>. Systems that do decay — kin review, self-certifying oligarchy, training loops eaten by their own reward function — fail exactly where the validator has been absorbed by the generator. The intuition survives; the old variable does not.</p>
+<p>The second claim: <strong>the menfa (aristocratic house) is not a class but a monopoly at the protocol layer.</strong> Where verification is expensive and bandwidth narrow, a coarse code such as "four generations of high office" is a cheap trust algorithm; once one group collects the returns of that code, verification turns from independent into self-certifying. On this reading the test is not "are there great families" but "are validator and generator the same people". One variable, three settings: a medieval institution, a comment-section alliance in 2026, and a verifiable-reward training loop.</p>
+<p>Three things are done here: Γ is defined and graded in four levels; three cases are brought to the table; falsification conditions are written before the conclusion. Three things are refused on the same page: adjudicating medieval history, giving dates, giving magnitudes.</p>
+<p><strong>Keywords</strong>: separation of verification; penetration of correction; protocol monopoly; menfa; coarse code; seam; falsifiability</p>
+<hr />
+<h2>1　引言：一条评论区里的三周</h2>
+<p><strong>主张。</strong> 一句"当代也有门阀"之所以能点燃一场论战，不是因为说错了，而是因为它把两个所指塞进了一个词；而争论之所以不收敛，是因为双方各自能看见的那个对象，只在各自那类材料里现形。</p>
+<p><strong>判例。</strong> 2026 年 11 月底至 12 月上旬，抖音历史区围绕"三国有没有门阀"打了三周。一方守定义：门阀政治＝皇权与士族共治，要到东晋才成立；另一方守事实：四世三公、颍川集团、江东顾陆朱张，早已控住教育、仕进与土地。第三周起，两边各自完成了一次<strong>结盟</strong>：互相引证、共同署名式声援、把不同意的人移出讨论。</p>
+<p><strong>否证线。</strong> 若这场争论在第三周之后自行收敛（出现被双方接受的共同定义），本节对"结盟"的读法作废。</p>
+<h2>2　旧变量为什么被击穿：三个反例</h2>
+<p><strong>主张。</strong> 旧模型说"封闭自指终将退化"，靠的是"信息不足"；三个反例击穿的不是这句话，是那个变量。</p>
+<p><strong>判例。</strong> 数学与形式系统：验证不靠信息，靠规则，且规则由另一套程序检查。普通法：先例、上诉审、异议书构成三层验证，与作为生成者的法官分离。RLVR：可验证奖励把"对不对"从人评搬到程序判定，一度让"自评退化"的预言落空。</p>
+<p><strong>否证线。</strong> 若这三个系统的稳定性可以完全由"语料规模"解释（规模一到位就不退化），Γ 不必要，本节撤回。</p>
+<h2>3　Γ：四个档，两个分量</h2>
+<p><strong>主张。</strong> Γ 不是"有没有监督"，是"验证者能不能被生成者撤换"。</p>
+<p><strong>定义（详见附录 A）。</strong> 两个分量：<strong>组织分离</strong>（谁任命、谁付钱、谁能解雇验证者）与<strong>分布分离</strong>（验证样本是否与生成样本同源）。两分量交叉，得四档：</p>
+<table>
+<thead>
+<tr>
+<th>档</th>
+<th>组织分离</th>
+<th>分布分离</th>
+<th>名称</th>
+<th>典型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ⅰ</td>
+<td>是</td>
+<td>是</td>
+<td>分离</td>
+<td>形式系统、上诉审</td>
+</tr>
+<tr>
+<td>Ⅱ</td>
+<td>是</td>
+<td>否</td>
+<td>弱分离</td>
+<td>同源测试集</td>
+</tr>
+<tr>
+<td>Ⅲ</td>
+<td>否</td>
+<td>是</td>
+<td>弱分离</td>
+<td>外部机构但由被评者付款</td>
+</tr>
+<tr>
+<td>Ⅳ</td>
+<td>否</td>
+<td>否</td>
+<td>自证</td>
+<td>近亲评议、家学自评</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判例。</strong> 门阀是 Ⅳ 档的长期稳定形态；评论区结盟是一次快速的 Ⅳ → Ⅲ 迁移；RLVR 的分歧正好落在 Ⅱ 与 Ⅰ 之间。</p>
+<p><strong>否证线。</strong> 若四档在编码中被证明不可区分（同一对象两人独立编码的四档一致率低于 0.7），定义作废，退回两档。</p>
+<h2>4　压缩的收益：协议怎么形成</h2>
+<p><strong>主张。</strong> 粗码不是骗术，是降本算法；它的问题从收益这一侧看不出来，只有在验证这一侧才看得出来。</p>
+<p><strong>接口（接《粗码》第 18 章）。</strong> 那本书给的是压缩的价：码率与失真的交换、上界族与谱隙、<code>2C</code> 的换码带。本节只用一个结论：<strong>压缩的收益随带宽下降而上升</strong>，所以低带宽社会天然生产粗码，而粗码天然需要一个"谁来担保"的答案。</p>
+<p><strong>判例。</strong> "四世三公"就是那个答案：它把逐项验证（这个人有没有能力、有没有德行、会不会背叛）换成一次家族认证。它不是错，它是当时条件下最便宜的可用码。</p>
+<p><strong>否证线。</strong> 若同一时期存在成本更低且被普遍采用的替代担保方式（例如纯契约、纯考试），本节对"低带宽社会会生产粗码"的读法作废。</p>
+<h2>5　协议在哪里裂：接缝与计边</h2>
+<p><strong>主张。</strong> 协议一旦被一批人收取，它就从"降低验证成本"变成"决定谁能被验证"；这一步是相变，不是程度。</p>
+<p><strong>接口（接《裂图》第 38 章）。</strong> 那本书把"容量—接头"的账算清楚了：<code>k ≤ 2√c</code> 是自证的门槛，越过之后碎片数按 <code>k/(2√c)</code> 增长。本节只借它一件事：<strong>接缝的数量是有限的，谁占住接缝谁就占住验证。</strong> 门阀占住的不是土地，是可被计入的那几条边。</p>
+<p><strong>判例。</strong> 九品官人法把"品第"从一个人的能力改成一次可继承的裁定；裁定者与受益者同一批人之后，接缝从公共设施变成私产。</p>
+<p><strong>否证线。</strong> 若存在一个高 Γ 的时期，粗码的收益仍然全部流向同一批人（即"验证独立但收益不独立"），本节对"相变"的读法降为"渐变"。</p>
+<h2>6　判例一：中古门阀＝协议层垄断</h2>
+<p><strong>主张。</strong> 门阀的成立条件不是血缘，是"验证者与生成者同一批人"；退出条件是这条判据被外力打断。</p>
+<p><strong>内容。</strong> 三种介质（经学律学与谱牒／兵权／坞堡与簿书）只是三种可被占的接口；"占有"按四档记（国家授权、实际控制、私有化、代际继承）。把两个假说写死：<strong>占其二者是重要推动者；三合一者是新阶段的开创者。</strong> 盲测窗口不放在 184—316，放在唐末至五代。</p>
+<p><strong>材料。</strong> 三类史料的可得性不同：官修史书偏"会写的人"，战事与军镇偏"出事的人"，简牍墓志与方志偏"被保存下来的地方"。所以三类材料不能等权（详见《诠释的权衡》第 23 章）。</p>
+<p><strong>否证线。</strong> 盲测段里，三合一者在奠基事件中的比例不高于基线；或 60 例编码的 κ 低于 0.7。</p>
+<h2>7　判例二：评议人＝被评议人</h2>
+<p><strong>主张。</strong> 学术结盟不是道德问题，是 Γ 的一次下降：评议者的收益与被评议者的结论绑在一起。</p>
+<p><strong>内容。</strong> 可观察的四个痕迹：互引的闭环、共同署名的频次、异议被移出的速度、以及"谁出钱"的可见性。这四个痕迹都是可数的，不需要读心。</p>
+<p><strong>判例。</strong> 评论区三周里，四个痕迹全部出现；本文只记录痕迹，不评价人。</p>
+<p><strong>否证线。</strong> 若同一批人的结论在引入独立复核（外部评审、公开数据）后不发生任何调整，且调整率与无结盟群体无差异，本节对 Γ 下降的读法作废。</p>
+<h2>8　判例三：RLVR 为什么没退化</h2>
+<p><strong>主张。</strong> RLVR 不是反例，它是 Γ 的一次抬高：验证从人评换成程序判定；而它的风险恰好在 Γ 的下一次下降——当训练分布与验证分布重新同源。</p>
+<p><strong>内容。</strong> 三处要写清的边界：可验证奖励只覆盖"有确定判据"的任务；覆盖不到的部分仍然退回人评；奖励函数本身可以被生成者拟合（reward hacking）。所以这一节给出的不是"RLVR 好"，是"Γ 高则纠错能穿透，Γ 落回 Ⅱ 档则穿透消失"。</p>
+<p><strong>其他两种形态。</strong> 数学与普通法各留一段：前者是 Ⅰ 档的极端（验证由规则完成），后者是 Ⅰ 档的制度形态（验证由程序完成，且程序可被援引）。两者都不在本节承担举证。</p>
+<p><strong>否证线。</strong> 若一个 Ⅳ 档（自证）的系统在公开评测上长期不退化，且能排除选择效应，本节的排序作废。</p>
+<h2>9　与既有解释竞争</h2>
+<p><strong>主张。</strong> 与四家正面竞争，逐条写"它解释了什么、本文多解释了什么、哪里只是重述"。</p>
+<p><strong>四家。</strong> 田余庆（门阀政治作为一朝的政治形态）；布迪厄（文化资本的再生产）；奥尔森（选择性激励与集体行动）；斯科特（国家的可读性）。本文与它们的关系只有两种：<strong>要么给出一个它们没有的变量（Γ），要么承认只是重述。</strong> 逐条写清，不许模糊。</p>
+<p><strong>否证线。</strong> 若四家中任一家已含 Γ 的等价物且已操作化，本文的增量作废，只剩整理。</p>
+<h2>10　测量协议：60 例编码与三类材料不等权</h2>
+<p><strong>主张。</strong> 一个不能编码的变量不是变量。本节把 Γ 压成一张可填的表，并把"材料不等权"写成加权规则。</p>
+<p><strong>内容（详见附录 B）。</strong> 60 例：人物／年代／组织分离／分布分离／四档判定／结局／来源／等级。两人独立编码，κ 目标 0.7。三类材料按可得性加权，不按"史料多少"加权。</p>
+<p><strong>否证线。</strong> 先导 20 例跑完，若 κ &lt; 0.5，编码表作废，本文退回方法论短文。</p>
+<h2>11　否证线与已写下的失败条件</h2>
+<p><strong>主张。</strong> 本文的失败条件写在结论前面，共五条，每条一个数字或一个事件。</p>
+<p><strong>五条。</strong> 四档不可区分（κ&lt;0.7）；Γ 高而收益仍归同一批人；Ⅳ 档长期不退化；四家已含等价物；判例二在独立复核后零调整。任一条成立，对应章节作废。</p>
+<h2>12　边界与三条禁令</h2>
+<p><strong>主张。</strong> 本文停在三处，并留下三条不许越的线。</p>
+<p><strong>三处停。</strong> 不解释上古与近古（有效窗口：汉末至五代）；不给年份与幅度；不把三处判例合成一个理论（三种现象、一个变量、不做统一叙事）。</p>
+<p><strong>三条禁令。</strong> 一，不许静默合并："门阀"与"门阀化"必须加下标（接《真空球》第 33 章的同名不同物处置）。二，不许把 C 级写成 A 级：判例一的编码是构造，判例二是单次观察，判例三是公开文献，三者不互相作证。三，不许用"验证失效"解释一切：解释不了的，写"本文说不出"。</p>
+<hr />
+<h2>参考文献</h2>
+<ul>
+<li>田余庆.《东晋门阀政治》. 北京大学出版社, 1989.</li>
+<li>陈寅恪.《隋唐制度渊源略论稿》. 中华书局.</li>
+<li>唐长孺.《魏晋南北朝史论丛》. 三联书店.</li>
+<li>祝总斌.《两汉魏晋南北朝宰相制度研究》. 中国社会科学出版社.</li>
+<li>仇鹿鸣.《魏晋之际的政治权力与家族网络》. 上海古籍出版社, 2012.</li>
+<li>川胜义雄.《六朝贵族制社会研究》. 岩波书店.</li>
+<li>谷川道雄.《隋唐帝国形成史论》. 筑摩书房.</li>
+<li>Bourdieu, P. <em>La distinction</em>. 1979.</li>
+<li>Olson, M. <em>The Logic of Collective Action</em>. 1965.</li>
+<li>Scott, J. C. <em>Seeing Like a State</em>. 1998.</li>
+<li>Merton, R. K. <em>Social Theory and Social Structure</em>. 1968（中层理论）.</li>
+<li>DeepSeek-AI. <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em>. 2025.</li>
+<li>李毅芃.《粗码：为什么越省力分得越粗，而核实为何总是追不上》. 2026.</li>
+<li>李毅芃.《裂图：切开之后，那道缝自己会怎样》. 2026.</li>
+<li>李毅芃.《真空球：把理想一条条抽掉，看真实世界先塌在哪里》. 2026.</li>
+<li>李毅芃.《诠释的权衡》第 23 章（三种史料的三条供给曲线）. 2026-12-10 版.</li>
+</ul>
+<h2>附录 A　Γ 的两个分量与四档（形式化）</h2>
+<p><strong>A.1 两个分量。</strong> 组织分离 <code>Os</code>：验证者的任命、付钱与解雇权是否在同一批人手里（是／部分／否）。分布分离 <code>Ds</code>：验证样本与生成样本是否同源——同一批人、同一批材料、同一段时间（是／部分／否）。</p>
+<p><strong>A.2 四档。</strong> 两分量非空交叉，得四档。本文不给连续值，只给档，因为史料只支持档；把档硬算成数会把"部分"压成小数，那是伪造分辨率。</p>
+<table>
+<thead>
+<tr>
+<th>档</th>
+<th>Os</th>
+<th>Ds</th>
+<th>名称</th>
+<th>判据一句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ⅰ</td>
+<td>是</td>
+<td>是</td>
+<td>分离</td>
+<td>验证者能被第三方撤换，且样本不同源</td>
+</tr>
+<tr>
+<td>Ⅱ</td>
+<td>是</td>
+<td>否</td>
+<td>弱分离</td>
+<td>验证者在外面，但用的是同一批样本</td>
+</tr>
+<tr>
+<td>Ⅲ</td>
+<td>否</td>
+<td>是</td>
+<td>弱分离</td>
+<td>样本换过，但验证者的饭碗在被验证者手里</td>
+</tr>
+<tr>
+<td>Ⅳ</td>
+<td>否</td>
+<td>否</td>
+<td>自证</td>
+<td>两者都不成立</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A.3 三条不变式。</strong></p>
+<ol>
+<li><strong>档位不随规模变。</strong> 加人、加钱、加材料都不改档；只改一件事会改档——任命权或样本来源。</li>
+<li><strong>分离可被一次任命撤销。</strong> 这是本文与"制度文化"类解释的分界：分离是结构，不是风气；一次任命就能把它关掉，也能把它打开。</li>
+<li><strong>两分量不可互相替代。</strong> 外部机构＋同源样本（Ⅱ）与内部机构＋异源样本（Ⅲ）都只是弱分离；把它们当成分离，是本文最常见的误读。</li>
+</ol>
+<p><strong>A.4 一条反例（写在附录，不进正文）。</strong> 若某系统 <code>Os</code>＝否、<code>Ds</code>＝是，但长期不退化，则第 3 节的四档需要加一档；本文目前没有这样的样本，写在这里是为了让它可被找到。</p>
+<h2>附录 B　编码表与先导 20 例</h2>
+<p><strong>B.1 列。</strong> 九列：<code>id, person, year, org_sep, dist_sep, level, outcome, source, grade</code>。定义见 <code>data/schema.md</code>；本附录只给判定流程。</p>
+<p><strong>B.2 判定五步。</strong></p>
+<ol>
+<li>先定<strong>分析单位</strong>：个人。家族、集团、政权另起一行，不合并（合并是本文最容易犯的错）。</li>
+<li>填 <code>org_sep</code>：谁任命、谁付钱、谁能解雇。三项里两项指向同一批人即"否"；一项即"部分"。</li>
+<li>填 <code>dist_sep</code>：验证所用材料是否与生成时所用同一批。同批即"否"；部分重叠即"部分"。</li>
+<li>按 A.2 表定 <code>level</code>；<strong>不许先定档再倒推分量</strong>。</li>
+<li>填 <code>outcome</code>（≤40 字，只记事件）与 <code>source</code>（作品＋年份；网络材料给快照日）。</li>
+</ol>
+<p><strong>B.3 κ。</strong> 两人独立编码同一批行，逐列算一致率；主判据是 <code>level</code> 的一致率 ≥ 0.7，低于 0.5 则编码表作废（正文第 10、11 节）。</p>
+<p><strong>B.4 样本段。</strong> 先导 20 例（试编码、改列定义）→ 主样本 40 例（判例一＋反例，避开 184—316）→ 盲测段单列（唐末至五代，编码时不知道假说）。进入顺序写入 <code>versions/CHANGELOG.md</code>，只追加，不改旧行。</p>
+<h2>附录 C　稳健性：三种替代口径</h2>
+<p>本文的结论只在一种口径下成立不成立，都看这三处。</p>
+<table>
+<thead>
+<tr>
+<th>换什么</th>
+<th>怎么换</th>
+<th>结论会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码人</td>
+<td>换一位未读本文的编码者，按 <code>data/schema.md</code> 独立编 20 例</td>
+<td>若 κ ≥ 0.7 且四档分布不变，第 3 节稳；若只 <code>level</code> 一致而两分量不一致，说明档位被当标签用，四档须重写</td>
+</tr>
+<tr>
+<td>时间窗</td>
+<td>主样本换成 184—316（原盲测段不动）</td>
+<td>若判例一的排序不成立而盲测段成立，说明本文挑的是窗口不是机制；第 6 节降为"待定"</td>
+</tr>
+<tr>
+<td>判例三</td>
+<td>把 RLVR 换成普通法（Ⅰ 档的制度形态）</td>
+<td>若 Γ 仍能解释退化与不退化两侧，第 8 节可换；若只在 RLVR 上成立，说明本节借的是技术新鲜度，不是变量</td>
+</tr>
+</tbody>
+</table>
+<p>三种替代口径共同给出一条底线：<strong>任何一处换了之后结论不变，本文才叫"有变量"；只在一处成立，它叫"有一个故事"。</strong></p></body></html>

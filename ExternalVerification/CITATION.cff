@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "本文为系列之外的连接件，未发布、无 DOI；引用请用总仓内路径。"
+title: "外验：粗码与裂图之间的那一层"
+title-en: "External Verification: The Layer Between Coarse Codes and Fractures"
+abstract: >-
+  本文用一个变量替换"信息不足"：Γ＝纠错穿透率，即生成者与验证者的分离度。
+  数学、形式系统与普通法之所以没被"封闭自指终将退化"击穿，是因为它们有一个不与
+  被检验对象同源的验证者；而确实退化的系统，失败处正是验证者被生成者吸收处。
+  第二个断言：门阀不是阶层，是协议层的垄断——判据不是"有没有大族"，而是
+  "验证者与生成者是不是同一批人"。三个判例：中古门阀、2026 年评论区的评议结盟、
+  可验证奖励训练。本文只写章号引用，不给年份与幅度，不替中古史断案。
+authors:
+  - family-names: "李毅芃"
+    given-names: "李毅芃"
+date-released: "2026-12-10"
+version: "0.1"
+url: "（未建仓；本文留在 series-workspace 总仓的 ExternalVerification/ 下）"
+license: CC-BY-4.0
+type: article

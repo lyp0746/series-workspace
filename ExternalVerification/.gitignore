@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 派生产物（可由 analysis/assemble.py + generate_publication_suite.py 重建）
+/_temp/
+/release/
+
+# 本地快照（判例二的截图与转述存 data/snapshots/，体积大，不进版本；
+# 每个文件在 data/snapshots/MANIFEST.tsv 里留 URL 与 sha256）
+/data/snapshots/*.png
