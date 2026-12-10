@@ -1,3 +1,11 @@
+## 2026-12-10　3.7：Zenodo 元信息与 CFF 按惯例写好（未发布）
+
+- **`.zenodo.json`**：标题 103 字（中英带「 / 」）；描述 14 段（中文十段：摘要／核心主张／结构／读法／证据／本版／纪律／边界／交付／版本信息，英文对应）；字段按 AGENTS §7 双写——RDM 形态（rights／subjects／languages／publisher／resource_type）＋ legacy（license／keywords／upload_type／publication_type／language／access_right）；related_identifiers 四条（总仓软件＋《粗码》《裂图》《真空球》概念 DOI）。
+- **`CITATION.cff`** 重写：补副题、版本改为 **2026-12-10**（原 0.1）、加 keywords 与 references（三卷概念 DOI＋总仓）。
+- **新增 `analysis/check_meta.py`**：五条自检（标题>60 且含「 / 」／描述首段与星号／字段双写／creators 与 related／version＝date／禁词），现 **exit 0**。
+- README 身份段改为「**暂不发 Zenodo**、元信息已备」——发布仍是身份问题，不是技术问题。
+- 正文不变（41,633 汉字、114 页）。
+
 ## 2026-12-10　3.6：痕迹 4＝观众付费→判例二改 Ⅱ 起步；用三介质与 Γ 批判双方
 
 - **痕迹 4 改写**：不是"零商业线索"，是**付钱的是观众，付的是注意力**（注意力→流量→推荐权重→变现）。因此"谁能撤换验证者"不在被围者手里：**组织分离＝是**。

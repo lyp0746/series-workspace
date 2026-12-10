@@ -8,7 +8,7 @@
 
 ## 这是什么
 
-**论外·连接件**（一篇论文，不是书）。**不建独立仓**：留在 `series-workspace` 总仓的 `ExternalVerification/` 下。不入合集、不进九书十五篇的计数、不发 Zenodo、不占 DOI。
+**论外·连接件**（一篇论文，不是书）。**不建独立仓**：留在 `series-workspace` 总仓的 `ExternalVerification/` 下。不入合集、不进九书十五篇的计数、**暂不发 Zenodo、不占 DOI**——元信息已按惯例写好（`.zenodo.json`／`CITATION.cff`，`analysis/check_meta.py` 自检通过），要发时先改身份与计数，再谈 DOI。
 
 它的位置只有一句：**粗码算压缩的价，裂图算接缝的价；本文问第三个价——验证的价。**
 

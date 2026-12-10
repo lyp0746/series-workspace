@@ -1,0 +1,125 @@
+{
+ "title": "隔验：粗码与裂图之间的那一层——验证的分离、协议层垄断与三个判例 / Separated Verification: The Layer Between Coarse Codes and Fractures",
+ "description": "<p><b>中文摘要。</b>本文的结论有一半是失败记录，所以从失败讲起。问题本来很简单：一个系统能不能纠错，取决于验证者与被验证者是不是同一批人（记作 Γ，纠错穿透率）。本文把 Γ 拆成组织分离（谁任命、谁付钱、谁能解雇）与分布分离（验证所用材料与被验证者作决定时依据的材料是否同源），再把 60 例中古人物交给三家异源模型做盲编码，前后六轮。</p><p><b>核心主张。</b>六轮的结果是：四档不可复现，组织分离不可操作，分布分离可用。第一轮材料泄漏结论，两家照抄（29/29），第三家拒用并报警；第二轮规则漏了「三项皆不指向被验证者」这一格且分布只给一端；第三轮三家彼此四档一致 0.77—0.83，与作者只有 0.04—0.14——仪器可传，卡住的是作者，偏差集中在「任命」一词的两层；第四轮换成非官修材料，判「否」比例没有上升，说明瓶颈不是史料而是词；第五轮材料漏两项，第三家 12/12 拒答，该轮作废，并写死「不合格的轮次不许触发结论」；第六轮材料补齐，组织分离判「否」12／0／2，横跨取值域，分布分离 8—9/12。</p><p><b>结构。</b>全文 15 节：现场与六个回合、三种世家（Ⅰ 经学律学／Ⅱ 军事武人／Ⅲ 坞堡胥吏）、从三介质到 Γ、旧变量为何被击穿、压缩的价、接缝的价、三个判例（中古门阀、2026 年评议结盟、可验证奖励训练）、与六家竞争、测量协议、否证线、边界、讨论、结论；附录 A—F，含 60 例两张表与 B1′ 三段逐字稿。</p><p><b>读法。</b>想直接看结论的，从第 11 节 11.5 小节读起；想看做实验的，也从 11.5 读起，再回头读第 3 节的定义；想读中古的，从第 7 节读起。三条纪律不变：只写章号不写节号、不给年份与幅度、结论强度不超过证据强度；第四条是本次加的：不合格的轮次不许触发结论。</p><p><b>证据。</b>判例一为构造（C）加材料分布（B）；判例二有平台元数据与视频原话（B），封口为零、换战场有据（C）；判例三为公开论文与公开评测（B），版本锁到 arXiv:2501.12948 与 Nature 645: 633—638。四处结论句采用同一句：「在中古材料上，只有材料从哪来这一半测得出；谁把人放上去那一半测不出——而测不出的那一半，正是所有门阀之争发生的地方。」</p><p><b>本版。</b>2026-12-10 定稿，112 页级，18 图 21 表；一天之内更正七处，全部留痕于附录 F.0：四档作废、组织分离口径改判、荀彧由 Ⅳ 改 Ⅰ、日期改为 12-03、痕迹三方向反向、结盟机制改为换战场、判例二由 Ⅳ 起步改为 Ⅱ 起步。</p><p><b>纪律。</b>不入合集、不进九书十五篇计数、不占系列 DOI；与三卷的引用边界写死在 README 与第 13 节：对《粗码》只引第 18、39 章，对《裂图》只引第 38、39 章，对《真空球》只借抽掉一条理想化的方法，不改其四轴与七区。</p><p><b>边界。</b>三处说不出：编码者信度拿到了但没过；四档太粗；Ⅲ 与 Ⅳ 的界线有灰区。四笔欠账：判例二快照只到 B 级元数据、判例三部分条目待锁版本、人类第二编码人未做、痕迹四无公开商业线索（付费方是观众的注意力）。</p><p><b>交付。</b>正文与图件 CC BY 4.0，代码 MIT；工作区含 source/paper.md、data/（60 例两套编码、六轮盲档与三家回信、快照采集包）、analysis/（图件、表注入、五查、κ 计算）。</p><p><b>Abstract.</b>Half of what this paper concludes is a record of failure, so it starts there. Whether a system can correct itself depends on whether the validator and the validated are the same people (Γ, the penetration of correction). Γ is split into organisational separation (who appoints, who pays, who can dismiss) and distributional separation (whether the material used to validate is the same material used to decide). Sixty medieval Chinese cases were given to three models from different families for blind coding across six rounds.</p><p><b>Result.</b>The four tiers are not reproducible, organisational separation is not operable, distributional separation is. Round one leaked conclusions and two coders copied them; round three showed the three coders agreeing with each other at 0.77—0.83 but with the author at 0.04—0.14; round four showed the bottleneck is the word, not the source; round five was void because the material was incomplete, and an invalid round may not trigger a conclusion; round six gave organisational separation at 12 / 0 / 2 across the full range of the variable while distributional separation held at 8—9/12.</p><p><b>Structure.</b>Fifteen sections: scene and six rounds; three media (classical learning and law, military houses, fortress and bookkeeping); from media to Γ; why the old variable fails; the price of compression; the price of seams; three cases; six competitors; measurement protocol; falsification lines; boundaries; discussion; conclusion. Appendices A—F.</p><p><b>Boundaries.</b>Reliability was obtained and failed; the four tiers are too coarse; the Ⅲ—Ⅳ boundary is grey. Four debts: the second case has metadata only to grade B, three RLVR items lack version locks, no human second coder, and no public commercial trace for the fourth trace (the payer is audience attention).</p><p><b>Edition.</b>2026-12-10. Body CC BY 4.0; code MIT. Not part of the collection, not counted in the series, no series DOI; a connector between 《粗码》《裂图》 and 《真空球》. Version 2026-12-10.</p>",
+ "creators": [
+  {
+   "name": "李毅芃",
+   "affiliation": "独立研究者 / Independent Researcher"
+  }
+ ],
+ "keywords": [
+  "验证的分离",
+  "纠错穿透率",
+  "盲编码",
+  "四档作废",
+  "史料不对易",
+  "门阀",
+  "粗码",
+  "接缝",
+  "separation of verification",
+  "penetration of correction",
+  "blind coding",
+  "source asymmetry",
+  "menfa",
+  "coarse code",
+  "seam"
+ ],
+ "subjects": [
+  {
+   "term": "Scientific Methodology",
+   "scheme": "custom"
+  },
+  {
+   "term": "Complex Systems",
+   "scheme": "custom"
+  },
+  {
+   "term": "Historiography",
+   "scheme": "custom"
+  },
+  {
+   "term": "Institutional History",
+   "scheme": "custom"
+  },
+  {
+   "term": "Machine Learning Evaluation",
+   "scheme": "custom"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "language": "zho",
+ "access_right": "open",
+ "publication_date": "2026-12-10",
+ "version": "2026-12-10",
+ "publisher": "独立出版 / Independently published",
+ "notes": "论外·连接件（不属九书十五篇，不入合集，不占系列 DOI）。112 页级，15 节，附录 A—F；六轮盲编码与 60 例档案随仓公开。时间线：近未来情景（2026）；公开记录不可核的条目按 C 级读。",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/lyp0746/series-workspace",
+   "relation": "isSupplementedBy",
+   "resource_type": "software",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.24339909",
+   "relation": "references",
+   "resource_type": "publication",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.24681385",
+   "relation": "references",
+   "resource_type": "publication",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.24972266",
+   "relation": "references",
+   "resource_type": "publication",
+   "scheme": "doi"
+  }
+ ],
+ "rights": [
+  {
+   "id": "cc-by-4.0",
+   "title": {
+    "en": "Creative Commons Attribution 4.0 International"
+   },
+   "description": {
+    "en": "CC BY 4.0"
+   },
+   "props": {
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  }
+ ],
+ "languages": [
+  {
+   "id": "zho"
+  }
+ ],
+ "resource_type": {
+  "id": "publication",
+  "subtype": "article",
+  "title": {
+   "en": "Journal article"
+  }
+ },
+ "creators_rdm": [
+  {
+   "person_or_org": {
+    "type": "personal",
+    "name": "李毅芃",
+    "given_name": "毅芃",
+    "family_name": "李"
+   },
+   "affiliations": [
+    {
+     "name": "独立研究者 / Independent Researcher"
+    }
+   ]
+  }
+ ]
+}

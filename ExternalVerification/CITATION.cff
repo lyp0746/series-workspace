@@ -1,19 +1,41 @@
 cff-version: 1.2.0
-message: "本文为系列之外的连接件，未发布、无 DOI；引用请用总仓内路径。"
-title: "隔验：粗码与裂图之间的那一层"
+message: "本文为系列之外的连接件。元信息已备（.zenodo.json）；若引用，请用总仓内路径与版本日期。"
+title: "隔验：粗码与裂图之间的那一层——验证的分离、协议层垄断与三个判例"
 title-en: "Separated Verification: The Layer Between Coarse Codes and Fractures"
 abstract: >-
   本文用一个变量替换"信息不足"：Γ＝纠错穿透率，即生成者与验证者的分离度。
   数学、形式系统与普通法之所以没被"封闭自指终将退化"击穿，是因为它们有一个不与
   被检验对象同源的验证者；而确实退化的系统，失败处正是验证者被生成者吸收处。
   第二个断言：门阀不是阶层，是协议层的垄断——判据不是"有没有大族"，而是
-  "验证者与生成者是不是同一批人"。三个判例：中古门阀、2026 年评论区的评议结盟、
-  可验证奖励训练。本文只写章号引用，不给年份与幅度，不替中古史断案。
+  "验证者与生成者是不是同一批人"。三个判例：中古门阀、2026 年评议结盟、可验证奖励训练。
+  全文 15 节、附录 A—F；六轮盲编码的实测结果是四档不可复现、组织分离不可操作、
+  分布分离可用，故经验部分退回档案，结论收窄为"这一层存在、可被指认、不可稳定测量"。
 authors:
   - family-names: "李毅芃"
     given-names: "李毅芃"
+    affiliation: "独立研究者 / Independent Researcher"
 date-released: "2026-12-10"
-version: "0.1"
-url: "（未建仓；本文留在 series-workspace 总仓的 ExternalVerification/ 下）"
+version: "2026-12-10"
 license: CC-BY-4.0
 type: article
+keywords:
+  - 验证的分离
+  - 纠错穿透率
+  - 盲编码
+  - 史料不对易
+  - 门阀
+  - 粗码
+  - 接缝
+references:
+  - type: software
+    title: "series-workspace（总仓）"
+    repository-code: "https://github.com/lyp0746/series-workspace"
+  - type: book
+    title: "粗码：为什么越省力分得越粗，而核实为何总是追不上"
+    doi: "10.5281/zenodo.24339909"
+  - type: book
+    title: "裂图：切开之后，那道缝自己会怎样"
+    doi: "10.5281/zenodo.24681385"
+  - type: book
+    title: "真空球：把理想一条条抽掉，看真实世界先塌在哪里"
+    doi: "10.5281/zenodo.24972266"
