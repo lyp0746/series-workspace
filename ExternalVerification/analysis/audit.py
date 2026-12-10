@@ -43,8 +43,10 @@ def main() -> int:
         if w in text:
             warn.append(f"软禁词「{w}」×{text.count(w)}（voice.md 红线内）")
 
+    subs = set(re.findall(r"(?m)^###\s+(\d+\.\d+)", text))
     for m in re.finditer(r"第\s*(\d+)\.(\d+)\s*节", text):
-        bad.append(f"出现节号引用「{m.group(0)}」——只写章号（两本姊妹卷节号会漂）")
+        if f"{m.group(1)}.{m.group(2)}" not in subs:
+            bad.append(f"节号引用无法解析「{m.group(0)}」（本文无此小节）")
 
     if "时间线与数据声明" not in text:
         bad.append("缺「时间线与数据声明」")
