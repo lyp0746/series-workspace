@@ -10,7 +10,7 @@ import { T, FPS } from "./theme";
  */
 
 type El = {
-  k: "title" | "sub" | "text" | "band" | "grey" | "box" | "num" | "chart" | "arrow";
+  k: "title" | "sub" | "text" | "band" | "grey" | "box" | "num" | "chart" | "arrow" | "grid";
   t?: string;
   x?: number; y?: number; w?: number; h?: number;   // 内容盒内归一坐标
   size?: number; c?: keyof typeof T | string;
@@ -20,11 +20,13 @@ type El = {
   on?: boolean;   // 框：点亮
   focus?: number; // 剖面图：已亮到第几个
   x1?: number; y1?: number; x2?: number; y2?: number;
+  side?: "l" | "r";   // grid：哪一侧亮
+  note?: string;      // chart：灰条标注
 };
 
 export type Beat = {
   id: string; sec: number; src: string; year?: number;
-  breathe?: "still" | "blank"; caps: string[]; els: El[];
+  breathe?: "still" | "blank"; key?: boolean; caps: string[]; els: El[];
   interrupt?: {
     scales: number[]; jumps: number[]; hold_frames: number; last_hold: number;
     pulse: [number, number]; origin: [number, number];
@@ -55,16 +57,16 @@ const mix = (a: string, b: string, p: number) => {
 
 /** 两套版式：横版主发，竖版重排（字号不按等比缩，否则竖版看不清）。 */
 type Prof = {
-  W: number; H: number; left: number; cw: number; fs: number; capFs: number;
+  W: number; H: number; left: number; cw: number; fs: number; capFs: number; capLeft: number;
   tagY: number; titleY: number; subY: number; z0: number; z1: number;
   capY: number; lineY: number; srcY: number;
 };
 const prof = (W: number, H: number): Prof => {
   if (H < W) {
-    return { W, H, left: 96, cw: W - 192, fs: 0.72, capFs: 42, tagY: 58, titleY: 152,
+    return { W, H, left: 96, cw: W - 192, fs: 0.72, capFs: 50, capLeft: 96, tagY: 58, titleY: 152,
       subY: 218, z0: 250, z1: 720, capY: 812, lineY: 936, srcY: 1006 };
   }
-  return { W, H, left: 96, cw: W - 192, fs: 1.16, capFs: 46, tagY: 152, titleY: 262,
+  return { W, H, left: 96, cw: W - 192, fs: 1.16, capFs: 52, capLeft: 64, tagY: 152, titleY: 262,
     subY: 330, z0: 400, z1: 1180, capY: 1268, lineY: 1420, srcY: 1500 };
 };
 
@@ -110,11 +112,17 @@ export const BeatView: React.FC<{
     (m) => (markDrop[m.at] ?? Infinity) <= gStart + t
   );
 
-  // 字幕：一刀切成 n 个等长槽
-  const n = Math.max(1, beat.caps.length);
-  const slot = beat.sec / n;
-  const ci = Math.min(n - 1, Math.floor(t / slot));
-  const capT = t - ci * slot;
+  // 字幕：按 4.5 字/秒排（朗读级），句间 0.35 s；关键句单屏 2.4 s
+  const durs = beat.caps.map((c) => (beat.key ? 2.4 : Math.max(1.2, c.length / 4.5)));
+  const starts: number[] = [];
+  { let acc = 0; for (const d of durs) { starts.push(acc); acc += d + 0.35; } }
+  let ci = -1, capT = 0;
+  for (let i = 0; i < beat.caps.length; i++) {
+    if (t >= starts[i] && t < starts[i] + durs[i]) { ci = i; capT = t - starts[i]; }
+  }
+  // 关键句那一屏：其余元素压暗
+  const keyWin = beat.key && starts.length > 0 && t >= starts[0] && t < starts[0] + 2.4;
+  const keyDim = keyWin ? 0.28 : 1;
 
   return (
     <AbsoluteFill style={{ background: T.paper, filter: `brightness(${pulse})` }}>
@@ -163,7 +171,7 @@ export const BeatView: React.FC<{
         <g transform={`translate(${X(ox)} ${Y(oy)}) scale(${zoom}) translate(${-X(ox)} ${-Y(oy)})`}>
           {beat.els.map((e, i) => {
             const col = ((e.c && (T as any)[e.c]) as string) || T.ink;
-            const o = opac(e, 0.05 + i * (T.stagger / 1000));
+            const o = opac(e, 0.05 + i * (T.stagger / 1000)) * keyDim;
             if (o <= 0.001) return null;
 
             if (e.k === "title") {
@@ -280,6 +288,16 @@ export const BeatView: React.FC<{
                   ))}
                   <text x={X(0)} y={cz0 - S(16)} fontFamily={T.fontSans} fontSize={S(18)}
                     fill={T.grey}>纵轴 C：能锚定因果的强弱，不是评价高低</text>
+                  {/* v3：甲列右侧的竖灰条——把“分布不均”从口头解释变成画面标注 */}
+                  <rect x={X(0.365)} y={cz0} width={S(7)} height={cz1 - cz0} fill={T.grey}
+                    opacity={0.55 * easeOut(clamp01((t - 0.25) / 0.5))} />
+                  {String(e.note ?? "").split("：").map((seg, k) => (
+                    <text key={"n" + k} x={X(0.385)} y={cz1 - S(58) + k * S(26)}
+                      fontFamily={T.fontSans} fontSize={S(18)} fill={T.sub}
+                      opacity={easeOut(clamp01((t - 0.35 - k * 0.1) / 0.5))}>
+                      {seg + (k === 0 && String(e.note ?? "").includes("：") ? "：" : "")}
+                    </text>
+                  ))}
                   {meta.scholars.map((s, k) => {
                     if (k > focus) return null;
                     const on = k === focus;
@@ -301,16 +319,56 @@ export const BeatView: React.FC<{
                 </g>
               );
             }
+            if (e.k === "grid") {
+              // 两张并排小网格：左＝三介质三行（暗），右＝两分量两列（亮）
+              const y0 = Y(e.y ?? 0.30);
+              const cellH = S(64), gap = S(12);
+              const lit = e.side !== "l";
+              const on = easeOut(clamp01((t - 1.0) / 0.45));   // 右网格何时点亮
+              const leftX = X(0.02), leftW = Wd(0.24);
+              const rightX = X(0.52), rightW = Wd(0.15), rightH = cellH * 1.6;
+              const leftLabels = ["甲 经学律学", "乙 军事武人", "丙 坞堡胥吏"];
+              const rightLabels = ["组织分离", "分布分离"];
+              return (
+                <g key={i} opacity={o}>
+                  {leftLabels.map((lab, k) => (
+                    <g key={lab}>
+                      <rect x={leftX} y={y0 + k * (cellH + gap)} width={leftW} height={cellH}
+                        fill="none" stroke={T.line} strokeWidth={S(1.6)} />
+                      <text x={leftX + S(14)} y={y0 + k * (cellH + gap) + cellH / 2 + S(9)}
+                        fontFamily={T.fontSerif} fontSize={S(26)} fill={T.sub}>{lab}</text>
+                    </g>
+                  ))}
+                  <text x={leftX} y={y0 - S(14)} fontFamily={T.fontSans} fontSize={S(22)}
+                    fill={T.sub}>介质：持有什么</text>
+                  {rightLabels.map((lab, k) => (
+                    <g key={lab}>
+                      <rect x={rightX + k * (rightW + gap)} y={y0 + (cellH * 3 + gap * 2 - rightH) / 2}
+                        width={rightW} height={rightH}
+                        fill={k >= 0 && lit ? T.ink : "none"} fillOpacity={on}
+                        stroke={T.ink} strokeWidth={S(1.6)} strokeOpacity={0.4 + 0.6 * on} />
+                      <text x={rightX + k * (rightW + gap) + rightW / 2}
+                        y={y0 + (cellH * 3 + gap * 2 - rightH) / 2 + rightH / 2 + S(8)}
+                        fontFamily={T.fontSerif} fontSize={S(24)}
+                        fill={mix(T.sub, T.paper, on)} textAnchor="middle">{lab}</text>
+                    </g>
+                  ))}
+                  <text x={rightX} y={y0 - S(14)} fontFamily={T.fontSans} fontSize={S(22)}
+                    fill={mix(T.sub, T.ink, on)}>档位：怎么验</text>
+                </g>
+              );
+            }
             return null;
           })}
         </g>
 
         {/* 字幕（一次一行；槽长 = 刀长 / 行数） */}
-        {beat.caps[ci] && (
-          <g opacity={clamp01(capT / 0.25) * gFade}>
-            <rect x={X(0) - S(18)} y={P.capY - S(34)} width={S(4)} height={S(44)} fill={T.gold} />
-            <text x={X(0)} y={P.capY} fontFamily={T.fontSans} fontSize={P.capFs} fill={T.ink}
-              letterSpacing={1}>{beat.caps[ci]}</text>
+        {ci >= 0 && (
+          <g opacity={clamp01(capT / 0.15) * clamp01((durs[ci] - capT) / 0.12) * gFade}>
+            <rect x={P.capLeft - S(16)} y={P.capY - S(34)} width={S(4)} height={S(44)} fill={T.gold} />
+            <text x={P.capLeft} y={P.capY} fontFamily={T.fontSans}
+              fontSize={beat.key ? P.capFs * 1.24 : P.capFs} fontWeight={beat.key ? 700 : 400}
+              fill={T.ink} letterSpacing={1}>{beat.caps[ci]}</text>
           </g>
         )}
 

@@ -70,22 +70,35 @@ python scripts/check_shots.py          # 分镜自检（时长、字数、颜色
 
 **改进四条**：① 一镜只让一个量动，每镜 ≥2.5 秒；② 字幕由 `shots.json` 的秒数驱动，不信 TTS 时间戳；③ 段落切换对齐 BGM 小节线（`beat` 字段）；④ 灰条＝说不出，敢留白。
 
-## 五之二 现状（2026-12-11，v2）
+## 五之二 现状（2026-12-11，v3）
 
-**v2《三种世家：秦到宋的三百年换手》已出片**：6 幕 64 刀 300.1 s，宽银幕＋竖屏 + 三条 100 s 竖屏剪辑。
+**v3《三种世家：从秦到宋的一千五百年》已出片**：6 幕 64 刀 300.1 s，宽银幕＋竖屏＋三条 100 s 竖屏剪辑。
+v2 的骨架一刀未动，v3 只改音频（−18 → −14 LUFS）与三处画面判断；片名改口径（秦到宋不是三百年，是 −221→1279 的一千五百年）。
 
 | 文件 | 状态 |
 |---|---|
-| `package.json`／`tsconfig.json`／`remotion.config.ts` | remotion **4.0.549**；`typescript 5.5.4`（5.5.0 在 npm 上不存在） |
+| `package.json`／`tsconfig.json`／`remotion.config.ts` | remotion **4.0.549**；`typescript 5.5.4` |
 | `src/theme.ts` | 纸面／金线／思源宋体＋黑体／Okabe–Ito；`enter 350`／`exit 250`／`stagger 60` |
-| `src/Scene.tsx` | v2 渲染器：12 列栅格、常驻时间轴（−221→1279，标记按刀落点逐颗落下）、幕标／出处／字幕、条带生长与折断、剖面图（七点逐亮）、打断式三档、呼吸（still／blank）；横竖两套版式（字号不按等比缩，否则竖屏看不清） |
-| `src/Root.tsx` | `Wide` 1920×1080／`Douyin` 1080×1920／`Sample30`／`Sample30v`（样片）＋ BGM 轨道 |
-| `shots/shots.json` | **唯一来源**：`meta`（时间轴／七位学者／曲目）＋ `acts[].beats[]`（每刀 sec／src／caps／els） |
-| `scripts/check_shots.py` | v2 自检：幕／刀长／字幕行长与密度／每 30 s 年份与出处／灰条用法／呼吸间隔／三档只一处／剖面七点／禁词 |
-| `assets/bgm/` | `bed-echoes-of-time-v2.mp3`（CC BY 4.0，−18.0 LUFS）＋ 登记表 ＋ `scripts/build_bgm.sh` |
+| `src/Scene.tsx` | v3 渲染器：12 列栅格、常驻时间轴、幕标／出处、条带生长与折断、剖面图（七点＋“史料薄”竖灰条）、两张网格、打断式三档；**字幕按 4.5 字/秒排、句间 0.35 s、关键句 2.4 s 单屏并压暗其余元素** |
+| `src/Root.tsx` | `Wide`／`Douyin`／`Sample30`＋**BGM 自动化**（16 处 −6 dB 呼吸、1 处 0.25 s 声断） |
+| `shots/shots.json` | 唯一来源：64 刀，每刀 sec／src／caps／els；三处 `key` 关键句；1.7 的 `grid`；5.2 的灰条小字；剖面 `note` |
+| `scripts/check_shots.py` | v3 自检：幕／刀／字（行长＋4.5 字秒）／呼吸／打断／剖面点数＋三处画面判断、标题口径、署名、禁词、`#hex` |
+| `assets/bgm/` | `bed-v3.mp3`（CC BY 4.0，−13.7 LUFS，骑行后 LRA 2.0）＋ `scripts/build_bgm.sh`＋`ride_bed.py` 可重建 |
+| `audio-report.txt` | 成片 ebur128：整片 −13.9 LUFS／真峰 −1.2 dBTP／30 个 10 s 窗 ＋ 100 ms 帧 CDF |
+| `narration.md` | 121 句／993 字，带时间码与时长，供作者照读 |
 | `out/` | `wide.mp4`／`douyin.mp4`（各 300.1 s，带音轨）／`douyin-1..3.mp4`（各 100 s）／`sample30.mp4` |
 
-**三行**：`npm i` → `python scripts/check_shots.py` → `npx remotion studio`。
+**常用命令**：
+
+```bash
+python scripts/check_shots.py          # 分镜自检（exit 0）
+npm run render:wide / render:douyin    # 两条主片
+npm run render:clips                   # 竖屏切三条 100 s
+npm run sample                         # 30 秒样片
+python scripts/audio_report.py out/wide.mp4 audio-report.txt
+python scripts/make_narration.py       # 重出 narration.md
+FF=/path/to/ffmpeg bash scripts/build_bgm.sh   # 重建 BGM 床
+```
 
 ## 六 现成件（复用，不重写）
 
@@ -95,5 +108,6 @@ python scripts/check_shots.py          # 分镜自检（时长、字数、颜色
 
 ## 六 项目
 
-1. 《门阀之争：用中古动力学拆双方》——90 秒 8 镜，v1，**已否**（无 BGM、无解说、密度低），留作参照。
-2. 《三种世家：秦到宋的三百年换手》——300 秒 6 幕 64 刀，v2，见 `docs/brief-v2.md` 与 `shots/README.md`。
+1. 《门阀之争：用中古动力学拆双方》——90 秒 8 镜，v1，**已否**（无 BGM、无解说、密度低）。
+2. 《三种世家：从秦到宋的一千五百年》——300 秒 6 幕 64 刀。v2 定骨架，v3 修音频与三处画面判断；
+   片纲见 `docs/brief-v2.md`／`docs/brief-v3.md`，验收见 `shots/README.md`。

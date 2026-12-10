@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Composition, Series } from "remotion";
 import shots from "../shots/shots.json";
 import { BeatView, type Act, type Beat, type Meta } from "./Scene";
 import { FPS } from "./theme";
-import bgm from "../assets/bgm/bed-echoes-of-time-v2.mp3";
+import bgm from "../assets/bgm/bed-v3.mp3";
 
 const META = (shots as any).meta as Meta;
 const ACTS = (shots as any).acts as Act[];
@@ -19,11 +19,36 @@ const MARK_DROP: Record<string, number> = {};
 for (const m of META.timeline.marks) MARK_DROP[m.at] = GSTART[m.at] ?? Infinity;
 
 const total = ALL.reduce((s, b) => s + Math.round(b.sec * FPS), 0);
+
+// ── 音频自动化（v3）──────────────────────────────────────────
+// 呼吸处：−6 dB，前后各 0.25 s 斜坡，只压 1.2 s（不再整刀静音）
+// 声断：全片只留一次，在 450 国史案折断那一刻，0.25 s
+const DUCK = Math.pow(10, -6 / 20);
+const BREATH = ALL.filter((b) => b.breathe)
+  .map((b) => {
+    const s0 = GSTART[b.id];
+    const mid = s0 + b.sec / 2;
+    return { a: mid - 0.6, b: mid + 0.6 };
+  });
+const MUTE = { a: GSTART["3.6"] + 2.6, b: GSTART["3.6"] + 2.85 };
+const ramp = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const bgmVol = (f: number) => {
+  const t = f / FPS;
+  let v = 1;
+  for (const w of BREATH) {
+    const down = ramp(t, w.a, w.a + 0.25);
+    const up = 1 - ramp(t, w.b - 0.25, w.b);
+    const k = Math.min(down, up);          // 0 = 未压，1 = 压住
+    v = Math.min(v, 1 - (1 - DUCK) * k);
+  }
+  if (t >= MUTE.a && t < MUTE.b) v = 0;
+  return v;
+};
 const fr = (s: number) => Math.round(s * FPS);
 
 const Film: React.FC<{ W: number; H: number }> = ({ W, H }) => (
   <AbsoluteFill>
-    <Audio src={bgm} />
+    <Audio src={bgm} volume={bgmVol} />
     <Series>
       {ACTS.map((a) => (
         <Series.Sequence key={a.id} durationInFrames={fr(a.sec)} name={`幕 ${a.id} ${a.title}`}>
@@ -44,7 +69,7 @@ const Film: React.FC<{ W: number; H: number }> = ({ W, H }) => (
 /** 逐刀播放指定几刀（样片），GSTART 仍按全片算，时间轴标记不乱。 */
 const Pick: React.FC<{ ids: string[]; W: number; H: number }> = ({ ids, W, H }) => (
   <AbsoluteFill>
-    <Audio src={bgm} startFrom={0} />
+    <Audio src={bgm} volume={bgmVol} />
     <Series>
       {ids.map((id) => {
         const act = ACTS.find((a) => a.beats.some((b) => b.id === id))!;

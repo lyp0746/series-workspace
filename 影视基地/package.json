@@ -9,7 +9,10 @@
     "still": "remotion still src/index.tsx Douyin out/still.png --frame=60",
     "check": "python scripts/check_shots.py",
     "render:clips": "bash scripts/cut_clips.sh",
-    "sample": "remotion render src/index.tsx Sample30 out/sample30.mp4 && remotion render src/index.tsx Sample30v out/sample30v.mp4"
+    "sample": "remotion render src/index.tsx Sample30 out/sample30.mp4 && remotion render src/index.tsx Sample30v out/sample30v.mp4",
+    "audio:report": "python scripts/audio_report.py out/wide.mp4 audio-report.txt",
+    "audio:bgm": "bash scripts/build_bgm.sh",
+    "narration": "python scripts/make_narration.py"
   },
   "dependencies": {
     "@remotion/captions": "4.0.549",
