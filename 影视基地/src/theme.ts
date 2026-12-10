@@ -10,8 +10,10 @@ export const T = {
   a: "#0072B2",        // 甲 经学律学
   b: "#D55E00",        // 乙 兵权
   c: "#009E73",        // 丙 坞堡簿书
-  fontSerif: '"Source Han Serif SC","Songti SC","SimSun",serif',
-  fontSans: '"Microsoft YaHei","Noto Sans SC",sans-serif',
+  // 本机实际装了的思源系（SourceHanSansCN／NotoSansSC-VF／NotoSerifSC-VF），
+  // 后面两档是 macOS／旧 Windows 的退路。
+  fontSerif: '"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif',
+  fontSans: '"Noto Sans SC","Source Han Sans CN","Microsoft YaHei","SimSun",sans-serif',
   // 节奏（ms → 帧由 fps 换算；见 docs/rhythm.md）
   enter: 350,
   exit: 250,           // = enter × 0.71

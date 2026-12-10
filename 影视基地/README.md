@@ -68,21 +68,22 @@ python scripts/check_shots.py          # 分镜自检（时长、字数、颜色
 
 **改进四条**：① 一镜只让一个量动，每镜 ≥2.5 秒；② 字幕由 `shots.json` 的秒数驱动，不信 TTS 时间戳；③ 段落切换对齐 BGM 小节线（`beat` 字段）；④ 灰条＝说不出，敢留白。
 
-## 五之二 现状（2026-12-10）
+## 五之二 现状（2026-12-11）
 
-**骨架已就位，依赖未装**（按作者要求"先别做"）：
+**首个项目已出片**（依赖已装，check exit 0）：
 
 | 文件 | 状态 |
 |---|---|
-| `package.json`／`tsconfig.json`／`remotion.config.ts` | 已写（remotion **4.0.549**，Douyin 1080×1920／Wide 1920×1080） |
-| `src/theme.ts` | 已写（纸面／金线／宋体＋Times／Okabe–Ito；`enter 350`／`exit 250`／`stagger 60`） |
-| `src/Scene.tsx` | 已写（读 `shots.json` → SVG；支持 title／text／band／axis／dot／grey／arrow；页脚带快照日） |
-| `src/Root.tsx` | 已写（`Series` 串 8 段，两个 Composition） |
-| `shots/shots.json` | **已写 8 段 90.1 秒**，每段带 `cuts`（2–4） |
-| `scripts/check_shots.py` | 已写，**exit 0**（段长／刀长／同长／呼吸点／颜色／数字） |
-| `assets/bgm/` | 空（选曲标准已写，待选） |
+| `package.json`／`tsconfig.json`／`remotion.config.ts` | 已装（remotion **4.0.549**；`typescript` 改成 **5.5.4**——原写的 5.5.0 在 npm 上不存在，`npm i` 报 ETARGET） |
+| `src/theme.ts` | 字体换成实装的思源系（`Noto Serif SC`／`Noto Sans SC`），其余配色不变 |
+| `src/Scene.tsx` | 已扩展：段落／刀／入场错峰、字幕（`caps`）、打断式三档（`interrupt`）、呼吸（`still`／`blank`）、划掉（`strikeAt`）、退成描述（`dimAt`）、亮一格（`litAt`）、横版布局映射 |
+| `src/Root.tsx` | `Douyin` 1080×1920／`Wide` 1920×1080／`Sample` 12 s 验收样片 |
+| `shots/shots.json` | 8 段 90.1 秒，段数与刀数未改；画面、字幕、三档全部填入 |
+| `scripts/check_shots.py` | **exit 0**（4 处呼吸、38 个元素、零告警） |
+| `assets/bgm/` | 仍空：本版按纪律出**默片＋字幕**（不合成、不 TTS），BGM 另择 |
+| `out/` | `douyin.mp4`（1080×1920，90.10 s）／`wide.mp4`（1920×1080，90.10 s）／`sample.mp4`（12.00 s） |
 
-**首次开工只需三行**：`npm i` → `npm run check` → `npx remotion studio`。
+**三行**：`npm i` → `python scripts/check_shots.py` → `npx remotion studio`。
 
 ## 六 现成件（复用，不重写）
 
