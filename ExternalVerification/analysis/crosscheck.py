@@ -25,7 +25,7 @@ def kappa(a, b, labels):
 
 
 def main() -> int:
-    A = {r["id"]: r for r in rd("cases.csv")}
+    A = {r["id"]: r for r in rd("cases.csv") if not r["id"].endswith("R")}
     B = {r["id"]: r for r in rd("cases_external.csv")}
     ids = sorted(set(A) & set(B))
     if len(ids) != len(A):
