@@ -18,7 +18,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(BASE, "source", "paper.md")
 DATA = os.path.join(BASE, "data")
 FIGS = os.path.join(BASE, "assets", "figures")
-OUT = os.path.join(BASE, "外验_粗码与裂图之间的那一层.md")
+OUT = os.path.join(BASE, "隔验_粗码与裂图之间的那一层.md")
 
 
 def table(name: str) -> str:

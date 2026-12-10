@@ -2,7 +2,7 @@
 # 打包：主文件 + 图件 + MANIFEST（论文体例；不依赖书仓的 build 链）
 set -euo pipefail
 cd "$(dirname "$0")"
-SRC="外验_粗码与裂图之间的那一层"
+SRC="隔验_粗码与裂图之间的那一层"
 OUT="release"
 rm -rf "$OUT"; mkdir -p "$OUT"
 [ -f "$SRC.pdf" ]  || { echo "缺 $SRC.pdf：先跑 python generate_publication_suite.py"; exit 1; }

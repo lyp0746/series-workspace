@@ -1,8 +1,8 @@
-# 外验：粗码与裂图之间的那一层
+# 隔验：粗码与裂图之间的那一层
 
 **验证的分离、协议层垄断与三个判例**
 
-*External Verification: The Layer Between Coarse Codes and Fractures*
+*Separated Verification: The Layer Between Coarse Codes and Fractures*
 
 ---
 
@@ -42,7 +42,7 @@ analysis/audit.py               节数／否证线／禁词／节号引用／声
 generate_publication_suite.py   Markdown → HTML → A4 PDF（通用模板，勿改）
 versions/CHANGELOG.md           内部记录，不进发布包
 上传前检查清单.md                发之前逐条打勾
-外验_….md / .html / .pdf  产物在仓库根
+隔验_….md / .html / .pdf  产物在仓库根
 release.sh                      打包到 release/（先构建再打包）
 ```
 

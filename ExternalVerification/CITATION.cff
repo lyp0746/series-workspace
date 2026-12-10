@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "本文为系列之外的连接件，未发布、无 DOI；引用请用总仓内路径。"
-title: "外验：粗码与裂图之间的那一层"
-title-en: "External Verification: The Layer Between Coarse Codes and Fractures"
+title: "隔验：粗码与裂图之间的那一层"
+title-en: "Separated Verification: The Layer Between Coarse Codes and Fractures"
 abstract: >-
   本文用一个变量替换"信息不足"：Γ＝纠错穿透率，即生成者与验证者的分离度。
   数学、形式系统与普通法之所以没被"封闭自指终将退化"击穿，是因为它们有一个不与
