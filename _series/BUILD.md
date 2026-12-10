@@ -134,3 +134,6 @@ Reader / Explorer / Learn 三张页面已合成一张：`<repo>/assets/<slug>-st
 "$PY" _series/tools/zenodo_publish.py --fix-meta                # 本地元信息（notes/版本）
 "$PY" _series/tools/zenodo_meta_fix.py                          # 线上：重写 related_identifiers（不换版本）
 ```
+## 论文 release 的图件
+
+**release/ 不放图件副本**（2026-12-11 起）：图件唯一来源是各仓 `assets/figures/`；发布 HTML 已 base64 内联，PDF 自带矢量/位图。各仓 `release.sh` 里原来的 `cp ... fig*.png` 行已删；清理掉的 143 张副本（21.0 MB）记在 `_series/review/DELETIONS.md`。
