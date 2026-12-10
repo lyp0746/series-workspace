@@ -48,14 +48,19 @@ def assets():
         src = max(cands, key=os.path.getmtime)
         out.append((src, f"{p}.pdf"))
     rel = os.path.join(ROOT, "合集", "release")
-    # 资产名一律 ASCII：GitHub 会把中文名规范化（00-合集-印刷版.pdf → 00-.-.pdf）
-    ASCII = {"00-合集-印刷版.pdf": "collection-print.pdf",
-             "01-合集-电子版.pdf": "collection-ereader.pdf",
-             "合集.epub": "collection.epub",
-             "02-合集.html": "collection.html",
-             "03-合集.md": "collection.md",
-             "04-assets.zip": "collection-assets.zip",
-             "MANIFEST.txt": "MANIFEST.txt", "README.md": "README.md"}
+    # 资产名一律 ASCII（GitHub 会把中文名规范化：00-合集-印刷版.pdf → 00-.-.pdf）
+    # 合集用英文题名 The Tradeoffs of Finite Systems 作前缀。
+    ASCII = {"00-合集-印刷版.pdf": "tradeoffs-of-finite-systems-print.pdf",
+             "01-合集-电子版.pdf": "tradeoffs-of-finite-systems-ereader.pdf",
+             "合集.epub": "tradeoffs-of-finite-systems.epub",
+             "02-合集.html": "tradeoffs-of-finite-systems.html",
+             "03-合集.md": "tradeoffs-of-finite-systems.md",
+             "04-assets.zip": "tradeoffs-of-finite-systems-assets.zip",
+             "MANIFEST.txt": "MANIFEST.txt", "README.md": "README.md",
+             "中道周行集.pdf": "zhongdao-zhouxing-ji.pdf",
+             "得鹿梦鱼：五公里的单向时间、粗码与电子幽灵.pdf": "de-lu-meng-yu.pdf",
+             "风至录：五十七天的日记与问对.pdf": "feng-zhi-lu.pdf",
+             "封域记：剪枝算子、反例吞吐与两座不可干预之界.pdf": "feng-yu-ji.pdf"}
     for name, ascii_name in ASCII.items():
         src = os.path.join(rel, name)
         if os.path.exists(src):
