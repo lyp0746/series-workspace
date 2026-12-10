@@ -52,6 +52,10 @@ python scripts/check_shots.py          # 分镜自检（时长、字数、颜色
 5. **字体与配色只从 `src/theme.ts` 取**，不许在镜头里写死颜色。
 6. **可重渲**：任何一帧都能由 `shots.json` + 代码重新生成；不手搓素材。
 
+## 四之二 节奏（先读这个，再写镜头）
+
+`docs/rhythm.md`：段落钩—承—转—合、镜长 3.5–5 s（最短 1.2／最长 8）、每 20–25 s 一次呼吸、动效只用两种曲线、剪辑点对 72 BPM 小节、每镜 ≤1 概念／3 元素／1 数字。**写 `shots.json` 之前先按那张 27 小节拍子表排一遍。**
+
 ## 五 从 deepseek-promo 借什么，不借什么
 
 **借**：Remotion 工程骨架（`package.json`／`remotion.config.ts`／`Root.tsx` 结构）、`@remotion/captions` 的字幕用法、目录惯例（`public/` 静态资产、`out/` 产物）、`subtitles.srt` 的组织方式。
