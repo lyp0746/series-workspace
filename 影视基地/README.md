@@ -9,7 +9,7 @@
 | **画面** | **SVG + CSS，直接写在 React 里**（不引 iframe、不截屏） | 沿用书里的版式（米色纸面／金线／宋体＋Times／Okabe–Ito）；SVG 是矢量，任意分辨率不糊 |
 | **时间轴** | **Remotion 4.x**（`useCurrentFrame`／`interpolate`／`spring`／`Series`） | 帧级确定性、可重渲、可 diff；同一份代码出 9:16 与 16:9 |
 | **字幕** | `@remotion/captions` + `subtitles.srt` | 与音轨同源，不手对 |
-| **配音／BGM** | Python 生成（`scripts/gen_bgm.py`）＋人工配音或 TTS | 版权干净 |
+| **音频** | **免费可商用纯音乐 BGM**（Pixabay／FMA／Incompetech），人声只自己录 | 程序合成曲听感薄、TTS 机器腔重——这两样是 `deepseek-promo` 效果差的主因，**不搬** |
 | **合成** | Remotion 直接出 MP4（H.264，30fps） | 一步到位 |
 | **备用管道** | Playwright 逐帧截屏 → ffmpeg | 只在"镜头是复杂 DOM/CSS 动画、搬不进 SVG"时用 |
 
@@ -52,7 +52,19 @@ python scripts/check_shots.py          # 分镜自检（时长、字数、颜色
 5. **字体与配色只从 `src/theme.ts` 取**，不许在镜头里写死颜色。
 6. **可重渲**：任何一帧都能由 `shots.json` + 代码重新生成；不手搓素材。
 
-## 五 现成件（复用，不重写）
+## 五 从 deepseek-promo 借什么，不借什么
+
+**借**：Remotion 工程骨架（`package.json`／`remotion.config.ts`／`Root.tsx` 结构）、`@remotion/captions` 的字幕用法、目录惯例（`public/` 静态资产、`out/` 产物）、`subtitles.srt` 的组织方式。
+
+**不借**（三条，都是"效果不满意"的来源）：
+
+1. **程序合成的 BGM**：正弦和弦＋kick，听感薄、节奏假。
+2. **edge-tts 配音**：机器腔重，压平了句子的轻重。
+3. **深色 + 粒子 + 渐变爆炸**的视觉：那是"技术宣传片"的语言，不是你的书。我们换成**米色纸面 + 金线 + 宋体**，动效只做位移与透明度，时长宁慢不快。
+
+**改进四条**：① 一镜只让一个量动，每镜 ≥2.5 秒；② 字幕由 `shots.json` 的秒数驱动，不信 TTS 时间戳；③ 段落切换对齐 BGM 小节线（`beat` 字段）；④ 灰条＝说不出，敢留白。
+
+## 六 现成件（复用，不重写）
 
 - `D:\0_Code\deepseek-md-exporter\deepseek-promo\`：已跑通的 Remotion 工程（`package.json`、`remotion.config.ts`、`src/`、`subtitles.srt`、`gen_bgm.py`、`make_voiceover.py`）。**以它为底板复制到本目录**，不另起新工程。
 - `C:\Users\16103\.pi\agent\skills\remotion-*`（官方 v4.0.530）：create／markup／captions／render。
