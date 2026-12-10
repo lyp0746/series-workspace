@@ -351,12 +351,30 @@ def fig17():
     savefig(os.path.join(FIG, "fig17_Ifail.png"))
 
 
+def fig18():
+    """官修史料 → 可计入的边 → Γ 偏高（示意：三段链）。"""
+    fig, ax = plt.subplots(figsize=(6.8, 2.4))
+    steps = [("官修纪传\n（生成者写的验证报告）", .12, PALETTE["blue"]),
+             ("可计入的边有限\nCap ≪ Vol，差额 Δ 落账外", .42, PALETTE["orange"]),
+             ("Γ 读数偏高\n组织分离被判成「是」", .72, PALETTE["vermillion"])]
+    for txt, x, col in steps:
+        ax.add_patch(plt.Rectangle((x, .35), .2, .42, facecolor=col, alpha=.16, edgecolor=col, lw=1.1))
+        ax.text(x + .1, .56, txt, ha="center", va="center", fontsize=7.8)
+    for x0, x1 in ((.32, .42), (.62, .72)):
+        ax.annotate("", xy=(x1, .56), xytext=(x0, .56),
+                    arrowprops=dict(arrowstyle="->", color="#555", lw=1.1))
+    ax.text(.5, .18, "示意：粗码压掉选任过程，接缝只计可计的边，验证者的可见性因此被系统性低估",
+            ha="center", fontsize=7.2, color="#666")
+    ax.set_xlim(0, 1); ax.set_ylim(0, .8); ax.axis("off")
+    savefig(os.path.join(FIG, "fig18_chain.png"))
+
+
 def main():
     setup()
     R = rows()
     for fn in (fig01, fig02, fig03, fig04, fig05, fig12, fig16):
         fn(R)
-    for fn in (fig06, fig07, fig08, fig09, fig10, fig11, fig13, fig14, fig15, fig17):
+    for fn in (fig06, fig07, fig08, fig09, fig10, fig11, fig13, fig14, fig15, fig17, fig18):
         fn()
     print("figures:", len([f for f in os.listdir(FIG) if f.endswith(".png")]))
 
