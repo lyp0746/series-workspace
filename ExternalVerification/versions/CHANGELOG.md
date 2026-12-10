@@ -1,3 +1,14 @@
+## 2026-12-10　4.7（元数据）：keywords 扩到 25 条；API 改不动的只剩 publisher
+
+- **`.zenodo.json` 的 keywords 扩到 25 条**：原 15 条技术词 ＋ 新 10 条（科学方法论／复杂系统／史学方法／制度史／机器学习评测 及其英文）。理由：本实例**没有 Subjects 字段**，学科标签只能进 keywords。
+- **API 实测结论**（记下来省下一次摸索）：
+  - `subjects:[{"subject":k,"scheme":"custom"}]` 会被写进 **keywords**（这是本实例唯一的入口）；
+  - `license` / `keywords`（legacy）在**新建**时能写入，在**编辑草稿**的 PUT 里会被静默丢弃；
+  - `resource_type` 必须写成 `publication-article`（不是 `{id:"publication",subtype:"article"}`）；
+  - `metadata.publisher` 无论字符串还是对象都写不进，而**发布编辑草稿时它又是必填**（`Missing publisher field required for DOI registration`）——因此**编辑草稿无法经 API 发布**，只能网页端 Edit。
+- **现状态**：记录保持已发布（DOI 不变、7 文件、related 16、keywords 15、license cc-by-4.0）；新增的 10 个学科词**待网页端补**（粘贴列表见下）。已丢弃全部编辑草稿，避免留下半成品。
+- 网页端要粘的 keywords（25 条，一行一条或逗号分隔）：`验证的分离；纠错穿透率；盲编码；四档作废；史料不对易；门阀；粗码；接缝；separation of verification；penetration of correction；blind coding；source asymmetry；menfa；coarse code；seam；科学方法论；复杂系统；史学方法；制度史；机器学习评测；scientific methodology；complex systems；historiography；institutional history；machine learning evaluation`
+
 ## 2026-12-10　4.6（元数据补全）：Related 3 → 16
 
 - **related_identifiers 补到 16 条**（元数据改动，不产生新版本，DOI 不变）：总仓（software）＋论外三件（粗码 `24339909`／裂图 `24681385`／真空球 `24972266`）＋系列 12 件（诠释的权衡 `23416219`、选择的代价 `23388628`、区分的语言 `23345012`、遗忘的边界 `23323276`、涌现的临界 `23440900`、只能选两样 `23440905`、六张账单的对账 `23611757`、谁在切时间轴 `23573011`、轮换的让渡 `23497841`、接缝不在奇点 `23888992`、领域的剖面 `23662889`、同构的强度 `23663026`）。
