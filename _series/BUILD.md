@@ -50,13 +50,17 @@ cd <书>
 - `scripts/build.sh` / `release.sh` 是 CRLF；MSYS bash 会报 `set: pipefail: invalid option`。
   临时用法：`tr -d '\r' < scripts/release.sh > .tmp.sh && bash .tmp.sh && rm .tmp.sh`。
 - 页数变了吗：`pypdf` 数 `release/<书>-print.pdf`；章书签数应等于章数且连号。
+- EPUB 图齐了吗：`"$PY" _series/tools/epub_audit.py <repo>`（应 0 SVG／0 内联／0 缺引用）。
 
 ## 3 EPUB 的图片
 
 - 读者端（Kindle / 多看 / 部分 Kobo / 微信读书）不渲染 `<img src="x.svg">`，2026-12-01 起 EPUB 里全是 PNG。
+- **内联 `<svg>` 也不行**：源文件里的 `<svg …>…</svg>` 若原样进 XHTML，HTML 解析器会把 `viewBox` 小写成 `viewbox`、去掉 SVG 命名空间，读者端同样是空白——而且构建不报错。`bookkit/epub.py` 的 `rasterize_inline_svgs()` 会把它换成 PNG（《真空球》的 23 张图走这条）。
+- **合集不走 bookkit**：`合集/build_collection.py` 的 `build_epub()` 有自己的图片处理，必须同样走 `_svg_png()`；书仓修好不等于合集修好。
 - 位图化链：pymupdf 直接开 SVG（快）；pymupdf 不吃的 SVG（含 `<style>` 选择器的一批）内联进一页 HTML → Chrome 打一页 PDF → pymupdf 出 2 倍图。
 - 千万不要用 `<img src="data:...svg">` 或 `file://` 子资源让 Chrome 截图：本机实测都是白页。
 - PDF/HTML 仍用 SVG，矢量不受影响。
+- **每次重建 EPUB 后跑体检**：`"$PY" _series/tools/epub_audit.py`——应满足 0 个 `.svg`、0 处内联 `<svg>`、0 处缺引用；PNG 头不对或小于 2 KB 也算失败。
 
 ## 4 合集
 
@@ -72,6 +76,7 @@ cd 合集 && "$PY" build_collection.py          # 印刷 + 电子（先量页，
 
 ```bash
 "$PY" _series/lint/lint.py            # error 必须为 0
+"$PY" _series/tools/epub_audit.py     # EPUB 配图：0 SVG／0 内联／0 缺引用
 "$PY" _series/tools/fogcheck.py       # 节长/短节
 "$PY" _series/tools/density.py        # 数字密度
 "$PY" _series/tools/coherence_audit.py

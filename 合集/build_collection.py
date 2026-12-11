@@ -31,6 +31,13 @@ ROOT = os.path.abspath(os.path.dirname(__file__))
 OUT = os.path.join(ROOT, "release")
 BASE = os.path.dirname(ROOT)
 
+
+def _svg_png(raw):
+    """SVG 文本 → PNG 字节（EPUB 用；读者端不渲染 SVG）。"""
+    sys.path.insert(0, os.path.join(BASE, "_series", "tools"))
+    from bookkit.epub import svg_text_to_png
+    return svg_text_to_png(raw)
+
 VOLUMES = [
     ("knowledge-tradeoffs", "卷一", "只能选两样", "从来不及、会忘记到说不清——六个核心，看懂复杂世界的取舍",
      "全书的导览：六个核心是什么，为什么它们其实是同一笔账单。", "front_intro.html"),
@@ -148,8 +155,13 @@ def paper_html(repo, mdname, mode, assets, pi):
         mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif", "svg": "image/svg+xml"}.get(ext, "application/octet-stream")
         data = open(cand, "rb").read()
         if mode == "epub":
-            key = hashlib.md5(data).hexdigest()[:12] + "." + ext
-            assets[key] = data
+            if ext == "svg":
+                png = _svg_png(data.decode("utf-8"))
+                key = hashlib.md5(png).hexdigest()[:12] + ".png"
+                assets[key] = png
+            else:
+                key = hashlib.md5(data).hexdigest()[:12] + "." + ext
+                assets[key] = data
             return f'<img src="assets/img/{key}" alt="figure"/>'
         return f'{pre}src="data:{mime};base64,{base64.b64encode(data).decode()}"{post}'
     html = re.sub(r'(<img[^>]*?)src="([^"]+)"([^>]*)>', rep, html)
@@ -302,8 +314,9 @@ def svg_inline(raw, assets, mode):
     raw = re.sub(r"<\?xml[^>]*\?>", "", raw)
     raw = re.sub(r"<!DOCTYPE[^>]*>", "", raw).strip()
     if mode == "epub":
-        key = hashlib.md5(raw.encode()).hexdigest()[:12] + ".svg"
-        assets[key] = raw
+        png = _svg_png(raw)
+        key = hashlib.md5(png).hexdigest()[:12] + ".png"
+        assets[key] = png
         return f'<img src="assets/img/{key}" alt="figure"/>'
     raw = re.sub(r'(<svg[^>]*?)\swidth="[^"]*"', r"\1", raw, count=1)
     raw = re.sub(r'(<svg[^>]*?)\sheight="[^"]*"', r"\1", raw, count=1)

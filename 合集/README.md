@@ -30,7 +30,7 @@
 | `release/01-合集-电子版.pdf` | B5 电子阅读版，2348 页 |
 | `release/03-合集.md` | 合集 Markdown（约 6.2 MB） |
 | `release/04-assets.zip` | 配图（377 个文件） |
-| `release/合集.epub` | EPUB 3（312 个文档、216 幅图） |
+| `release/合集.epub` | EPUB 3（298 个 XHTML、216 幅图） |
 
 ## 结构
 

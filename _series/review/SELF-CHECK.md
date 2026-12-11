@@ -19,6 +19,7 @@ PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 ```
 
 - 改过书：`cd <book> && "$PY" build_book.py --pdf`，再核页数。
+- 重建过 EPUB（含合集）：`"$PY" _series/tools/epub_audit.py`；必须 0 SVG／0 内联 `<svg>`／0 缺引用，否则读者端是空白图。
 - 改过论文：`"$PY" analysis/assemble.py`（若有）→ `"$PY" generate_publication_suite.py`；无 assemble 的仓先 `cp source/paper.md <根目录成品>.md`。
 - 页数逐件核对（应等于 `_zenodo/registry.json` 的 `页`；粗码／裂图看各自 `release/MANIFEST.txt`）：
 

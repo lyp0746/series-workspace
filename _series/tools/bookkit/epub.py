@@ -65,6 +65,19 @@ def svg_to_png(src):
     return _svg_to_png_chrome(src)
 
 
+def svg_text_to_png(raw):
+    """SVG 文本（含内联片段）→ PNG 字节；补齐命名空间后走 svg_to_png。"""
+    raw = re.sub(r"<\?xml[^>]*\?>", "", raw)
+    raw = re.sub(r"<!DOCTYPE[^>]*>", "", raw).strip()
+    if "xmlns=" not in raw.split(">", 1)[0]:
+        raw = raw.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+    d = tempfile.mkdtemp(prefix="epub-svg-")
+    src = os.path.join(d, "x.svg")
+    with open(src, "w", encoding="utf-8") as fh:
+        fh.write(raw)
+    return svg_to_png(src)
+
+
 def _svg_to_png_chrome(src):
     """SVG → PNG：把 SVG 内联进一页 HTML，Chrome 打成一页 PDF，再用 pymupdf 出图。
 
