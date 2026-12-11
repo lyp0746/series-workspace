@@ -69,7 +69,12 @@ python pipeline/audio_report.py <片目>/out/<标题>-wide.mp4
 
 ## 六 音频
 
-见 `assets/bgm/README.md`：无解说时 BGM 是主音轨（-14.0 ±0.5 LUFS、真峰 -1.5 ~ -1.0 dBTP），呼吸 -6 dB/0.25 s，声断全片一次，音效 0–2 处。**成片必须 ebur128 复测。**
+见 `assets/bgm/README.md`。
+
+- **解说已改口径**：允许 **AI 配音**（与片目风格一致；片尾须标注「配音：<模型>」，不冒充真人）；不再限定"无解说"。
+- 有解说时：人声 **-16 LUFS**（抖音 -14）、BGM **-20 LUFS**、人声段 duck 6 dB；整片 -.14 LUFS 由 loudnorm 收口；真峰 ≤ **-1.0 dBTP**。
+- 无解说时：BGM 即主音轨，**-14.0 ±0.5 LUFS**。
+- 呼吸 -6 dB/0.25 s；声断全片一次；音效 0–2 处。**成片必须 ebur128 复测。**
 
 ## 七 片目
 
