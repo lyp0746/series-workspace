@@ -15,7 +15,7 @@ import io, json, os, subprocess, sys, time, urllib.request, urllib.parse
 
 ROOT = "D:/0_Article"
 GIT = "D:/Git/cmd/git.exe"
-DATE = "2026-12-05"
+DATE = "2026-12-11"
 TAG = DATE
 REPOS = ["knowledge-tradeoffs", "distinction-evolution", "capacity-cascade", "entropy-spiral",
          "impossibility-triangle", "interpretation-tradeoff", "emergence-critical",

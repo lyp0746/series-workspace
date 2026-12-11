@@ -1,12 +1,12 @@
 # 可视化源与哈希（2026-11-26）；三处同源，改一处跑一次 publish_viz.py
 优化的边界.html	137	ca5f9dcd6d86d20f
 六张账单的对账.html	162	d69039d2180213cd
-区分的语言.html	522	f31a613bad0be818
+区分的语言.html	524	e5c17f29c8774b0e
 只能选两样.html	244	fa2e999f98fa69f8
 同构的强度.html	138	c4f8d6d6f6c7f2c9
 容量的三个代理.html	145	e7291e6daef66bec
 开明君主与两层竞争.html	146	d17057b493efe7df
-心灵的分岔.html	615	539d955478aa588b
+心灵的分岔.html	619	f538e36752773867
 接缝不在奇点.html	152	5cd5f60916f0cdd7
 明清湘中驿道体系的 GEPF 三层分析.html	164	2e2996d0b1d590d3
 术语的账单.html	148	fee7384d8fd31d3f
