@@ -12,6 +12,7 @@ import datetime
 import io
 import os
 import re
+import tempfile
 import uuid
 import zipfile
 
@@ -149,6 +150,39 @@ def collect_images(fragment):
     return out
 
 
+INLINE_SVG = re.compile(r"<svg\b[^>]*>.*?</svg>", re.S)
+
+
+def rasterize_inline_svgs(fragment, prefix):
+    """内联 <svg> → PNG。返回（新片段, {包内名: 临时 SVG 路径}）。
+
+    本书的图是内联 SVG，不走 <img src="assets/svg/...">；若直接进 XHTML，
+    HTML 解析器会把 viewBox 小写成 viewbox、去掉 SVG 命名空间，Kindle／多看／
+    部分 Kobo 就整张空白。按 BUILD §3，EPUB 一律先位图化。
+    """
+    images = {}
+    counter = [0]
+
+    def repl(m):
+        block = m.group(0)
+        head = block.split(">", 1)[0]
+        counter[0] += 1
+        name = f"{prefix}-fig{counter[0]}.png"
+        if "xmlns=" not in head:
+            block = block.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+        d = tempfile.mkdtemp(prefix="epub-svg-")
+        src = os.path.join(d, name[:-4] + ".svg")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write(block)
+        images[name] = src
+        mm = re.search(r'aria-label="([^"]*)"', head)
+        alt = mm.group(1) if mm else ""
+        alt = alt.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+        return f'<img class="fig-svg" src="../images/{name}" alt="{alt}"/>'
+
+    return INLINE_SVG.sub(repl, fragment), images
+
+
 # --------------------------------------------------------------- 主体
 def build():
     book = load_json(os.path.join(SOURCE, "book.json"), {})
@@ -165,6 +199,8 @@ def build():
         with open(f, encoding="utf-8") as fh:
             frag = fh.read()
         frag = annotate_headings(frag)
+        frag, inline_imgs = rasterize_inline_svgs(frag, fid)
+        images.update(inline_imgs)
         images.update(collect_images(frag))
         href = f"text/{os.path.splitext(fname)[0]}.xhtml"
         docs.append({"id": fid, "href": href, "title": title,

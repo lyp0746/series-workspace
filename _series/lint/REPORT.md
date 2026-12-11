@@ -6,7 +6,7 @@
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
 | capacity-cascade | ok | 107,187 / 13,532 | 5 |  |
-| constraint-collapse | ok | 238,624 / 5,320 | 6 |  |
+| constraint-collapse | ok | 238,637 / 5,329 | 6 |  |
 | distinction-evolution | ok | 85,707 / 7,575 | 4 |  |
 | emergence-critical | ok | 89,979 / 9,120 | 6 |  |
 | entropy-spiral | ok | 142,582 / 22,074 | 6 |  |
