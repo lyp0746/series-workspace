@@ -49,6 +49,13 @@ const textW = (s: string, size: number) => {
   for (const ch of s) w += (CJK.test(ch) ? size : size * 0.56) + 1;
   return w;
 };
+const em = (s: string) => { let w = 0; for (const ch of s) w += ordOf(ch) > 0x2E7F ? 1 : 0.55; return w; };
+const ordOf = (ch: string) => ch.codePointAt(0) ?? 0;
+/** 收字：估宽超了就把字号按比例降下来（最低 0.62），绝不裁。 */
+const fit = (text: string, size: number, avail: number) => {
+  const need = em(text) * size + text.length;
+  return need <= avail ? size : Math.max(size * 0.62, size * (avail / need));
+};
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a: string, b: string, p: number) => {
   const x = rgb(a), y = rgb(b);
@@ -66,7 +73,7 @@ const prof = (W: number, H: number): Prof => {
     return { W, H, left: 96, cw: W - 192, fs: 0.72, capFs: 50, capLeft: 96, tagY: 58, titleY: 152,
       subY: 218, z0: 250, z1: 720, capY: 812, lineY: 936, srcY: 1006 };
   }
-  return { W, H, left: 96, cw: W - 192, fs: 1.16, capFs: 52, capLeft: 64, tagY: 152, titleY: 262,
+  return { W, H, left: 96, cw: W - 192, fs: 1.00, capFs: 52, capLeft: 64, tagY: 152, titleY: 262,
     subY: 330, z0: 400, z1: 1180, capY: 1268, lineY: 1420, srcY: 1500 };
 };
 
@@ -112,16 +119,10 @@ export const BeatView: React.FC<{
     (m) => (markDrop[m.at] ?? Infinity) <= gStart + t
   );
 
-  // 字幕：按 4.5 字/秒排（朗读级），句间 0.35 s；关键句单屏 2.4 s
-  const durs = beat.caps.map((c) => (beat.key ? 2.4 : Math.max(1.2, c.length / 4.5)));
-  const starts: number[] = [];
-  { let acc = 0; for (const d of durs) { starts.push(acc); acc += d + 0.35; } }
-  let ci = -1, capT = 0;
-  for (let i = 0; i < beat.caps.length; i++) {
-    if (t >= starts[i] && t < starts[i] + durs[i]) { ci = i; capT = t - starts[i]; }
-  }
-  // 关键句那一屏：其余元素压暗
-  const keyWin = beat.key && starts.length > 0 && t >= starts[0] && t < starts[0] + 2.4;
+  // 字幕（v4）：整刀一屏，多行堆叠；语音从刀首 +0.08 s 起，字幕与之同窗
+  const capIn = 0.08;
+  const capOn = t >= capIn;
+  const keyWin = beat.key && t >= capIn && t < capIn + 2.4;
   const keyDim = keyWin ? 0.28 : 1;
 
   return (
@@ -175,7 +176,7 @@ export const BeatView: React.FC<{
             if (o <= 0.001) return null;
 
             if (e.k === "title") {
-              const size = S(e.size ?? 92);
+              const size = fit(e.t ?? "", S(e.size ?? 92), (1 - (e.x ?? 0)) * P.cw - 20);
               return (
                 <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0) + size * 0.8} opacity={o}
                   fontFamily={T.fontSans} fontSize={size} fontWeight={700} fill={T.ink}
@@ -185,7 +186,7 @@ export const BeatView: React.FC<{
               );
             }
             if (e.k === "sub") {
-              const size = S(e.size ?? 44);
+              const size = fit(e.t ?? "", S(e.size ?? 44), (1 - (e.x ?? 0)) * P.cw - 20);
               return (
                 <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.13)} opacity={o}
                   fontFamily={T.fontSerif} fontSize={size} fill={(T as any)[e.c ?? "sub"]}
@@ -195,7 +196,7 @@ export const BeatView: React.FC<{
               );
             }
             if (e.k === "text") {
-              const size = S(e.size ?? 52);
+              const size = fit(e.t ?? "", S(e.size ?? 52), (1 - (e.x ?? 0)) * P.cw - 20);
               return (
                 <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.4)} opacity={o}
                   fontFamily={T.fontSerif} fontSize={size} fill={col} letterSpacing={1}>
@@ -204,7 +205,7 @@ export const BeatView: React.FC<{
               );
             }
             if (e.k === "num") {
-              const size = S(e.size ?? 140);
+              const size = fit(e.t ?? "", S(e.size ?? 140), (1 - (e.x ?? 0)) * P.cw - 20);
               return (
                 <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.3) + size * 0.75} opacity={o}
                   fontFamily={T.fontSans} fontSize={size} fontWeight={700} fill={col}
@@ -263,7 +264,7 @@ export const BeatView: React.FC<{
             }
             if (e.k === "chart") {
               const focus = e.focus ?? 0;
-              const cz0 = Y(0.32), cz1 = Y(0.90);
+              const cz0 = Y(0.37), cz1 = Y(0.93);
               const cy = (v: number) => cz0 + v * (cz1 - cz0);
               const cols = [
                 { x: 0.16, t: "甲 经学律学" },
@@ -363,12 +364,16 @@ export const BeatView: React.FC<{
         </g>
 
         {/* 字幕（一次一行；槽长 = 刀长 / 行数） */}
-        {ci >= 0 && (
-          <g opacity={clamp01(capT / 0.15) * clamp01((durs[ci] - capT) / 0.12) * gFade}>
-            <rect x={P.capLeft - S(16)} y={P.capY - S(34)} width={S(4)} height={S(44)} fill={T.gold} />
-            <text x={P.capLeft} y={P.capY} fontFamily={T.fontSans}
-              fontSize={beat.key ? P.capFs * 1.24 : P.capFs} fontWeight={beat.key ? 700 : 400}
-              fill={T.ink} letterSpacing={1}>{beat.caps[ci]}</text>
+        {capOn && (
+          <g opacity={clamp01((t - capIn) / 0.15) * gFade}>
+            <rect x={P.capLeft - S(16)} y={P.capY - S(34)} width={S(4)}
+              height={S(44) + (beat.caps.length - 1) * P.capFs * 1.28} fill={T.gold} />
+            {beat.caps.map((line, k) => (
+              <text key={k} x={P.capLeft} y={P.capY + k * P.capFs * 1.28}
+                fontFamily={T.fontSans}
+                fontSize={beat.key ? P.capFs * 1.24 : P.capFs} fontWeight={beat.key ? 700 : 400}
+                fill={T.ink} letterSpacing={1}>{line}</text>
+            ))}
           </g>
         )}
 

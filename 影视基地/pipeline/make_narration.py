@@ -1,65 +1,68 @@
 # -*- coding: utf-8 -*-
-"""从 shots.json 生成 narration.md：字幕全文 + 时间码（供作者照读）。"""
-import json, io, sys
+"""从 shots.json ＋ voice.json 生成 narration.md（句级时间码，供照读与后期对轨）。
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-import sys
-P = f"D:/0_Article/影视基地/films/{sys.argv[1] if len(sys.argv)>1 else '三种世家-秦到宋的一千五百年'}/shots.json"
-d = json.load(io.open(P, encoding="utf-8"))
-acts = d["acts"]
+用法：python pipeline/make_narration.py [片目]
+"""
+import json, io, os, sys
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FILMS = os.path.join(BASE, "films")
+
 
 def tc(t):
-    m = int(t // 60); s = t - m * 60
-    return "%d:%04.1f" % (m, s)
+    return "%d:%04.1f" % (int(t // 60), t - 60 * int(t // 60))
 
-rows = []
-t = 0.0
-total_chars = 0
-for a in acts:
-    rows.append({"kind": "act", "t": t, "text": "幕 %s · %s" % (a["id"], a["title"])})
-    for b in a["beats"]:
-        caps = b["caps"]
-        durs = [2.4 if b.get("key") else max(1.2, len(c) / 4.5) for c in caps]
-        acc = t
-        for c, du in zip(caps, durs):
-            rows.append({"kind": "line", "t": acc, "dur": du, "text": c,
-                         "beat": b["id"], "key": b.get("key", False)})
-            acc += du + 0.35
-            total_chars += len(c)
-        t += b["sec"]
 
-out = []
-out.append("# 解说词（朗读级字幕全文）")
-out.append("")
-out.append("《%s》｜总长 %.1f s｜%d 句｜%d 字（%.0f 字/分）" %
-           (d["meta"]["title"], t, sum(1 for r in rows if r["kind"] == "line"),
-            total_chars, total_chars / (t / 60)))
-out.append("")
-out.append("**读法**：每屏一句，按每秒 4.5 字读，句间停 0.35 s；标 ★ 的三句单独停 2.4 s（画面其余元素同时压暗）。")
-out.append("录完后把音轨交给 `assets/bgm/` 同一套混音参数：人声 −14 LUFS，BGM duck 到 −24 LUFS。")
-out.append("")
-out.append("## 全文与时间码")
-out.append("")
-out.append("| 时间码 | 时长 | 句 |")
-out.append("|---|---|---|")
-for r in rows:
-    if r["kind"] == "act":
-        out.append("| **%s** | | **%s** |" % (tc(r["t"]), r["text"]))
-    else:
-        out.append("| %s | %.1f s | %s%s |" % (tc(r["t"]), r["dur"], "★ " if r["key"] else "", r["text"]))
-out.append("")
-out.append("## 连读稿（不带时间码）")
-out.append("")
-buf = []
-for r in rows:
-    if r["kind"] == "act":
-        if buf:
-            out.append("")
-            buf = []
-        out.append("### %s" % r["text"])
-        out.append("")
-    else:
-        out.append(("★ " if r["key"] else "") + r["text"])
-out.append("")
-io.open("D:/0_Article/影视基地/narration.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
-print("narration.md:", len([r for r in rows if r["kind"] == "line"]), "句", total_chars, "字")
+def main(argv):
+    ds = sorted(d for d in os.listdir(FILMS) if os.path.isdir(os.path.join(FILMS, d)))
+    D = os.path.join(FILMS, argv[0] if argv else ds[0])
+    film = json.load(io.open(os.path.join(D, "film.json"), encoding="utf-8"))
+    shots = json.load(io.open(os.path.join(D, "shots.json"), encoding="utf-8"))
+    vp = os.path.join(D, "voice.json")
+    voice = json.load(io.open(vp, encoding="utf-8")) if os.path.exists(vp) else None
+    vmap = {l["beat"]: l for l in voice["lines"]} if voice else {}
+
+    acts = shots["acts"]
+    t, total_chars = 0.0, 0
+    L = []
+    L.append("# 解说词（配音稿 ＋ 句级时间码）")
+    L.append("")
+    L.append("《%s：%s》｜%d 幕｜%.1f s" % (film["title"], film["subtitle"], len(acts), film["duration_sec"]))
+    if voice:
+        L.append("")
+        L.append("配音：**%s**（%s，rate %s，pitch %s，%s）——AI 语音，非真人。"
+                 % (voice["voice"], voice["model"], voice["rate"], voice["pitch"], voice["date"]))
+    L.append("")
+    L.append("一句一刀：每句从刀首 +0.08 s 起播，不跨刀；时间码 = 句中语音的起点与时长。")
+    L.append("")
+    L.append("| 时间码 | 语音时长 | 刀 | 字幕 | 句 |")
+    L.append("|---|---|---|---|---|")
+    for a in acts:
+        L.append("| **%s** | | | | **幕 %s · %s** |" % (tc(t), a["id"], a["title"]))
+        for b in a["beats"]:
+            v = vmap.get(b["id"])
+            dur = "%.1f s" % v["speech"] if v else "—"
+            caps = " / ".join(b["caps"])
+            L.append("| %s | %s | %s | %s | %s |" % (tc(t), dur, b["id"], caps, b.get("voice", "")))
+            total_chars += len(b.get("voice") or "".join(b["caps"]))
+            t += b["sec"]
+    L.append("")
+    L.append("共 %d 句｜%d 字｜%.1f s｜%.2f 字/秒（按整片时长）" %
+             (sum(len(a["beats"]) for a in acts), total_chars, t, total_chars / t))
+    L.append("")
+    L.append("## 连读稿")
+    L.append("")
+    for a in acts:
+        L.append("### 幕 %s · %s" % (a["id"], a["title"]))
+        L.append("")
+        for b in a["beats"]:
+            L.append(b.get("voice") or "".join(b["caps"]))
+        L.append("")
+    io.open(os.path.join(D, "narration.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print("narration.md：%d 句 / %d 字 / %.1f s" % (sum(len(a["beats"]) for a in acts), total_chars, t))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

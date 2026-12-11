@@ -72,3 +72,19 @@ v1 是默片，被否；v2 的第一条硬指标就是"BGM 必须在"。选曲�
 ②不做 TTS（机器腔压平句子）；③不加音效（片纲允许 ≤2 处，本片 0 处，避免与字幕抢注意力）。
 
 要换曲时：改 `scripts/build_bgm.sh` 的 `SRC_URL`，跑一遍，把实测 LUFS/BPM 填回上表，重渲两条。
+
+## 七 v4：加人声后的混音登记（2026-12-11）
+
+| 项 | 值 |
+|---|---|
+| BGM | 同 v3 的 `bed-v3.mp3`（Kevin MacLeod《Echoes of Time v2》，CC BY 4.0，60–62 BPM，LRA 2.0） |
+| 人声 | edge-tts · zh-CN-YunjianNeural，rate +45%，pitch −2Hz；**1462 字／64 句** |
+| 人声响度 | **−16.0 LUFS**（`voice-16.wav`） |
+| BGM 响度 | **−20.0 LUFS**（混音前，床不变） |
+| Duck | 人声段 **−6 dB**，0.15 s 斜坡（由 `pipeline/mix.py` 按 voice.json 的句级区间算） |
+| 成片 | **−14.0 LUFS**／真峰 **−1.1 dBTP**／LRA 3.4（ebur128 实测） |
+| 声断 | v4 取消（v3 的 0.25 s 全静音与配音冲突）；呼吸处改由人声自然停顿承担 |
+| 音效 | 仍 0 处 |
+
+产物：`bgm/master.mp3`（渲染器只放这一条）；人声切片与中间 wav 不进版本（`.gitignore`），
+`pipeline/make_voice.py` + `pipeline/mix.py` 可重跑。片尾两行署名：配音模型名 ＋ BGM 的 CC BY。

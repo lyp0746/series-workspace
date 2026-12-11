@@ -9,7 +9,7 @@
 | 画面 | **SVG + CSS 写在 React 里**（不用 iframe、不截屏） | 沿用书里的版式；矢量，任意分辨率不糊 |
 | 时间轴 | **Remotion 4.0.549** | 帧级确定性、可重渲、可 diff；一套代码出 9:16 与 16:9 |
 | 字幕 | `@remotion/captions` / 片目内 `shots.json` 的 caps | 与镜头同源，不手对 |
-| 音频 | **免费可商用纯音乐**，母带链 `pipeline/build_bgm.sh` | 不用程序合成曲、不用 TTS |
+| 音频 | **免费可商用纯音乐**（母带链 `pipeline/build_bgm.sh`）＋ **AI 配音**（`pipeline/make_voice.py`，标模型名） | 不用程序合成曲；配音必须署名，不冒充真人 |
 | 备用管道 | Playwright 逐帧 → ffmpeg | 仅当镜头是复杂 DOM/CSS 动画时 |
 
 ## 二 目录契约（共享 / 片目分离）
@@ -18,7 +18,8 @@
 影视基地/
 ├── src/                    共享渲染器：theme.ts / Scene.tsx / Root.tsx / current.ts（生成）
 ├── pipeline/               共享脚本：use.py / check_shots.py / build_bgm.sh / ride_bed.py /
-│                           make_narration.py / audio_report.py / render.sh / cut_clips.sh
+│                           make_voice.py（TTS）/ mix.py（人声＋BGM）/ make_narration.py /
+│                           audio_report.py / render.sh / cut_clips.sh
 ├── assets/                 共享静态：fonts/、bgm/bed.mp3（由 use.py 从片目拷入，稳定路径）
 ├── docs/rhythm.md          共享节奏规范（段/刀/呼吸/曲线/拍子/生态做法）
 └── films/<片目目录>/        一个视频一个目录，**目录名＝标题**（不带 v1/v2）
@@ -55,7 +56,9 @@ npm run studio                          # 预览
 bash pipeline/render.sh <片目> all       # wide + douyin + sample30 + 三段切片
 bash pipeline/build_bgm.sh <片目>        # 重建母带（响度打点自动打印）
 python pipeline/make_narration.py <片目> # 从 shots.json 生成 narration.md
-python pipeline/audio_report.py <片目>/out/<标题>-wide.mp4
+python pipeline/make_voice.py <片目>     # TTS 逐刀 → voice.wav ＋ voice.json（一句一刀）
+python pipeline/mix.py <片目>            # 人声 −16 ＋ BGM −20（duck 6）→ −14 LUFS master
+python pipeline/audio_report.py <片目>   # 人声与成片各一份响度打点
 ```
 
 ## 五 内容纪律（与书同一条）

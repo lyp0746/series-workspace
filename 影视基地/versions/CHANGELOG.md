@@ -2,6 +2,20 @@
 
 > 一行一期：日期 ＋ 改了什么。不建目录副本，不写 v1/v2 目录。
 
+## 2026-12-11 · v4《三种世家：从秦到宋的一千五百年》——上 AI 配音、修屏幕完整性
+
+- **解说**：字幕版（993 字）→ 录像版 **1462 字**（4.87 字/秒，按 5.0 字/秒写）；六幕各三件事齐，
+  每句一刀：从刀首 +0.08 s 起播，不跨刀（voice.json 逐句可核）。字幕由解说稿按标点切行，与配音同源。
+- **配音**：edge-tts 7.4.2 · **zh-CN-YunjianNeural**（中低音），rate +45%，pitch −2Hz；
+  片尾标「配音：edge-tts · zh-CN-YunjianNeural（AI 语音）」，不冒充真人。`pipeline/make_voice.py`。
+- **混音**：人声 −16 LUFS、BGM −20 LUFS、人声段 duck −6 dB（0.15 s 斜坡）、整片 **−14.0 LUFS**／真峰 **−1.1 dBTP**；
+  `pipeline/mix.py` 出一轨 master，渲染器只放这一条（v3 的呼吸/声断自动化停用）。`audio-report.txt` 人声与成片各一份。
+- **屏幕完整性**：渲染器加自动收字（估宽超列宽按比例降字号，下限 0.62，绝不裁）；竖版字号 1.16 → 1.00（按栏宽比例）；
+  字幕改「整刀一屏、多行堆叠」；剖面图整体下移，避免副题与轴注相撞。
+  `pipeline/check_shots.py` 新增五条：安全区、估宽不超（两套版式都算）、单行 ≤18 字、每刀 ≤刀长×6 字/秒、长句必须切行。
+- 骨架未动：6 幕 64 刀 300.1 s、七学者剖面、打断三档只一次（450）、三色只用 theme、禁 #hex／渐变／粒子。
+- 产物：`三种世家-wide/douyin/douyin-1..3/sample30.mp4`、`audio-report.txt`、`narration.md`（句级时间码）、`voice.json`。
+
 ## 2026-12-11 · 流水线改造（多片共用一套引擎）
 
 - **目录改为多片**：`films/<片目标题>/` 一片一目录（film.json／shots.json／narration.md／bgm／materials／docs／notes／out）；共享件上移为 `src/`（渲染器）、`pipeline/`（脚本）、`assets/fonts`、`assets/bgm/bed.mp3`、`docs/rhythm.md`。

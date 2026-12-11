@@ -26,7 +26,8 @@ def main(argv):
     beats = shots.get("beats") or [b for a in shots.get("acts", []) for b in a.get("beats", [])]
     total = sum(b.get("sec", 0) for b in beats)
     # BGM 复制到稳定路径：渲染器只认 assets/bgm/bed.mp3
-    src_bgm = os.path.join(p, film.get("audio", {}).get("bgm", ""))
+    au = film.get("audio", {})
+    src_bgm = os.path.join(p, au.get("master") or au.get("bgm", ""))
     if os.path.exists(src_bgm):
         import shutil
         dst = os.path.join(BASE, "assets", "bgm", "bed.mp3")

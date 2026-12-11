@@ -1,79 +1,96 @@
 # -*- coding: utf-8 -*-
-"""成片响度报告：ebur128 的 100 ms 帧 → 10 秒窗最大/最小/CDF。用法：python scripts/audio_report.py out/wide.mp4"""
-import subprocess, sys, re, io, os
+"""响度报告：人声与成片各一份（ebur128 100 ms 帧 → 10 s 窗 ＋ CDF）。
 
+用法：python pipeline/audio_report.py [片目] [--voice voice.wav] [--master bgm/master.mp3]
+"""
+import json, io, math, os, re, subprocess, sys
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FILMS = os.path.join(BASE, "films")
 FF = os.environ.get("FF", "ffmpeg")
-src = sys.argv[1] if len(sys.argv) > 1 else "out/wide.mp4"
-out = sys.argv[2] if len(sys.argv) > 2 else "audio-report.txt"
 
-p = subprocess.run([FF, "-hide_banner", "-nostats", "-i", src, "-af", "ebur128=peak=true",
-                    "-f", "null", "-"], stderr=subprocess.PIPE)
-txt = p.stderr.decode("utf-8", "replace")
 
-M, S, T = [], [], []
-for line in txt.splitlines():
-    m = re.search(r"t:\s*([0-9.]+).*?M:\s*(-?[0-9.]+)\s*S:\s*(-?[0-9.]+)", line)
-    if m:
-        T.append(float(m.group(1))); M.append(float(m.group(2))); S.append(float(m.group(3)))
-summary = {}
-for key, pat in (("I", r"I:\s*(-?[0-9.]+) LUFS"), ("LRA", r"LRA:\s*(-?[0-9.]+) LU"),
-                 ("TP", r"Peak:\s*(-?[0-9.]+) dBFS")):
-    mm = re.findall(pat, txt.split("Summary:")[-1] if "Summary:" in txt else txt)
-    if mm: summary[key] = float(mm[-1])
+def probe(path):
+    p = subprocess.run([FF, "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true",
+                        "-f", "null", "-"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    t = p.stderr
+    M, S, T = [], [], []
+    for line in t.splitlines():
+        m = re.search(r"t:\s*([0-9.]+).*?M:\s*(-?[0-9.]+)\s*S:\s*(-?[0-9.]+)", line)
+        if m:
+            T.append(float(m.group(1))); M.append(float(m.group(2))); S.append(float(m.group(3)))
+    tail = t.split("Summary:")[-1]
+    I = float(re.findall(r"I:\s*(-?[0-9.]+) LUFS", tail)[-1]) if re.findall(r"I:\s*(-?[0-9.]+) LUFS", tail) else float("nan")
+    LRA = float(re.findall(r"LRA:\s*(-?[0-9.]+) LU", tail)[-1]) if re.findall(r"LRA:\s*(-?[0-9.]+) LU", tail) else float("nan")
+    TP = float(re.findall(r"Peak:\s*(-?[0-9.]+) dBFS", tail)[-1]) if re.findall(r"Peak:\s*(-?[0-9.]+) dBFS", tail) else float("nan")
+    return {"I": I, "LRA": LRA, "TP": TP, "M": M, "T": T}
 
-def win(vals, ts, span=10.0):
-    buckets = {}
-    for v, t in zip(vals, ts):
+
+def windows(M, T, span=10.0):
+    b = {}
+    for v, t in zip(M, T):
         if v <= -70: continue
-        k = int(t // span)
-        buckets.setdefault(k, []).append(10 ** (v / 10.0))
+        b.setdefault(int(t // span), []).append(10 ** (v / 10.0))
     out = []
-    for k in sorted(buckets):
-        xs = buckets[k]
-        if len(xs) < span * 5:   # 窗内样本不足 5 s，不报
-            continue
-        out.append((k * span, 10 * __import__("math").log10(sum(xs) / len(xs))))
+    for k in sorted(b):
+        if len(b[k]) < span * 5: continue
+        out.append((k * span, 10 * math.log10(sum(b[k]) / len(b[k]))))
     return out
 
-W = win(M, T)
-Mv = [v for v in M if v > -70]
-Mv_sorted = sorted(Mv)
-def pct(q):
-    i = min(len(Mv_sorted) - 1, max(0, int(round(q * (len(Mv_sorted) - 1)))))
-    return Mv_sorted[i]
 
-lines = []
-lines.append("响度报告 · %s" % src)
-lines.append("生成：ffmpeg ebur128（100 ms 帧）→ 10 s 窗聚合；脚本 scripts/audio_report.py")
-lines.append("")
-lines.append("一 整片")
-lines.append("  整合响度 I      %.1f LUFS      （目标 −14.0 ±0.5）" % summary.get("I", float("nan")))
-lines.append("  真峰 TP         %.1f dBTP      （目标 −1.5 ~ −1.0）" % summary.get("TP", float("nan")))
-lines.append("  响度范围 LRA    %.1f LU        （母带级骑行后；v2 是 16.1）" % summary.get("LRA", float("nan")))
-lines.append("")
-lines.append("二 10 秒窗（%d 个）" % len(W))
-if W:
-    vals = [v for _, v in W]
-    lines.append("  最大 %.1f LUFS @ %d s" % (max(vals), W[vals.index(max(vals))][0]))
-    lines.append("  最小 %.1f LUFS @ %d s" % (min(vals), W[vals.index(min(vals))][0]))
-    lines.append("  极差 %.1f LU（验收：前后 10 秒差 ≤1.5 LU）" % (max(vals) - min(vals)))
-    lines.append("  首窗 %.1f ／ 末窗 %.1f ／ 差 %.1f LU" % (vals[0], vals[-1], abs(vals[0] - vals[-1])))
-    lines.append("  逐窗：")
-    for at, v in W:
-        bar = "█" * max(0, int(round((v + 20) * 3)))
-        lines.append("    %3d–%3d s  %6.1f  %s" % (at, at + 10, v, bar))
-lines.append("")
-lines.append("三 瞬时响度 CDF（100 ms 帧，M）")
-lines.append("  样本 %d" % len(Mv))
-for q in (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95):
-    lines.append("  P%02d  %6.1f LUFS" % (int(q * 100), pct(q)))
-lines.append("  ≥ −16 LUFS 的比例：%.0f%%" % (100.0 * sum(1 for v in Mv if v >= -16) / len(Mv)))
-lines.append("  ≥ −18 LUFS 的比例：%.0f%%" % (100.0 * sum(1 for v in Mv if v >= -18) / len(Mv)))
-lines.append("")
-lines.append("四 自动化")
-lines.append("  呼吸 16 处：−6 dB，0.25 s 斜坡，各压 1.2 s（不再整刀静音）")
-lines.append("  声断 1 处：450 国史案折断瞬间，0.25 s 全静音（全片仅此一次）")
-lines.append("  片头淡入 0.5 s；片尾淡出 0.9 s；BGM 无人声、无音效")
-lines.append("")
-io.open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
-sys.stdout.reconfigure(encoding="utf-8", errors="replace"); print("\n".join(lines[:22]))
+def section(title, r, note=""):
+    L = ["", "── %s ──%s" % (title, ("　" + note) if note else "")]
+    L.append("  整合响度 I      %.1f LUFS" % r["I"])
+    L.append("  真峰 TP         %.1f dBTP" % r["TP"])
+    L.append("  响度范围 LRA    %.1f LU" % r["LRA"])
+    W = windows(r["M"], r["T"])
+    if W:
+        vals = [v for _, v in W]
+        L.append("  10 秒窗 %d 个：最大 %.1f（%ds）／最小 %.1f（%ds）／极差 %.1f LU"
+                 % (len(W), max(vals), W[vals.index(max(vals))][0], min(vals),
+                    W[vals.index(min(vals))][0], max(vals) - min(vals)))
+    Mv = sorted(v for v in r["M"] if v > -70)
+    if Mv:
+        q = lambda p: Mv[min(len(Mv) - 1, max(0, int(round(p * (len(Mv) - 1)))))]
+        L.append("  瞬时 CDF（%d 帧）：P10 %.1f／P50 %.1f／P90 %.1f"
+                 % (len(Mv), q(0.10), q(0.50), q(0.90)))
+        L.append("  ≥ −18 LUFS 的比例 %.0f%%" % (100.0 * sum(1 for v in Mv if v >= -18) / len(Mv)))
+    return L
+
+
+def main(argv):
+    args = [a for a in argv if not a.startswith("--")]
+    opts = dict(a[2:].split("=", 1) for a in argv if a.startswith("--"))
+    ds = sorted(d for d in os.listdir(FILMS) if os.path.isdir(os.path.join(FILMS, d)))
+    D = os.path.join(FILMS, args[0] if args else ds[0])
+    vpath = opts.get("voice") or os.path.join(D, "voice-16.wav")
+    mpath = opts.get("master") or os.path.join(D, "bgm", "master.mp3")
+    voice = json.load(io.open(os.path.join(D, "voice.json"), encoding="utf-8")) \
+        if os.path.exists(os.path.join(D, "voice.json")) else {}
+
+    L = ["响度报告 · %s" % os.path.basename(D.rstrip("/\\")),
+         "生成：ffmpeg ebur128（100 ms 帧）→ 10 s 窗聚合；脚本 pipeline/audio_report.py", ""]
+    L.append("一 混音目标（brief-v4 §二）")
+    L.append("  人声 −16 LUFS｜BGM −20 LUFS｜人声段 duck −6 dB｜整片 −14.0 ±0.5 LUFS｜真峰 ≤ −1.0 dBTP")
+    if voice:
+        L.append("  配音：%s · %s · rate %s · pitch %s · %s"
+                 % (voice.get("model", "?"), voice.get("voice", "?"), voice.get("rate", "?"),
+                    voice.get("pitch", "?"), voice.get("date", "?")))
+        L.append("  说词 %d 字／%d 句；语音总长 %.0f s（%.2f 字/秒）"
+                 % (voice.get("total_chars", 0), len(voice.get("lines", [])),
+                    voice.get("speech_sec", 0),
+                    voice.get("total_chars", 1) / max(1, voice.get("speech_sec", 1))))
+    L += section("人声（voice-16.wav，归一后）", probe(vpath), "目标 −16 LUFS")
+    L += section("成片（master）", probe(mpath), "目标 −14.0 LUFS／TP ≤ −1.0")
+    L += ["", "二 自动化", "  每句从刀首 +0.08 s 起播，不跨刀；人声段 BGM 自动 duck 6 dB（0.15 s 斜坡）",
+          "  片头淡入 0.5 s；片尾淡出 0.9 s（在 BGM 床上，混音前完成）", ""]
+    out = os.path.join(D, "audio-report.txt")
+    io.open(out, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print("\n".join(L[:26]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

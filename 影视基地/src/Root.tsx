@@ -33,7 +33,9 @@ const BREATH = ALL.filter((b) => b.breathe)
 const BREAK = (FILM as any).audio?.breakbeat ?? Object.keys(GSTART)[0];
 const MUTE = { a: GSTART[BREAK] + 2.6, b: GSTART[BREAK] + 2.6 + ((FILM as any).audio?.mute_sec ?? 0.25) };
 const ramp = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const AUTO = ((FILM as any).audio?.mode ?? "bgm-only") !== "master";
 const bgmVol = (f: number) => {
+  if (!AUTO) return 1;
   const t = f / FPS;
   let v = 1;
   for (const w of BREATH) {

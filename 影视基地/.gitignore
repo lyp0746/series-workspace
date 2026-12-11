@@ -4,3 +4,8 @@ out/
 *.mp4
 src/current.ts
 assets/bgm/bed.mp3
+# 派生：TTS 原始切片与中间 wav（voice.json 是记录，voice 目录可重跑 make_voice.py）
+films/*/voice/
+films/*/voice.wav
+films/*/voice-16.wav
+films/*/bgm/_mix/
