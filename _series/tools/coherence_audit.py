@@ -36,11 +36,32 @@ def cn(s):
 # ---------------------------------------------------------------- 书目
 
 def items():
+    """条目源：inventory.tsv 已退役（AGENTS §1）；缺失时按工作区目录扫（与 lint 同法）。"""
+    inv = os.path.join(ROOT, "inventory.tsv")
     out = []
-    for line in read(os.path.join(ROOT, "inventory.tsv")).splitlines():
-        f = line.split("\t")
-        if len(f) > 3:
-            out.append({"kind": f[0].lower(), "repo": f[1], "title": f[3]})
+    if os.path.exists(inv):
+        for line in read(inv).splitlines():
+            f = line.split("\t")
+            if len(f) > 3:
+                out.append({"kind": f[0].lower(), "repo": f[1], "title": f[3]})
+        return out
+    meta = {}
+    reg = os.path.join(ROOT, "_zenodo", "registry.json")
+    if os.path.exists(reg):
+        try:
+            for w in json.loads(read(reg)).get("works", []):
+                if w.get("slug"):
+                    meta[w["slug"]] = w.get("题名") or w.get("书名") or w["slug"]
+        except Exception:
+            meta = {}
+    for repo in sorted(os.listdir(ROOT)):
+        src = os.path.join(ROOT, repo, "source")
+        if not os.path.isdir(src):
+            continue
+        if os.path.exists(os.path.join(src, "book.json")):
+            out.append({"kind": "book", "repo": repo, "title": meta.get(repo, repo)})
+        elif os.path.exists(os.path.join(src, "paper.md")):
+            out.append({"kind": "paper", "repo": repo, "title": meta.get(repo, repo)})
     return out
 
 

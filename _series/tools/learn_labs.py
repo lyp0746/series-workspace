@@ -53,6 +53,18 @@ LABS = {
          "out": {"k": "s", "label": "接住份额", "dp": 3},
          "plot": {"x": "m"}, "note": "永远到不了 1：暗流可以压小，压不到零（第 25 章的指数律）。"},
     ],
+    "prior-entrenchment": [
+        {"kind": "num", "title": "六类走法：seal／force／be 合一个码（duty 只读风险，不进码）",
+         "formula": "seal=0 且 be≥1 → 1／2／3；seal≥1 且 force=0 → 4；seal≥1 且 force≥1 → 5a（码 51）；seal=2 且 force=0 → 5b（码 52）",
+         "expr": "(seal >= 2 && force < 1) ? 52 : (seal >= 1 ? (force >= 1 ? 51 : 4) : (be >= 1 ? 1 : 3))",
+         "params": [
+             {"k": "be", "label": "be 开边事件数", "min": 0, "max": 6, "step": 1, "value": 2},
+             {"k": "seal", "label": "seal 封边级别 0／1／2", "min": 0, "max": 2, "step": 1, "value": 0},
+             {"k": "force", "label": "force 动用强制力 0／1", "min": 0, "max": 1, "step": 1, "value": 0},
+             {"k": "duty", "label": "duty 俗务 0／1／2（只读风险）", "min": 0, "max": 2, "step": 1, "value": 1}],
+         "out": {"k": "code", "label": "走法码（51＝5a、52＝5b）", "dp": 0, "hint": "码只由 seal／force／be 定；三栏之外无第四个输入"},
+         "note": "按第 10 章判定树读：seal=0 一侧是 1／2／3，seal≥1 一侧按 force 分成 4 与 5a／5b。duty 不进码，它读的是封边风险：本仓 duty=2 八行里四行 seal≥1（4/8，同向非全数）；be≥4 的十一人无一封边。本样本 cap 六十行全为 0——那一格是空栏，不是好消息。"},
+    ],
     "capacity-cascade": [
         {"kind": "num", "title": "遗忘的位置：t* = 2c / v²",
          "formula": "t* = 2c / v²　（c：容量；v：新信息到达速度）",
