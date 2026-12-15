@@ -133,7 +133,7 @@ def collect(drop: str):
                     "title": t,
                     "pdf": f"{d}/{os.path.basename(p)}",
                     "pages": n,
-                    "unpub": bool(unp),
+                    "unpub": bool(unp) and not (unp.get("最新版本DOI") or "").strip(),
                     "slug": (w or unp or {}).get("slug", ""),
                     "seq": order.get(t, 10 ** 6),
                     "mtime": os.path.getmtime(p),
