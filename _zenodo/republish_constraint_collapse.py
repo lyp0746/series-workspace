@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""《真空球》新版本（RDM 形态，version=2026-12-18；由 24977558 发，草稿 25246410）。
+"""《真空球》新版本（RDM 形态，version=2026-12-20；由 25246410 发，草稿 25249856）。
 
 用法： python _zenodo/republish_constraint_collapse.py [--draft=25246410] [--go]
-步骤：POST /api/records/24977558/versions（已建草稿 25246410，DOI 已预留 25246410）
+步骤：POST /api/records/25246410/versions（草稿 25249856，DOI 已预留 25249856）
       → 清空继承文件 → 上传 release/ 13 件 + CITATION.cff + LICENSE → PUT 元数据 → 断言 → 发布。"""
 import io, json, os, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,8 +10,8 @@ import api
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = "constraint-collapse"
-V1_ID = "24977558"
-DATE = "2026-12-18"
+V1_ID = "25246410"
+DATE = "2026-12-20"
 CREATOR = {"person_or_org": {"type": "personal", "name": "李毅芃",
                              "given_name": "毅芃", "family_name": "李"},
            "affiliations": [{"name": "独立研究者 / Independent Researcher"}]}

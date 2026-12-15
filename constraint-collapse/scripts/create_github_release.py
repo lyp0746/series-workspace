@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""真空球 2026-12-18 GitHub release：全仓只留一个 tag／一个 release，13 件 ASCII 资产。"""
+"""真空球 2026-12-20 GitHub release：全仓只留一个 tag／一个 release，13 件 ASCII 资产。"""
 import os, subprocess, sys
 import requests
 
@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GIT = os.environ.get("GIT_BIN", r"D:\Git\cmd\git.exe")
 REPO = "lyp0746/constraint-collapse"
 BOOK = "真空球"
-DATE = "2026-12-18"
+DATE = "2026-12-20"
 ASSETS = [
     ("release/constraint-collapse-print.pdf", "constraint-collapse-print.pdf"),
     ("release/constraint-collapse-ereader.pdf", "constraint-collapse-ereader.pdf"),
@@ -48,12 +48,11 @@ def api(tok, method, url, extra_headers=None, **kw):
 def main():
     tag = DATE
     base = f"https://api.github.com/repos/{REPO}"
-    body = ("《真空球》2026-12-18 发布包。第 15 章增两节：15.11「A／N 的来源：对称破缺（假说，C）」"
-            "（二十个实例的对照表、一条写死的否证线 15-A）与 15.12「方向性可干预」；"
-            "附录 D 追加 F25。九条理想化、四轴、四开关、七区的名字未改。"
-            "七部分 35 章；正文 241,162 汉字；印刷版 512 页 A4／电阅版 663 页 B5。"
-            "读者资产 13 件（增 SHA256SUMS；不含 CHANGELOG、校对清单）。本仓只保留这一个 tag 与这一个 release。\n\n"
-            "概念 DOI：10.5281/zenodo.24972266；本版版本 DOI：10.5281/zenodo.25246410。")
+    body = ("《真空球》2026-12-20 发布包。第 15 章 15.11 补「N 有两种」（N₁ 次序不对易／N₂ 方向不对易＝S4a 的 2C 带）＋表 15.9 八行；"
+            "15.12 补「代数学＝分类，变分学＝演化」与「容许反对者」；附录 E 加六分量↔六核心指针。"
+            "九条理想化、四轴、四开关、七区名字与既有节号表号未改。七部分 35 章；正文 241,810 汉字；"
+            "印刷版 513 页 A4／电阅版 665 页 B5。读者资产 13 件（不含 CHANGELOG、校对清单）。本仓只保留这一个 tag 与这一个 release。\n\n"
+            "概念 DOI：10.5281/zenodo.24972266；本版版本 DOI：10.5281/zenodo.25249856。")
     tok = get_token()
     # 删掉其它 release（只留最新一个）
     for page in (1, 2):

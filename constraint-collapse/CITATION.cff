@@ -16,10 +16,10 @@ authors:
     alias: "Li Yipeng"
     email: "1610369302@qq.com"
     affiliation: "独立研究者 / Independent Researcher"
-date-released: "2026-12-18"
-version: "2026-12-18"
+date-released: "2026-12-20"
+version: "2026-12-20"
 license: CC-BY-4.0
-doi: "10.5281/zenodo.25246410"
+doi: "10.5281/zenodo.25249856"
 concept-doi: "10.5281/zenodo.24972266"
 repository-code: "https://github.com/lyp0746/constraint-collapse"
 keywords:

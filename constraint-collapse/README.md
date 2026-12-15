@@ -5,9 +5,9 @@
 *Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*
 
 > **系列**：研究纲领（系列之外的第十二册；不入合集、不占九书席位）
-> **本版 DOI**：[10.5281/zenodo.25246410](https://doi.org/10.5281/zenodo.25246410)　·　**概念 DOI**：[10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)
-> **版本**：2026-12-18　·　35 章 / 7 部分 / 23 图（含 2 张整页图版）/ 241,162 汉字
-> **付印**：印刷版 512 页 A4　·　电阅版 663 页 B5　·　EPUB 3 / 网页版 / Markdown / 单文件工作台齐备
+> **本版 DOI**：[10.5281/zenodo.25249856](https://doi.org/10.5281/zenodo.25249856)　·　**概念 DOI**：[10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)
+> **版本**：2026-12-20　·　35 章 / 7 部分 / 23 图（含 2 张整页图版）/ 241,810 汉字
+> **付印**：印刷版 513 页 A4　·　电阅版 665 页 B5　·　EPUB 3 / 网页版 / Markdown / 单文件工作台齐备
 > **许可**：正文与图 CC BY 4.0　·　代码（`analysis/`、`scripts/`）MIT　·　**下载**：见 [Releases](../../releases)
 
 ---
@@ -26,6 +26,8 @@
 
 不做什么。不做统一理论、不做预测、不做处方、不做宣言；不给年份与幅度，不把方向写成幅度，不把载体当案例，不跨层比读数。只给方向、条件与干预的把手。作用域写死：**只覆盖共享状态的塌陷**，不相交系统记 N/A。它是一份研究纲领，不是一部专著。
 
+**这本书的位置。** 同一作者的系列前二十九件合起来是**中庸**的具象化（对外的平衡）；本书属中庸一侧的具象化（前二十九件之一）；**慎独**一脉（对内的复核）见《守墓》。
+
 **本版（2026-12-18）增两节。** 第 15 章 15.11「A／N 的来源：对称破缺（假说，C）」把 A 与 N 的来源写成一个 C 级假说（对称的泛函可以有不对称的极小点；破缺之后极小点是轨道、历史选轨道、选完回不去、先后顺序不同），附二十个实例的对照表与一条写死的否证线；15.12「方向性可干预」把「只给条件，不给年份」推进成三条：方向＝偏序、可干预＝一组可指认的政策变量、M＝1 不许跨层比量级。九条理想化、四轴、四开关、七区的名字均未改；附录 D 追加 F25。
 
 ## English
@@ -41,6 +43,8 @@ This is not a unified theory and not a claim of homology. Seven parts, thirty-fi
 Four layers. **Classification**: seven zones and a 34-row ledger, every row graded A/B/C; conclusion strength never exceeds evidence strength. **Algebra**: ablations form an idempotent monoid with identity; stabilizer and orbit; the quotient is a semilattice with holes; proposition 18.2 is machine-checked cell by cell. **Lineage**: yielding, weak and strong reverberation across three generations; replication is not reversion. **Engineering**: eight failure case files, seven decision cards, an offline sandbox; one person and one bill per chapter, naming who carries the cost.
 
 What it does not do. No unified theory, no prediction, no prescription, no manifesto; no dates, no magnitudes; direction is not written as magnitude, carriers are not cases, readings are not compared across layers. Directions, conditions and intervention handles only. Scope is fixed: **collapse of shared states only**; disjoint systems are recorded N/A. It is a research program, not a monograph.
+
+**Where this book sits.** The previous twenty-nine works of the series embody zhongyong (balance outward); this book is one of those twenty-nine; the shendu line (self-examination inward) is in *Grave-Keeping*. 
 
 **This edition (2026-12-18) adds two sections.** Chapter 15.11 states a grade-C hypothesis on where A and N come from (symmetry breaking: a symmetric functional can have asymmetric minima; the minimum is an orbit, history picks it, there is no way back, and order matters), with a 20-row table and a written falsification line; 15.12 turns "conditions only, no dates" into three rules: direction as a partial order, intervention as nameable policy variables, and no cross-layer magnitude comparison when M = 1. The nine idealizations, four axes, four switches and seven zones keep their names; Appendix D appends F25.
 
@@ -94,6 +98,6 @@ bash scripts/validate.sh && bash scripts/release.sh
 
 ## 引用 / Cite
 
-李毅芃（2026）。*真空球：把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类*。Zenodo。版本 DOI [10.5281/zenodo.25246410](https://doi.org/10.5281/zenodo.25246410)；概念 DOI [10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)。
+李毅芃（2026）。*真空球：把理想一条条抽掉，看真实世界先塌在哪里——四轴、四开关与七区的反向分类*。Zenodo。版本 DOI [10.5281/zenodo.25249856](https://doi.org/10.5281/zenodo.25249856)；概念 DOI [10.5281/zenodo.24972266](https://doi.org/10.5281/zenodo.24972266)。
 
-Li Yipeng (2026). *The Vacuum Sphere: Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*. Zenodo. https://doi.org/10.5281/zenodo.25246410 (concept DOI 10.5281/zenodo.24972266).
+Li Yipeng (2026). *The Vacuum Sphere: Ablating the Idealizations, One by One — Reverse Classification into Four Axes, Four Switches, and Seven Zones*. Zenodo. https://doi.org/10.5281/zenodo.25249856 (concept DOI 10.5281/zenodo.24972266).
