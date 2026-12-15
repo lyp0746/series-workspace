@@ -64,27 +64,38 @@ def main(argv):
     opts = dict(a[2:].split("=", 1) for a in argv if a.startswith("--"))
     ds = sorted(d for d in os.listdir(FILMS) if os.path.isdir(os.path.join(FILMS, d)))
     D = os.path.join(FILMS, args[0] if args else ds[0])
-    vpath = opts.get("voice") or os.path.join(D, "voice-16.wav")
+    vpath = opts.get("voice") or os.path.join(D, "voice.wav")
     mpath = opts.get("master") or os.path.join(D, "bgm", "master.mp3")
     voice = json.load(io.open(os.path.join(D, "voice.json"), encoding="utf-8")) \
         if os.path.exists(os.path.join(D, "voice.json")) else {}
 
     L = ["响度报告 · %s" % os.path.basename(D.rstrip("/\\")),
          "生成：ffmpeg ebur128（100 ms 帧）→ 10 s 窗聚合；脚本 pipeline/audio_report.py", ""]
-    L.append("一 混音目标（brief-v4 §二）")
-    L.append("  人声 −16 LUFS｜BGM −20 LUFS｜人声段 duck −6 dB｜整片 −14.0 ±0.5 LUFS｜真峰 ≤ −1.0 dBTP")
+    mixp = os.path.join(D, "bgm", "mix.json")
+    mx = json.load(io.open(mixp, encoding="utf-8")) if os.path.exists(mixp) else {}
+    L.append("一 混音目标")
+    L.append("  人声 %+.1f LUFS｜BGM %+.1f LUFS｜人声段 duck %.0f dB｜整片 %.1f ±0.5 LUFS｜真峰 ≤ −1.0 dBTP"
+             % (mx.get("voice_lufs", -16.0), mx.get("bgm_lufs", -18.0),
+                mx.get("duck_db", -9.0), mx.get("master_lufs", -14.0)))
+    if mx.get("bgm_segments_db"):
+        L.append("  BGM 分段 %s dB（开场 %s／收束 %s）"
+                 % (mx["bgm_segments_db"], mx.get("bgm_open_db"), mx.get("bgm_close_db")))
     if voice:
-        L.append("  配音：%s · %s · rate %s · pitch %s · %s"
-                 % (voice.get("model", "?"), voice.get("voice", "?"), voice.get("rate", "?"),
-                    voice.get("pitch", "?"), voice.get("date", "?")))
+        plan = voice.get("voice_plan") or {}
+        spk = voice.get("speakers") or {}
+        desc = " / ".join("%s %s(%s)" % (k, p["voice"], p["rate"])
+                          for k, p in sorted(plan.items()))
+        L.append("  配音：%s · %s · %s" % (voice.get("model", "?"), voice.get("date", "?"), desc))
+        L.append("  声部字数：" + "  ".join("%s %.0f%%" % (k, (v.get("share") or 0) * 100)
+                                    for k, v in sorted(spk.items())))
         L.append("  说词 %d 字／%d 句；语音总长 %.0f s（%.2f 字/秒）"
                  % (voice.get("total_chars", 0), len(voice.get("lines", [])),
                     voice.get("speech_sec", 0),
                     voice.get("total_chars", 1) / max(1, voice.get("speech_sec", 1))))
-    L += section("人声（voice-16.wav，归一后）", probe(vpath), "目标 −16 LUFS")
-    L += section("成片（master）", probe(mpath), "目标 −14.0 LUFS／TP ≤ −1.0")
-    L += ["", "二 自动化", "  每句从刀首 +0.08 s 起播，不跨刀；人声段 BGM 自动 duck 6 dB（0.15 s 斜坡）",
-          "  片头淡入 0.5 s；片尾淡出 0.9 s（在 BGM 床上，混音前完成）", ""]
+    L += section("人声（voice.wav，原始）", probe(vpath), "目标 −16 LUFS")
+    L += section("成片（master）", probe(mpath), "目标 −14.0 LUFS／TP ≤ −1.2")
+    L += ["", "二 自动化", "  每句从刀首 +0.08 s 起播，不跨刀；人声段 BGM 自动 duck 9 dB（0.15 s 斜坡）",
+          "  呼吸点（breathe）单刀 BGM 压 6 dB／1.2 s；片头淡入 0.5 s；片尾淡出 0.9 s（在 BGM 床上，混音前完成）", ""]
     out = os.path.join(D, "audio-report.txt")
     io.open(out, "w", encoding="utf-8").write("\n".join(L) + "\n")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

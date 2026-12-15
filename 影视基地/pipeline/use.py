@@ -31,7 +31,12 @@ def main(argv):
     if os.path.exists(src_bgm):
         import shutil
         dst = os.path.join(BASE, "assets", "bgm", "bed.mp3")
-        shutil.copyfile(src_bgm, dst)
+        if os.path.exists(dst):
+            os.remove(dst)
+        try:
+            os.link(src_bgm, dst)
+        except OSError:
+            shutil.copyfile(src_bgm, dst)
     print(f"当前片目：{film['title']}：{film['subtitle']}（{len(beats)} 刀 / {total:.1f}s）")
     return 0
 

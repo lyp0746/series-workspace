@@ -30,8 +30,16 @@ def main(argv):
     L.append("《%s：%s》｜%d 幕｜%.1f s" % (film["title"], film["subtitle"], len(acts), film["duration_sec"]))
     if voice:
         L.append("")
-        L.append("配音：**%s**（%s，rate %s，pitch %s，%s）——AI 语音，非真人。"
-                 % (voice["voice"], voice["model"], voice["rate"], voice["pitch"], voice["date"]))
+        plan = voice.get("voice_plan") or {}
+        spk = voice.get("speakers") or {}
+        rows = []
+        for k in sorted(plan):
+            p = plan[k]
+            sh = (spk.get(k) or {}).get("share")
+            rows.append("%s＝%s（rate %s，pitch %s%s）"
+                        % (k, p["voice"], p["rate"], p["pitch"],
+                           "" if sh is None else "，%.0f%%" % (sh * 100)))
+        L.append("配音：**%s**（%s，%s）——AI 语音，非真人。" % (" / ".join(rows), voice["model"], voice["date"]))
     L.append("")
     L.append("一句一刀：每句从刀首 +0.08 s 起播，不跨刀；时间码 = 句中语音的起点与时长。")
     L.append("")
@@ -43,7 +51,8 @@ def main(argv):
             v = vmap.get(b["id"])
             dur = "%.1f s" % v["speech"] if v else "—"
             caps = " / ".join(b["caps"])
-            L.append("| %s | %s | %s | %s | %s |" % (tc(t), dur, b["id"], caps, b.get("voice", "")))
+            L.append("| %s | %s | %s | %s | %s |" % (tc(t), dur, b["id"], caps,
+                                                    ("%s｜" % b.get("spk")) if b.get("spk") else ""))
             total_chars += len(b.get("voice") or "".join(b["caps"]))
             t += b["sec"]
     L.append("")

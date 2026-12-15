@@ -34,10 +34,13 @@ export type Beat = {
 };
 export type Act = { id: string; title: string; sec: number; beats: Beat[] };
 export type Scholar = { name: string; book: string; yield: string; x: number; y: number };
+export type ProfileRow = { label: string; core: number; cores?: number[]; family: "a" | "b" | "c" };
 export type Meta = {
   title: string; snapshot: string; source: string;
+  footer?: string;
   timeline: { from: number; to: number; marks: { year: number; label: string; at: string }[] };
-  scholars: Scholar[];
+  scholars?: Scholar[];
+  profile?: { cols: string[]; rows: ProfileRow[]; gray_col?: number };
 };
 
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
@@ -121,6 +124,7 @@ export const BeatView: React.FC<{
 
   // 字幕（v4）：整刀一屏，多行堆叠；语音从刀首 +0.08 s 起，字幕与之同窗
   const capIn = 0.08;
+  const capY = meta.profile ? P.capY - 28 : P.capY;   // 本片三行字幕上移 28px，旧片不动
   const capOn = t >= capIn;
   const keyWin = beat.key && t >= capIn && t < capIn + 2.4;
   const keyDim = keyWin ? 0.28 : 1;
@@ -156,7 +160,7 @@ export const BeatView: React.FC<{
                 Math.abs((beat.year ?? 1e9) - m.year) < 0.5 ? T.gold : T.sub} />
             </g>
           ))}
-          {beat.year !== undefined && (
+          {beat.year !== undefined && (!meta.profile || (beat.year !== from && beat.year !== to)) && (
             <g>
               <line x1={tx(beat.year)} y1={P.lineY - S(46)} x2={tx(beat.year)} y2={P.lineY}
                 stroke={T.gold} strokeWidth={1.5} />
@@ -263,6 +267,58 @@ export const BeatView: React.FC<{
               );
             }
             if (e.k === "chart") {
+              const pf = meta.profile;
+              if (pf) {
+                const x0 = X(e.x ?? 0.53), y0 = Y(e.y ?? 0.0);
+                const w = Wd(e.w ?? 0.45), h = (e.h ?? 1.0) * (P.z1 - P.z0);
+                const n = pf.rows.length, m = pf.cols.length;
+                const cw = w / m, rh = h / n;
+                const focus = Math.max(0, Math.min(n - 1, e.focus ?? 0));
+                const gcol = pf.gray_col ?? m - 1;
+                const top = y0 + S(30);
+                const noteH = S(58);
+                return (
+                  <g key={i} opacity={o}>
+                    {pf.cols.map((c, ci) => (
+                      <text key={c} x={x0 + cw * (ci + 0.5)} y={y0 + S(18)}
+                        fontFamily={T.fontSans} fontSize={S(17)} fill={T.sub}
+                        textAnchor="middle">{c}</text>
+                    ))}
+                    {pf.rows.map((r, ri) => {
+                      const on = ri === focus;
+                      const cy = top + rh * (ri + 0.5);
+                      return (
+                        <g key={ri}>
+                          <line x1={x0} y1={cy} x2={x0 + w} y2={cy}
+                            stroke={T.line} strokeWidth={on ? 1.4 : 0.7} opacity={on ? 0.9 : 0.5} />
+                          {on && (
+                            <rect x={x0} y={cy - rh / 2} width={w} height={rh} fill={T.gold} opacity={0.12} />
+                          )}
+                          {(r.cores ?? [r.core]).map((cc) => (
+                            <circle key={cc} cx={x0 + cw * (cc + 0.5)} cy={cy} r={S(on ? 6.5 : 3)}
+                              fill={(T as any)[r.family]} opacity={on ? 1 : 0.55} />
+                          ))}
+                          {on && zoom === 1 && (
+                            <text x={x0 - S(8)} y={cy + S(5)} fontFamily={T.fontSans}
+                              fontSize={S(17)} fill={T.ink} textAnchor="end">
+                              {`${ri + 1}　${r.label}`}
+                            </text>
+                          )}
+                        </g>
+                      );
+                    })}
+                    <rect x={x0 + cw * gcol + cw / 2 - S(3)} y={top}
+                      width={S(6)} height={Math.max(0, h - S(30) - noteH)} fill={T.grey} opacity={0.55} />
+                    <rect x={x0} y={y0 + h - noteH} width={w} height={noteH} fill={T.paper} opacity={0.94} />
+                    {String(e.note ?? "").split("：").map((seg, k) => (
+                      <text key={"pn" + k} x={x0 + S(6)} y={y0 + h - noteH + S(22) + k * S(22)}
+                        fontFamily={T.fontSans} fontSize={S(15)} fill={T.sub}>
+                        {seg + (k === 0 && String(e.note ?? "").includes("：") ? "：" : "")}
+                      </text>
+                    ))}
+                  </g>
+                );
+              }
               const focus = e.focus ?? 0;
               const cz0 = Y(0.37), cz1 = Y(0.93);
               const cy = (v: number) => cz0 + v * (cz1 - cz0);
@@ -299,7 +355,7 @@ export const BeatView: React.FC<{
                       {seg + (k === 0 && String(e.note ?? "").includes("：") ? "：" : "")}
                     </text>
                   ))}
-                  {meta.scholars.map((s, k) => {
+                  {(meta.scholars ?? []).map((s, k) => {
                     if (k > focus) return null;
                     const on = k === focus;
                     const p = on ? easeOut(clamp01((t - 0.15) / 0.45)) : 1;
@@ -366,10 +422,10 @@ export const BeatView: React.FC<{
         {/* 字幕（一次一行；槽长 = 刀长 / 行数） */}
         {capOn && (
           <g opacity={clamp01((t - capIn) / 0.15) * gFade}>
-            <rect x={P.capLeft - S(16)} y={P.capY - S(34)} width={S(4)}
+            <rect x={P.capLeft - S(16)} y={capY - S(34)} width={S(4)}
               height={S(44) + (beat.caps.length - 1) * P.capFs * 1.28} fill={T.gold} />
             {beat.caps.map((line, k) => (
-              <text key={k} x={P.capLeft} y={P.capY + k * P.capFs * 1.28}
+              <text key={k} x={P.capLeft} y={capY + k * P.capFs * 1.28}
                 fontFamily={T.fontSans}
                 fontSize={beat.key ? P.capFs * 1.24 : P.capFs} fontWeight={beat.key ? 700 : 400}
                 fill={T.ink} letterSpacing={1}>{line}</text>
@@ -381,7 +437,7 @@ export const BeatView: React.FC<{
         <text x={X(1)} y={P.srcY} fontFamily={T.fontSans} fontSize={S(20)} fill={T.grey}
           textAnchor="end">{`出处：${beat.src}`}</text>
         <text x={X(0)} y={P.srcY} fontFamily={T.fontSans} fontSize={S(20)} fill={T.grey}>
-          {`隔验 · 快照 ${meta.snapshot}`}
+          {`${meta.footer ?? (meta.source === "ExternalVerification" ? "隔验" : meta.source)} · 快照 ${meta.snapshot}`}
         </text>
       </svg>
     </AbsoluteFill>

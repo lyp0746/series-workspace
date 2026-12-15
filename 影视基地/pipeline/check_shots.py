@@ -57,24 +57,30 @@ def main():
     raw = open(SHOT, encoding="utf-8").read()
     d = json.loads(raw)
     meta, acts = d["meta"], d["acts"]
+    chk = meta.get("check") or {}
+    legacy = not chk
     bad, warn = [], []
     beats = [b for a in acts for b in a["beats"]]
     total = sum(a["sec"] for a in acts)
 
-    # ── 幕 / 刀 ────────────────────────────────────────
-    if len(acts) != 6:
-        bad.append("幕数 %d ≠ 6" % len(acts))
-    if not (285 <= total <= 315):
-        bad.append("总长 %.1f s 不在 285–315" % total)
+    # ── 幕 / 刀（阈值读 meta.check，缺省＝短片 v4；长片在 film 里覆盖）──
+    want_acts = int(chk.get("acts", 6))
+    total_lo, total_hi = chk.get("total_sec", [285, 315])
+    beats_min = int(chk.get("beats_min", 55))
+    beat_lo, beat_hi = chk.get("beat_sec", [4.5, 5.0])
+    if len(acts) != want_acts:
+        bad.append("幕数 %d ≠ %d" % (len(acts), want_acts))
+    if not (total_lo <= total <= total_hi):
+        bad.append("总长 %.1f s 不在 %g–%g" % (total, total_lo, total_hi))
     for a in acts:
         s = sum(b["sec"] for b in a["beats"])
         if abs(s - a["sec"]) > 0.05:
             bad.append("幕 %s 标称 %.2f，刀和 %.2f" % (a["id"], a["sec"], s))
-    if len(beats) < 55:
-        bad.append("刀数 %d < 55" % len(beats))
+    if len(beats) < beats_min:
+        bad.append("刀数 %d < %d" % (len(beats), beats_min))
     for b in beats:
-        if not (4.5 <= b["sec"] <= 5.0):
-            bad.append("%s 刀长 %.3f 不在 4.5–5.0" % (b["id"], b["sec"]))
+        if not (beat_lo <= b["sec"] <= beat_hi):
+            bad.append("%s 刀长 %.3f 不在 %g–%g" % (b["id"], b["sec"], beat_lo, beat_hi))
 
     # ── 说词（voice）与字幕（caps）────────────────────
     voice_chars, keys = 0, []
@@ -103,12 +109,19 @@ def main():
                 bad.append("%s 关键句应单屏" % b["id"])
         if not b.get("src"):
             bad.append("%s 缺出处" % b["id"])
-    if not (VOICE_MIN <= voice_chars <= VOICE_MAX):
-        bad.append("说词总字数 %d 不在 %d–%d" % (voice_chars, VOICE_MIN, VOICE_MAX))
-    if len(keys) != 3:
-        bad.append("关键句 %d 处（应为 3）" % len(keys))
+    vmin, vmax = chk.get("voice_chars", [VOICE_MIN, VOICE_MAX])
+    if not (vmin <= voice_chars <= vmax):
+        bad.append("说词总字数 %d 不在 %d–%d" % (voice_chars, vmin, vmax))
+    want_keys = int(chk.get("key_count", 3))
+    if len(keys) != want_keys:
+        bad.append("关键句 %d 处（应为 %d）" % (len(keys), want_keys))
     joined = " ".join((b.get("voice") or "") + " " + " ".join(b.get("caps", [])) for b in beats)
-    for w in ("不数分母", "谁在验", "测不出的那一半"):
+    phrases = chk.get("required_phrases")
+    if phrases is None:
+        phrases = ["不数分母", "谁在验", "测不出的那一半"]
+        if chk:
+            warn.append("meta.check 未写 required_phrases，暂用短片默认三句（长片请覆盖）")
+    for w in phrases:
         if w not in joined:
             bad.append("关键句缺席：%s" % w)
 
@@ -144,7 +157,7 @@ def main():
             avail = P["W"] - P["capLeft"] - 32
             if capw > avail:
                 bad.append("[%s] %s 字幕超宽 %.0f > %d" % (name, b["id"], capw, avail))
-            h = P["capY"] + (len(b.get("caps", [])) - 1) * P["capFs"] * 1.28 + 12
+            h = P["capY"] - (28 if chk else 0) + (len(b.get("caps", [])) - 1) * P["capFs"] * 1.28 + 12
             if h > P["H"] * 0.92:
                 bad.append("[%s] %s 字幕落点太低（%d）" % (name, b["id"], h))
 
@@ -168,36 +181,67 @@ def main():
     else:
         aid, b = iv[0]
         c = b["interrupt"]
-        if aid != "3" or b["id"] != "3.6":
-            bad.append("三档应钉在 3.6（450 国史案）")
-        if c["scales"] != [1.0, 1.6, 2.6]:
-            bad.append("三档应为 1.0→1.6→2.6")
+        want = chk.get("interrupt_at", "3.6")
+        if b["id"] != want:
+            bad.append("三档应钉在 %s（现 %s）" % (want, b["id"]))
+        want_scales = chk.get("interrupt_scales", [1.0, 1.6, 2.6])
+        if c["scales"] != want_scales:
+            bad.append("三档应为 %s" % "→".join(str(s) for s in want_scales))
         if c.get("last_hold", 0) < 45:
             bad.append("末档 hold %s < 45 帧" % c.get("last_hold"))
         if c.get("pulse", [0, 0])[1] != 2:
             bad.append("跳变脉冲应为 2 帧")
 
     focus = [e["focus"] for b in beats for e in b["els"] if e["k"] == "chart"]
-    if focus != list(range(7)):
-        bad.append("剖面图焦点序列 %s ≠ 0..6" % focus)
-    if [s["name"] for s in meta.get("scholars", [])] != SCHOLARS:
-        bad.append("七位学者不全或次序不对")
     notes = [e.get("note") for b in beats for e in b["els"] if e["k"] == "chart"]
-    if not any(n and "史料薄" in n for n in notes):
-        bad.append("剖面图缺“史料薄”标注")
+    if chk:
+        wantf = chk.get("chart_focus")
+        if wantf is not None and focus != wantf:
+            bad.append("剖面图焦点序列不符（%d 点，应为 %d 点）" % (len(focus), len(wantf)))
+        rows = (meta.get("profile") or {}).get("rows") or []
+        if chk.get("chart_rows") and len(rows) != chk["chart_rows"]:
+            bad.append("剖面图行数 %d ≠ %d" % (len(rows), chk["chart_rows"]))
+        note = chk.get("chart_note")
+        if note and not any(n and note in n for n in notes):
+            bad.append("剖面图缺标注：%s" % note)
+    else:
+        if focus != list(range(7)):
+            bad.append("剖面图焦点序列 %s ≠ 0..6" % focus)
+        if [s["name"] for s in meta.get("scholars", [])] != SCHOLARS:
+            bad.append("七位学者不全或次序不对")
+        if not any(n and "史料薄" in n for n in notes):
+            bad.append("剖面图缺“史料薄”标注")
 
     # ── 三处画面判断 / 标题口径 ────────────────────────
     by_id = {b["id"]: b for b in beats}
-    if not any(e["k"] == "grid" for e in by_id["1.7"]["els"]):
-        bad.append("1.7 应为两张并排小网格")
-    if sum(1 for e in by_id["5.2"]["els"] if e["k"] == "grey") != 1:
-        bad.append("5.2 应保留灰条")
-    if not any("附录 F.6" in (e.get("t") or "") for e in by_id["5.2"]["els"]):
-        bad.append("5.2 缺“史料缺口清单：附录 F.6”")
-    if "三百年" in meta.get("title", ""):
-        bad.append("标题仍写“三百年”：%s" % meta["title"])
-    if "一千五百年" not in meta.get("title", ""):
-        warn.append("标题未写“一千五百年”")
+    if legacy:
+        if not any(e["k"] == "grid" for e in by_id["1.7"]["els"]):
+            bad.append("1.7 应为两张并排小网格")
+        if sum(1 for e in by_id["5.2"]["els"] if e["k"] == "grey") != 1:
+            bad.append("5.2 应保留灰条")
+        if not any("附录 F.6" in (e.get("t") or "") for e in by_id["5.2"]["els"]):
+            bad.append("5.2 缺“史料缺口清单：附录 F.6”")
+        if "三百年" in meta.get("title", ""):
+            bad.append("标题仍写“三百年”：%s" % meta["title"])
+        if "一千五百年" not in meta.get("title", ""):
+            warn.append("标题未写“一千五百年”")
+    else:
+        for bid, need in (chk.get("special") or {}).items():
+            if bid not in by_id:
+                bad.append("特殊刀 %s 不存在" % bid); continue
+            els = by_id[bid]["els"]
+            if need.get("grid") and not any(e["k"] == "grid" for e in els):
+                bad.append("%s 应含 grid" % bid)
+            if need.get("grey") and not any(e["k"] == "grey" for e in els):
+                bad.append("%s 应含灰条" % bid)
+            for txt in need.get("text", []):
+                if not any(txt in (e.get("t") or "") for e in els):
+                    bad.append("%s 缺文字：%s" % (bid, txt))
+        tl = chk.get("timeline")
+        if tl and [meta["timeline"]["from"], meta["timeline"]["to"]] != list(tl):
+            bad.append("时间轴 %s→%s ≠ %s" % (meta["timeline"]["from"], meta["timeline"]["to"], tl))
+        if chk.get("title_contains") and chk["title_contains"] not in meta.get("title", ""):
+            bad.append("标题未写“%s”" % chk["title_contains"])
 
     # ── 颜色 / 禁词 / 署名 ─────────────────────────────
     for b in beats:
@@ -219,21 +263,26 @@ def main():
     for w in BAN:
         if w in blob:
             bad.append("禁词：%s" % w)
-    if "Kevin MacLeod" not in blob or "CC BY 4.0" not in blob:
-        bad.append("片尾缺 BGM 署名（CC BY 4.0）")
+    cred = chk.get("credit_bgm") or ["Kevin MacLeod", "CC BY 4.0"]
+    if not all(x in blob for x in cred):
+        bad.append("片尾缺 BGM 署名（%s）" % "／".join(cred))
     if "配音" not in blob:
         bad.append("片尾缺配音署名")
-    if not all(n in blob for n in SCHOLARS):
+    if legacy and not all(n in blob for n in SCHOLARS):
         bad.append("正文未出现全部七位学者")
+    for c in (chk.get("credits") or []):
+        if c not in blob:
+            bad.append("缺署名：%s" % c)
 
     grow = {c: 0 for c in "abc"}
     for b in beats:
         for e in b["els"]:
             if e["k"] == "band" and ("frm" in e or "brk" in e):
                 grow[e["c"]] += 1
-    for c in "abc":
-        if grow[c] == 0:
-            bad.append("介质 %s 没有生长或折断" % c)
+    if legacy or chk.get("require_band_growth"):
+        for c in "abc":
+            if grow[c] == 0:
+                bad.append("介质 %s 没有生长或折断" % c)
 
     for x in bad:
         print("E ", x)

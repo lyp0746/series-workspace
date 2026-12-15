@@ -1,4 +1,7 @@
-# 视频标准（v4 定稿，往后所有片目按这一份）
+# 视频标准（v4 定稿：3–6 分钟概览片）
+
+> **范围**：本表只管 3–6 分钟的**概览片**（预告／总览／社媒）。8–16 分钟的**长片**见
+> `docs/longform.md`（v5，双人问答）。把长内容塞进本表，得到的是“信息流”，不是讲解。
 
 > 一份可执行的清单：每条都有一道门（命令）与一个数。达不到门就不渲染。
 > 出处：《三种世家：从秦到宋的一千五百年》v4 验收（`films/三种世家-秦到宋的一千五百年/README.md`）。
@@ -13,6 +16,10 @@
 | 一刀一个量 | 每刀只让一个量动（一条带长、一个点落、一格亮） | 人眼＋review |
 | 呼吸 | ≥8 处，间隔 ≤35 s | `check_shots.py` |
 | 打断式三档 | 全片 **1 次**，钉在因果最硬的那一刀 | 同上 |
+
+> 上表是**短片默认值**；实值读 `shots.json` 的 `meta.check`（`acts`／`total_sec`／`beats_min`／
+> `beat_sec`／`voice_chars`／`interrupt_scales`／`required_phrases`／`key_count`）。长片在
+> `docs/longform.md` 覆盖，不再靠改 `check_shots.py`——脚本里的片目常量已全部改为可覆盖。
 
 ## 二 画面
 
@@ -29,7 +36,7 @@
 | 单行不截断 | 估宽（中文 1em、西文 0.55em）≤ 列宽；超了**收字**（下限 0.62），不许裁 | 渲染器 `fit()` ＋ `check_shots.py` |
 | 字幕行长 | 单行 ≤18 字；每刀 ≤ 刀长×6 字/秒 | `check_shots.py` |
 | 长句 | 在 `shots.json` 里切成多行 `caps`，不靠浏览器折行 | 同上 |
-| 贴边抽检 | 每幕 4 帧，外 2% 边带墨点 <0.5% | `screen_check.py` |
+| 贴边抽检 | 每幕 **60 帧**（≈每 0.83 s 一帧），外 2% 边带墨点 <0.5%；`interrupt` 那一刀豁免（三档推近按设计越出右边界，逐帧列出、不计入判据） | `screen_check.py` |
 
 ## 四 声音
 
@@ -48,7 +55,8 @@
 
 `out/<标题>-wide.mp4`｜`-douyin.mp4`｜`-douyin-1..3.mp4`（各 100 s）｜`-sample30.mp4`；
 `narration.md`（句级时间码）｜`audio-report.txt`（人声＋成片）｜`voice.json`｜`shots.json`；
-`check_shots.py` **exit 0**、`screen_check.py` **24 帧过**。
+`check_shots.py` **exit 0**、`screen_check.py` **360 帧过**（每幕 60；`interrupt` 刀豁免并逐帧列出）。
+采样不足不许报“过”：每幕 4 帧（旧版）会漏掉 4.7 s 宽的缺陷窗口，那是假绿。
 
 ## 六 三条不变量（比数更硬）
 

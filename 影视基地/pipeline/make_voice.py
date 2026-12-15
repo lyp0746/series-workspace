@@ -14,11 +14,36 @@ FP = os.environ.get("FP", "ffprobe")
 FPS = 30
 LEAD = 0.08          # 句首留白（秒）
 TAIL = 0.12          # 句尾必须留白（秒）
-MAX_TEMPO = 1.12     # atempo 上限，超过就改词不改刀
+MAX_TEMPO = 1.15     # atempo 上限，超过就改词不改刀（长片语速 4.2–4.8，1.15 仍不可听出）
 
 VOICE = "zh-CN-YunjianNeural"
 RATE = "+45%"
 PITCH = "-2Hz"
+
+SPK_DEFAULT = {
+    "A": {"voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+    "B": {"voice": "zh-CN-YunjianNeural", "rate": "+0%", "pitch": "-2Hz"},
+    "C": {"voice": "zh-CN-YunxiNeural", "rate": "-5%", "pitch": "+0Hz"},
+    "D": {"voice": "zh-CN-YunjianNeural", "rate": "-5%", "pitch": "-2Hz"},
+}
+
+
+def plan_of(film, opts):
+    """声部计划：film.json audio.voice_plan ＞ --voice 单声部 ＞ 内置默认。"""
+    if "voice" in opts:
+        return {"*": {"voice": opts["voice"], "rate": opts.get("rate", RATE),
+                      "pitch": opts.get("pitch", PITCH)}}
+    plan = dict(film.get("audio", {}).get("voice_plan") or {})
+    for k, v in SPK_DEFAULT.items():
+        plan.setdefault(k, v)
+    return plan
+
+
+def take(b, plan):
+    spk = b.get("spk")
+    if spk in plan:
+        return plan[spk]
+    return plan.get("*") or plan["B"]
 
 
 def film_dir(argv):
@@ -54,11 +79,11 @@ def main(argv):
     D = film_dir(args)
     film = json.load(io.open(os.path.join(D, "film.json"), encoding="utf-8"))
     shots = json.load(io.open(os.path.join(D, "shots.json"), encoding="utf-8"))
-    rate, voice, pitch = opts.get("rate", RATE), opts.get("voice", VOICE), opts.get("pitch", PITCH)
+    beats = [b for a in shots["acts"] for b in a["beats"]]
+    plan = plan_of(film, opts)
     vdir = os.path.join(D, "voice"); os.makedirs(vdir, exist_ok=True)
     tmp = os.path.join(vdir, "_tmp"); os.makedirs(tmp, exist_ok=True)
 
-    beats = [b for a in shots["acts"] for b in a["beats"]]
     total = sum(b["sec"] for b in beats)
     gstart, t = {}, 0.0
     for b in beats:
@@ -69,9 +94,11 @@ def main(argv):
     for i, b in enumerate(beats):
         txt = b.get("voice") or "".join(b["caps"])
         chars += len(txt)
-        raw = os.path.join(tmp, b["id"] + ".mp3")
+        p = take(b, plan)
+        tag = p["voice"].split("-")[-1] + p["rate"].replace("%", "p").replace("+", "p").replace("-", "m")
+        raw = os.path.join(tmp, b["id"] + "." + tag + ".mp3")
         if not os.path.exists(raw):
-            ok = asyncio.run(tts(txt, raw, rate, voice, pitch))
+            ok = asyncio.run(tts(txt, raw, p["rate"], p["voice"], p["pitch"]))
             if not ok:
                 raise SystemExit("TTS 失败：" + b["id"])
         d = dur(raw)
@@ -83,7 +110,7 @@ def main(argv):
                 fit_bad.append((b["id"], round(d, 2), round(b["sec"], 2), len(txt)))
                 k = MAX_TEMPO
             tempo_fix.append((b["id"], round(k, 3)))
-            fixed = os.path.join(tmp, b["id"] + ".fit.wav")
+            fixed = os.path.join(tmp, b["id"] + "." + tag + ".fit.wav")
             subprocess.run([FF, "-v", "error", "-y", "-i", raw, "-filter:a", "atempo=%.4f" % k,
                             "-ar", "48000", "-ac", "1", fixed], check=True)
             d = dur(fixed)
@@ -93,7 +120,7 @@ def main(argv):
                         "-af", "aresample=48000,adelay=%d|%d,apad" % (int(LEAD * 1000), int(LEAD * 1000)),
                         "-t", "%.3f" % b["sec"], "-ac", "1", "-ar", "48000", seg], check=True)
         seg_paths.append(seg)
-        lines.append({"beat": b["id"], "start": round(gstart[b["id"]] + LEAD, 3),
+        lines.append({"beat": b["id"], "spk": b.get("spk") or "-", "start": round(gstart[b["id"]] + LEAD, 3),
                       "dur": round(dur(seg) - LEAD - (b["sec"] - LEAD - d), 2),
                       "speech": round(d, 2), "chars": len(txt), "text": txt})
         if (i + 1) % 8 == 0:
@@ -112,13 +139,18 @@ def main(argv):
         L["dur"] = L["speech"]
         L["gap_after"] = round(b["sec"] - LEAD - L["speech"], 2)
 
+    spk_chars = {}
+    for L, b in zip(lines, beats):
+        s = b.get("spk") or "-"
+        spk_chars[s] = spk_chars.get(s, 0) + L["chars"]
+
     meta = {
         "model": "edge-tts 7.4.2（Microsoft Edge 在线语音）",
-        "voice": voice,
-        "rate": rate,
-        "pitch": pitch,
+        "voice_plan": {k: v for k, v in plan.items()},
+        "speakers": {k: {"chars": v, "share": round(v / max(1, chars), 3)}
+                     for k, v in sorted(spk_chars.items())},
         "date": datetime.date.today().isoformat(),
-        "note": "纪录片腔、中低音；片尾标注「配音：edge-tts · zh-CN-YunjianNeural」，不冒充真人。",
+        "note": "声部按 longform.md §3：A 问／B 答／C 原文／D 旁白，跨集固定；片尾标注 edge-tts A／B／C，不冒充真人。",
         "total_chars": chars,
         "total_sec": round(total, 2),
         "speech_sec": round(sum(L["speech"] for L in lines), 1),

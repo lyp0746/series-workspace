@@ -2,7 +2,9 @@
 
 把系列的文字产物做成**可核的短片**。一源多片：文字 → 数据 → 镜头 → 片目；每片一个目录，共用一套渲染器与脚本。
 
-> **标准**：`docs/standard.md`（v4 定稿）——骨架、屏幕完整性、混音数、交付清单与两道门（`check_shots.py` exit 0、`screen_check.py` 24 帧过）。新片照它做，不再逐片议。
+> **标准**：`docs/standard.md`（v4，3–6 分钟概览片）——骨架、屏幕完整性、混音数、交付清单与两道门。
+> **长片**（8–16 分钟，双人问答）见 `docs/longform.md`（v5）。两种片长不能共用一套镜头密度：
+> 概览片是“一个问题＋一个框架＋一个钩子”；长片是“一个问题讲透：机制、证据、反例、后果”。
 
 ## 一 技术栈（冻结 2026-12-10）
 
@@ -22,16 +24,18 @@
 ├── pipeline/               共享脚本：use.py / check_shots.py / build_bgm.sh / ride_bed.py /
 │                           make_voice.py（TTS）/ mix.py（人声＋BGM）/ make_narration.py /
 │                           audio_report.py / render.sh / cut_clips.sh
-├── assets/                 共享静态：fonts/、bgm/bed.mp3（由 use.py 从片目拷入，稳定路径）
+├── assets/                 共享静态：fonts/、bgm/bed-v3.mp3（跨集复用的唯一一份床）＋ bed.mp3（use.py 拷入的稳定路径）
 ├── docs/rhythm.md          共享节奏规范（段/刀/呼吸/曲线/拍子/生态做法）
+├── docs/longform.md        v5 长片规范（8–16 min、双人问答、脚本先行）
 └── films/<片目目录>/        一个视频一个目录，**目录名＝标题**（不带 v1/v2）
     ├── film.json           标题、副题、口径、画幅、音频参数、来源清单、交付清单
     ├── shots.json          唯一画面来源（meta + acts[].beats[]）
     ├── narration.md        解说稿/字幕全文（带时间码）
     ├── audio-report.txt    ebur128 打点
-    ├── bgm/                本片源曲与登记（build_bgm.sh 产物写这里）
+    ├── bgm/                换曲时才放 bed-v3.mp3（不换曲则用共享床）＋ master.mp3/mix.json
+    ├── voice/              TTS 逐句 mp3（_tmp，gitignored）
     ├── materials/          本片资料：引用片段、数据快照、截图
-    ├── docs/               本片片纲与启动提示词（brief-*.md / START-*.md）
+    ├── docs/               本片片纲、启动提示词与分镜生成脚本（brief-*.md / _build_shots.py）
     ├── notes/              过程记录
     └── out/                渲染产物（gitignored；文件名带标题）
 ```
@@ -53,13 +57,14 @@
 cd 影视基地
 npm i                                   # 首次
 python pipeline/use.py <片目>            # 切换当前片目（生成 src/current.ts + 拷 bed.mp3）
-python pipeline/check_shots.py <片目>    # 六项自检，exit 0 才渲染
+python pipeline/check_shots.py <片目>    # 六项自检，exit 0 才渲染（阈值读 shots.json 的 meta.check）
+python pipeline/screen_check.py <片目>   # 贴边抽检：每幕 60 帧，exit 0 才算过（interrupt 刀豁免并逐帧列出）
 npm run studio                          # 预览
 bash pipeline/render.sh <片目> all       # wide + douyin + sample30 + 三段切片
-bash pipeline/build_bgm.sh <片目>        # 重建母带（响度打点自动打印）
+bash pipeline/build_bgm.sh [片目]        # 重建床（无参数 → 共享 assets/bgm/bed-v3.mp3；SEC=900 可加长）
 python pipeline/make_narration.py <片目> # 从 shots.json 生成 narration.md
 python pipeline/make_voice.py <片目>     # TTS 逐刀 → voice.wav ＋ voice.json（一句一刀）
-python pipeline/mix.py <片目>            # 人声 −16 ＋ BGM −20（duck 6）→ −14 LUFS master
+python pipeline/mix.py <片目>            # 人声 −16 ＋ BGM −18（duck 9）→ −14 LUFS master（默认清中间件）
 python pipeline/audio_report.py <片目>   # 人声与成片各一份响度打点
 ```
 
@@ -77,12 +82,20 @@ python pipeline/audio_report.py <片目>   # 人声与成片各一份响度打�
 见 `assets/bgm/README.md`。
 
 - **解说已改口径**：允许 **AI 配音**（与片目风格一致；片尾须标注「配音：<模型>」，不冒充真人）；不再限定"无解说"。
-- 有解说时：人声 **-16 LUFS**（抖音 -14）、BGM **-20 LUFS**、人声段 duck 6 dB；整片 -.14 LUFS 由 loudnorm 收口；真峰 ≤ **-1.0 dBTP**。
+- 有解说时：人声 **-16 LUFS**（抖音 -14）、BGM **-18 LUFS**、人声段 duck **9 dB**；整片 **-14.0 LUFS** 由 loudnorm 收口；真峰 ≤ **-1.2 dBTP**。
 - 无解说时：BGM 即主音轨，**-14.0 ±0.5 LUFS**。
-- 呼吸 -6 dB/0.25 s；声断全片一次；音效 0–2 处。**成片必须 ebur128 复测。**
+- 呼吸 -6 dB/1.2 s（只压 `breathe` 标记的刀，不整刀静音）；声断全片一次；音效 0–2 处。**成片必须 ebur128 复测**（`python pipeline/audio_report.py <片目>`）。
+- **BGM 床不用等于片长**：`mix.py` 按片长用 6 s 等功率交叉淡化自动续接（同曲接同曲），片尾不再掉 BGM。
 
 ## 七 片目
 
 | 片目 | 状态 | 备注 |
 |---|---|---|
-| `三种世家-秦到宋的一千五百年` | v3 已出片（300.1 s / 64 刀 / 993 字） | 六个历史片；前两版（90 s 默片、v2 音频偏小）见 `versions/CHANGELOG.md` |
+| `三种世家-E0-先导` | 未做（本轮新建） | 8–10 min 先导片；定位与边界见 `docs/SERIES-v5.md §4` |
+| `三种世家-E1-什么才算世家` | 已出（881.1 s / 108 刀） | 系列总纲集；给判据。待重置：开头雾感 |
+| `三种世家-E2-经学的门第` | 已出（932.5 s / 165 刀） | 追甲类：解释权。待重置：视觉密度 |
+| `三种世家-E3-兵权的门第` | 已出（924.8 s / 160 刀） | 追乙类：暴力。待重置：视觉密度 |
+| `三种世家-E4-簿书的门第` | 未做 | 追丙类：簿书。钩子已在 E3 尾刀写死 |
+| `心灵的分岔-六个提问读一百五十年` | v1 已出片（300.1 s / 61 刀 / 1450 字） | 另一系列（心理学）；与本系列无内容依赖 |
+
+> 系列总纲见 [`docs/SERIES-v5.md`](docs/SERIES-v5.md)。此前 README 指向的 `PLAN-v5-series.md` 从未入库，已由该文件取代。
