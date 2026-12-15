@@ -16,7 +16,7 @@
 | interpretation-tradeoff | ok | 102,481 / 19,815 | 4 |  |
 | knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
 | mind-forks | ok | 139,776 / 12,038 | 5 |  |
-| prior-entrenchment | ok / warn 2 | 204,615 / 9,982 | 6 | 同名小节「三条判断句」出现 24 次; 同名小节「本章否证线 |
+| prior-entrenchment | ok / warn 2 | 206,467 / 9,982 | 6 | 同名小节「三条判断句」出现 24 次; 同名小节「本章否证线 |
 | resolution-grain | ok / warn 3 | 406,589 / 22,469 | 6 | 同名小节「反例与边界」出现 9 次; 同名小节「可测边界与本章小结」出现 7 次; 反向力量句仅 0 处 |
 | ExternalVerification | error 1 / warn 1 | 38,164 / 5,083 | 6 | 附录小节过长：附录 D　60 例的两张表「D.6　B1′ 三段逐字稿; 反向力量句仅 0 处 |
 | BureauRotationCession | ok | 38,496 / 4,773 | 6 |  |

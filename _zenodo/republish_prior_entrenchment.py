@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""《守墓》新版本（RDM 形态，version=2026-12-17，v3；由 25241926 发）。
+"""《守墓》新版本（RDM 形态，version=2026-12-19；由 25244434 发，草稿 25248823）。
 用法： python _zenodo/republish_prior_entrenchment.py [--go]
-步骤：POST /api/records/25203645/versions → 清空继承文件 → 上传 15 件 → PUT 元数据 → 断言 → 发布。"""
+步骤：POST /api/records/25244434/versions（草稿 25248823）→ 清空继承文件 → 上传 14 件 → PUT 元数据 → 断言 → 发布。"""
 import io, json, os, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import api
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = "prior-entrenchment"
-V1_ID = "25203645"
-DATE = "2026-12-17"
+V1_ID = "25244434"
+DATE = "2026-12-19"
 CREATOR = {"person_or_org": {"type": "personal", "name": "李毅芃",
                              "given_name": "毅芃", "family_name": "李"},
            "affiliations": [{"name": "独立研究者 / Independent Researcher"}]}
@@ -42,7 +42,7 @@ def payload(z):
         "version": DATE,
         "resource_type": {"id": "publication-book"},
         "rights": [{"id": "cc-by-4.0"}],
-        "subjects": [{"subject": s["term"]} for s in z.get("subjects", [])][:24],
+        "subjects": [{"subject": s} for s in z.get("keywords", [])],
         "languages": [{"id": "zho"}],
         "publisher": "独立出版 / Independently published",
         "related_identifiers": [rel(r) for r in z.get("related_identifiers", [])],
