@@ -3,7 +3,7 @@
 把系列的文字产物做成**可核的短片**。一源多片：文字 → 数据 → 镜头 → 片目；每片一个目录，共用一套渲染器与脚本。
 
 > **标准**：`docs/standard.md`（v4，3–6 分钟概览片）——骨架、屏幕完整性、混音数、交付清单与两道门。
-> **长片**（8–16 分钟，双人问答）见 `docs/longform.md`（v5）。两种片长不能共用一套镜头密度：
+> **长片**（8–16 分钟，双人问答）见 `docs/longform.md`（v6）。两种片长不能共用一套镜头密度：
 > 概览片是“一个问题＋一个框架＋一个钩子”；长片是“一个问题讲透：机制、证据、反例、后果”。
 
 ## 一 技术栈（冻结 2026-12-10）
@@ -21,12 +21,12 @@
 ```
 影视基地/
 ├── src/                    共享渲染器：theme.ts / Scene.tsx / Root.tsx / current.ts（生成）
-├── pipeline/               共享脚本：use.py / check_shots.py / build_bgm.sh / ride_bed.py /
+├── pipeline/               共享脚本：use.py / layout.py（五集唯一版式入口）/ check_shots.py / build_bgm.sh / ride_bed.py /
 │                           make_voice.py（TTS）/ mix.py（人声＋BGM）/ make_narration.py /
 │                           audio_report.py / render.sh / cut_clips.sh
 ├── assets/                 共享静态：fonts/、bgm/bed-v3.mp3（跨集复用的唯一一份床）＋ bed.mp3（use.py 拷入的稳定路径）
 ├── docs/rhythm.md          共享节奏规范（段/刀/呼吸/曲线/拍子/生态做法）
-├── docs/longform.md        v5 长片规范（8–16 min、双人问答、脚本先行）
+├── docs/longform.md        v6 长片规范（8–16 min、双人问答、脚本先行）
 └── films/<片目目录>/        一个视频一个目录，**目录名＝标题**（不带 v1/v2）
     ├── film.json           标题、副题、口径、画幅、音频参数、来源清单、交付清单
     ├── shots.json          唯一画面来源（meta + acts[].beats[]）
@@ -60,7 +60,7 @@ python pipeline/use.py <片目>            # 切换当前片目（生成 src/cur
 python pipeline/check_shots.py <片目>    # 六项自检，exit 0 才渲染（阈值读 shots.json 的 meta.check）
 python pipeline/screen_check.py <片目>   # 贴边抽检：每幕 60 帧，exit 0 才算过（interrupt 刀豁免并逐帧列出）
 npm run studio                          # 预览
-bash pipeline/render.sh <片目> all       # wide + douyin + sample30 + 三段切片
+bash pipeline/render.sh <片目> all       # wide + sample30（竖版不做：正片不硬裁）
 bash pipeline/build_bgm.sh [片目]        # 重建床（无参数 → 共享 assets/bgm/bed-v3.mp3；SEC=900 可加长）
 python pipeline/make_narration.py <片目> # 从 shots.json 生成 narration.md
 python pipeline/make_voice.py <片目>     # TTS 逐刀 → voice.wav ＋ voice.json（一句一刀）
@@ -91,11 +91,13 @@ python pipeline/audio_report.py <片目>   # 人声与成片各一份响度打�
 
 | 片目 | 状态 | 备注 |
 |---|---|---|
-| `三种世家-E0-先导` | 未做（本轮新建） | 8–10 min 先导片；定位与边界见 `docs/SERIES-v5.md §4` |
-| `三种世家-E1-什么才算世家` | 已出（881.1 s / 108 刀） | 系列总纲集；给判据。待重置：开头雾感 |
-| `三种世家-E2-经学的门第` | 已出（932.5 s / 165 刀） | 追甲类：解释权。待重置：视觉密度 |
-| `三种世家-E3-兵权的门第` | 已出（924.8 s / 160 刀） | 追乙类：暴力。待重置：视觉密度 |
-| `三种世家-E4-簿书的门第` | 未做 | 追丙类：簿书。钩子已在 E3 尾刀写死 |
+| `三种世家-E0-先导-一千五百年` | 已出（596.7 s / 92 刀） | 8–10 min 先导片；定位与边界见 `docs/SERIES-v5.md §4` |
+| `三种世家-E1-什么才算世家` | 已出（880.9 s / 108 刀） | 系列总纲集，给判据。密度 76.9% / 1.94 |
+| `三种世家-E2-经学的门第` | 已出（931.9 s / 165 刀） | 追甲类：解释权。密度 86.7% / 1.61 |
+| `三种世家-E3-兵权的门第` | 已出（924.7 s / 160 刀） | 追乙类：暴力。密度 85.0% / 1.59 |
+| `三种世家-E4-簿书的门第` | 已出（954.3 s / 182 刀） | 追丙类：簿书。密度 84.6% / 1.70 |
 | `心灵的分岔-六个提问读一百五十年` | v1 已出片（300.1 s / 61 刀 / 1450 字） | 另一系列（心理学）；与本系列无内容依赖 |
+
+五集（E0–E4）全部按 v6 长片规范交付：均过 `check_shots.py` 与 `screen_check.py`，纯字卡占比落在 76–87% 带内（基线表见 `docs/SERIES-v5.md §8`）。
 
 > 系列总纲见 [`docs/SERIES-v5.md`](docs/SERIES-v5.md)。此前 README 指向的 `PLAN-v5-series.md` 从未入库，已由该文件取代。

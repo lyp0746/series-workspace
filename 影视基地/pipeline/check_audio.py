@@ -58,7 +58,9 @@ def main():
     vplan = audio.get("voice_plan") or {}
     bplan = audio.get("bgm_plan") or {}
     beats = [b for a in shots["acts"] for b in a["beats"]]
-    total = sum(b["sec"] for b in beats)
+    meta = shots.get("meta") or {}
+    cr = float(meta.get("credit_sec") or 3.0) if meta.get("credit") else 0.0
+    total = sum(b["sec"] for b in beats) + cr
     bad, warn = [], []
 
     if not voice or not mix:

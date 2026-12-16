@@ -148,8 +148,14 @@ def main(argv):
     D = os.path.join(FILMS, argv[0] if argv else dirs[0])
     film = json.load(io.open(os.path.join(D, "film.json"), encoding="utf-8"))
     voice = json.load(io.open(os.path.join(D, "voice.json"), encoding="utf-8"))
+    shots = json.load(io.open(os.path.join(D, "shots.json"), encoding="utf-8"))
     tmp = os.path.join(D, "bgm", "_mix"); os.makedirs(tmp, exist_ok=True)
-    total = film["duration_sec"]
+    # 片头署名卡：无旁白的一段，人声与幕段界整体后移 CR 秒；BGM 从第 0 帧就走
+    meta = shots.get("meta") or {}
+    CR = float(meta.get("credit_sec") or 3.0) if meta.get("credit") else 0.0
+    total = film["duration_sec"] + CR
+    if CR:
+        print("片头署名 %.1f s：人声后移 %.1f s，总长 %.1f s" % (CR, CR, total))
 
     vwav = os.path.join(D, "voice.wav")
     v16 = os.path.join(tmp, "voice-16.wav")
@@ -173,7 +179,6 @@ def main(argv):
 
     # 按幕分段电平（结构变化，不是情绪推起）
     bplan = (film.get("audio") or {}).get("bgm_plan") or {}
-    shots = json.load(io.open(os.path.join(D, "shots.json"), encoding="utf-8"))
     a = shots["acts"]
     b1 = a[0]["sec"]
     b2 = b1 + a[1]["sec"]
@@ -181,7 +186,7 @@ def main(argv):
     sdb = bplan.get("segments_db") or [0.0] * 3
     open_sec = min(float(bplan.get("open_sec", 0)), b1 / 2)
     close_sec = min(float(bplan.get("close_sec", 0)), a[2]["sec"] / 2)
-    bounds = [open_sec, b1, b2, b3 - close_sec]
+    bounds = [CR + open_sec, CR + b1, CR + b2, CR + b3 - close_sec]
     gains = [db2g(bplan.get("open_db", sdb[0])), db2g(sdb[0]), db2g(sdb[1]),
              db2g(sdb[2]), db2g(bplan.get("close_db", sdb[-1]))]
     expr = seg_expr(bounds, gains, float(bplan.get("seg_ramp", 5.0)))
@@ -189,13 +194,14 @@ def main(argv):
     run("-i", b20, "-af", "volume='%s':eval=frame" % expr, "-ar", str(SR), "-ac", "2", bseg)
     print("BGM 分段 %s dB（过渡 %.0f s）" % (sdb, float(bplan.get("seg_ramp", 5.0))))
 
-    spans = [(l["start"], l["start"] + l["speech"]) for l in voice["lines"]]
+    spans = [(l["start"] + CR, l["start"] + CR + l["speech"]) for l in voice["lines"]]
     bduck = os.path.join(tmp, "bgm-duck.wav")
     duck(bseg, bduck, spans, total)
 
     mixwav = os.path.join(tmp, "mix.wav")
+    dly = ("[0:a]adelay=%d|%d[v0]" % (int(CR * 1000), int(CR * 1000))) if CR else "[0:a]anull[v0]"
     run("-i", v16, "-i", bduck, "-filter_complex",
-        "[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]", "-map", "[a]",
+        "%s;[v0][1:a]amix=inputs=2:duration=longest:normalize=0[a]" % dly, "-map", "[a]",
         "-t", "%.3f" % total, "-ar", str(SR), "-ac", "2", mixwav)
     master = os.path.join(tmp, "master.wav")
     norm2(mixwav, master, MASTER_I, MASTER_TP, 8)

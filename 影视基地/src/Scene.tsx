@@ -22,6 +22,8 @@ type El = {
   x1?: number; y1?: number; x2?: number; y2?: number;
   side?: "l" | "r";   // grid：哪一侧亮
   note?: string;      // chart：灰条标注
+  roll?: boolean;     // num：从 0 滚到值（只动正在被论证的那个数）
+  grp?: { t: string; w: number; c?: keyof typeof T | string }[];  // band：并排多值，同时生长
 };
 
 export type Beat = {
@@ -38,9 +40,11 @@ export type ProfileRow = { label: string; core: number; cores?: number[]; family
 export type Meta = {
   title: string; snapshot: string; source: string;
   footer?: string;
+  credit?: { paper: string; author: string; version: string; date: string };
   timeline: { from: number; to: number; marks: { year: number; label: string; at: string }[] };
   scholars?: Scholar[];
   profile?: { cols: string[]; rows: ProfileRow[]; gray_col?: number };
+  playhead?: boolean;   // 时间轴游标：走到本刀讲的那一年
 };
 
 const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
@@ -80,12 +84,42 @@ const prof = (W: number, H: number): Prof => {
     subY: 330, z0: 400, z1: 1180, capY: 1268, lineY: 1420, srcY: 1500 };
 };
 
+/** 片头署名卡：3 秒无旁白，只回答「这是谁的片子」。不占冷开场。 */
+export const CreditCard: React.FC<{ meta: Meta; W: number; H: number; sec: number }> = ({
+  meta, W, H, sec,
+}) => {
+  const P = prof(W, H);
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const S = (v: number) => v * P.fs;
+  const X = (x = 0) => P.left + x * P.cw;
+  const c = meta.credit!;
+  const o = Math.min(clamp01(t / 0.5), 1 - clamp01((t - (sec - 0.45)) / 0.45));
+  const cx = X(0);
+  const cy = H * 0.42;
+  const paperFs = fit(c.paper, S(64), P.cw - 20);
+  return (
+    <AbsoluteFill style={{ background: T.paper }}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} opacity={o}>
+        <rect x={cx} y={cy - S(78)} width={S(52)} height={S(4)} fill={T.gold} />
+        <text x={cx} y={cy} fontFamily={T.fontSerif} fontSize={paperFs} fill={T.ink}
+          letterSpacing={1}>{c.paper}</text>
+        <text x={cx} y={cy + S(62)} fontFamily={T.fontSans} fontSize={S(32)} fill={T.sub}
+          letterSpacing={2}>{`${c.author}　·　${c.version}　·　${c.date}`}</text>
+        <text x={cx} y={cy + S(112)} fontFamily={T.fontSans} fontSize={S(26)} fill={T.grey}
+          letterSpacing={3}>{meta.title}</text>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const BeatView: React.FC<{
   beat: Beat; act: Act; meta: Meta; W: number; H: number;
   gStart: number;           // 本刀在全片的起始秒
   markDrop: Record<string, number>;  // 时间轴标记落下时刻（全片秒）
+  prevYear?: number;        // 上一刀讲的那一年（游标从这里推进）
   t0?: number;
-}> = ({ beat, act, meta, W, H, gStart, markDrop, t0 = 0 }) => {
+}> = ({ beat, act, meta, W, H, gStart, markDrop, prevYear, t0 = 0 }) => {
   const P = prof(W, H);
   const frame = useCurrentFrame() + Math.round(t0 * FPS);
   const t = frame / FPS;
@@ -124,7 +158,13 @@ export const BeatView: React.FC<{
 
   // 字幕（v4）：整刀一屏，多行堆叠；语音从刀首 +0.08 s 起，字幕与之同窗
   const capIn = 0.08;
-  const capY = meta.profile ? P.capY - 28 : P.capY;   // 本片三行字幕上移 28px，旧片不动
+  const capY0 = meta.profile ? P.capY - 28 : P.capY;   // 本片三行字幕上移 28px，旧片不动
+  const capFsE = beat.key ? P.capFs * 1.24 : P.capFs;
+  const capLh = capFsE * 1.28;
+  // 字幕块必须停在时间轴区之上：行数多就整体上提，绝不压轴
+  const tlTop = P.lineY - S(56);
+  const capBot = capY0 + (beat.caps.length - 1) * capLh + capFsE * 0.12;
+  const capY = capBot > tlTop - S(10) ? capY0 - (capBot - (tlTop - S(10))) : capY0;
   const capOn = t >= capIn;
   const keyWin = beat.key && t >= capIn && t < capIn + 2.4;
   const keyDim = keyWin ? 0.28 : 1;
@@ -170,6 +210,19 @@ export const BeatView: React.FC<{
               </text>
             </g>
           )}
+          {/* 游标：从上一刀那一年推进到本刀这一年，说的就是这一段的位移 */}
+          {meta.playhead && beat.year !== undefined && (() => {
+            const a = prevYear ?? beat.year!;
+            const p = easeOut(clamp01(t / 0.9));
+            const px = tx(lerp(a, beat.year!, p));
+            return (
+              <g opacity={clamp01(t / 0.25)}>
+                <line x1={px} y1={P.lineY - S(10)} x2={px} y2={P.lineY + S(10)}
+                  stroke={T.ink} strokeWidth={S(3)} />
+                <circle cx={px} cy={P.lineY} r={S(5.5)} fill={T.ink} />
+              </g>
+            );
+          })()}
         </g>
 
         {/* 内容 */}
@@ -210,12 +263,49 @@ export const BeatView: React.FC<{
             }
             if (e.k === "num") {
               const size = fit(e.t ?? "", S(e.size ?? 140), (1 - (e.x ?? 0)) * P.cw - 20);
+              let txt = e.t ?? "";
+              if (e.roll && /^\d+(\.\d+)?$/.test(txt)) {
+                // 滚值：只滚这个正在被论证的数，不做任何装饰
+                const g = easeOut(clamp01((t - 0.12) / 0.75));
+                const dec = txt.includes(".") ? txt.split(".")[1].length : 0;
+                txt = (Number(txt) * g).toFixed(dec);
+              }
               return (
                 <text key={i} x={X(snap(e.x ?? 0))} y={Y(e.y ?? 0.3) + size * 0.75} opacity={o}
                   fontFamily={T.fontSans} fontSize={size} fontWeight={700} fill={col}
                   letterSpacing={2}>
-                  {e.t}
+                  {txt}
                 </text>
+              );
+            }
+            if (e.k === "band" && e.grp) {
+              // 并排多值：同一时刻一起长出来，宽窄就是对比本身
+              const x = X(snap(e.x ?? 0)), y = Y(e.y ?? 0.3);
+              const h = S(56) * (e.h ?? 0.075) / 0.075;
+              const span = Wd(e.w ?? 0.5);
+              const tot = e.grp.reduce((s, q) => s + q.w, 0) || 1;
+              let acc = 0;
+              return (
+                <g key={i} opacity={o}>
+                  {e.grp.map((q, k) => {
+                    const wMax = span * (q.w / tot);
+                    const g = easeOut(clamp01((t - 0.1 - k * 0.08) / 0.7));
+                    const w = lerp(wMax * (e.frm ?? 0.0), wMax, g);
+                    const bx = x + span * (acc / tot);
+                    acc += q.w;
+                    const c2 = (q.c && (T as any)[q.c]) || col;
+                    const fs2 = fit(q.t, S(26), wMax - S(22));
+                    return (
+                      <g key={k}>
+                        <rect x={bx} y={y} width={Math.max(0, w)} height={h} fill={c2}
+                          opacity={e.op ?? 0.9} />
+                        <text x={bx + wMax / 2} y={y + h / 2 + fs2 * 0.38} fontFamily={T.fontSerif}
+                          fontSize={fs2} fill={T.paper} textAnchor="middle"
+                          opacity={clamp01(w / S(60))}>{q.t}</text>
+                      </g>
+                    );
+                  })}
+                </g>
               );
             }
             if (e.k === "band") {
@@ -423,11 +513,11 @@ export const BeatView: React.FC<{
         {capOn && (
           <g opacity={clamp01((t - capIn) / 0.15) * gFade}>
             <rect x={P.capLeft - S(16)} y={capY - S(34)} width={S(4)}
-              height={S(44) + (beat.caps.length - 1) * P.capFs * 1.28} fill={T.gold} />
+              height={S(44) + (beat.caps.length - 1) * capLh} fill={T.gold} />
             {beat.caps.map((line, k) => (
-              <text key={k} x={P.capLeft} y={capY + k * P.capFs * 1.28}
+              <text key={k} x={P.capLeft} y={capY + k * capLh}
                 fontFamily={T.fontSans}
-                fontSize={beat.key ? P.capFs * 1.24 : P.capFs} fontWeight={beat.key ? 700 : 400}
+                fontSize={capFsE} fontWeight={beat.key ? 700 : 400}
                 fill={T.ink} letterSpacing={1}>{line}</text>
             ))}
           </g>

@@ -42,20 +42,34 @@ def edge_frac(buf, w, h, band=0.02):
     return ink / max(1, tot)
 
 
-def main(argv):
-    args, opts, i = [], {}, 0
-    while i < len(argv):
-        a = argv[i]
-        if a.startswith("--"):
-            if "=" in a:
-                k, v = a[2:].split("=", 1)
-            else:
-                k = a[2:]
-                i += 1
-                v = argv[i] if i < len(argv) else ""
-            opts[k] = v
-        else:
-            args.append(a)
+def main(argv):
+
+    args, opts, i = [], {}, 0
+
+    while i < len(argv):
+
+        a = argv[i]
+
+        if a.startswith("--"):
+
+            if "=" in a:
+
+                k, v = a[2:].split("=", 1)
+
+            else:
+
+                k = a[2:]
+
+                i += 1
+
+                v = argv[i] if i < len(argv) else ""
+
+            opts[k] = v
+
+        else:
+
+            args.append(a)
+
         i += 1
     ds = sorted(d for d in os.listdir(FILMS) if os.path.isdir(os.path.join(FILMS, d)))
     D = os.path.join(FILMS, args[0] if args else ds[0])
@@ -75,8 +89,13 @@ def main(argv):
     if fh < 1:
         fh = 1
 
+    # 片头署名卡占前 CR 秒（无旁白），成片里的每一刀整体后移 CR 秒；
+    # 抽帧时刻必须按成片时间落，否则整片错位 CR 秒（interrupt 豁免窗会漏判）。
+    meta = shots.get("meta") or {}
+    CR = float(meta.get("credit_sec") or 3.0) if meta.get("credit") else 0.0
+
     # 刀的时间窗（豁免范围由 interrupt 刀决定，幕数不再写死 6）
-    beats, t = [], 0.0
+    beats, t = [], CR
     for a in shots["acts"]:
         for b in a["beats"]:
             beats.append((b["id"], t, t + b["sec"], bool(b.get("interrupt"))))
@@ -84,7 +103,7 @@ def main(argv):
     iv_wins = [(bt0, bt1) for _, bt0, bt1, iv in beats if iv]
 
     bad, rows, exempt = [], [], []
-    t0 = 0.0
+    t0 = CR
     for a in shots["acts"]:
         for k in range(per):
             at = t0 + a["sec"] * (k + 0.5) / per
@@ -102,6 +121,8 @@ def main(argv):
         t0 += a["sec"]
 
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if CR:
+        print("片头署名 %.1f s：抽帧与豁免窗已按成片时间后移 %.1f s" % (CR, CR))
     print("抽检 %d 帧（每幕 %d 帧），外 %d%% 边带墨点占比：" % (len(rows), per, int(band * 100)))
     for at, f in rows:
         print("  %6.1f s  %5.2f%%" % (at, f * 100))

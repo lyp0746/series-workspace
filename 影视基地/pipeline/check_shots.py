@@ -21,15 +21,19 @@ SCHOLARS = ["陈寅恪", "唐长孺", "田余庆", "川胜义雄", "谷川道雄
 
 # 两套版式（与 src/Scene.tsx 的 prof() 一致）
 PROF = {
-    "wide":   {"W": 1920, "H": 1080, "cw": 1920 - 192, "fs": 0.72, "capFs": 50, "capLeft": 96,
+    "wide":   {"W": 1920, "H": 1080, "left": 96, "cw": 1920 - 192, "fs": 0.72, "capFs": 50, "capLeft": 96,
                "capY": 812, "z0": 250, "z1": 720},
-    "douyin": {"W": 1080, "H": 1920, "cw": 1080 - 192, "fs": 1.00, "capFs": 52, "capLeft": 64,
+    "douyin": {"W": 1080, "H": 1920, "left": 96, "cw": 1080 - 192, "fs": 1.00, "capFs": 52, "capLeft": 64,
                "capY": 1268, "z0": 400, "z1": 1180},
 }
 CPS_MAX = 5.6      # 说词上限（字/秒）
 CAP_CPS = 6.0      # 每刀字幕上限（字/秒）
 CAP_LINE = 18      # 字幕单行上限
+CAP_LINES = 3      # 字幕行数上限（4 行必压轴）
 VOICE_MIN, VOICE_MAX = 1450, 1600
+# 时间轴几何（与 src/Scene.tsx 的 prof() / BeatView 同步）
+LINE_Y = {"wide": 936, "douyin": 1420}
+CAP_Y = {"wide": 812, "douyin": 1268}
 
 
 def film_dir(argv):
@@ -48,6 +52,94 @@ def width_em(s):
     for ch in s:
         w += 1.0 if ord(ch) > 0x2E7F else 0.55
     return w
+
+
+def el_box(e, P):
+    """元素字形盒（设备像素）：(x0, y0, x1, y1)。与 Scene.tsx 的落点算法一致。"""
+    k, S = e["k"], P["fs"]
+    y = e.get("y")
+    z0, z1 = P["z0"], P["z1"]
+    dy = (0.0 if y is None else y) * (z1 - z0)
+    if k == "title":
+        size = (e.get("size") or 92) * S
+        bl = z0 + dy + size * 0.8
+    elif k == "sub":
+        size = (e.get("size") or 44) * S
+        bl = z0 + ((0.13 if y is None else y)) * (z1 - z0)
+    elif k == "text":
+        size = (e.get("size") or 52) * S
+        bl = z0 + ((0.4 if y is None else y)) * (z1 - z0)
+    elif k == "num":
+        size = (e.get("size") or 140) * S
+        bl = z0 + ((0.3 if y is None else y)) * (z1 - z0) + size * 0.75
+    elif k == "band":
+        size = 56 * S
+        top = z0 + ((0.3 if y is None else y)) * (z1 - z0)
+        return (P["left"] + (e.get("x") or 0) * P["cw"], top,
+                P["left"] + ((e.get("x") or 0) + (e.get("w") or 0.5)) * P["cw"],
+                top + size * (e.get("h") or 0.075) / 0.075)
+    elif k == "box":
+        h = 56 * S * (e.get("h") or 0.14) / 0.075
+        top = z0 + ((0.3 if y is None else y)) * (z1 - z0)
+        return (P["left"] + (e.get("x") or 0) * P["cw"], top,
+                P["left"] + ((e.get("x") or 0) + (e.get("w") or 0.4)) * P["cw"], top + h)
+    elif k == "grey":
+        h = 26 * S * (e.get("h") or 0.022) / 0.022
+        top = z0 + ((0.5 if y is None else y)) * (z1 - z0)
+        return (P["left"] + (e.get("x") or 0) * P["cw"], top,
+                P["left"] + ((e.get("x") or 0) + (e.get("w") or 0.34)) * P["cw"], top + h)
+    else:
+        return None
+    x0 = P["left"] + (e.get("x") or 0) * P["cw"]
+    w = width_em(e.get("t") or "") * size + len(e.get("t") or "")
+    return (x0, bl - size * 0.88, x0 + w, bl + size * 0.12)
+
+
+def cap_lines(b, P, has_prof):
+    """字幕行盒（设备像素），并复算 Scene.tsx 的上提逻辑。"""
+    n = len(b.get("caps") or [])
+    fs = P["capFs"] * (1.24 if b.get("key") else 1.0)
+    lh = fs * 1.28
+    y0 = CAP_Y["wide" if P["fs"] < 0.9 else "douyin"] - (28 if has_prof else 0)
+    line_y = LINE_Y["wide" if P["fs"] < 0.9 else "douyin"]
+    tl_top = line_y - 56 * P["fs"]
+    bot = y0 + (n - 1) * lh + fs * 0.12
+    if bot > tl_top - 10 * P["fs"]:
+        y0 -= bot - (tl_top - 10 * P["fs"])
+    boxes = []
+    for k in range(n):
+        by = y0 + k * lh
+        boxes.append((P["capLeft"], by - fs * 0.88, P["capLeft"] + width_em(b["caps"][k]) * fs, by + fs * 0.12))
+    return boxes, tl_top
+
+
+def overlap_errors(beats, meta):
+    """v6 硬门：字幕不压轴、内容不压轴、字幕不压内容。两套版式都查。"""
+    out = []
+    has_prof = bool(meta.get("profile"))
+    for name, P in PROF.items():
+        tl_top = LINE_Y[name] - 56 * P["fs"]
+        tl_bot = LINE_Y[name] + 30 * P["fs"] + 4
+        for b in beats:
+            boxes, tl2 = cap_lines(b, P, has_prof)
+            for k, bx in enumerate(boxes):
+                if bx[3] > tl2 - 1e-6:
+                    out.append("[%s] %s 字幕第 %d 行压到时间轴（%.0f > %.0f）"
+                               % (name, b["id"], k + 1, bx[3], tl2))
+            for e in b["els"]:
+                ex = el_box(e, P)
+                if ex is None:
+                    continue
+                if ex[3] > tl_top and ex[1] < tl_bot:
+                    out.append("[%s] %s %s「%s」压到时间轴（底 %.0f）"
+                               % (name, b["id"], e["k"], (e.get("t") or "")[:10], ex[3]))
+                for k, bx in enumerate(boxes):
+                    ov_y = min(bx[3], ex[3]) - max(bx[1], ex[1])
+                    ov_x = min(bx[2], ex[2]) - max(bx[0], ex[0])
+                    if ov_y > 0.25 * (bx[3] - bx[1]) and ov_x > 0:
+                        out.append("[%s] %s 字幕第 %d 行压住 %s「%s」"
+                                   % (name, b["id"], k + 1, e["k"], (e.get("t") or "")[:10]))
+    return out
 
 
 def main():
@@ -90,13 +182,17 @@ def main():
         voice_chars += len(v)
         if not caps:
             bad.append("%s 没有字幕" % b["id"])
-        # 3 单行 ≤18
+        # 3 单行 ≤18 em（与渲染器 fit() 同口径）
         for c in caps:
-            if len(c) > CAP_LINE:
-                bad.append("%s 字幕单行 %d 字 > %d：%s" % (b["id"], len(c), CAP_LINE, c))
+            if width_em(c) > CAP_LINE + 1e-6:
+                bad.append("%s 字幕单行 %.1f em > %d：%s" % (b["id"], width_em(c), CAP_LINE, c))
         # 4 每刀字幕 ≤ 刀长×6
-        if sum(len(c) for c in caps) > b["sec"] * CAP_CPS + 0.001:
-            bad.append("%s 字幕 %d 字 > 刀长×6（%.1f）" % (b["id"], sum(len(c) for c in caps), b["sec"] * CAP_CPS))
+        if sum(width_em(c) for c in caps) > b["sec"] * CAP_CPS + 0.001:
+            bad.append("%s 字幕 %.1f em > 刀长×6（%.1f）"
+                       % (b["id"], sum(width_em(c) for c in caps), b["sec"] * CAP_CPS))
+        # 6 字幕行数 ≤3（4 行在横竖两版都会把块顶进内容盒）
+        if len(caps) > CAP_LINES:
+            bad.append("%s 字幕 %d 行 > %d" % (b["id"], len(caps), CAP_LINES))
         # 5 长句必须切行
         if len(v) > CAP_LINE and len(caps) < 2 and not b.get("key"):
             bad.append("%s 说词 %d 字未切行（%s）" % (b["id"], len(v), v))
@@ -160,6 +256,37 @@ def main():
             h = P["capY"] - (28 if chk else 0) + (len(b.get("caps", [])) - 1) * P["capFs"] * 1.28 + 12
             if h > P["H"] * 0.92:
                 bad.append("[%s] %s 字幕落点太低（%d）" % (name, b["id"], h))
+
+    # ── 重叠（v6 新增）：字幕不得压时间轴，也不得压内容；内容不得压时间轴 ──
+    bad += overlap_errors(beats, meta)
+
+    # ── 片头署名（每集必须有：论文全名 + 作者）────────────
+    cr = meta.get("credit")
+    if not cr:
+        bad.append("缺 meta.credit：片头必须出现论文全名与作者名")
+    else:
+        for key in ("paper", "author", "version", "date"):
+            if not cr.get(key):
+                bad.append("meta.credit 缺 %s" % key)
+        sec = meta.get("credit_sec", 3.0)
+        if not (2.4 <= sec <= 4.0):
+            bad.append("片头署名 %.1f s 不在 2.4–4.0" % sec)
+        if not any(w in (cr.get("paper") or "") for w in ("隔验",)):
+            bad.append("meta.credit.paper 不是论文全名：%s" % cr.get("paper"))
+        last = beats[-1]
+        if not any(w in (last.get("src") or "") for w in ("隔验",)):
+            bad.append("片尾未追加论文出处：%s" % (last.get("src") or ""))
+
+    # ── 动效参数（v6）：只允许论证类，且不越界 ─────────────
+    for b in beats:
+        for e in b["els"]:
+            if e.get("roll") and e["k"] != "num":
+                bad.append("%s %s 用了 roll（只允许 num）" % (b["id"], e["k"]))
+            if e.get("grp"):
+                if e["k"] != "band":
+                    bad.append("%s %s 用了 grp（只允许 band）" % (b["id"], e["k"]))
+                elif len(e["grp"]) < 2 or any((q.get("w") or 0) <= 0 or not q.get("t") for q in e["grp"]):
+                    bad.append("%s band.grp 至少两段，且每段要有 t 与正 w" % b["id"])
 
     # ── 呼吸 / 打断 / 剖面 ─────────────────────────────
     t, marks = 0.0, []
@@ -277,7 +404,7 @@ def main():
     grow = {c: 0 for c in "abc"}
     for b in beats:
         for e in b["els"]:
-            if e["k"] == "band" and ("frm" in e or "brk" in e):
+            if e["k"] == "band" and ("frm" in e or "brk" in e) and e.get("c") in grow:
                 grow[e["c"]] += 1
     if legacy or chk.get("require_band_growth"):
         for c in "abc":

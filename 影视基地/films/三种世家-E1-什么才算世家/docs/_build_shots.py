@@ -7,10 +7,12 @@
 新写台词时可用下面的 Ti/Su/Tx/Nu/Bd/Gy 辅助函数；已有刀的元素表保留原始 dict。
 用法：python docs/_build_shots.py
 """
-import io, json, os
+import io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILM = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(FILM)), "pipeline"))
+from layout import lay  # noqa: E402  v6 版式：落点／字号／动效统一走 pipeline/layout.py
 CPS = 4.45
 PAD = 0.55
 CAP_LINE = 18
@@ -1086,31 +1088,81 @@ C = [
 ]
 
 
-def split_caps(text):
-    """按标点切成 ≤18 字一行；不靠 SVG 折行。"""
-    caps, cur = [], ""
-    for ch in text:
-        cur += ch
-        if len(cur) >= CAP_LINE:
-            cut = -1
-            for j in range(CAP_LINE, 6, -1):
-                if cur[j - 1] in "。？！；，、：」":
-                    cut = j
-                    break
-            if cut < 0:
-                cut = CAP_LINE
-            caps.append(cur[:cut])
-            cur = cur[cut:]
-    if cur:
-        if caps and len(caps[-1]) + len(cur) <= CAP_LINE:
-            caps[-1] += cur
-        else:
-            caps.append(cur)
-    return caps
+def _wem(s):
+    """估宽（em）：中文 1，西文 0.55。与渲染器 fit() 同口径。"""
+    return sum(1.0 if ord(ch) > 0x2E7F else 0.55 for ch in s)
 
+
+def _wto(text, i, j):
+    return _wem(text[i:j])
+
+
+def _cuts(text, lines):
+    """把 text 切成 ≤lines 段，每段 ≤18 em，尽量均分且落在标点上。"""
+    P, n, i, left, cuts = "。？！；，、：」", len(text), 0, lines, []
+    while i < n and left > 0:
+        rest = _wto(text, i, n)
+        if left == 1 or rest <= CAP_LINE:
+            cuts.append(n)
+            break
+        lo, hi, ideal = max(1.0, rest - (left - 1) * CAP_LINE), CAP_LINE, rest / left
+        bp = bsp = bcj = ba = None
+        j, w = i, 0.0
+        while j < n:
+            w += 1.0 if ord(text[j]) > 0x2E7F else 0.55
+            j += 1
+            if w > hi + 1e-9:
+                break
+            if w < lo - 1e-9:
+                continue
+            pv, nx = text[j - 1], (text[j] if j < n else "")
+            if pv in P:
+                bp = j if bp is None or abs(w - ideal) < abs(_wto(text, i, bp) - ideal) else bp
+            elif pv == " " or nx == " ":
+                bsp = j if bsp is None or abs(w - ideal) < abs(_wto(text, i, bsp) - ideal) else bsp
+            elif not (ord(pv) <= 0x2E7F and nx and ord(nx) <= 0x2E7F):
+                bcj = j if bcj is None or abs(w - ideal) < abs(_wto(text, i, bcj) - ideal) else bcj
+            else:
+                ba = j if ba is None or abs(w - ideal) < abs(_wto(text, i, ba) - ideal) else ba
+        cut = bp or bsp or bcj or ba or j
+        cuts.append(cut)
+        i, left = cut, left - 1
+    return cuts
+
+
+def split_caps(text):
+    """切成 ≤18 em、≤3 行，行首不落标点。
+
+    3 行是硬上限：4 行字幕在横竖两版都会把块顶进时间轴或内容盒。
+    """
+    if _wem(text) <= CAP_LINE:
+        return [text]
+    lines = max(1, min(3, int(-(-_wem(text) // CAP_LINE))))
+    caps, prev = [], 0
+    for c in _cuts(text, lines):
+        caps.append(text[prev:c])
+        prev = c
+    while len(caps) > 1:
+        moved = False
+        for k in range(1, len(caps)):
+            if caps[k] and caps[k][0] in "。？！；，、：」" and _wem(caps[k - 1] + caps[k][0]) <= CAP_LINE:
+                caps[k - 1] += caps[k][0]
+                caps[k] = caps[k][1:]
+                moved = True
+        if not moved:
+            break
+    return [c for c in caps if c]
+
+
+PAPER = "隔验：粗码与裂图之间的那一层"
+CITE = "据李毅芃《%s》v3.4（2026-12-10）" % PAPER
 
 META = {
     "title": "三种世家：一千五百年的动力学",
+    "credit": {"paper": PAPER, "author": "李毅芃", "version": "v3.4",
+               "date": "2026-12-10", "series": "三种世家：一千五百年的动力学"},
+    "credit_sec": 3.0,
+    "playhead": True,
     "snapshot": "三种世家｜秦到宋的一千五百年",
     "source": "三种世家：一千五百年的动力学｜E1《什么才算世家》｜台词与口径见 docs/E1-script.md",
     "footer": "隔验｜三种世家：一千五百年的动力学｜E1",
@@ -1163,6 +1215,15 @@ META = {
 }
 
 
+DECOR = {"e1-007", "e1-009", "e1-038"}
+
+
+def trim(bid, els):
+    els = [e for e in els
+           if not (bid in DECOR and e["k"] in ("band", "arrow") and not (e.get("t") or "").strip())]
+    return [dict(e, k="sub") if e["k"] == "text" else e for e in els]
+
+
 def beat_of(i, text, els, opts):
     sec = float(opts.get("sec") or 0)
     if not sec:
@@ -1176,6 +1237,7 @@ def beat_of(i, text, els, opts):
         if k in ("sec", "extra", "spk", "caps"):
             continue
         b[k] = v
+    b["els"] = lay(trim(b["id"], els), b["spk"], b.get("key"), b.get("interrupt"))
     return b
 
 
@@ -1189,6 +1251,9 @@ def build():
         acts.append({"id": aid, "title": TITLES[aid],
                      "sec": round(sum(b["sec"] for b in beats), 2), "beats": beats})
     meta = dict(META)
+    meta["check"] = dict(meta.get("check") or {})
+    meta["check"]["credit_paper"] = "李毅芃《%s》" % PAPER
+    acts[-1]["beats"][-1]["src"] = (acts[-1]["beats"][-1].get("src") or META["source"]) + "｜" + CITE
     return {"meta": meta, "acts": acts}
 
 
