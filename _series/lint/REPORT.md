@@ -1,10 +1,11 @@
 # 校阅账（lint v2）
 
-规则：`_series/spec/skeleton.md` v2　｜　对象：29 件（9 书 / 15 篇）
+规则：`_series/spec/skeleton.md` v2　｜　对象：30 件（9 书 / 15 篇）
 **error 1　warn 10**
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
+| attention-sovereignty | ok | 138,855 / 6,623 | 5 |  |
 | capacity-cascade | ok | 107,187 / 13,532 | 5 |  |
 | constraint-collapse | ok | 241,810 / 5,443 | 6 |  |
 | distinction-evolution | ok | 85,707 / 7,575 | 4 |  |

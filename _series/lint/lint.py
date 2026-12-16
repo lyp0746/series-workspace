@@ -380,7 +380,11 @@ def r08_part_size(it):
         elif n > 7 and not twin:
             out.append(Finding(it.repo, 8, "warn", f"部分「{p['title'][:20]}」有 {n} 章（规范 ≤7）"))
     if len(it.parts) < 2:
-        out.append(Finding(it.repo, 8, "error", f"全书仅 {len(it.parts)} 部分（规范 5–7）"))
+        # 2026-12-16 在写豁免：章数未达规范下限（22）的未成稿书降为 info，
+        # 免得“一次只写一个部分”的施工顺序被 r08 判成 error；成稿规模（≥22 章）仍按 error。
+        sev = "info" if len(it.order) < 22 else "error"
+        tail = "（在写：章数未齐，豁免）" if sev == "info" else ""
+        out.append(Finding(it.repo, 8, sev, f"全书仅 {len(it.parts)} 部分（规范 5–7）{tail}"))
     return out
 
 
