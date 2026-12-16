@@ -25,7 +25,7 @@ PYZIP
 {
   echo "有限系统的取舍 — 合集 manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "条目: 九本书 + 十五篇工作论文，附卷首一篇"
+  echo "条目: 十本书 + 十五篇工作论文，附三册单行本"
   echo
   for f in "$OUT"/*.pdf "$OUT"/*.html "$OUT"/*.md "$OUT"/*.epub; do
     [ -f "$f" ] && printf "%-36s %8s\n" "$(basename "$f")" "$(du -h "$f" | cut -f1)"

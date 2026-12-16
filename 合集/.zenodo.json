@@ -1,183 +1,213 @@
 {
- "title": "有限系统的取舍：九本书与十五篇工作论文的合集（二十四件，另附三册单行本） / The Tradeoffs of Finite Systems: A Twenty-Four-Item Collection",
- "creators": [
-  {
-   "name": "李毅芃",
-   "affiliation": "独立研究者 / Independent Researcher"
-  }
- ],
- "keywords": [
-  "有限系统",
-  "六核心",
-  "取舍",
-  "证据分级",
-  "系列合集",
-  "量子引力",
-  "finite systems",
-  "six cores",
-  "tradeoffs",
-  "evidence grading",
-  "collection"
- ],
- "license": "CC-BY-4.0",
- "upload_type": "publication",
- "publication_type": "book",
- "language": "zho",
- "access_right": "open",
- "publication_date": "2026-12-02",
- "version": "2026-12-02",
- "notes": "合集。九本书与十五篇工作论文的合订（二十四件）；另附三册单行本 PDF（中道周行集、得鹿梦鱼、风至录），不并入合集正文。A4 1957 页 / B5 2345 页。版本 2026-12-02。时间线：近未来情景（2026）；公开记录不可核的条目按 C 级读。",
- "related_identifiers": [
-  {
-   "identifier": "https://github.com/lyp0746/series-workspace",
-   "relation": "isSupplementedBy",
-   "resource_type": "software",
-   "scheme": "url"
-  },
-  {
-   "identifier": "10.5281/zenodo.24739556",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24739681",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24739716",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24739795",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24739872",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740014",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740187",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740221",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740306",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740356",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740412",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740492",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740530",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740596",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740695",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740798",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740844",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740881",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740926",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24740987",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24741024",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24741071",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24741100",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  },
-  {
-   "identifier": "10.5281/zenodo.24741125",
-   "relation": "cites",
-   "resource_type": "publication",
-   "scheme": "doi"
-  }
- ],
- "description": "<p><b>中文摘要。</b>九本书与十五篇工作论文装订成一册：九本书按六核心的依赖顺序排，十五篇论文分三部附后。合集只装订、不改写——每件保留自己的题名页、版权页、目录、图表、附录与可证伪登记簿。三册单行本（中道周行集、得鹿梦鱼、风至录）以独立 PDF 随包附上，<b>不并入合集正文</b>，也不占卷首。</p><p><b>核心主张。</b>看得见的世界背后都有一张看不见的账单，账单上只有三个价格——看得准、拼得上、传得下去，最多付得起两个；让出的那一个，就是每一卷要指认的东西。</p><p><b>背景与问题。</b>同一作者的独立研究系列，母题是「有限系统如何保持结构、如何变化、如何生成新结构」。合集把这套工作放在同一张桌子上，让跨件的重复、矛盾与空白第一次同时可见。</p><p><b>方法与结构。</b>全书四部：第一部九卷专著；第二部实证论文六篇；第三部方法论文；第四部跨域与阶段总账。另加总封面、总序、总目录、卷封面与卷前言、后记与版本记。</p><p><b>主要结果。</b>六个核心（看见、记住、跟上、选择、讲述、临界）不是六门学问，是同一笔账的六个项目；它们不是并列的六个词，而是「起点—约束—枢纽—元层—门槛」的五层结构。</p><p><b>贡献。</b>合集的贡献是编排与对账：把二十四件放进同一张六核心地图。</p><p><b>本版。</b>2026-12-02；印刷版 1957 页（A4）、电子版 2345 页（B5）；九本书 + 十五篇论文。卷首不再收《中道周行集》，三册单行本以独立文件附上。</p><p><b>纪律。</b>结论强度不超过证据强度（A 官方可复现／B 稳定公开估计／C 稀疏·构造·思辨）；可证伪登记簿 append-only；已发布的 DOI 与资产名不改名，修订只发新版本。</p><p><b>边界。</b>它是合订，不是新著；给坐标与工具，不给判决。引用时以各件单行本为准（含其 DOI、附录与登记簿）。</p><p><b>交付与版本。</b>印刷版 PDF、电子版 PDF、EPUB、三册单行本 PDF、MANIFEST（含 SHA256 前 16 位）。概念 DOI 10.5281/zenodo.23613406。</p><p><b>Abstract.</b>This volume binds nine books and fifteen working papers of one series into a single edition: nine books ordered by the six cores, fifteen papers in three parts. It binds without rewriting — every item keeps its own title page, figures, appendices and falsifiability register. Three chapbooks are supplied as separate PDFs and are not part of the collection body.</p><p><b>Background.</b>The series asks how finite systems keep their shape while changing.</p><p><b>Method and structure.</b>Four parts: nine monographs; six empirical papers; method papers; cross-domain work and the stage ledger, plus general front matter, afterword and version note.</p><p><b>Edition.</b>2026-12-02; 1,957 pages (print, A4) and 2,345 (e-reader, B5); nine books and fifteen papers; content CC BY 4.0; concept DOI 10.5281/zenodo.23613406.</p>"
+  "title": "有限系统的取舍：系列合集 / The Tradeoffs of Finite Systems: A Collection",
+  "creators": [
+    {
+      "name": "李毅芃",
+      "affiliation": "独立研究者 / Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "有限系统",
+    "六核心",
+    "取舍",
+    "证据分级",
+    "系列合集",
+    "注意力",
+    "注意力体制",
+    "finite systems",
+    "six cores",
+    "tradeoffs",
+    "evidence grading",
+    "collection",
+    "attention"
+  ],
+  "license": "CC-BY-4.0",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "language": "zho",
+  "access_right": "open",
+  "publication_date": "2026-12-16",
+  "version": "2026-12-16",
+  "notes": "合集。十本书与十五篇工作论文的合订；另附四册单行本 PDF，不并入合集正文。版本 2026-12-16。",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/lyp0746/series-workspace",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24739556",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24739681",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24739716",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24739795",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24739872",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740014",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740187",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740221",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25302895",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740306",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740356",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740412",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740492",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740530",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740596",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740695",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740881",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740798",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24741100",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24741024",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740844",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24741071",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740926",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24740987",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24741125",
+      "relation": "cites",
+      "resource_type": "publication",
+      "scheme": "doi"
+    }
+  ],
+  "description": "<p><b>中文摘要。</b>《有限系统的取舍》把同一作者的系列作品装订成一册：十本书与十五篇工作论文，分四部编排，另附三册单行本（《中道周行集》《封域记》《得鹿梦鱼》《风至录》以独立 PDF 随包附上，不并入合集正文）。合集只装订、不改写：每件保留自己的题名页、版权页、目录、图表、附录与可证伪登记簿，正文一字未改。</p>\n<p><b>核心主张。</b>看得见的世界背后都有一张看不见的账单；账单上只有三个价格——看得准、拼得上、传得下去，最多付得起两个。六个核心（看见、记住、跟上、选择、讲述、临界）不是六门学问，而是同一笔账的六个项目；每卷、每篇都以一个“让出了什么”收束。</p>\n<p><b>结构与顺序。</b>第一部十卷专著：导览→看见→记住→跟上→选择→讲述→临界→全应用（心理学史）→全应用×临界（注意力）→应用（热点）；第二部实证论文一—六；第三部方法论文七—十三；第四部跨域论文十四；末为阶段总账（论文十五，覆盖一—十五、126 条登记命题）。合集另加总封面、书名页、版权与说明、总序、总目录、编者说明、合集一览、六核心速查、卷封面与卷前言、后记与版本记。</p>\n<p><b>本版。</b>2026-12-16 第十一版：新增卷九《注意力的主权：从火候到算法——注意力体制的三层漂移》，《热点的账单》顺延为卷十；卷序、合集一览、六核心速查、总目录、后记与版本记一并改齐，书名与描述不再写件数。各卷以同日单行本为准。</p>\n<p><b>读法。</b>三种读法：其一，读十卷专著、跳过论文，那是一套完整的坐标；其二，读实证六篇，看坐标落在真材料上是什么样；其三，只读方法部、跨域与阶段总账，看这套东西自己怎么被检验、哪里失效、哪里被自己的数据打掉。</p>\n<p><b>证据与纪律。</b>每件保留自己的证据等级（A 官方可复现／B 稳定公开估计／C 稀疏·构造·思辨；C 级写成条件句）与可证伪登记簿；append-only，修订只追加不改旧行；“判不出”“未核”“未取到”照实留在各件正文与附录。合集不新增论断。</p>\n<p><b>边界。</b>它是合订，不是新著；它给坐标与工具，不给判决，也不替任何领域做裁定。引用时请以各件单行本为准（含其 DOI、附录与登记簿）。</p>\n<p><b>交付。</b>印刷版 PDF、电子阅读版 PDF、EPUB 3、网页版 HTML、合并 Markdown、配图包、三册单行本 PDF、清单与校验和；各件源码与数据在各自 GitHub 仓库，系列工作区为 github.com/lyp0746/series-workspace。</p>\n<p><b>说明。</b>本版正文校对以各单行本为准；合集自有的前言、说明、一览、速查、后记与版本记为合集文本，不参与各件分级。页数与件数不在本描述内写死，见本记录文件与 MANIFEST。</p>\n<p><b>版本信息。</b>2026-12-16 第十一版。概念 DOI 不变；版本 DOI 指向本版；后续修订只发新版本。</p>\n<p><b>Abstract.</b> The Tradeoffs of Finite Systems binds one author's series into a single volume: ten books and fifteen working papers in four parts, with four chapbooks supplied as separate PDFs (not part of the collection body). The collection binds without rewriting: every item keeps its own title page, colophon, table of contents, figures, appendices and falsifiability register.</p>\n<p><b>Core thesis.</b> Behind the visible world lies an invisible bill with three prices — being precise, fitting together, carrying over — and at most two can be paid. The six cores (seeing, remembering, keeping up, choosing, telling, criticality) are six items on one bill, not six disciplines; every volume and paper closes with what it gave up.</p>\n<p><b>Structure and order.</b> Part I, ten volumes: guide → seeing → remembering → keeping up → choosing → telling → criticality → full application (history of psychology) → full application × criticality (attention) → application (hot topics); Part II, six empirical papers; Part III, seven method papers; Part IV, one cross-domain paper; last, the stage ledger covering papers I–XV with 126 registered propositions. The collection adds a general cover, title page, colophon, general preface, general contents, editor's note, overview table, six-core quick reference, volume covers and prefaces, afterword and version note.</p>\n<p><b>This edition.</b> 2026-12-16, eleventh edition: volume IX, The Sovereignty of Attention, is added; The Bill of the Hot List moves to volume X; volume order, overview table, six-core reference, contents, afterword and version note are brought into line, and title and description no longer state item counts. Every volume follows its same-day standalone edition.</p>\n<p><b>How to read.</b> Three routes: read the ten volumes and skip the papers; or read the six empirical papers and see how the coordinates land on real material; or read the method papers, the cross-domain paper and the stage ledger to see how the apparatus is tested and where it fails.</p>\n<p><b>Evidence and discipline.</b> Every item keeps its own evidence grades (A official/reproducible, B stable public estimate, C sparse/constructed/speculative; grade C phrased as conditionals) and its falsifiability register, append-only; “undecidable”, “unverified” and “not obtained” stay in the body and appendices. The collection adds no claims.</p>\n<p><b>Boundaries.</b> It is a binding, not a new work: it offers coordinates and tools, not verdicts, and it adjudicates no field. Cite the standalone editions (with their DOIs, appendices and registers).</p>\n<p><b>Deliverables.</b> Print PDF, e-reader PDF, EPUB 3, single-file HTML, merged Markdown, figure package, four chapbook PDFs, manifest and checksums; each item's source and data live in its own GitHub repository; the series workspace is github.com/lyp0746/series-workspace.</p>\n<p><b>Note.</b> Proofing follows the standalone editions; the collection's own preface, note, overview, quick reference, afterword and version note are collection text and take no part in grading. Page and item counts are not frozen in this description; see the record files and MANIFEST.</p>\n<p><b>Edition.</b> 2026-12-16, eleventh edition. The concept DOI is unchanged, the version DOI points to this edition, and further revisions appear only as new versions.</p>",
+  "subjects": [
+    {
+      "term": "Complex Systems",
+      "scheme": "custom"
+    },
+    {
+      "term": "Media Studies",
+      "scheme": "custom"
+    },
+    {
+      "term": "History of Psychology",
+      "scheme": "custom"
+    },
+    {
+      "term": "Scientific Methodology",
+      "scheme": "custom"
+    },
+    {
+      "term": "Popular Science",
+      "scheme": "custom"
+    }
+  ]
 }

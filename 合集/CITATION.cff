@@ -1,18 +1,17 @@
 cff-version: 1.2.0
 message: "If you cite this collection, please use the metadata below."
-title: "有限系统的取舍：二十四件合集（九本书 + 十五篇工作论文，附卷首《中道周行集》）"
-title-en: "The Tradeoffs of Finite Systems: A Twenty-Four-Item Collection (Nine Books, Fifteen Working Papers, and a Frontispiece)"
+title: "有限系统的取舍：系列合集 / The Tradeoffs of Finite Systems: A Collection"
 authors:
   - family-names: "李"
     given-names: "毅芃"
     name: "李毅芃"
-date-released: "2026-12-01"
+date-released: "2026-12-16"
 type: book
 license: CC-BY-4.0
-doi: 10.5281/zenodo.24242851
+doi: 10.5281/zenodo.25303131
 concept-doi: 10.5281/zenodo.23613406
-url: "https://doi.org/10.5281/zenodo.24242851"
-version: "2026-12-01"
+url: "https://doi.org/10.5281/zenodo.25303131"
+version: "2026-12-16"
 keywords:
   - 六核心
   - 有限系统

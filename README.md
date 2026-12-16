@@ -1,7 +1,7 @@
 # series-workspace · 有限系统的取舍（工作区）
 
-**同一作者的独立研究系列：九本书 ＋ 十五篇工作论文 ＋ 一部合集 ＋ 双子卷《粗码》《裂图》＋ 三册单行本。**
-A single-author research series: nine books, fifteen working papers, one collection, two twin volumes, three chapbooks.
+**同一作者的独立研究系列：十本书 ＋ 十五篇工作论文 ＋ 一部合集 ＋ 双子卷《粗码》《裂图》＋ 三册单行本。**
+A single-author research series: ten books, fifteen working papers, one collection, two twin volumes, three chapbooks.
 
 > **件数与 DOI 只有一个来源：`_zenodo/registry.json`。**（`inventory.tsv` 已退役。）
 > **交付目录**：`C:\Users\16103\Downloads\李毅芃作品集\`——每件一份 PDF，加 `可视化阅读台\`（总入口 `index.html`）。
@@ -10,9 +10,9 @@ A single-author research series: nine books, fifteen working papers, one collect
 
 | 类 | 件 | 位置 |
 |---|---|---|
-| 书（学术 6 ＋ 通俗 2 ＋ 科普 1） | 9 | 各自独立仓库（见下） |
+| 书（学术 6 ＋ 通俗 2 ＋ 科普 2） | 10 | 各自独立仓库（见下） |
 | 工作论文 | 15 | 本仓各目录（`source/paper.md` 为唯一来源） |
-| 合集《有限系统的取舍》 | 1 | `合集/`（印刷版 1961 页 ／ 电子版 2350 页 ／ EPUB） |
+| 合集《有限系统的取舍》 | 1 | `合集/`（印刷版 2075 页 ／ 电子版 2490 页 ／ EPUB） |
 | 双子卷（不进合集、不进 registry） | 2 | `resolution-grain/`（粗码，786 页）、`graph-fracture/`（裂图，679 页） |
 | 单行本 | 3 | `合集/单行本/`：中道周行集（9 页）、得鹿梦鱼（27 页）、风至录（26 页，A5） |
 | 规范、校阅、工具 | — | `_series/`（`spec/` `lint/` `tools/` `review/` `BUILD.md`） |

@@ -87,7 +87,7 @@ def main():
     except SystemExit:
         rel = api(tok, "POST", f"{base}/releases", json={
             "tag_name": tag, "name": f"有限系统的取舍 · {a.date}",
-            "body": "24 件（九本书 + 十五篇论文）与合集；正文、图表与登记簿以同日子仓为准。",
+            "body": "十本书 + 十五篇工作论文 + 合集（有限系统的取舍）；正文、图表与登记簿以同日子仓为准。",
             "draft": False, "prerelease": False})
     have = {x["name"] for x in rel.get("assets", [])}
     up = rel["upload_url"].split("{")[0]
