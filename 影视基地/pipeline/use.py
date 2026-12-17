@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """切换当前片目：把 films/<dir>/film.json 与 shots.json 内联成 src/current.ts。
 
-用法：python pipeline/use.py "三种世家-秦到宋的一千五百年"
+用法：python pipeline/use.py "三种世家-E5-秦到宋的一千五百年"
 切换后 src/current.ts 变化，Remotion 立刻按新片渲染；不改渲染器。
 """
 import io, json, os, sys

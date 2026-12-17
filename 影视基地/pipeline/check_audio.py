@@ -7,7 +7,8 @@
   3 留白：逐刀 gap_after ∈ [0.25, 1.20]；语音占比 ≥ 0.70（长片不是挤一阵再长静音）
   4 占比：声部字数份额落在 bgm_plan.spk_ratio 区间
   5 电平：voice − bgm ≥ 4 dB；master ≈ target ±0.6；true_peak ≤ −1.0
-  6 BGM：LRA ≤ bgm_plan.lra_max（起伏过大＝推情绪）
+  6 BGM：LRA ≤ bgm_plan.lra_max（起伏过大＝推情绪）；音轨时长与画面（分镜实算＋片头署名）差 ≤ 0.30 s
+     （短了人声整体错位，长了片尾被截，两者都是混音时的片长口径过时）
 人工项（脚本判不了，只提示）：音色是否贴题材、BGM 是否有人声/副歌、是否“用音乐代替论证”。
 """
 import json, os, re, subprocess, sys
@@ -15,6 +16,7 @@ import json, os, re, subprocess, sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILMS = os.path.join(BASE, "films")
 FF = os.environ.get("FF", "ffmpeg")
+FP = os.environ.get("FP", "ffprobe")
 CPS_HARD = 6.0
 
 
@@ -40,6 +42,15 @@ def lra(path):
                        capture_output=True, text=True).stderr
     m = re.findall(r"LRA:\s*(-?[\d.]+)", t)
     return float(m[-1]) if m else None
+
+
+def dur(path):
+    p = subprocess.run([FP, "-v", "error", "-show_entries", "format=duration",
+                        "-of", "csv=p=0", path], capture_output=True, text=True)
+    try:
+        return float(p.stdout.strip())
+    except ValueError:
+        return None
 
 
 def em(s):
@@ -137,7 +148,7 @@ def main():
     if mix["true_peak"] > -1.0:
         bad.append("true peak %.1f dBTP > −1.0" % mix["true_peak"])
 
-    # ── 6 BGM 起伏 ─────────────────────────────────
+    # ── 6 BGM 起伏与音轨对位 ───────────────────────
     bed = os.path.join(DIR, "bgm", "master.mp3")
     L = lra(bed) if os.path.exists(bed) else None
     lra_max = bplan.get("lra_max")
@@ -145,6 +156,11 @@ def main():
         warn.append("测不到 BGM LRA（master.mp3 缺失或 ffmpeg 不支持 ebur128）")
     elif lra_max and L > lra_max:
         bad.append("BGM LRA %.1f > %g：起伏过大，容易变成“用音乐推情绪”" % (L, lra_max))
+    # 音轨必须与画面同长：短了人声整体错位，长了片尾被截。
+    msec = dur(bed) if os.path.exists(bed) else None
+    if msec is not None and abs(msec - total) > 0.30:
+        bad.append("音轨 %.2f s 与画面 %.2f s 差 %+.2f s（> 0.30）：重跑 mix.py"
+                   % (msec, total, msec - total))
 
     # ── 报告 ─────────────────────────────────────
     print("%s｜刀 %d｜%.1f s｜语音占比 %.0f%%｜语速中位 %.2f 字/秒（%g–%g）｜BGM LRA %s"

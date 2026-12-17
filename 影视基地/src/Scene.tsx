@@ -41,6 +41,7 @@ export type Meta = {
   title: string; snapshot: string; source: string;
   footer?: string;
   credit?: { paper: string; author: string; version: string; date: string };
+  credit_sec?: number;  // 片头署名卡秒数（2.4–4.0）
   timeline: { from: number; to: number; marks: { year: number; label: string; at: string }[] };
   scholars?: Scholar[];
   profile?: { cols: string[]; rows: ProfileRow[]; gray_col?: number };

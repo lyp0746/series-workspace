@@ -4,8 +4,9 @@
 用法：python pipeline/make_voice.py [片目] [--rate=+45%] [--voice=zh-CN-YunjianNeural]
 要求：edge-tts（pip install edge-tts）；ffmpeg 在 PATH 或 FF 环境变量。
 一句一刀：每句从刀首 +0.08 s 起播，不跨刀；刀长不够先 atempo 挤到 −0.12 s，再不够就报出来改词。
+缓存键＝刀 id ＋ 音色/语速 ＋ 台词哈希：改了词就重新合成，不会拿旧台词的音频顶新字幕。
 """
-import asyncio, io, json, os, subprocess, sys, datetime
+import asyncio, hashlib, io, json, os, subprocess, sys, datetime
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILMS = os.path.join(BASE, "films")
@@ -96,6 +97,7 @@ def main(argv):
         chars += len(txt)
         p = take(b, plan)
         tag = p["voice"].split("-")[-1] + p["rate"].replace("%", "p").replace("+", "p").replace("-", "m")
+        tag += "." + hashlib.md5(txt.encode("utf-8")).hexdigest()[:6]
         raw = os.path.join(tmp, b["id"] + "." + tag + ".mp3")
         if not os.path.exists(raw):
             ok = asyncio.run(tts(txt, raw, p["rate"], p["voice"], p["pitch"]))

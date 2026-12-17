@@ -1,0 +1,24 @@
+{
+ "mode": "master",
+ "master": "bgm/master.mp3",
+ "bed": "assets/bgm/bed-v3.mp3",
+ "bed_sec": 300.24,
+ "bed_segments": 4,
+ "bed_xfade_sec": 6.0,
+ "credit_sec": 3.0,
+ "shots_sec": 977.37,
+ "total_sec": 980.37,
+ "master_sec": 980.4,
+ "voice_lufs": -16.0,
+ "bgm_lufs": -18.0,
+ "duck_db": -9.0,
+ "bgm_segments_db": [
+  -0.5,
+  1.0,
+  -1.5
+ ],
+ "bgm_open_db": -3.0,
+ "bgm_close_db": -3.5,
+ "master_lufs": -14.0,
+ "true_peak": -1.2
+}

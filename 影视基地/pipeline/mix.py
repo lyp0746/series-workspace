@@ -153,7 +153,17 @@ def main(argv):
     # 片头署名卡：无旁白的一段，人声与幕段界整体后移 CR 秒；BGM 从第 0 帧就走
     meta = shots.get("meta") or {}
     CR = float(meta.get("credit_sec") or 3.0) if meta.get("credit") else 0.0
-    total = film["duration_sec"] + CR
+    # 片长以分镜实算为准：film.json 的 duration_sec 是抄写值，改分镜后不会自动跟着变，
+    # 一旦过时就出现“音轨比画面短/长”，人声错位或片尾被截。这里实算并回写。
+    shots_sec = sum(b["sec"] for a in shots["acts"] for b in a["beats"])
+    total = shots_sec + CR
+    old = film.get("duration_sec")
+    if old is None or abs(float(old) - shots_sec) > 0.05:
+        print("片长回写：film.json duration_sec %s → %.2f（按分镜实算）"
+              % ("缺" if old is None else "%.2f" % float(old), shots_sec))
+        film["duration_sec"] = round(shots_sec, 2)
+        json.dump(film, io.open(os.path.join(D, "film.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=2)
     if CR:
         print("片头署名 %.1f s：人声后移 %.1f s，总长 %.1f s" % (CR, CR, total))
 
@@ -214,6 +224,8 @@ def main(argv):
     json.dump({"mode": "master", "master": os.path.relpath(out, D).replace("\\", "/"),
                "bed": os.path.relpath(bgm_src, BASE).replace("\\", "/"),
                "bed_sec": round(L_bed, 2), "bed_segments": n_bed, "bed_xfade_sec": XFADE,
+               "credit_sec": round(CR, 2), "shots_sec": round(shots_sec, 2),
+               "total_sec": round(total, 2), "master_sec": round(dur(out), 2),
                "voice_lufs": VOICE_I, "bgm_lufs": BGM_I, "duck_db": -DUCK_DB,
                "bgm_segments_db": sdb, "bgm_open_db": bplan.get("open_db"),
                "bgm_close_db": bplan.get("close_db"),

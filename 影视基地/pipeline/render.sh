@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 用法：bash pipeline/render.sh [片目目录名] [wide|sample|all]
-# 只做横版 1920×1080；竖版不做（正片不硬裁）。
+# 只做横版 1920×1080，不出竖版。
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$HERE"
-FILM="${1:-三种世家-秦到宋的一千五百年}"
+FILM="${1:-三种世家-E5-秦到宋的一千五百年}"
 WHAT="${2:-all}"
 PY="${PYTHON:-}"
 if [ -z "$PY" ]; then

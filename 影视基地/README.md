@@ -23,7 +23,7 @@
 ├── src/                    共享渲染器：theme.ts / Scene.tsx / Root.tsx / current.ts（生成）
 ├── pipeline/               共享脚本：use.py / layout.py（五集唯一版式入口）/ check_shots.py / build_bgm.sh / ride_bed.py /
 │                           make_voice.py（TTS）/ mix.py（人声＋BGM）/ make_narration.py /
-│                           audio_report.py / render.sh / cut_clips.sh
+│                           audio_report.py / render.sh
 ├── assets/                 共享静态：fonts/、bgm/bed-v3.mp3（跨集复用的唯一一份床）＋ bed.mp3（use.py 拷入的稳定路径）
 ├── docs/rhythm.md          共享节奏规范（段/刀/呼吸/曲线/拍子/生态做法）
 ├── docs/longform.md        v6 长片规范（8–16 min、双人问答、脚本先行）
@@ -46,8 +46,8 @@
 
 | 对象 | 规则 | 例 |
 |---|---|---|
-| 片目目录 | **标题**（可带副题要点，不带版本） | `三种世家-秦到宋的一千五百年/` |
-| 渲染产物 | `<标题>-<画幅>.mp4` | `三种世家-wide.mp4`、`三种世家-douyin.mp4`、`三种世家-douyin-1.mp4` |
+| 片目目录 | `系列-集号-副题`，不带版本 | `三种世家-E5-秦到宋的一千五百年/` |
+| 渲染产物 | `<标题>-<画幅>.mp4` | `三种世家-E5-wide.mp4`、`三种世家-E5-sample30.mp4`（只出横版 1920×1080） |
 | 素材 | `<来源>-<内容>.<ext>` | `ExternalVerification-table_nodes.csv` |
 | 版本 | 只写 `versions/CHANGELOG.md`，不建目录、不进文件名 | — |
 
@@ -60,7 +60,7 @@ python pipeline/use.py <片目>            # 切换当前片目（生成 src/cur
 python pipeline/check_shots.py <片目>    # 六项自检，exit 0 才渲染（阈值读 shots.json 的 meta.check）
 python pipeline/screen_check.py <片目>   # 贴边抽检：每幕 60 帧，exit 0 才算过（interrupt 刀豁免并逐帧列出）
 npm run studio                          # 预览
-bash pipeline/render.sh <片目> all       # wide + sample30（竖版不做：正片不硬裁）
+bash pipeline/render.sh <片目> all       # wide + sample30（只做横版，不做竖版）
 bash pipeline/build_bgm.sh [片目]        # 重建床（无参数 → 共享 assets/bgm/bed-v3.mp3；SEC=900 可加长）
 python pipeline/make_narration.py <片目> # 从 shots.json 生成 narration.md
 python pipeline/make_voice.py <片目>     # TTS 逐刀 → voice.wav ＋ voice.json（一句一刀）
@@ -82,7 +82,7 @@ python pipeline/audio_report.py <片目>   # 人声与成片各一份响度打�
 见 `assets/bgm/README.md`。
 
 - **解说已改口径**：允许 **AI 配音**（与片目风格一致；片尾须标注「配音：<模型>」，不冒充真人）；不再限定"无解说"。
-- 有解说时：人声 **-16 LUFS**（抖音 -14）、BGM **-18 LUFS**、人声段 duck **9 dB**；整片 **-14.0 LUFS** 由 loudnorm 收口；真峰 ≤ **-1.2 dBTP**。
+- 有解说时：人声 **-16 LUFS**（平台归一化 -14）、BGM **-18 LUFS**、人声段 duck **9 dB**；整片 **-14.0 LUFS** 由 loudnorm 收口；真峰 ≤ **-1.2 dBTP**。
 - 无解说时：BGM 即主音轨，**-14.0 ±0.5 LUFS**。
 - 呼吸 -6 dB/1.2 s（只压 `breathe` 标记的刀，不整刀静音）；声断全片一次；音效 0–2 处。**成片必须 ebur128 复测**（`python pipeline/audio_report.py <片目>`）。
 - **BGM 床不用等于片长**：`mix.py` 按片长用 6 s 等功率交叉淡化自动续接（同曲接同曲），片尾不再掉 BGM。
@@ -93,11 +93,12 @@ python pipeline/audio_report.py <片目>   # 人声与成片各一份响度打�
 |---|---|---|
 | `三种世家-E0-先导-一千五百年` | 已出（596.7 s / 92 刀） | 8–10 min 先导片；定位与边界见 `docs/SERIES-v5.md §4` |
 | `三种世家-E1-什么才算世家` | 已出（880.9 s / 108 刀） | 系列总纲集，给判据。密度 76.9% / 1.94 |
-| `三种世家-E2-经学的门第` | 已出（931.9 s / 165 刀） | 追甲类：解释权。密度 86.7% / 1.61 |
+| `三种世家-E2-经学的门第` | 已出（935.6 s / 165 刀） | 追甲类：解释权。密度 86.7% / 1.60 |
 | `三种世家-E3-兵权的门第` | 已出（924.7 s / 160 刀） | 追乙类：暴力。密度 85.0% / 1.59 |
-| `三种世家-E4-簿书的门第` | 已出（954.3 s / 182 刀） | 追丙类：簿书。密度 84.6% / 1.70 |
+| `三种世家-E4-簿书的门第` | 已出（955.4 s / 182 刀） | 追丙类：簿书。密度 84.6% / 1.70 |
+| `三种世家-E5-秦到宋的一千五百年` | 已出（977.4 s / 181 刀） | E5 终章《门第的退出》；密度 85.1% / 1.62，含两个稳定态与不可逆 |
 | `心灵的分岔-六个提问读一百五十年` | v1 已出片（300.1 s / 61 刀 / 1450 字） | 另一系列（心理学）；与本系列无内容依赖 |
 
-五集（E0–E4）全部按 v6 长片规范交付：均过 `check_shots.py` 与 `screen_check.py`，纯字卡占比落在 76–87% 带内（基线表见 `docs/SERIES-v5.md §8`）。
+六集（E0–E5）已成片，均过 `check_shots.py` 与 `screen_check.py`，纯字卡占比全部落在 76–87% 带内（基线表见 `docs/SERIES-v5.md §8`）。
 
 > 系列总纲见 [`docs/SERIES-v5.md`](docs/SERIES-v5.md)。此前 README 指向的 `PLAN-v5-series.md` 从未入库，已由该文件取代。

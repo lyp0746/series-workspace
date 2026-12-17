@@ -4,7 +4,7 @@
 > `docs/longform.md`（v5，双人问答）。把长内容塞进本表，得到的是“信息流”，不是讲解。
 
 > 一份可执行的清单：每条都有一道门（命令）与一个数。达不到门就不渲染。
-> 出处：《三种世家：从秦到宋的一千五百年》v4 验收（`films/三种世家-秦到宋的一千五百年/README.md`）。
+> 出处：《三种世家：从秦到宋的一千五百年》v4 验收（该目录现为 E5：`films/三种世家-E5-秦到宋的一千五百年/`）。
 
 ## 一 骨架
 
@@ -54,13 +54,14 @@
 | 人声 | **−16.0 LUFS** | `audio_report.py` |
 | BGM | **−20.0 LUFS**，人声段 **duck −6 dB**（0.15 s 斜坡） | `mix.py` ＋ `audio_report.py` |
 | 成片 | **−14.0 ±0.5 LUFS**，真峰 **≤ −1.0 dBTP** | `audio_report.py` |
+| 音轨对位 | 音轨时长 = 分镜实算 ＋ 片头署名，差 **≤ 0.30 s**；片长以 `shots.json` 为准并回写 `film.json` | `mix.py` ＋ `check_audio.py` |
 | 配音 | AI 配音，纪录片腔中低音；片尾标「配音：<模型名>」，**不冒充真人** | 人眼 |
 | BGM | 可商用纯音乐（CC0 优先／CC BY 记作者），60–80 BPM、全程平；**不用程序合成曲** | 片目 `bgm/README.md` |
 | 音效 | ≤2 处；不用 swoosh | — |
 
 ## 五 交付（每片一套）
 
-`out/<标题>-wide.mp4`｜`-douyin.mp4`｜`-douyin-1..3.mp4`（各 100 s）｜`-sample30.mp4`；
+`out/<标题>-wide.mp4`（1920×1080）｜`-sample30.mp4`（30 秒样片；只做横版，不出竖版）；
 `narration.md`（句级时间码）｜`audio-report.txt`（人声＋成片）｜`voice.json`｜`shots.json`；
 `check_shots.py` **exit 0**、`screen_check.py` **360 帧过**（每幕 60；`interrupt` 刀豁免并逐帧列出）。
 采样不足不许报“过”：每幕 4 帧（旧版）会漏掉 4.7 s 宽的缺陷窗口，那是假绿。

@@ -28,12 +28,12 @@
  },
  "speakers": {
   "A": {
-   "chars": 893,
-   "share": 0.274
+   "chars": 894,
+   "share": 0.273
   },
   "B": {
-   "chars": 2295,
-   "share": 0.703
+   "chars": 2300,
+   "share": 0.704
   },
   "C": {
    "chars": 14,
@@ -46,9 +46,9 @@
  },
  "date": "2026-12-16",
  "note": "声部按 longform.md §3：A 问／B 答／C 原文／D 旁白，跨集固定；片尾标注 edge-tts A／B／C，不冒充真人。",
- "total_chars": 3263,
- "total_sec": 954.31,
- "speech_sec": 785.2,
+ "total_chars": 3269,
+ "total_sec": 955.43,
+ "speech_sec": 786.3,
  "lines": [
   {
    "beat": "e4-001",
@@ -1214,11 +1214,11 @@
    "beat": "e4-117",
    "spk": "B",
    "start": 602.82,
-   "dur": 5.48,
-   "speech": 5.48,
+   "dur": 5.5,
+   "speech": 5.5,
    "chars": 23,
    "text": "三长是管户籍、管征调的基层头目。不是官，是吏。",
-   "gap_after": 0.16
+   "gap_after": 0.14
   },
   {
    "beat": "e4-118",
@@ -1844,26 +1844,26 @@
    "beat": "e4-180",
    "spk": "A",
    "start": 928.55,
-   "dur": 2.9,
-   "speech": 2.9,
-   "chars": 13,
-   "text": "系列到这里，还有下一集吗？",
-   "gap_after": 1.22
+   "dur": 3.1,
+   "speech": 3.1,
+   "chars": 14,
+   "text": "三样讲完，门第就这样退场了？",
+   "gap_after": 1.02
   },
   {
    "beat": "e4-181",
    "spk": "B",
    "start": 932.75,
-   "dur": 7.52,
-   "speech": 7.52,
-   "chars": 32,
-   "text": "没有了。三样讲完，判据也就立住了。账本这一类的故事，到三长为止。",
-   "gap_after": 0.14
+   "dur": 8.4,
+   "speech": 8.4,
+   "chars": 37,
+   "text": "没有。判据立住了，退场还没讲——那是下一集：三介质分立，到两个异源型合流。",
+   "gap_after": 0.38
   },
   {
    "beat": "e4-182",
    "spk": "D",
-   "start": 940.49,
+   "start": 941.61,
    "dur": 9.53,
    "speech": 9.53,
    "chars": 61,

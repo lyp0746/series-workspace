@@ -1,0 +1,1860 @@
+{
+ "model": "edge-tts 7.4.2（Microsoft Edge 在线语音）",
+ "voice_plan": {
+  "A": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "rate": "+0%",
+   "pitch": "+0Hz",
+   "why": "问者，偏暖中高音，4.2–4.8 字/秒"
+  },
+  "B": {
+   "voice": "zh-CN-YunjianNeural",
+   "rate": "+0%",
+   "pitch": "-2Hz",
+   "why": "答者，中低音、稳，机制与证据"
+  },
+  "C": {
+   "voice": "zh-CN-YunxiNeural",
+   "rate": "-5%",
+   "pitch": "+0Hz",
+   "why": "读原文，略轻；本集不直引原文，C 声部 0 刀"
+  },
+  "D": {
+   "voice": "zh-CN-YunjianNeural",
+   "rate": "-5%",
+   "pitch": "-2Hz",
+   "why": "旁白／署名，比 B 更慢"
+  }
+ },
+ "speakers": {
+  "A": {
+   "chars": 967,
+   "share": 0.308
+  },
+  "B": {
+   "chars": 2115,
+   "share": 0.673
+  },
+  "D": {
+   "chars": 61,
+   "share": 0.019
+  }
+ },
+ "date": "2026-12-17",
+ "note": "声部按 longform.md §3：A 问／B 答／C 原文／D 旁白，跨集固定；片尾标注 edge-tts A／B／C，不冒充真人。",
+ "total_chars": 3143,
+ "total_sec": 977.37,
+ "speech_sec": 791.8,
+ "lines": [
+  {
+   "beat": "e5-001",
+   "spk": "A",
+   "start": 0.08,
+   "dur": 4.68,
+   "speech": 4.68,
+   "chars": 18,
+   "text": "五百八十一年。外戚受禅，国号改成隋。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-002",
+   "spk": "B",
+   "start": 5.44,
+   "dur": 8.14,
+   "speech": 8.14,
+   "chars": 34,
+   "text": "受禅的不是一家门第，是一个军府。八柱国、十二大将军，兵力自己验自己。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-003",
+   "spk": "A",
+   "start": 14.03,
+   "dur": 1.99,
+   "speech": 1.99,
+   "chars": 8,
+   "text": "兵力怎么自己验？",
+   "gap_after": 2.13
+  },
+  {
+   "beat": "e5-004",
+   "spk": "B",
+   "start": 18.23,
+   "dur": 7.44,
+   "speech": 7.44,
+   "chars": 30,
+   "text": "打赢就是验过。军府里谁带多少兵、能不能打，看战绩，不看谱牒。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-005",
+   "spk": "A",
+   "start": 26.12,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 5,
+   "text": "那谱牒呢？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-006",
+   "spk": "B",
+   "start": 30.32,
+   "dur": 7.92,
+   "speech": 7.92,
+   "chars": 32,
+   "text": "谱牒还在，可它不再决定谁能带兵。关陇的兵，认的是军府，不是郡望。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-007",
+   "spk": "A",
+   "start": 38.69,
+   "dur": 3.05,
+   "speech": 3.05,
+   "chars": 12,
+   "text": "所以哪一样被留在外面了？",
+   "gap_after": 1.07
+  },
+  {
+   "beat": "e5-008",
+   "spk": "B",
+   "start": 42.89,
+   "dur": 6.0,
+   "speech": 6.0,
+   "chars": 23,
+   "text": "解释权那一样。军府要的是能打的，不是能注经的。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-009",
+   "spk": "A",
+   "start": 49.34,
+   "dur": 1.9,
+   "speech": 1.9,
+   "chars": 8,
+   "text": "注经的人去哪了？",
+   "gap_after": 2.22
+  },
+  {
+   "beat": "e5-010",
+   "spk": "B",
+   "start": 53.54,
+   "dur": 4.13,
+   "speech": 4.13,
+   "chars": 13,
+   "text": "还在。名望还在，接口没了。",
+   "gap_after": 1.37
+  },
+  {
+   "beat": "e5-011",
+   "spk": "A",
+   "start": 59.12,
+   "dur": 2.64,
+   "speech": 2.64,
+   "chars": 11,
+   "text": "接口没了，是什么意思？",
+   "gap_after": 1.48
+  },
+  {
+   "beat": "e5-012",
+   "spk": "B",
+   "start": 63.32,
+   "dur": 7.2,
+   "speech": 7.2,
+   "chars": 31,
+   "text": "就是没有人再拿他的注，去定谁有资格。注还是注，只是不当门票了。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-013",
+   "spk": "A",
+   "start": 70.97,
+   "dur": 2.86,
+   "speech": 2.86,
+   "chars": 12,
+   "text": "接口一没，门第靠什么活？",
+   "gap_after": 1.26
+  },
+  {
+   "beat": "e5-014",
+   "spk": "B",
+   "start": 75.17,
+   "dur": 4.99,
+   "speech": 4.99,
+   "chars": 19,
+   "text": "靠收租。收租不用验人，可它也不再管人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-015",
+   "spk": "A",
+   "start": 80.61,
+   "dur": 1.99,
+   "speech": 1.99,
+   "chars": 8,
+   "text": "这就是博物馆化？",
+   "gap_after": 2.13
+  },
+  {
+   "beat": "e5-016",
+   "spk": "B",
+   "start": 84.81,
+   "dur": 4.68,
+   "speech": 4.68,
+   "chars": 17,
+   "text": "是。摆在架上，看得见，拿不下来用。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-017",
+   "spk": "A",
+   "start": 89.94,
+   "dur": 2.33,
+   "speech": 2.33,
+   "chars": 10,
+   "text": "可经学后来又起来了？",
+   "gap_after": 1.79
+  },
+  {
+   "beat": "e5-018",
+   "spk": "B",
+   "start": 94.14,
+   "dur": 10.78,
+   "speech": 10.78,
+   "chars": 45,
+   "text": "起来了，换了用法：不当门票，当公器。朝廷修史、定律、定经本，都要人校；校的人多，就能互检。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-019",
+   "spk": "A",
+   "start": 105.37,
+   "dur": 3.41,
+   "speech": 3.41,
+   "chars": 11,
+   "text": "六百三十六年。魏征死。",
+   "gap_after": 0.71
+  },
+  {
+   "beat": "e5-020",
+   "spk": "B",
+   "start": 109.57,
+   "dur": 6.5,
+   "speech": 6.5,
+   "chars": 25,
+   "text": "魏征做两件事：谏，和修史。两件都不是一个人说了算。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-021",
+   "spk": "A",
+   "start": 116.52,
+   "dur": 3.1,
+   "speech": 3.1,
+   "chars": 13,
+   "text": "谏，怎么不是一个人说了算？",
+   "gap_after": 1.02
+  },
+  {
+   "beat": "e5-022",
+   "spk": "B",
+   "start": 120.72,
+   "dur": 5.9,
+   "speech": 5.9,
+   "chars": 25,
+   "text": "谏要留档。说对了记下来，说错了也记下来，后人能翻。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-023",
+   "spk": "A",
+   "start": 127.07,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 4,
+   "text": "修史呢？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-024",
+   "spk": "B",
+   "start": 131.27,
+   "dur": 7.1,
+   "speech": 7.1,
+   "chars": 30,
+   "text": "一部史，几个人分写，互相驳。写错一句，别人手里的本子对不上。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-025",
+   "spk": "A",
+   "start": 138.82,
+   "dur": 2.14,
+   "speech": 2.14,
+   "chars": 7,
+   "text": "所以这是异源？",
+   "gap_after": 1.98
+  },
+  {
+   "beat": "e5-026",
+   "spk": "B",
+   "start": 143.02,
+   "dur": 4.06,
+   "speech": 4.06,
+   "chars": 14,
+   "text": "是异源。验的人，不是写的人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-027",
+   "spk": "A",
+   "start": 147.53,
+   "dur": 4.94,
+   "speech": 4.94,
+   "chars": 19,
+   "text": "六百四十年。房玄龄监修五代史，定律令。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-028",
+   "spk": "B",
+   "start": 153.15,
+   "dur": 5.5,
+   "speech": 5.5,
+   "chars": 23,
+   "text": "五代史是五部史，修的人分几摊；律令逐条有人核。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-029",
+   "spk": "A",
+   "start": 159.1,
+   "dur": 2.11,
+   "speech": 2.11,
+   "chars": 9,
+   "text": "一个人能不能全定？",
+   "gap_after": 2.01
+  },
+  {
+   "beat": "e5-030",
+   "spk": "B",
+   "start": 163.3,
+   "dur": 4.7,
+   "speech": 4.7,
+   "chars": 17,
+   "text": "不能。他不通读全本，也签不了全本。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-031",
+   "spk": "A",
+   "start": 168.45,
+   "dur": 2.04,
+   "speech": 2.04,
+   "chars": 8,
+   "text": "这是甲类的高光？",
+   "gap_after": 2.08
+  },
+  {
+   "beat": "e5-032",
+   "spk": "B",
+   "start": 172.65,
+   "dur": 7.51,
+   "speech": 7.51,
+   "chars": 32,
+   "text": "是甲类最后一段高光。解释权还在，可从门第手里，挪到了官署的案上。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-033",
+   "spk": "A",
+   "start": 180.61,
+   "dur": 2.78,
+   "speech": 2.78,
+   "chars": 11,
+   "text": "挪到案上，还是解释权？",
+   "gap_after": 1.34
+  },
+  {
+   "beat": "e5-034",
+   "spk": "B",
+   "start": 184.81,
+   "dur": 5.52,
+   "speech": 5.52,
+   "chars": 22,
+   "text": "算。可解释权一旦上了案，就得几个人一起解释。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-035",
+   "spk": "A",
+   "start": 190.78,
+   "dur": 4.18,
+   "speech": 4.18,
+   "chars": 16,
+   "text": "六百四十一年。颜师古定五经定本。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-036",
+   "spk": "B",
+   "start": 195.64,
+   "dur": 8.02,
+   "speech": 8.02,
+   "chars": 35,
+   "text": "五经传了几百年，本子不一样。定本是把几个本子摆在一起，取一个站得住的。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-037",
+   "spk": "A",
+   "start": 204.11,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 6,
+   "text": "凭什么站住？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-038",
+   "spk": "B",
+   "start": 208.31,
+   "dur": 4.46,
+   "speech": 4.46,
+   "chars": 16,
+   "text": "凭别的本子驳不倒。驳得倒，就换。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-039",
+   "spk": "A",
+   "start": 213.22,
+   "dur": 2.33,
+   "speech": 2.33,
+   "chars": 10,
+   "text": "这是甲类最硬的一次？",
+   "gap_after": 1.79
+  },
+  {
+   "beat": "e5-040",
+   "spk": "B",
+   "start": 217.42,
+   "dur": 5.26,
+   "speech": 5.26,
+   "chars": 23,
+   "text": "是最硬的一次，也是最后一次由门第的人领着头做。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-041",
+   "spk": "A",
+   "start": 223.13,
+   "dur": 2.06,
+   "speech": 2.06,
+   "chars": 9,
+   "text": "为什么是最后一次？",
+   "gap_after": 2.06
+  },
+  {
+   "beat": "e5-042",
+   "spk": "B",
+   "start": 227.33,
+   "dur": 4.8,
+   "speech": 4.8,
+   "chars": 19,
+   "text": "因为定本这件事，从此归官署，不归家学。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-043",
+   "spk": "A",
+   "start": 232.58,
+   "dur": 4.08,
+   "speech": 4.08,
+   "chars": 15,
+   "text": "六百五十三年。长孙无忌修律疏。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-044",
+   "spk": "B",
+   "start": 237.34,
+   "dur": 6.82,
+   "speech": 6.82,
+   "chars": 28,
+   "text": "律疏是把律文一句一句解释清楚。解释也成文，成文就能被驳。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-045",
+   "spk": "A",
+   "start": 244.61,
+   "dur": 2.74,
+   "speech": 2.74,
+   "chars": 12,
+   "text": "解释成文，有什么不一样？",
+   "gap_after": 1.38
+  },
+  {
+   "beat": "e5-046",
+   "spk": "B",
+   "start": 248.81,
+   "dur": 5.21,
+   "speech": 5.21,
+   "chars": 20,
+   "text": "口头的解释，随人走；成文的解释，随案走。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-047",
+   "spk": "A",
+   "start": 254.47,
+   "dur": 2.74,
+   "speech": 2.74,
+   "chars": 10,
+   "text": "所以甲类转进律学了？",
+   "gap_after": 1.38
+  },
+  {
+   "beat": "e5-048",
+   "spk": "B",
+   "start": 258.67,
+   "dur": 7.25,
+   "speech": 7.25,
+   "chars": 26,
+   "text": "转了。经学的位置，被律学接了。解释权还在，载体换了。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-049",
+   "spk": "A",
+   "start": 266.37,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 6,
+   "text": "这算合流吗？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-050",
+   "spk": "B",
+   "start": 270.57,
+   "dur": 5.26,
+   "speech": 5.26,
+   "chars": 22,
+   "text": "算第一层：文治这一层，两个异源型先合在一起。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-051",
+   "spk": "A",
+   "start": 276.28,
+   "dur": 2.52,
+   "speech": 2.52,
+   "chars": 7,
+   "text": "两个？哪两个？",
+   "gap_after": 1.6
+  },
+  {
+   "beat": "e5-052",
+   "spk": "B",
+   "start": 280.48,
+   "dur": 5.64,
+   "speech": 5.64,
+   "chars": 19,
+   "text": "军府，和官署。一个验战功，一个验条文。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-053",
+   "spk": "A",
+   "start": 286.57,
+   "dur": 2.02,
+   "speech": 2.02,
+   "chars": 8,
+   "text": "那门第的甲类呢？",
+   "gap_after": 2.1
+  },
+  {
+   "beat": "e5-054",
+   "spk": "B",
+   "start": 290.77,
+   "dur": 5.26,
+   "speech": 5.26,
+   "chars": 20,
+   "text": "甲类被留在外面。它贡献了人，没贡献接口。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-055",
+   "spk": "A",
+   "start": 296.48,
+   "dur": 4.06,
+   "speech": 4.06,
+   "chars": 18,
+   "text": "甲类的接口一断，门第自己变成什么样？",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-056",
+   "spk": "B",
+   "start": 300.99,
+   "dur": 7.63,
+   "speech": 7.63,
+   "chars": 30,
+   "text": "两个样子。还管事的，叫在线控制型；只剩收租的，叫绝热寄生型。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-057",
+   "spk": "A",
+   "start": 309.07,
+   "dur": 4.25,
+   "speech": 4.25,
+   "chars": 19,
+   "text": "所以合流的是两个异源型，不是三个接口？",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-058",
+   "spk": "B",
+   "start": 313.77,
+   "dur": 3.91,
+   "speech": 3.91,
+   "chars": 17,
+   "text": "合流的是两个异源型，不是三个接口。",
+   "gap_after": 1.37
+  },
+  {
+   "beat": "e5-059",
+   "spk": "A",
+   "start": 319.13,
+   "dur": 2.64,
+   "speech": 2.64,
+   "chars": 10,
+   "text": "三个接口，是哪三个？",
+   "gap_after": 1.48
+  },
+  {
+   "beat": "e5-060",
+   "spk": "B",
+   "start": 323.33,
+   "dur": 7.08,
+   "speech": 7.08,
+   "chars": 30,
+   "text": "解释权、暴力、簿书。合流只合了后两个的验法，第一个被搁下了。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-061",
+   "spk": "A",
+   "start": 330.86,
+   "dur": 2.33,
+   "speech": 2.33,
+   "chars": 9,
+   "text": "搁下，是暂时的吗？",
+   "gap_after": 1.79
+  },
+  {
+   "beat": "e5-062",
+   "spk": "B",
+   "start": 335.06,
+   "dur": 4.54,
+   "speech": 4.54,
+   "chars": 16,
+   "text": "不是。搁下之后，它再没回到门口。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-063",
+   "spk": "A",
+   "start": 340.05,
+   "dur": 4.44,
+   "speech": 4.44,
+   "chars": 17,
+   "text": "六百九十年。武则天开殿试，置酷吏。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-064",
+   "spk": "B",
+   "start": 345.17,
+   "dur": 6.24,
+   "speech": 6.24,
+   "chars": 27,
+   "text": "殿试是皇帝自己当面考。考的人从各地来，不都是门第的人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-065",
+   "spk": "A",
+   "start": 351.86,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 7,
+   "text": "这不是异源吗？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-066",
+   "spk": "B",
+   "start": 356.06,
+   "dur": 6.62,
+   "speech": 6.62,
+   "chars": 25,
+   "text": "看着像。可考官还是那一批。题目变了，判题的人没变。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-067",
+   "spk": "A",
+   "start": 363.13,
+   "dur": 2.98,
+   "speech": 2.98,
+   "chars": 13,
+   "text": "判题的人没变，为什么重要？",
+   "gap_after": 1.14
+  },
+  {
+   "beat": "e5-068",
+   "spk": "B",
+   "start": 367.33,
+   "dur": 5.47,
+   "speech": 5.47,
+   "chars": 22,
+   "text": "因为样本还是同一批。同源型，验的还是自己人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-069",
+   "spk": "A",
+   "start": 373.25,
+   "dur": 3.02,
+   "speech": 3.02,
+   "chars": 13,
+   "text": "酷吏和殿试，合起来算什么？",
+   "gap_after": 1.1
+  },
+  {
+   "beat": "e5-070",
+   "spk": "B",
+   "start": 377.45,
+   "dur": 7.99,
+   "speech": 7.99,
+   "chars": 33,
+   "text": "算外化：形式外化了，样本没换。酷吏用刑不用门第，可权还是皇帝给的。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-071",
+   "spk": "A",
+   "start": 385.89,
+   "dur": 4.27,
+   "speech": 4.27,
+   "chars": 16,
+   "text": "七百三十六年。李林甫专相十九年。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-072",
+   "spk": "B",
+   "start": 390.84,
+   "dur": 4.82,
+   "speech": 4.82,
+   "chars": 20,
+   "text": "十九年里，选官这一件事，基本归他一个人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-073",
+   "spk": "A",
+   "start": 396.11,
+   "dur": 2.11,
+   "speech": 2.11,
+   "chars": 10,
+   "text": "一个人怎么选得过来？",
+   "gap_after": 2.01
+  },
+  {
+   "beat": "e5-074",
+   "spk": "B",
+   "start": 400.31,
+   "dur": 8.3,
+   "speech": 8.3,
+   "chars": 36,
+   "text": "选不过来，就定规矩，让规矩替他选。可解释权在他手里，程序越细，他越能挑。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-075",
+   "spk": "A",
+   "start": 409.06,
+   "dur": 2.4,
+   "speech": 2.4,
+   "chars": 10,
+   "text": "这就是同源型的毛病？",
+   "gap_after": 1.72
+  },
+  {
+   "beat": "e5-076",
+   "spk": "B",
+   "start": 413.26,
+   "dur": 4.22,
+   "speech": 4.22,
+   "chars": 16,
+   "text": "是同源型的毛病：改题目，不改人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-077",
+   "spk": "A",
+   "start": 417.93,
+   "dur": 4.18,
+   "speech": 4.18,
+   "chars": 16,
+   "text": "七百五十七年。郭子仪在朔方自立。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-078",
+   "spk": "B",
+   "start": 422.79,
+   "dur": 6.58,
+   "speech": 6.58,
+   "chars": 27,
+   "text": "安史打到第二年，朔方军自己站住了。谁带的兵，谁说了算。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-079",
+   "spk": "A",
+   "start": 429.82,
+   "dur": 2.11,
+   "speech": 2.11,
+   "chars": 9,
+   "text": "这不是又回到异源？",
+   "gap_after": 2.01
+  },
+  {
+   "beat": "e5-080",
+   "spk": "B",
+   "start": 434.02,
+   "dur": 5.02,
+   "speech": 5.02,
+   "chars": 18,
+   "text": "是推回异源。战功自己验，不用别人批。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-081",
+   "spk": "A",
+   "start": 439.49,
+   "dur": 2.59,
+   "speech": 2.59,
+   "chars": 11,
+   "text": "那安史之乱改了接口吗？",
+   "gap_after": 1.53
+  },
+  {
+   "beat": "e5-082",
+   "spk": "B",
+   "start": 443.69,
+   "dur": 6.41,
+   "speech": 6.41,
+   "chars": 25,
+   "text": "没改。它把验的样本推回异源，接口本身还是那个接口。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-083",
+   "spk": "A",
+   "start": 450.55,
+   "dur": 2.66,
+   "speech": 2.66,
+   "chars": 11,
+   "text": "接口没变，变的是什么？",
+   "gap_after": 1.46
+  },
+  {
+   "beat": "e5-084",
+   "spk": "B",
+   "start": 454.75,
+   "dur": 5.69,
+   "speech": 5.69,
+   "chars": 22,
+   "text": "变的是谁在里面说话。军府的人，重新坐回桌边。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-085",
+   "spk": "A",
+   "start": 460.89,
+   "dur": 2.52,
+   "speech": 2.52,
+   "chars": 9,
+   "text": "所以乱世不是相变？",
+   "gap_after": 1.6
+  },
+  {
+   "beat": "e5-086",
+   "spk": "B",
+   "start": 465.09,
+   "dur": 7.73,
+   "speech": 7.73,
+   "chars": 34,
+   "text": "不是相变，是加固。异源型被战功加固了一遍，兵在谁手里，谁的话就算数。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-087",
+   "spk": "A",
+   "start": 473.27,
+   "dur": 3.82,
+   "speech": 3.82,
+   "chars": 13,
+   "text": "七百八十年。杨炎行两税法。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-088",
+   "spk": "B",
+   "start": 477.77,
+   "dur": 6.34,
+   "speech": 6.34,
+   "chars": 25,
+   "text": "两税法把按丁收，改成按资产收。资产要估，估要册子。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-089",
+   "spk": "A",
+   "start": 484.56,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 6,
+   "text": "册子外化了？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-090",
+   "spk": "B",
+   "start": 488.76,
+   "dur": 5.11,
+   "speech": 5.11,
+   "chars": 20,
+   "text": "外化了。可估资产的人，还是官府里那一批。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-091",
+   "spk": "A",
+   "start": 494.32,
+   "dur": 2.18,
+   "speech": 2.18,
+   "chars": 7,
+   "text": "所以这是同源？",
+   "gap_after": 1.94
+  },
+  {
+   "beat": "e5-092",
+   "spk": "B",
+   "start": 498.52,
+   "dur": 4.73,
+   "speech": 4.73,
+   "chars": 16,
+   "text": "同源。税册换了算法，没换验的人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-093",
+   "spk": "A",
+   "start": 503.7,
+   "dur": 2.93,
+   "speech": 2.93,
+   "chars": 13,
+   "text": "这跟第四集的簿书，一样吗？",
+   "gap_after": 1.19
+  },
+  {
+   "beat": "e5-094",
+   "spk": "B",
+   "start": 507.9,
+   "dur": 6.26,
+   "speech": 6.26,
+   "chars": 26,
+   "text": "同一条线。第四集讲册子怎么记人，这里讲册子怎么记产。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-095",
+   "spk": "A",
+   "start": 514.61,
+   "dur": 2.69,
+   "speech": 2.69,
+   "chars": 11,
+   "text": "记产之后，门第还在吗？",
+   "gap_after": 1.43
+  },
+  {
+   "beat": "e5-096",
+   "spk": "B",
+   "start": 518.81,
+   "dur": 6.98,
+   "speech": 6.98,
+   "chars": 27,
+   "text": "还在，可它不再靠田。田税一外化，田就不再是门第的私产。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-097",
+   "spk": "A",
+   "start": 526.24,
+   "dur": 3.46,
+   "speech": 3.46,
+   "chars": 14,
+   "text": "八百零一年。杜佑成《通典》。",
+   "gap_after": 0.66
+  },
+  {
+   "beat": "e5-098",
+   "spk": "B",
+   "start": 530.44,
+   "dur": 6.14,
+   "speech": 6.14,
+   "chars": 28,
+   "text": "《通典》把历代制度从头理一遍，理的是条文，不是一家之说。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-099",
+   "spk": "A",
+   "start": 537.03,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 7,
+   "text": "一个人能理完？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-100",
+   "spk": "B",
+   "start": 541.23,
+   "dur": 6.82,
+   "speech": 6.82,
+   "chars": 29,
+   "text": "理不完。他用了三十年，借了几十家的书，错一处别人能查出来。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-101",
+   "spk": "A",
+   "start": 548.5,
+   "dur": 2.14,
+   "speech": 2.14,
+   "chars": 7,
+   "text": "所以这是异源？",
+   "gap_after": 1.98
+  },
+  {
+   "beat": "e5-102",
+   "spk": "B",
+   "start": 552.7,
+   "dur": 5.62,
+   "speech": 5.62,
+   "chars": 19,
+   "text": "异源。书在，谁都能对。对不上，就得改。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-103",
+   "spk": "A",
+   "start": 558.77,
+   "dur": 2.76,
+   "speech": 2.76,
+   "chars": 11,
+   "text": "一个宰相写书，算什么？",
+   "gap_after": 1.36
+  },
+  {
+   "beat": "e5-104",
+   "spk": "B",
+   "start": 562.97,
+   "dur": 11.59,
+   "speech": 11.59,
+   "chars": 52,
+   "text": "算文治那一层，又一次多源互检。跟颜师古定本隔一百六十年，手法没变：把解释摆到明面上，让明面上的人互相驳。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-105",
+   "spk": "A",
+   "start": 575.01,
+   "dur": 3.62,
+   "speech": 3.62,
+   "chars": 16,
+   "text": "这十七例看下来，异源同源各多少？",
+   "gap_after": 0.5
+  },
+  {
+   "beat": "e5-106",
+   "spk": "B",
+   "start": 579.21,
+   "dur": 5.52,
+   "speech": 5.52,
+   "chars": 21,
+   "text": "异源十一，同源六。异源在两头，同源在中段。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-107",
+   "spk": "A",
+   "start": 585.18,
+   "dur": 2.66,
+   "speech": 2.66,
+   "chars": 12,
+   "text": "那第二幕，到底改了什么？",
+   "gap_after": 1.46
+  },
+  {
+   "beat": "e5-108",
+   "spk": "B",
+   "start": 589.38,
+   "dur": 6.72,
+   "speech": 6.72,
+   "chars": 28,
+   "text": "第一幕说合流。第二幕说：合流之后，验的样本还是同一批人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-109",
+   "spk": "A",
+   "start": 596.55,
+   "dur": 3.6,
+   "speech": 3.6,
+   "chars": 15,
+   "text": "所以科举换的是考官，不是题目？",
+   "gap_after": 0.52
+  },
+  {
+   "beat": "e5-110",
+   "spk": "B",
+   "start": 600.75,
+   "dur": 3.43,
+   "speech": 3.43,
+   "chars": 13,
+   "text": "科举换的是考官，不是题目。",
+   "gap_after": 1.37
+  },
+  {
+   "beat": "e5-111",
+   "spk": "A",
+   "start": 605.63,
+   "dur": 3.05,
+   "speech": 3.05,
+   "chars": 13,
+   "text": "题目没换，为什么还叫外化？",
+   "gap_after": 1.07
+  },
+  {
+   "beat": "e5-112",
+   "spk": "B",
+   "start": 609.83,
+   "dur": 5.98,
+   "speech": 5.98,
+   "chars": 25,
+   "text": "因为答题的人变了。可判题的人没变，样本就还是同源。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-113",
+   "spk": "A",
+   "start": 616.26,
+   "dur": 2.47,
+   "speech": 2.47,
+   "chars": 10,
+   "text": "样本同源，会怎么样？",
+   "gap_after": 1.65
+  },
+  {
+   "beat": "e5-114",
+   "spk": "B",
+   "start": 620.46,
+   "dur": 5.42,
+   "speech": 5.42,
+   "chars": 19,
+   "text": "会自己加固自己。越考越像，越像越难改。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-115",
+   "spk": "A",
+   "start": 626.33,
+   "dur": 4.42,
+   "speech": 4.42,
+   "chars": 16,
+   "text": "八百三十年。牛僧孺入相，党争起。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-116",
+   "spk": "B",
+   "start": 631.43,
+   "dur": 5.04,
+   "speech": 5.04,
+   "chars": 20,
+   "text": "牛李两党，争了四十年。争的是选官的名额。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-117",
+   "spk": "A",
+   "start": 636.92,
+   "dur": 2.06,
+   "speech": 2.06,
+   "chars": 8,
+   "text": "两党不都是门第？",
+   "gap_after": 2.06
+  },
+  {
+   "beat": "e5-118",
+   "spk": "B",
+   "start": 641.12,
+   "dur": 7.13,
+   "speech": 7.13,
+   "chars": 28,
+   "text": "都是。所以这是同门相验：你验我，我验你，验的都是自己人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-119",
+   "spk": "A",
+   "start": 648.7,
+   "dur": 2.74,
+   "speech": 2.74,
+   "chars": 11,
+   "text": "同门相验，会验出什么？",
+   "gap_after": 1.38
+  },
+  {
+   "beat": "e5-120",
+   "spk": "B",
+   "start": 652.9,
+   "dur": 4.34,
+   "speech": 4.34,
+   "chars": 17,
+   "text": "验出谁更会做官，验不出谁更有资格。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-121",
+   "spk": "A",
+   "start": 657.69,
+   "dur": 3.82,
+   "speech": 3.82,
+   "chars": 14,
+   "text": "八百四十年。李德裕自领选事。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-122",
+   "spk": "B",
+   "start": 662.19,
+   "dur": 4.92,
+   "speech": 4.92,
+   "chars": 20,
+   "text": "宰相自己领选，把选官从吏部挪到自己案上。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-123",
+   "spk": "A",
+   "start": 667.56,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 5,
+   "text": "这算什么？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-124",
+   "spk": "B",
+   "start": 671.76,
+   "dur": 5.81,
+   "speech": 5.81,
+   "chars": 24,
+   "text": "同门相验的极致：验的人、被验的人，同出一个圈子。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-125",
+   "spk": "A",
+   "start": 678.02,
+   "dur": 2.57,
+   "speech": 2.57,
+   "chars": 10,
+   "text": "换的是人，还是接口？",
+   "gap_after": 1.55
+  },
+  {
+   "beat": "e5-126",
+   "spk": "B",
+   "start": 682.22,
+   "dur": 5.35,
+   "speech": 5.35,
+   "chars": 20,
+   "text": "换的是人，不是接口。接口一直在门第手里。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-127",
+   "spk": "A",
+   "start": 688.02,
+   "dur": 3.46,
+   "speech": 3.46,
+   "chars": 12,
+   "text": "八百八十年。黄巢入长安。",
+   "gap_after": 0.66
+  },
+  {
+   "beat": "e5-128",
+   "spk": "B",
+   "start": 692.22,
+   "dur": 6.41,
+   "speech": 6.41,
+   "chars": 26,
+   "text": "流民起兵，谁跟着走，谁说了算。验的是军势，不是谱牒。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-129",
+   "spk": "A",
+   "start": 699.08,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 7,
+   "text": "谱牒不管用了？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-130",
+   "spk": "B",
+   "start": 703.28,
+   "dur": 6.19,
+   "speech": 6.19,
+   "chars": 27,
+   "text": "不管用了。兵不看你祖上是谁，看你今天能不能带人冲进去。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-131",
+   "spk": "A",
+   "start": 709.92,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 6,
+   "text": "军势怎么验？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-132",
+   "spk": "B",
+   "start": 714.12,
+   "dur": 6.12,
+   "speech": 6.12,
+   "chars": 25,
+   "text": "打下来就验过，打不下来就散。跟军府一样，只看结果。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-133",
+   "spk": "A",
+   "start": 720.69,
+   "dur": 1.97,
+   "speech": 1.97,
+   "chars": 8,
+   "text": "门第就这样没了？",
+   "gap_after": 2.15
+  },
+  {
+   "beat": "e5-134",
+   "spk": "B",
+   "start": 724.89,
+   "dur": 6.7,
+   "speech": 6.7,
+   "chars": 26,
+   "text": "没有。黄巢只是把样本推回异源；接口的换手，还在后面。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-135",
+   "spk": "A",
+   "start": 732.04,
+   "dur": 2.69,
+   "speech": 2.69,
+   "chars": 11,
+   "text": "黄巢之后，还有门第吗？",
+   "gap_after": 1.43
+  },
+  {
+   "beat": "e5-136",
+   "spk": "B",
+   "start": 736.24,
+   "dur": 4.37,
+   "speech": 4.37,
+   "chars": 17,
+   "text": "有，但没有一个门第能再单独定资格。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-137",
+   "spk": "A",
+   "start": 741.06,
+   "dur": 3.55,
+   "speech": 3.55,
+   "chars": 13,
+   "text": "八百九十年。李克用据河东。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-138",
+   "spk": "B",
+   "start": 745.29,
+   "dur": 5.47,
+   "speech": 5.47,
+   "chars": 19,
+   "text": "河东军府，兵是将的私属。谁发饷，谁验。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-139",
+   "spk": "A",
+   "start": 751.21,
+   "dur": 2.38,
+   "speech": 2.38,
+   "chars": 9,
+   "text": "私属跟军府差在哪？",
+   "gap_after": 1.74
+  },
+  {
+   "beat": "e5-140",
+   "spk": "B",
+   "start": 755.41,
+   "dur": 7.27,
+   "speech": 7.27,
+   "chars": 29,
+   "text": "军府是朝廷的编制，私属是将军的家底。家底自己养，就自己验。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-141",
+   "spk": "A",
+   "start": 763.13,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 5,
+   "text": "这算异源？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-142",
+   "spk": "B",
+   "start": 767.33,
+   "dur": 4.61,
+   "speech": 4.61,
+   "chars": 16,
+   "text": "算。样本是战功，饭碗是自家的兵。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-143",
+   "spk": "A",
+   "start": 772.39,
+   "dur": 2.93,
+   "speech": 2.93,
+   "chars": 12,
+   "text": "兵是私属，朝廷还算什么？",
+   "gap_after": 1.19
+  },
+  {
+   "beat": "e5-144",
+   "spk": "B",
+   "start": 776.59,
+   "dur": 5.64,
+   "speech": 5.64,
+   "chars": 23,
+   "text": "朝廷还在，可它调不动这支兵。调不动，就验不了。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-145",
+   "spk": "A",
+   "start": 782.68,
+   "dur": 3.67,
+   "speech": 3.67,
+   "chars": 13,
+   "text": "九百二十三年。河东兵代梁。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-146",
+   "spk": "B",
+   "start": 787.03,
+   "dur": 3.84,
+   "speech": 3.84,
+   "chars": 15,
+   "text": "军府打成了朝廷，验的还是战功。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-147",
+   "spk": "A",
+   "start": 791.32,
+   "dur": 2.98,
+   "speech": 2.98,
+   "chars": 13,
+   "text": "军府成了朝廷，接口变了吗？",
+   "gap_after": 1.14
+  },
+  {
+   "beat": "e5-148",
+   "spk": "B",
+   "start": 795.52,
+   "dur": 6.41,
+   "speech": 6.41,
+   "chars": 26,
+   "text": "没变。原来在军府里验，现在在朝廷里验，还是那一批人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-149",
+   "spk": "A",
+   "start": 802.38,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 5,
+   "text": "那门第呢？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-150",
+   "spk": "B",
+   "start": 806.58,
+   "dur": 3.19,
+   "speech": 3.19,
+   "chars": 12,
+   "text": "刀兵过处，谱牒没人再看。",
+   "gap_after": 0.93
+  },
+  {
+   "beat": "e5-151",
+   "spk": "A",
+   "start": 810.78,
+   "dur": 4.49,
+   "speech": 4.49,
+   "chars": 17,
+   "text": "九百五十一年。邺都兵变，郭威代汉。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-152",
+   "spk": "B",
+   "start": 815.95,
+   "dur": 4.18,
+   "speech": 4.18,
+   "chars": 16,
+   "text": "谁能把兵带进城，谁就坐那个位置。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-153",
+   "spk": "A",
+   "start": 820.58,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 6,
+   "text": "这还是异源？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-154",
+   "spk": "B",
+   "start": 824.78,
+   "dur": 3.74,
+   "speech": 3.74,
+   "chars": 12,
+   "text": "还是。验的是兵，不是血。",
+   "gap_after": 0.38
+  },
+  {
+   "beat": "e5-155",
+   "spk": "A",
+   "start": 828.98,
+   "dur": 2.5,
+   "speech": 2.5,
+   "chars": 11,
+   "text": "五代为什么换得这么快？",
+   "gap_after": 1.62
+  },
+  {
+   "beat": "e5-156",
+   "spk": "B",
+   "start": 833.18,
+   "dur": 5.11,
+   "speech": 5.11,
+   "chars": 20,
+   "text": "验的门槛低：带得动兵就过，带不动就换人。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-157",
+   "spk": "A",
+   "start": 838.74,
+   "dur": 3.38,
+   "speech": 3.38,
+   "chars": 15,
+   "text": "门槛低，跟门第的退场有关系吗？",
+   "gap_after": 0.74
+  },
+  {
+   "beat": "e5-158",
+   "spk": "B",
+   "start": 842.94,
+   "dur": 6.41,
+   "speech": 6.41,
+   "chars": 27,
+   "text": "有。门第的门槛一直很高，可高门槛的东西，没人再来验了。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-159",
+   "spk": "A",
+   "start": 849.8,
+   "dur": 4.15,
+   "speech": 4.15,
+   "chars": 15,
+   "text": "九百五十五年。柴荣整军、均税。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-160",
+   "spk": "B",
+   "start": 854.63,
+   "dur": 7.2,
+   "speech": 7.2,
+   "chars": 28,
+   "text": "整军是把兵收归朝廷，均税是把税按田亩摊平。两件都要册子。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-161",
+   "spk": "A",
+   "start": 862.28,
+   "dur": 2.66,
+   "speech": 2.66,
+   "chars": 11,
+   "text": "册子一多，验的人是谁？",
+   "gap_after": 1.46
+  },
+  {
+   "beat": "e5-162",
+   "spk": "B",
+   "start": 866.48,
+   "dur": 4.61,
+   "speech": 4.61,
+   "chars": 16,
+   "text": "还是官府。程序外化了，样本没换。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-163",
+   "spk": "A",
+   "start": 871.54,
+   "dur": 2.18,
+   "speech": 2.18,
+   "chars": 7,
+   "text": "所以这是同源？",
+   "gap_after": 1.94
+  },
+  {
+   "beat": "e5-164",
+   "spk": "B",
+   "start": 875.74,
+   "dur": 5.57,
+   "speech": 5.57,
+   "chars": 21,
+   "text": "同源。全系列最后一个实证节点，落在同源上。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-165",
+   "spk": "A",
+   "start": 881.76,
+   "dur": 2.54,
+   "speech": 2.54,
+   "chars": 11,
+   "text": "最后一个，为什么是它？",
+   "gap_after": 1.58
+  },
+  {
+   "beat": "e5-166",
+   "spk": "B",
+   "start": 885.96,
+   "dur": 4.97,
+   "speech": 4.97,
+   "chars": 22,
+   "text": "因为再往后，样本就出了窗口，宋以后只作边界。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-167",
+   "spk": "A",
+   "start": 891.38,
+   "dur": 1.94,
+   "speech": 1.94,
+   "chars": 7,
+   "text": "整军整的是谁？",
+   "gap_after": 2.18
+  },
+  {
+   "beat": "e5-168",
+   "spk": "B",
+   "start": 895.58,
+   "dur": 6.34,
+   "speech": 6.34,
+   "chars": 26,
+   "text": "私属的兵，收归朝廷的编制。兵还是那些兵，饷换了出处。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-169",
+   "spk": "A",
+   "start": 902.37,
+   "dur": 5.14,
+   "speech": 5.14,
+   "chars": 18,
+   "text": "九百六十年。宋受禅。窗口到这里为止。",
+   "gap_after": 0.6
+  },
+  {
+   "beat": "e5-170",
+   "spk": "B",
+   "start": 908.19,
+   "dur": 5.93,
+   "speech": 5.93,
+   "chars": 23,
+   "text": "有效窗口止于五代。宋以后只作一条边界，不举例。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-171",
+   "spk": "A",
+   "start": 914.57,
+   "dur": 2.66,
+   "speech": 2.66,
+   "chars": 11,
+   "text": "换位不换型，什么意思？",
+   "gap_after": 1.46
+  },
+  {
+   "beat": "e5-172",
+   "spk": "B",
+   "start": 918.77,
+   "dur": 8.33,
+   "speech": 8.33,
+   "chars": 35,
+   "text": "守门的人换了，验法没换。旧介质的独立再生产能力下降，不是三种介质消失。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-173",
+   "spk": "A",
+   "start": 927.55,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 5,
+   "text": "那门阀呢？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-174",
+   "spk": "B",
+   "start": 931.75,
+   "dur": 3.55,
+   "speech": 3.55,
+   "chars": 15,
+   "text": "门阀不是被消灭，是换了守门人。",
+   "gap_after": 1.37
+  },
+  {
+   "beat": "e5-175",
+   "spk": "A",
+   "start": 936.75,
+   "dur": 3.19,
+   "speech": 3.19,
+   "chars": 14,
+   "text": "换了守门人，它自己算哪一种？",
+   "gap_after": 0.93
+  },
+  {
+   "beat": "e5-176",
+   "spk": "B",
+   "start": 940.95,
+   "dur": 6.0,
+   "speech": 6.0,
+   "chars": 23,
+   "text": "绝热寄生型。名望还在，收租还在，运转不归它了。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-177",
+   "spk": "A",
+   "start": 947.4,
+   "dur": 1.87,
+   "speech": 1.87,
+   "chars": 6,
+   "text": "还能回去吗？",
+   "gap_after": 2.25
+  },
+  {
+   "beat": "e5-178",
+   "spk": "B",
+   "start": 951.6,
+   "dur": 4.63,
+   "speech": 4.63,
+   "chars": 18,
+   "text": "回不去。接口不在了，收租不需要接口。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-179",
+   "spk": "A",
+   "start": 956.68,
+   "dur": 2.33,
+   "speech": 2.33,
+   "chars": 9,
+   "text": "这一集，到这里收？",
+   "gap_after": 1.79
+  },
+  {
+   "beat": "e5-180",
+   "spk": "B",
+   "start": 960.88,
+   "dur": 4.92,
+   "speech": 4.92,
+   "chars": 17,
+   "text": "收。三种世家讲完，门在宋这边关上。",
+   "gap_after": 0.37
+  },
+  {
+   "beat": "e5-181",
+   "spk": "D",
+   "start": 966.25,
+   "dur": 9.53,
+   "speech": 9.53,
+   "chars": 61,
+   "text": "本集音乐 Rest Now，作者 Eugenio Mininni，来自 Mixkit，免费商用。配音与混音参数见片目配置。",
+   "gap_after": 1.59
+  }
+ ]
+}

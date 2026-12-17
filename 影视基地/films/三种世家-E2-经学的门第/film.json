@@ -10,7 +10,7 @@
       1080
     ]
   },
-  "duration_sec": 931.88,
+  "duration_sec": 935.6,
   "audio": {
     "mode": "master",
     "master": "bgm/master.mp3",
@@ -25,24 +25,64 @@
     "credit_bgm": "Eugenio Mininni — Rest Now — Mixkit Stock Music Free License",
     "credit_voice": "配音：edge-tts A／B／C（AI 语音，非真人）",
     "voice_plan": {
-      "A": {"voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz", "why": "问者，偏暖中高音，4.2–4.8 字/秒"},
-      "B": {"voice": "zh-CN-YunjianNeural", "rate": "+0%", "pitch": "-2Hz", "why": "答者，中低音、稳，机制与证据"},
-      "C": {"voice": "zh-CN-YunxiNeural", "rate": "-5%", "pitch": "+0Hz", "why": "读原文，略轻，每集 ≤3 次"},
-      "D": {"voice": "zh-CN-YunjianNeural", "rate": "-5%", "pitch": "-2Hz", "why": "旁白／署名，比 B 更慢"}
+      "A": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz",
+        "why": "问者，偏暖中高音，4.2–4.8 字/秒"
+      },
+      "B": {
+        "voice": "zh-CN-YunjianNeural",
+        "rate": "+0%",
+        "pitch": "-2Hz",
+        "why": "答者，中低音、稳，机制与证据"
+      },
+      "C": {
+        "voice": "zh-CN-YunxiNeural",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "why": "读原文，略轻，每集 ≤3 次"
+      },
+      "D": {
+        "voice": "zh-CN-YunjianNeural",
+        "rate": "-5%",
+        "pitch": "-2Hz",
+        "why": "旁白／署名，比 B 更慢"
+      }
     },
     "bgm_plan": {
       "track": "Eugenio Mininni — Rest Now（mixkit.co，Mixkit Stock Music Free License：免费商用，无需署名）",
       "why": "器乐、无人声、LRA 5.3（全程平，无副歌推起）、无密集鼓点；不抢字、不推情绪，符合 longform.md §8「不用音乐代替论证」",
       "lra_max": 10.0,
-      "segments_db": [-0.5, 1.0, -1.5],
+      "segments_db": [
+        -0.5,
+        1.0,
+        -1.5
+      ],
       "segments_note": "按幕做电平骑乘：机制幕略退、转折幕抬起、边界幕退后——是段落结构变化，不是情绪推起",
       "open_db": -3.0,
       "open_sec": 24,
       "close_db": -3.5,
       "close_sec": 55,
       "seg_ramp": 5.0,
-      "cps_band": [4.2, 4.8],
-      "spk_ratio": {"A": [0.24, 0.36], "B": [0.6, 0.72], "C": [0.0, 0.05]},
+      "cps_band": [
+        4.2,
+        4.8
+      ],
+      "spk_ratio": {
+        "A": [
+          0.24,
+          0.36
+        ],
+        "B": [
+          0.6,
+          0.72
+        ],
+        "C": [
+          0.0,
+          0.05
+        ]
+      },
       "spk_c_max": 3,
       "spk_c_note": "E2 台词含 2 处原文引用（《白虎通义·爵》《晋书·刘毅传》），在 longform.md §3 的“每集 ≤3 次”之内"
     }

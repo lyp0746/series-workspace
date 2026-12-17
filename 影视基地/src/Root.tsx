@@ -112,11 +112,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Wide" component={Film} durationInFrames={total} fps={FPS}
       width={1920} height={1080} defaultProps={{ W: 1920, H: 1080 }} />
-    <Composition id="Douyin" component={Film} durationInFrames={total} fps={FPS}
-      width={1080} height={1920} defaultProps={{ W: 1080, H: 1920 }} />
     <Composition id="Sample30" component={Pick} durationInFrames={sampleLen} fps={FPS}
       width={1920} height={1080} defaultProps={{ ids: SAMPLE, W: 1920, H: 1080 }} />
-    <Composition id="Sample30v" component={Pick} durationInFrames={sampleLen} fps={FPS}
-      width={1080} height={1920} defaultProps={{ ids: SAMPLE, W: 1080, H: 1920 }} />
   </>
 );

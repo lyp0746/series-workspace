@@ -3,7 +3,7 @@
 
 屏幕完整性五条（v4 新增）：
   1 安全区：元素 y ∈ [0.02, 0.88]，条带/框底 ≤ 0.90；字幕落点也在安全区内
-  2 单行不截断：中文 1em、西文 0.55em 估宽 ≤ 可用宽度（横竖两套版式都算）
+  2 单行不截断：中文 1em、西文 0.55em 估宽 ≤ 可用宽度（按横版 1920×1080 版式算）
   3 字幕单行 ≤ 18 字
   4 每刀字幕 ≤ 刀长 × 6 字/秒
   5 长句必须在 shots.json 里切成多行（一句一行，不靠 SVG 折行）
@@ -19,12 +19,10 @@ BODY = {"text", "band", "grey", "box", "num", "arrow"}
 BAN = ["必然", "注定", "不可避免", "无法消除", "死路"]
 SCHOLARS = ["陈寅恪", "唐长孺", "田余庆", "川胜义雄", "谷川道雄", "祝总斌", "仇鹿鸣"]
 
-# 两套版式（与 src/Scene.tsx 的 prof() 一致）
+# 版式（与 src/Scene.tsx 的 prof() 一致；只做横版 1920×1080）
 PROF = {
     "wide":   {"W": 1920, "H": 1080, "left": 96, "cw": 1920 - 192, "fs": 0.72, "capFs": 50, "capLeft": 96,
                "capY": 812, "z0": 250, "z1": 720},
-    "douyin": {"W": 1080, "H": 1920, "left": 96, "cw": 1080 - 192, "fs": 1.00, "capFs": 52, "capLeft": 64,
-               "capY": 1268, "z0": 400, "z1": 1180},
 }
 CPS_MAX = 5.6      # 说词上限（字/秒）
 CAP_CPS = 6.0      # 每刀字幕上限（字/秒）
@@ -32,8 +30,8 @@ CAP_LINE = 18      # 字幕单行上限
 CAP_LINES = 3      # 字幕行数上限（4 行必压轴）
 VOICE_MIN, VOICE_MAX = 1450, 1600
 # 时间轴几何（与 src/Scene.tsx 的 prof() / BeatView 同步）
-LINE_Y = {"wide": 936, "douyin": 1420}
-CAP_Y = {"wide": 812, "douyin": 1268}
+LINE_Y = {"wide": 936}
+CAP_Y = {"wide": 812}
 
 
 def film_dir(argv):
@@ -100,8 +98,8 @@ def cap_lines(b, P, has_prof):
     n = len(b.get("caps") or [])
     fs = P["capFs"] * (1.24 if b.get("key") else 1.0)
     lh = fs * 1.28
-    y0 = CAP_Y["wide" if P["fs"] < 0.9 else "douyin"] - (28 if has_prof else 0)
-    line_y = LINE_Y["wide" if P["fs"] < 0.9 else "douyin"]
+    y0 = CAP_Y["wide"] - (28 if has_prof else 0)
+    line_y = LINE_Y["wide"]
     tl_top = line_y - 56 * P["fs"]
     bot = y0 + (n - 1) * lh + fs * 0.12
     if bot > tl_top - 10 * P["fs"]:
@@ -114,7 +112,7 @@ def cap_lines(b, P, has_prof):
 
 
 def overlap_errors(beats, meta):
-    """v6 硬门：字幕不压轴、内容不压轴、字幕不压内容。两套版式都查。"""
+    """v6 硬门：字幕不压轴、内容不压轴、字幕不压内容。按横版版式查。"""
     out = []
     has_prof = bool(meta.get("profile"))
     for name, P in PROF.items():

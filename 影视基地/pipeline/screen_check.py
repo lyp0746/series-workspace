@@ -80,9 +80,9 @@ def main(argv):
         raise SystemExit("找不到成片：" + src)
     per = int(opts.get("per", SAMPLES))
     band = 0.02
-    # 抽检尺寸按被检文件的实际画幅（douyin 是 9:16，不能按 16:9 缩放）
+    # 抽检尺寸按被检文件的实际画幅（只出横版，1920×1080）
     sizes = film.get("sizes") or {}
-    tag = "douyin" if "douyin" in os.path.basename(src) else "wide"
+    tag = "wide"
     w0, h0 = sizes.get(tag) or (1920, 1080)
     fw = 480
     fh = int(round(fw * h0 / float(w0)))

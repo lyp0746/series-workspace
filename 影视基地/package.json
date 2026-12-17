@@ -8,7 +8,6 @@
     "check": "python pipeline/check_shots.py",
     "render": "bash pipeline/render.sh",
     "render:wide": "bash pipeline/render.sh \"\" wide",
-    "render:douyin": "bash pipeline/render.sh \"\" douyin",
     "sound": "bash pipeline/build_bgm.sh",
     "narration": "python pipeline/make_narration.py",
     "audio:report": "python pipeline/audio_report.py"
