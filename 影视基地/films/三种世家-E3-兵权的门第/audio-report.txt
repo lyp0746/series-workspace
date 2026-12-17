@@ -7,8 +7,9 @@
   配音：edge-tts 7.4.2（Microsoft Edge 在线语音） · 2026-12-15 · A zh-CN-XiaoxiaoNeural(+0%) / B zh-CN-YunjianNeural(+0%) / C zh-CN-YunxiNeural(-5%) / D zh-CN-YunjianNeural(-5%)
   声部字数：A 28%  B 70%  D 2%
   说词 3267 字／160 句；语音总长 773 s（4.23 字/秒）
+  音轨对位：分镜 924.68 s ＋ 片头署名 3.0 s = 画面 927.68 s｜master 927.72 s｜差 +0.04 s（门 ≤ 0.30）
 
-── 人声（voice.wav，原始） ──　目标 −16 LUFS
+── 人声（voice.wav，混音前原始） ──　mix.py 归一到 −16.0 LUFS（本片补 +5.9 dB）
   整合响度 I      -21.9 LUFS
   真峰 TP         -1.0 dBTP
   响度范围 LRA    6.6 LU
@@ -20,8 +21,8 @@
   整合响度 I      -14.0 LUFS
   真峰 TP         -1.2 dBTP
   响度范围 LRA    4.1 LU
-  10 秒窗 92 个：最大 -12.4（420s）／最小 -15.9（680s）／极差 3.5 LU
-  瞬时 CDF（9243 帧）：P10 -23.7／P50 -15.3／P90 -10.9
+  10 秒窗 93 个：最大 -12.0（420s）／最小 -16.1（920s）／极差 4.1 LU
+  瞬时 CDF（9273 帧）：P10 -23.8／P50 -15.3／P90 -10.9
   ≥ −18 LUFS 的比例 72%
 
 二 自动化

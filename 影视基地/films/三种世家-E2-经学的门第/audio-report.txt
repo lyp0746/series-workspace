@@ -4,24 +4,25 @@
 一 混音目标
   人声 -16.0 LUFS｜BGM -18.0 LUFS｜人声段 duck -9 dB｜整片 -14.0 ±0.5 LUFS｜真峰 ≤ −1.0 dBTP
   BGM 分段 [-0.5, 1.0, -1.5] dB（开场 -3.0／收束 -3.5）
-  配音：edge-tts 7.4.2（Microsoft Edge 在线语音） · 2026-12-15 · A zh-CN-XiaoxiaoNeural(+0%) / B zh-CN-YunjianNeural(+0%) / C zh-CN-YunxiNeural(-5%) / D zh-CN-YunjianNeural(-5%)
+  配音：edge-tts 7.4.2（Microsoft Edge 在线语音） · 2026-12-16 · A zh-CN-XiaoxiaoNeural(+0%) / B zh-CN-YunjianNeural(+0%) / C zh-CN-YunxiNeural(-5%) / D zh-CN-YunjianNeural(-5%)
   声部字数：A 31%  B 66%  C 1%  D 2%
-  说词 3376 字／165 句；语音总长 796 s（4.24 字/秒）
+  说词 3386 字／165 句；语音总长 800 s（4.23 字/秒）
+  音轨对位：分镜 935.60 s ＋ 片头署名 3.0 s = 画面 938.60 s｜master 938.64 s｜差 +0.04 s（门 ≤ 0.30）
 
-── 人声（voice.wav，原始） ──　目标 −16 LUFS
+── 人声（voice.wav，混音前原始） ──　mix.py 归一到 −16.0 LUFS（本片补 +5.8 dB）
   整合响度 I      -21.8 LUFS
   真峰 TP         -0.3 dBTP
-  响度范围 LRA    7.0 LU
-  10 秒窗 92 个：最大 -20.4（570s）／最小 -24.8（240s）／极差 4.4 LU
-  瞬时 CDF（7012 帧）：P10 -32.6／P50 -23.5／P90 -18.7
+  响度范围 LRA    6.9 LU
+  10 秒窗 91 个：最大 -20.4（570s）／最小 -24.8（240s）／极差 4.4 LU
+  瞬时 CDF（7045 帧）：P10 -32.5／P50 -23.5／P90 -18.7
   ≥ −18 LUFS 的比例 6%
 
 ── 成片（master） ──　目标 −14.0 LUFS／TP ≤ −1.2
   整合响度 I      -14.0 LUFS
   真峰 TP         -1.2 dBTP
   响度范围 LRA    4.7 LU
-  10 秒窗 93 个：最大 -12.9（480s）／最小 -16.3（630s）／极差 3.5 LU
-  瞬时 CDF（9315 帧）：P10 -23.8／P50 -15.4／P90 -10.9
+  10 秒窗 94 个：最大 -12.8（480s）／最小 -16.6（720s）／极差 3.8 LU
+  瞬时 CDF（9383 帧）：P10 -23.7／P50 -15.4／P90 -10.8
   ≥ −18 LUFS 的比例 71%
 
 二 自动化

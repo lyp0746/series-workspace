@@ -92,7 +92,13 @@ def main(argv):
                  % (voice.get("total_chars", 0), len(voice.get("lines", [])),
                     voice.get("speech_sec", 0),
                     voice.get("total_chars", 1) / max(1, voice.get("speech_sec", 1))))
-    L += section("人声（voice.wav，原始）", probe(vpath), "目标 −16 LUFS")
+    if mx.get("master_sec"):
+        L.append("  音轨对位：分镜 %.2f s ＋ 片头署名 %.1f s = 画面 %.2f s｜master %.2f s｜差 %+.2f s（门 ≤ 0.30）"
+                 % (mx["shots_sec"], mx.get("credit_sec", 0.0), mx["total_sec"],
+                    mx["master_sec"], mx["master_sec"] - mx["total_sec"]))
+    vr = probe(vpath)
+    L += section("人声（voice.wav，混音前原始）", vr,
+                 "mix.py 归一到 −16.0 LUFS（本片补 %+.1f dB）" % (mx.get("voice_lufs", -16.0) - vr["I"]))
     L += section("成片（master）", probe(mpath), "目标 −14.0 LUFS／TP ≤ −1.2")
     L += ["", "二 自动化", "  每句从刀首 +0.08 s 起播，不跨刀；人声段 BGM 自动 duck 9 dB（0.15 s 斜坡）",
           "  呼吸点（breathe）单刀 BGM 压 6 dB／1.2 s；片头淡入 0.5 s；片尾淡出 0.9 s（在 BGM 床上，混音前完成）", ""]

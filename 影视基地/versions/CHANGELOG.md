@@ -2,6 +2,18 @@
 
 > 一行一期：日期 ＋ 改了什么。不建目录副本，不写 v1/v2 目录。
 
+## 2026-12-17 · 补齐交付物 narration.md 与 audio-report.txt（六集）
+
+- `make_narration.py`：时间码改为按**成片**计时（刀首 ＋ `meta.credit_sec`），此前从 0 起算，与成片差 3 s（片头署名那段）；表头改写「分镜 X s ＋ 片头署名 3.0 s」。
+- `audio_report.py`：① 新增「音轨对位」一行（分镜＋片头＝画面｜master｜差，门 ≤0.30 s），数据取 `bgm/mix.json`；
+  ② 人声一节改标「混音前原始」，并直接写出 `mix.py` 的补正量——原始 `voice.wav` 约 −22 LUFS，混音时才归一到 −16，此前报告按 −16 当目标读会误判成不达标。
+- 六集补齐：`narration.md`（E0 92 句／2207 字 … E5 181 句／3143 字，句级时间码）与 `audio-report.txt`（人声原始／成片两节 ＋ 对位行）。
+  实况是原先只有 E1 两件齐、E2／E3 只有 `audio-report.txt`、E0／E4／E5 两件都缺——这次一并补齐并按新口径重写。
+  成片复测全部 −14.0 LUFS／−1.2 dBTP；音轨差 E0 −0.04／E1 +0.05／E2 +0.04／E3 +0.04／E4 +0.03／E5 +0.03 s。
+- E0 补跑 `mix.py`：`bgm/mix.json` 补齐 `credit_sec`／`shots_sec`／`total_sec`／`master_sec` 四个对账字段（此前是旧版 `mix.py` 写的，缺这四项）；
+  重混后 `master.mp3` 与已渲成片内的音轨不同源，故 E0 一并重渲（wide 34 MB ＋ sample30 1.9 MB），保证成片音轨＝`master.mp3`；
+  重渲后 `check_shots`／`check_audio`／`screen_check` 全 exit 0（screen_check「无贴边、无截断」）。
+
 ## 2026-12-17 · 去掉抖音竖版（只做横版），清理残留缓存
 
 - 渲染只出横版 1920×1080：`src/Root.tsx` 删 `Douyin`／`Sample30v` 两个 Composition；`package.json` 删 `render:douyin`。

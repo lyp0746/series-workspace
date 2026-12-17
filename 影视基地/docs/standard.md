@@ -63,7 +63,7 @@
 
 `out/<标题>-wide.mp4`（1920×1080）｜`-sample30.mp4`（30 秒样片；只做横版，不出竖版）；
 `narration.md`（句级时间码）｜`audio-report.txt`（人声＋成片）｜`voice.json`｜`shots.json`；
-`check_shots.py` **exit 0**、`screen_check.py` **360 帧过**（每幕 60；`interrupt` 刀豁免并逐帧列出）。
+`check_shots.py` **exit 0**、`screen_check.py` **每幕 60 帧全过**（三幕共 180 帧；`interrupt` 刀豁免并逐帧列出）。
 采样不足不许报“过”：每幕 4 帧（旧版）会漏掉 4.7 s 宽的缺陷窗口，那是假绿。
 
 ## 六 三条不变量（比数更硬）

@@ -1,0 +1,31 @@
+响度报告 · 三种世家-E0-先导-一千五百年
+生成：ffmpeg ebur128（100 ms 帧）→ 10 s 窗聚合；脚本 pipeline/audio_report.py
+
+一 混音目标
+  人声 -16.0 LUFS｜BGM -18.0 LUFS｜人声段 duck -9 dB｜整片 -14.0 ±0.5 LUFS｜真峰 ≤ −1.0 dBTP
+  BGM 分段 [-0.5, 1.0, -1.5] dB（开场 -3.0／收束 -3.5）
+  配音：edge-tts 7.4.2（Microsoft Edge 在线语音） · 2026-12-15 · A zh-CN-XiaoxiaoNeural(+0%) / B zh-CN-YunjianNeural(+3%) / C zh-CN-YunxiNeural(-5%) / D zh-CN-YunjianNeural(-5%)
+  声部字数：A 23%  B 74%  D 3%
+  说词 2207 字／92 句；语音总长 506 s（4.36 字/秒）
+  音轨对位：分镜 596.69 s ＋ 片头署名 3.0 s = 画面 599.69 s｜master 599.74 s｜差 +0.05 s（门 ≤ 0.30）
+
+── 人声（voice.wav，混音前原始） ──　mix.py 归一到 −16.0 LUFS（本片补 +6.3 dB）
+  整合响度 I      -22.3 LUFS
+  真峰 TP         -2.7 dBTP
+  响度范围 LRA    7.0 LU
+  10 秒窗 59 个：最大 -19.8（10s）／最小 -24.9（520s）／极差 5.1 LU
+  瞬时 CDF（4463 帧）：P10 -33.2／P50 -24.1／P90 -19.2
+  ≥ −18 LUFS 的比例 5%
+
+── 成片（master） ──　目标 −14.0 LUFS／TP ≤ −1.2
+  整合响度 I      -14.0 LUFS
+  真峰 TP         -1.2 dBTP
+  响度范围 LRA    4.2 LU
+  10 秒窗 60 个：最大 -12.4（10s）／最小 -16.1（140s）／极差 3.7 LU
+  瞬时 CDF（5993 帧）：P10 -23.3／P50 -15.1／P90 -11.0
+  ≥ −18 LUFS 的比例 72%
+
+二 自动化
+  每句从刀首 +0.08 s 起播，不跨刀；人声段 BGM 自动 duck 9 dB（0.15 s 斜坡）
+  呼吸点（breathe）单刀 BGM 压 6 dB／1.2 s；片头淡入 0.5 s；片尾淡出 0.9 s（在 BGM 床上，混音前完成）
+

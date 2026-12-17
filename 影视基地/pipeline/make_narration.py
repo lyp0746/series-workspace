@@ -23,11 +23,15 @@ def main(argv):
     vmap = {l["beat"]: l for l in voice["lines"]} if voice else {}
 
     acts = shots["acts"]
-    t, total_chars = 0.0, 0
+    meta = shots.get("meta") or {}
+    CR = float(meta.get("credit_sec") or 3.0) if meta.get("credit") else 0.0
+    t, total_chars = CR, 0
     L = []
     L.append("# 解说词（配音稿 ＋ 句级时间码）")
     L.append("")
-    L.append("《%s：%s》｜%d 幕｜%.1f s" % (film["title"], film["subtitle"], len(acts), film["duration_sec"]))
+    L.append("《%s：%s》｜%d 幕｜%.1f s（分镜 %.1f s ＋ 片头署名 %.1f s）"
+             % (film["title"], film["subtitle"], len(acts), film["duration_sec"] + CR,
+                film["duration_sec"], CR))
     if voice:
         L.append("")
         plan = voice.get("voice_plan") or {}
@@ -41,7 +45,7 @@ def main(argv):
                            "" if sh is None else "，%.0f%%" % (sh * 100)))
         L.append("配音：**%s**（%s，%s）——AI 语音，非真人。" % (" / ".join(rows), voice["model"], voice["date"]))
     L.append("")
-    L.append("一句一刀：每句从刀首 +0.08 s 起播，不跨刀；时间码 = 句中语音的起点与时长。")
+    L.append("一句一刀：每句从刀首 +0.08 s 起播，不跨刀；时间码 = 句中语音的起点与时长（按成片计时，已含片头署名 %.1f s）。" % CR)
     L.append("")
     L.append("| 时间码 | 语音时长 | 刀 | 字幕 | 句 |")
     L.append("|---|---|---|---|---|")
