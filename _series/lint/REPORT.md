@@ -5,7 +5,7 @@
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
-| attention-sovereignty | ok | 139,429 / 6,789 | 5 |  |
+| attention-sovereignty | ok | 139,429 / 6,781 | 5 |  |
 | capacity-cascade | ok / warn 1 | 107,226 / 13,532 | 5 | 系列计数「九本书」×2 |
 | constraint-collapse | ok | 242,947 / 5,874 | 6 |  |
 | distinction-evolution | ok / warn 1 | 85,733 / 7,575 | 4 | 系列计数「九本书」×3 |
