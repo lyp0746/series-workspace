@@ -26,8 +26,8 @@
 
 | 文件 | 内容 |
 |---|---|
-| `release/00-合集-印刷版.pdf` | A4 印刷版，2075 页 |
-| `release/01-合集-电子版.pdf` | B5 电子阅读版，2490 页 |
+| `release/00-合集-印刷版.pdf` | A4 印刷版，2076 页 |
+| `release/01-合集-电子版.pdf` | B5 电子阅读版，2493 页 |
 | `release/03-合集.md` | 合集 Markdown（约 6.2 MB） |
 | `release/04-assets.zip` | 配图（377 个文件） |
 | `release/合集.epub` | EPUB 3（333 个 XHTML、234 幅图；图片全部位图化） |
