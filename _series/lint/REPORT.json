@@ -12,30 +12,6 @@
   "msg": "反向力量句仅 0 处（建议 ≥1）"
  },
  {
-  "item": "capacity-cascade",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "distinction-evolution",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×3（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "emergence-critical",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "entropy-spiral",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
   "item": "graph-fracture",
   "rule": 11,
   "sev": "warn",
@@ -55,45 +31,9 @@
  },
  {
   "item": "graph-fracture",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "graph-fracture",
   "rule": 17,
   "sev": "warn",
   "msg": "反向力量句仅 0 处（建议 ≥1）"
- },
- {
-  "item": "hotspot-bills",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "impossibility-triangle",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "interpretation-tradeoff",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "knowledge-tradeoffs",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）"
- },
- {
-  "item": "mind-forks",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）"
  },
  {
   "item": "prior-entrenchment",
@@ -106,12 +46,6 @@
   "rule": 11,
   "sev": "warn",
   "msg": "同名小节「本章否证线（写死）」出现 24 次（ch01.html,ch02.html,ch04.html,ch05.html）"
- },
- {
-  "item": "prior-entrenchment",
-  "rule": 12,
-  "sev": "warn",
-  "msg": "系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）"
  },
  {
   "item": "resolution-grain",

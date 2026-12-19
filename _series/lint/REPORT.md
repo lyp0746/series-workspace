@@ -1,24 +1,24 @@
 # 校阅账（lint v2）
 
 规则：`_series/spec/skeleton.md` v2　｜　对象：30 件（10 书 / 15 篇）
-**error 1　warn 21**
+**error 1　warn 10**
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
-| attention-sovereignty | ok | 139,429 / 6,781 | 5 |  |
-| capacity-cascade | ok / warn 1 | 107,226 / 13,532 | 5 | 系列计数「九本书」×2 |
+| attention-sovereignty | ok | 139,429 / 6,791 | 5 |  |
+| capacity-cascade | ok | 107,226 / 13,532 | 5 |  |
 | constraint-collapse | ok | 242,947 / 5,874 | 6 |  |
-| distinction-evolution | ok / warn 1 | 85,733 / 7,575 | 4 | 系列计数「九本书」×3 |
-| emergence-critical | ok / warn 1 | 90,129 / 9,120 | 6 | 系列计数「九本书」×1 |
-| entropy-spiral | ok / warn 1 | 142,675 / 22,074 | 6 | 系列计数「九本书」×2 |
-| graph-fracture | ok / warn 5 | 262,231 / 14,548 | 6 | 同名小节「自己掀：五处」出现 5 次; 同名小节「自己掀：八处」出现 8 次; 同名小节「自己掀：六处」出现 8 次 |
-| hotspot-bills | ok / warn 1 | 51,891 / 5,361 | 4 | 系列计数「九本书」×1 |
-| impossibility-triangle | ok / warn 1 | 79,613 / 35,833 | 4 | 系列计数「九本书」×2 |
-| interpretation-tradeoff | ok / warn 1 | 102,481 / 19,815 | 4 | 系列计数「九本书」×2 |
-| knowledge-tradeoffs | ok / warn 1 | 46,136 / 4,344 | 2 | 系列计数「九本书」×2 |
-| mind-forks | ok / warn 1 | 139,776 / 12,038 | 5 | 系列计数「九本书」×1 |
-| prior-entrenchment | ok / warn 3 | 206,467 / 9,982 | 6 | 同名小节「三条判断句」出现 24 次; 同名小节「本章否证线; 系列计数「九本书」×1 |
-| resolution-grain | ok / warn 3 | 406,630 / 22,469 | 6 | 同名小节「反例与边界」出现 9 次; 同名小节「可测边界与本章小结」出现 7 次; 反向力量句仅 0 处 |
+| distinction-evolution | ok | 85,733 / 7,575 | 4 |  |
+| emergence-critical | ok | 90,129 / 9,120 | 6 |  |
+| entropy-spiral | ok | 142,675 / 22,074 | 6 |  |
+| graph-fracture | ok / warn 4 | 262,231 / 14,548 | 6 | 同名小节「自己掀：五处」出现 5 次; 同名小节「自己掀：八处」出现 8 次; 同名小节「自己掀：六处」出现 8 次 |
+| hotspot-bills | ok | 51,891 / 5,361 | 4 |  |
+| impossibility-triangle | ok | 79,613 / 35,833 | 4 |  |
+| interpretation-tradeoff | ok | 102,481 / 19,815 | 4 |  |
+| knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
+| mind-forks | ok | 139,776 / 12,038 | 5 |  |
+| prior-entrenchment | ok / warn 2 | 206,467 / 9,982 | 6 | 同名小节「三条判断句」出现 24 次; 同名小节「本章否证线 |
+| resolution-grain | ok / warn 3 | 406,632 / 22,469 | 6 | 同名小节「反例与边界」出现 9 次; 同名小节「可测边界与本章小结」出现 7 次; 反向力量句仅 0 处 |
 | ExternalVerification | error 1 / warn 1 | 38,164 / 5,083 | 6 | 附录小节过长：附录 D　60 例的两张表「D.6　B1′ 三段逐字稿; 反向力量句仅 0 处 |
 | BureauRotationCession | ok | 38,496 / 4,773 | 6 |  |
 | CapacityProxies | ok | 20,944 / 2,252 | 6 |  |
@@ -40,44 +40,15 @@
 - `05` **E** 附录小节过长：附录 D　60 例的两张表「D.6　B1′ 三段逐字稿（校勘」1650 字
 - `17` w 反向力量句仅 0 处（建议 ≥1）
 
-## capacity-cascade
-- `12` w 系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
-## distinction-evolution
-- `12` w 系列计数「九本书」×3（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
-## emergence-critical
-- `12` w 系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
-## entropy-spiral
-- `12` w 系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
 ## graph-fracture
 - `11` w 同名小节「自己掀：五处」出现 5 次（ch10.html,ch22.html,ch24.html,ch26.html）
 - `11` w 同名小节「自己掀：八处」出现 8 次（ch16.html,ch29.html,ch30.html,ch35.html）
 - `11` w 同名小节「自己掀：六处」出现 8 次（ch07.html,ch09.html,ch11.html,ch14.html）
-- `12` w 系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）
 - `17` w 反向力量句仅 0 处（建议 ≥1）
-
-## hotspot-bills
-- `12` w 系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
-## impossibility-triangle
-- `12` w 系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
-## interpretation-tradeoff
-- `12` w 系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
-## knowledge-tradeoffs
-- `12` w 系列计数「九本书」×2（今为 10 书 / 15 篇；历史处须写「其时的…」）
-
-## mind-forks
-- `12` w 系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）
 
 ## prior-entrenchment
 - `11` w 同名小节「三条判断句」出现 24 次（ch01.html,ch02.html,ch04.html,ch05.html）
 - `11` w 同名小节「本章否证线（写死）」出现 24 次（ch01.html,ch02.html,ch04.html,ch05.html）
-- `12` w 系列计数「九本书」×1（今为 10 书 / 15 篇；历史处须写「其时的…」）
 
 ## resolution-grain
 - `11` w 同名小节「反例与边界」出现 9 次（ch07.html,ch08.html,ch15.html,ch17.html）

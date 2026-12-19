@@ -11,7 +11,7 @@
 用法
 ----
     PY=".../python.exe"
-    "$PY" _series/tools/density.py            # 24 件汇总
+    "$PY" _series/tools/density.py            # 全部件汇总
     "$PY" _series/tools/density.py <repo>     # 单件逐章
 
 口径
@@ -51,11 +51,16 @@ def density(t):
 
 
 def items():
-    for line in (ROOT / "inventory.tsv").read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#"):
+    """扫工作区目录（inventory.tsv 已退役）：凡有 source/ch*.html 或 source/paper.md 的仓都算。"""
+    skip = {"_series", "_zenodo", "影视基地", "合集"}
+    for d in sorted(ROOT.iterdir()):
+        if not d.is_dir() or d.name in skip or d.name.startswith("."):
             continue
-        f = line.split("\t")
-        yield f[1]
+        src = d / "source"
+        if not src.is_dir():
+            continue
+        if list(src.glob("ch*.html")) or (src / "paper.md").exists():
+            yield d.name
 
 
 def main():
