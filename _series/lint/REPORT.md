@@ -1,8 +1,37 @@
 # 校阅账（lint v2）
 
-规则：`_series/spec/skeleton.md` v2　｜　对象：1 件（10 书 / 15 篇）
+规则：`_series/spec/skeleton.md` v2　｜　对象：30 件（10 书 / 15 篇）
 **error 0　warn 0**
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
+| attention-sovereignty | ok | 139,619 / 6,993 | 5 |  |
+| capacity-cascade | ok | 107,398 / 13,532 | 5 |  |
+| constraint-collapse | ok | 243,889 / 6,162 | 6 |  |
+| distinction-evolution | ok | 85,733 / 7,575 | 4 |  |
+| emergence-critical | ok | 90,276 / 9,120 | 6 |  |
+| entropy-spiral | ok | 142,969 / 22,074 | 6 |  |
+| graph-fracture | ok | 262,506 / 14,548 | 6 |  |
+| hotspot-bills | ok | 51,891 / 5,361 | 4 |  |
+| impossibility-triangle | ok | 79,613 / 35,833 | 4 |  |
+| interpretation-tradeoff | ok | 102,481 / 19,815 | 4 |  |
+| knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
+| mind-forks | ok | 139,776 / 12,038 | 5 |  |
 | prior-entrenchment | ok | 206,951 / 9,982 | 6 |  |
+| resolution-grain | ok | 406,899 / 22,469 | 6 |  |
+| BureauRotationCession | ok | 38,496 / 4,773 | 6 |  |
+| CapacityProxies | ok | 20,944 / 2,252 | 6 |  |
+| ComputingDemystified | ok | 25,774 / 1,595 | 6 |  |
+| DomainCrossSection | ok | 22,176 / 3,916 | 5 |  |
+| ExternalVerification | ok | 38,204 / 5,098 | 6 |  |
+| HarnessEcology | ok | 20,004 / 2,333 | 6 |  |
+| HunanRelaySystem | ok | 27,393 / 2,913 | 5 |  |
+| IsomorphismStrength | ok | 19,214 / 4,851 | 5 |  |
+| LedgerReconciliation | ok | 27,212 / 2,449 | 4 |  |
+| MemoryAnchor | ok | 19,945 / 4,633 | 5 |  |
+| MemoryStressTest | ok | 17,452 / 2,933 | 6 |  |
+| MonarchCompetition | ok | 21,648 / 4,964 | 5 |  |
+| OptimizationBoundary | ok | 20,422 / 4,399 | 6 |  |
+| SeamLedger | ok | 25,087 / 1,467 | 6 |  |
+| SleepingResidue | ok | 22,641 / 4,541 | 6 |  |
+| WorldPeriodization | ok | 17,206 / 9,672 | 5 |  |
