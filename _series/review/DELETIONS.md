@@ -118,3 +118,4 @@ deleted _series/tools/update_meta.py — 一次性元数据更新脚本，无引
 deleted _series/tools/sync_about.py — 一次性 About 同步脚本，无引用 — rebuild with: 无
 deleted _series/lint/audit_deep.py — 旧深审计脚本，无引用（lint.py 已含规则） — rebuild with: 无
 deleted _series/**/__pycache__ — 派生字节码 — rebuild with: 运行任一工具自动生成（不入版本）
+deleted _zenodo/draft_memory-reconstruction.json — 首版草稿中间文件（已发布，published_memory-reconstruction-2026-12-21.json 留档） — rebuild with: 无
