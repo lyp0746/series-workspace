@@ -25,7 +25,7 @@ DROP = r"C:\Users\16103\Downloads\李毅芃作品集\工作台"   # 注意：Win
 BOOKS = ["knowledge-tradeoffs", "capacity-cascade", "emergence-critical", "entropy-spiral",
          "interpretation-tradeoff", "impossibility-triangle", "distinction-evolution",
          "mind-forks", "attention-sovereignty", "hotspot-bills", "graph-fracture",
-         "resolution-grain", "constraint-collapse", "ExternalVerification", "prior-entrenchment"]   # 2026-12-08 入册：研究纲领《真空球》的工作台   # 2026-12-04 补：粗码的工作台此前从未进过分发（只发过旧的 knowledge-map.html）
+         "resolution-grain", "constraint-collapse", "ExternalVerification", "prior-entrenchment", "memory-reconstruction"]   # 2026-12-08 入册：研究纲领《真空球》的工作台   # 2026-12-04 补：粗码的工作台此前从未进过分发（只发过旧的 knowledge-map.html）
 
 # 论文：源文件（各自仓 interactive/ 下的原名）；5 篇用的是 section 名
 PAPERS = [
@@ -71,6 +71,7 @@ def _cn_names():
     m["constraint-collapse"] = "真空球"   # 未进 registry（不发布），在此显式给中文名
     m["ExternalVerification"] = "隔验"   # 论外·连接件，registry 不登记
     m["prior-entrenchment"] = "守墓"      # 论外第十三册，未发布（registry 只在 unpublished 留一行）
+    m["memory-reconstruction"] = "启封"   # 论外第十四册；研究纲领（与《守墓》互为对偶卷），未发布
     return m
 
 

@@ -1,6 +1,6 @@
 # 校阅账（lint v2）
 
-规则：`_series/spec/skeleton.md` v2　｜　对象：30 件（10 书 / 15 篇）
+规则：`_series/spec/skeleton.md` v2　｜　对象：31 件（10 书 / 15 篇）
 **error 0　warn 0**
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
@@ -16,8 +16,9 @@
 | impossibility-triangle | ok | 79,613 / 35,833 | 4 |  |
 | interpretation-tradeoff | ok | 102,481 / 19,815 | 4 |  |
 | knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
+| memory-reconstruction | ok | 188,503 / 9,419 | 6 |  |
 | mind-forks | ok | 139,776 / 12,038 | 5 |  |
-| prior-entrenchment | ok | 206,951 / 9,982 | 6 |  |
+| prior-entrenchment | ok | 206,946 / 9,982 | 6 |  |
 | resolution-grain | ok | 406,899 / 22,469 | 6 |  |
 | BureauRotationCession | ok | 38,496 / 4,773 | 6 |  |
 | CapacityProxies | ok | 20,944 / 2,252 | 6 |  |

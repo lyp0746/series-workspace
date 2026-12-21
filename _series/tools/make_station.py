@@ -31,7 +31,7 @@ from learn_labs import LABS  # noqa: E402
 
 BOOKS = ["entropy-spiral", "capacity-cascade", "distinction-evolution", "impossibility-triangle",
          "interpretation-tradeoff", "emergence-critical", "knowledge-tradeoffs", "mind-forks",
-         "attention-sovereignty", "hotspot-bills", "graph-fracture", "resolution-grain", "prior-entrenchment"]
+         "attention-sovereignty", "hotspot-bills", "graph-fracture", "resolution-grain", "prior-entrenchment", "memory-reconstruction"]
 PAPERS = ["BureauRotationCession", "CapacityProxies", "ComputingDemystified", "DomainCrossSection",
           "HarnessEcology", "HunanRelaySystem", "IsomorphismStrength", "LedgerReconciliation",
           "MemoryAnchor", "MemoryStressTest", "MonarchCompetition", "OptimizationBoundary",

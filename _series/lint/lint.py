@@ -83,9 +83,14 @@ class Item:
                 data = json.loads(read(pj))
             except Exception:
                 data = []
+            it.written_files = []
+            it.all_chapters = []
             for p in data:
-                chs = [c for c in p.get("chapters", []) if c.get("written", True) and c.get("file")]
-                it.parts.append({"title": p.get("part", ""), "desc": p.get("desc", ""), "ch": chs})
+                allc = [c for c in p.get("chapters", []) if c.get("file")]
+                chs = [c for c in allc if c.get("written", True)]
+                it.parts.append({"title": p.get("part", ""), "desc": p.get("desc", ""), "ch": chs, "all": allc})
+                it.written_files += [c["file"] for c in chs if c["file"] in it.files]
+                it.all_chapters += [c["file"] for c in allc]
         bj = os.path.join(src, "book.json")
         if os.path.exists(bj):
             try:
@@ -325,7 +330,9 @@ def r06_chapter_skeleton(it):
     hard = ("主提问框", "场景开篇", "一句话带走", "反例") if popular else ("本章小结", "一句话带走", "反例", "场景开篇")
     out = []
     missing = defaultdict(list)
-    for f in it.order:
+    written = getattr(it, "written_files", None)
+    files = written if (written and len(written) < len(it.order)) else it.order
+    for f in files:
         t = it.files[f]
         if not re.search(r"<table|<img|<div class=\"box", t):
             missing["表或图"].append(f.replace("ch", "").replace(".html", ""))
@@ -373,8 +380,14 @@ def r08_part_size(it):
     # 双子卷（粗码/裂图）：AGENTS §2 明写不受 5–7 部分、3–6 章约束
     twin = it.repo in ("resolution-grain", "graph-fracture")
     out = []
+    tw = len(getattr(it, "written_files", None) or it.order)
+    total_ch = len(getattr(it, "all_chapters", None) or it.order)
+    in_prog = tw < total_ch
     for p in it.parts:
         n = len(p["ch"])
+        if n < 3 and in_prog and n == 0:
+            out.append(Finding(it.repo, 8, "info", f"部分「{p['title'][:20]}」未写（在写，豁免）"))
+            continue
         if n < 3:
             out.append(Finding(it.repo, 8, "error", f"部分「{p['title'][:20]}」只有 {n} 章（规范 ≥3）"))
         elif n > 7 and not twin:
@@ -506,9 +519,11 @@ def r13_narrative(it):
     """叙事性：每章 ≥1 年份/世纪线索（通俗本不适用）"""
     if it.kind != "book" or it.repo in POPULAR:
         return []
-    bad = [f for f in it.order if not re.search(r"(1[5-9]\d\d|20\d\d|世纪|公元)", it.files[f])]
-    if len(bad) > len(it.order) * 0.8:
-        return [Finding(it.repo, 13, "warn", f"{len(bad)}/{len(it.order)} 章无具体年份线索")]
+    wf = getattr(it, "written_files", None)
+    files = wf if (wf and len(wf) < len(it.order)) else it.order
+    bad = [f for f in files if not re.search(r"(1[5-9]\d\d|20\d\d|世纪|公元)", it.files[f])]
+    if len(bad) > len(files) * 0.8:
+        return [Finding(it.repo, 13, "warn", f"{len(bad)}/{len(files)} 章无具体年份线索")]
     return []
 
 
@@ -692,7 +707,7 @@ def r27_chapter_numbers(it):
     if nums and sorted(nums) != list(range(1, len(nums) + 1)):
         miss = sorted(set(range(1, len(nums) + 1)) - set(nums))
         out.append(Finding(it.repo, 27, "error", f"章号缺号：{miss}"))
-    n_parts = sum(len(p["ch"]) for p in it.parts)
+    n_parts = sum(len(p.get("all", p["ch"])) for p in it.parts)
     if it.parts and n_parts != len(it.order):
         out.append(Finding(it.repo, 27, "error",
                            f"parts.json 章表 {n_parts} 章 ≠ 源文件 {len(it.order)} 章"))

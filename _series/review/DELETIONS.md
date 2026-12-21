@@ -110,3 +110,11 @@ deleted 合集/单行本/convert_sanwen.py — docx→md 一次性转换脚本�
 deleted */output/（12 个构建缓存，约 333 MB）— 派生自 source/，release/ 已有成品 — rebuild with build_book.py / build_collection.py
 deleted _zenodo/draft_ExternalVerification.json — 《隔验》草稿指针；已于 2026-12-10 发布（25059714），该文件里的 doi 是发布前的空值 — 不重建
 deleted 15 篇论文 release/ 下的图件副本（143 张，21.0 MB）— 图件唯一来源是各仓 assets/figures/，发布 HTML 已 base64 内联 — 不重建；同时删去各 release.sh 里的 `cp ... fig*.png` 行
+deleted _series/tools/gh_release.py — 旧 9 书硬编码 tag（v2026.10.30），已被各仓 scripts/create_github_release*.py 取代 — rebuild with: 无（脚本一次性淘汰）
+deleted _series/tools/gh_release_workspace.py — 旧 workspace release 脚本，已被现场 API 流程取代 — rebuild with: 无
+deleted _series/tools/gh_republish.py — 旧重发脚本，无引用 — rebuild with: 无
+deleted _series/tools/normalize_text.py — 一次性文本归一脚本，无引用 — rebuild with: 无
+deleted _series/tools/update_meta.py — 一次性元数据更新脚本，无引用 — rebuild with: 无
+deleted _series/tools/sync_about.py — 一次性 About 同步脚本，无引用 — rebuild with: 无
+deleted _series/lint/audit_deep.py — 旧深审计脚本，无引用（lint.py 已含规则） — rebuild with: 无
+deleted _series/**/__pycache__ — 派生字节码 — rebuild with: 运行任一工具自动生成（不入版本）
