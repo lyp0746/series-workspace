@@ -18,7 +18,7 @@
 | knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
 | memory-reconstruction | ok | 188,503 / 9,419 | 6 |  |
 | mind-forks | ok | 139,776 / 12,038 | 5 |  |
-| prior-entrenchment | ok | 206,946 / 9,982 | 6 |  |
+| prior-entrenchment | ok | 206,945 / 9,982 | 6 |  |
 | resolution-grain | ok | 406,899 / 22,469 | 6 |  |
 | BureauRotationCession | ok | 38,496 / 4,773 | 6 |  |
 | CapacityProxies | ok | 20,944 / 2,252 | 6 |  |

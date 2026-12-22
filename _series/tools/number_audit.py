@@ -164,22 +164,42 @@ def audit_book(repo, F):
                 F.add(repo, "N3", "warn",
                       f"第 {ch} 章 {kind}号缺号：{['%s %d.%d' % (kind, ch, m) for m in miss][:6]}")
 
-    # --- 表号全局序列（仅用于不按章编号的书：表 N，无小数点）
-    glob_tabs = [(i, int(m.group(1)), m.group(2)) for i, m in enumerate(
-        re.finditer(r'<(?:caption|figcaption)[^>]*class="cap"[^>]*>\s*(?:<b>)?\s*表\s*(\d+)(?![\d.])\s*([^\n]{0,30})', body))]
-    if glob_tabs:
-        nums = [n for _, n, _ in glob_tabs]
-        cg = Counter(nums)
+    # --- 表号全局序列（仅用于不按章编号的书：表 N，无小数点；可带字母后缀如 42b）
+    _gt = [(int(m.group(1)), (m.group(2) or "").strip()) for m in
+           re.finditer(r'<(?:caption|figcaption)[^>]*class="cap"[^>]*>\s*(?:<b>)?\s*表\s*(\d+)([a-z]?)(?![\d.])', body)]
+    if _gt:
+        base = sorted({n for n, suf in _gt if not suf})   # 无后缀的主号
+        cg = Counter(n for n, suf in _gt if not suf)
         dg = sorted(k for k, v in cg.items() if v > 1)
         if dg:
             F.add(repo, "N3", "error", f"表号重复（全局序列）：{dg[:6]}")
-        out_of_order = [(nums[i - 1], nums[i]) for i in range(1, len(nums)) if nums[i] < nums[i - 1]]
-        if out_of_order:
-            F.add(repo, "N3", "warn",
-                  f"表号不按阅读顺序递增：{out_of_order[:4]}（共 {len(out_of_order)} 处逆序）")
-        miss_g = sorted(set(range(1, max(nums) + 1)) - set(nums))
-        if miss_g:
-            F.add(repo, "N3", "warn", f"表号缺号（全局序列）：{miss_g[:8]}（共 {len(miss_g)}）")
+        # 分段：遇大缺口切开（例如《裂图》底稿 0—45 与印张 36—106 两段并存，见 ch39 说明）
+        segs, cur = [], [base[0]]
+        for a, b in zip(base, base[1:]):
+            if b - a > 10:
+                segs.append(cur); cur = [b]
+            else:
+                cur.append(b)
+        segs.append(cur)
+        # 两段式表号（底稿号 / 印张号）：书里写明口径的书（《裂图》ch39）按段查
+        two_seg = ("底稿号" in body and "印张号" in body)
+        for seg in segs:
+            miss = sorted(set(range(seg[0], seg[-1] + 1)) - set(seg))
+            if miss:
+                F.add(repo, "N3", "warn", f"表号缺号（全局序列 {seg[0]}—{seg[-1]}）：{miss[:8]}")
+        if not two_seg and base and base[0] != 1:
+            F.add(repo, "N3", "warn", f"表号从 {base[0]} 起（不按 1 起编）")
+        if two_seg:
+            # 印张号段（本段是「页上那张表」的号）仍须按阅读顺序递增
+            seq = [n for n, suf in _gt if not suf and n >= 46]
+            ooo = [(seq[i - 1], seq[i]) for i in range(1, len(seq)) if seq[i] < seq[i - 1]]
+            if ooo:
+                F.add(repo, "N3", "warn", f"印张号不按阅读顺序递增：{ooo[:4]}（共 {len(ooo)} 处逆序）")
+        else:
+            seq = [n for n, suf in _gt if not suf]
+            ooo = [(seq[i - 1], seq[i]) for i in range(1, len(seq)) if seq[i] < seq[i - 1]]
+            if ooo:
+                F.add(repo, "N3", "warn", f"表号不按阅读顺序递增：{ooo[:4]}（共 {len(ooo)} 处逆序）")
 
     # --- 式号
     eqs = [(int(a), int(b)) for a, b in
@@ -246,7 +266,8 @@ def audit_book(repo, F):
     # 只查正文章节：chN / part / secN-k（附录 secA-k 与 h4 本来就不进目录）
     missing = [h for lv, h in heads
                if h not in toc_hrefs
-               and (re.match(r"^(ch|part)\d+", h) or re.match(r"^sec\d+-\d+$", h))]
+               and (re.match(r"^(ch|part)\d+", h)
+                    or (re.match(r"^sec\d+-\d+$", h) and not h.startswith("sec0-")))]
     # 「本章小结／本章文献」一类不进目录是设计（每章固定收尾）
     missing = [h for h in missing
                if not re.search(r'<h[23][^>]*id="%s"[^>]*>[^<]*(本章小结|本章文献)' % re.escape(h), body)]
@@ -296,13 +317,30 @@ def audit_book(repo, F):
     scan = re.sub(r'<div class="cap">.*?</div>', " ", scan, flags=re.S)
     scan = re.sub(r'<caption[^>]*>.*?</caption>', " ", scan, flags=re.S)
     txt = re.sub(r"<[^>]+>", " ", scan)
-    for m in re.finditer(r"表[ \u3000]?(\d+)\.(\d+)", txt):
+    _maxch = max(chs) if chs else 0
+
+    def _cross(m, t, k=None):
+        pre = t[max(0, m.start() - 14):m.start()]
+        if ("《" in pre) or ("另一侧" in pre) or ("姊妹" in pre):
+            return True
+        if re.search(r"第\s*\d+\s*章\s*$", pre):
+            return True
+        # 段号超出本书章号 → 引的是别的书（跨书引用不进本书账）
+        if k is not None and _maxch and k[0] > _maxch:
+            return True
+        return False
+
+    for m in re.finditer(r"表[ \u3000]?(\d{1,2})\.(\d{1,2})(?!\d)", txt):
         k = (int(m.group(1)), int(m.group(2)))
+        if _cross(m, txt, k):
+            continue
         if k not in tabset:
             F.add(repo, "N8", "warn", f"引用了不存在的表：表 {k[0]}.{k[1]}")
             break
-    for m in re.finditer(r"图[ \u3000]?(\d+)\.(\d+)", txt):
+    for m in re.finditer(r"图[ \u3000]?(\d{1,2})\.(\d{1,2})(?!\d)", txt):
         k = (int(m.group(1)), int(m.group(2)))
+        if _cross(m, txt, k):
+            continue
         if k not in figset:
             F.add(repo, "N8", "warn", f"引用了不存在的图：图 {k[0]}.{k[1]}")
             break
