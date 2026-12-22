@@ -12,7 +12,7 @@ A single-author research series: ten books, fifteen working papers, one collecti
 |---|---|---|
 | 书（学术 6 ＋ 通俗 2 ＋ 科普 2） | 10 | 各自独立仓库（见下） |
 | 工作论文 | 15 | 本仓各目录（`source/paper.md` 为唯一来源） |
-| 合集《有限系统的取舍》 | 1 | `合集/`（印刷版 2075 页 ／ 电子版 2490 页 ／ EPUB） |
+| 合集《有限系统的取舍》 | 1 | `合集/`（印刷版 2074 页 ／ 电子版 2491 页 ／ EPUB） |
 | 双子卷（不进合集、不进 registry） | 2 | `resolution-grain/`（粗码，786 页）、`graph-fracture/`（裂图，679 页） |
 | 单行本 | 3 | `合集/单行本/`：中道周行集（9 页）、得鹿梦鱼（27 页）、风至录（26 页，A5） |
 | 规范、校阅、工具 | — | `_series/`（`spec/` `lint/` `tools/` `review/` `BUILD.md`） |

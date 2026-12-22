@@ -12,7 +12,7 @@ FRONT = [
 ]
 
 BACK = [
-    ('失败学案卷\u3000八笔已经付过的账', 'back_failures.html', 'apxfail'),
+    ('失败学案卷：八笔已经付过的账', 'back_failures.html', 'apxfail'),
     ('结语\u3000把一本书交出去之后', 'back_epilogue.html', 'apxe'),
     ('后记\u3000写这本书的人', 'back_postscript.html', 'apxp'),
     ('术语表', 'back_glossary.html', 'apxg'),

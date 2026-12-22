@@ -415,15 +415,21 @@ def load_pagemap():
 
 def _toc_key(text):
     t = re.sub(r"<[^>]+>", "", text or "").strip()
-    m = re.search(r"第\s*(\d+)\s*章", t)
-    if m:
-        return "ch:" + m.group(1)
+    # 2026-12-23 修：先认「行首节号」，再认标题里的「第 N 章」。
+    # 此前顺序相反，凡节标题里提到别的章（“17.4 … 把第 1 章的三项口径对上去”）
+    # 一律被记成 ch:1 的键，与第 1 章同名 → seen[k]>1 → 目录丢页码。
     m = re.match(r"^(\d+\.\d+\.\d+)", t)
     if m:
         return "sec:" + m.group(1)
     m = re.match(r"^(\d+\.\d+[a-z]?)", t)
     if m:
         return "sec:" + m.group(1)
+    m = re.match(r"^第\s*(\d+)\s*章", t)
+    if m:
+        return "ch:" + m.group(1)
+    m = re.search(r"第\s*(\d+)\s*章", t)
+    if m:
+        return "ch:" + m.group(1)
     m = re.search(r"第\s*([一二三四五六七八九十]+)\s*部分", t)
     if m:
         return "part:" + str(_CN_NUM.get(m.group(1), 0))
