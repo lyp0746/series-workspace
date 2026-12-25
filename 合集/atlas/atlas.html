@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有限系统的账 · 工作台</title>
+<style>
+:root{--ink:#1f3b57;--alt:#b5651d;--line:#e2dccd;--paper:#fbfaf7;--wash:#faf8f3;--muted:#6b6255;--ok:#1f7a4d;--bad:#c94f4f}
+*{box-sizing:border-box}
+html,body{height:100%;max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:#22201c;
+ font:15px/1.78 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+a{color:var(--alt);text-decoration:none}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--alt);width:0;z-index:40}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);
+ background:#fff;height:54px;position:relative;z-index:30}
+.top h1{font-size:16px;margin:0;white-space:nowrap;color:var(--ink)}
+.top .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--wash)}
+.seg button{border:0;background:transparent;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;color:#4a463d}
+.seg button.on{background:var(--ink);color:#fff}
+.sp{flex:1}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;
+ font:inherit;font-size:13px;cursor:pointer}
+.btn.s{background:var(--wash);color:#4a463d;border-color:var(--line);font-size:12.5px;padding:5px 11px}
+input.q{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font:inherit;font-size:12.5px;width:180px;background:#fff}
+.srch{position:relative}
+#sres{position:absolute;top:32px;right:0;background:#fff;border:1px solid var(--line);max-height:320px;
+ overflow:auto;width:420px;display:none;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.1);border-radius:8px}
+#sres a{display:block;padding:6px 10px;font-size:13px;color:var(--ink)}
+#sres a:hover{background:var(--wash)}
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 5px 380px;height:calc(100% - 54px);min-height:0}
+.rail{overflow:auto;min-height:0;min-width:0;border-right:1px solid var(--line);padding:10px 8px 40px 12px;background:#fff}
+.rail .part{font-size:11px;color:var(--alt);letter-spacing:.08em;margin:12px 0 3px}
+.rail a{display:block;padding:4px 8px;border-radius:8px;font-size:12.8px;color:#3b3830;line-height:1.4}
+.rail a:hover{background:#f1ece1}
+.rail a.on{background:#eef2f7;color:var(--ink);font-weight:600}
+.stage{overflow:auto;min-height:0;min-width:0;max-width:100%;padding:22px 34px 90px;scroll-behavior:smooth;overflow-wrap:anywhere}
+.stage h1{font-size:24px;color:var(--ink);margin:.1em 0 .2em}
+.hero{background:linear-gradient(135deg,#f6f2e8 0%,#fdf6ee 60%,#f7fbf8 100%);
+ border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:8px 0 18px;
+ box-shadow:0 2px 10px rgba(31,59,87,.05)}
+.hero .hh{font-size:30px;color:var(--ink);letter-spacing:1px;font-weight:700}
+.hero .hs{font-size:14px;color:var(--muted);margin:4px 0 12px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.hero .chips span{font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);
+ border-radius:999px;padding:3px 11px}
+.stage h2{font-size:20px;margin:1.4em 0 .4em;color:var(--ink);border-left:3px solid var(--alt);padding-left:9px;scroll-margin-top:12px}
+.stage h3{font-size:16px;margin:1.3em 0 .4em;color:#2b4b6a}
+.stage h4{font-size:14.5px;margin:1em 0 .3em;color:#3a3a3a}
+.stage p{margin:.6em 0}
+.stage ul,.stage ol{padding-left:1.4em}
+.stage li{margin:.28em 0}
+.stage table{border-collapse:collapse;width:100%;margin:.9em 0 1.2em;font-size:13px;
+ border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(31,59,87,.04)}
+.stage tbody tr:nth-child(even){background:#fcfbf8}
+.stage th,.stage td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.stage th{background:var(--wash);color:var(--ink);font-weight:600}
+.stage tbody tr:hover{background:var(--wash)}
+.stage code,.stage .f{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.stage .f{border-left:3px solid var(--line);background:var(--wash);padding:9px 12px;margin:.8em 0;white-space:pre-wrap;overflow:auto}
+.note{border-left:3px solid var(--alt);background:#fffdf8;padding:9px 13px;margin:1em 0;font-size:13.8px;color:#4a463d;border-radius:6px}
+.warn{border-left:3px solid var(--alt);background:#fdf6ee;padding:9px 13px;margin:1em 0;font-size:13.8px;border-radius:6px}
+.sm{font-size:12.5px;color:var(--muted)}
+.g{display:inline-block;min-width:16px;text-align:center;font-size:11.5px;padding:0 4px;margin-left:4px;
+ border:1px solid var(--line);border-radius:8px;color:var(--muted);background:#fff}
+.g.ga{color:var(--ok);border-color:#bfe0cc}
+.g.gb{color:var(--ink);border-color:#c7d3de}
+.g.gc{color:var(--alt);border-color:#e6d2bd}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{border:1px solid var(--line);background:#fff;padding:12px 14px;border-radius:10px;
+ box-shadow:0 1px 4px rgba(31,59,87,.04)}
+.card h4{margin:0 0 6px;color:var(--ink)}
+.fig{margin:14px 0;text-align:center}
+.fig svg{max-width:100%;height:auto;background:var(--wash);border:1px solid var(--line);border-radius:10px;
+ box-shadow:0 2px 8px rgba(31,59,87,.05)}
+.figcap{font-size:12px;color:var(--muted);margin-top:4px}
+.widget{margin:14px 0}
+.sl{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;align-items:flex-end}
+.sl label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.sl input[type=range]{width:140px}
+.outres{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--ink);margin:8px 0}
+.outres b{color:var(--alt);font-variant-numeric:tabular-nums}
+#cubecanvas{display:block;width:100%;max-width:560px;height:420px;background:var(--wash);border:1px solid var(--line);border-radius:10px;touch-action:none}
+.stepbox{border:1px solid var(--line);background:#fff;padding:12px 14px;border-radius:10px;min-height:132px}
+button{font-family:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;border-radius:999px}
+button:hover{border-color:var(--alt);color:var(--alt)}
+.grab{width:5px;cursor:col-resize;background:linear-gradient(90deg,transparent 2px,var(--line) 2px,var(--line) 3px,transparent 3px)}
+.drawer{min-width:0;min-height:0;border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.dtabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0}
+.dtabs button{border:1px solid var(--line);background:var(--wash);border-radius:999px;padding:5px 12px;font-size:12.5px;color:#4a463d}
+.dtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dbody{overflow:auto;padding:12px 14px 50px;flex:1;min-height:0}
+.dbody h2{font-size:17px;color:var(--ink);margin:.2em 0 .5em;border:0;padding:0}
+.dbody h3{font-size:14.5px;color:var(--ink);margin:1em 0 .3em}
+.dbody table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:12.4px}
+.dbody th,.dbody td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+.dbody th{background:var(--wash);color:var(--ink)}
+.dbody h4{font-size:13.5px;margin:.8em 0 .2em}
+.dbody .note{border-left:3px solid var(--alt);background:#fffdf8;padding:8px 10px;margin:.7em 0;font-size:12.8px}
+.dbody p,.dbody li{font-size:13px}
+.pane{display:none}
+.pane.on{display:block}
+.sw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px;margin:8px 0}
+.sw{font-size:13.5px;color:#3a3a3a;display:flex;gap:6px;align-items:flex-start;border:1px solid var(--line);
+ background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.sw:hover{border-color:var(--alt)}
+.sw input{margin-top:3px}
+.sw-out{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13.5px}
+.sw-out ul{margin:4px 0 0 1.1em}
+.sw-out li.gone{color:#9a938a;text-decoration:line-through}
+.sw-out li.new{color:var(--alt)}
+body[data-mode="plain"] .sec.adv{display:none}
+body[data-mode="plain"] .f{display:none}
+.rail a.advlink{color:#9a938a}
+body[data-mode="plain"] .rail a.advlink{display:none}
+.wbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px;color:#4a463d;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+select{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;background:#fff}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.wcard{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 1px 4px rgba(31,59,87,.04)}
+.wcard b{color:var(--ink)}
+.whead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.wtag{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);background:var(--wash)}
+.wtag.l{color:var(--alt);border-color:#e6d2bd}
+.wspot{border:2px solid var(--alt);background:#fffdf8;border-radius:10px;padding:10px 14px;margin:8px 0}
+#pracview{display:none}
+body[data-v="prac"] .sec.read{display:none}
+body[data-v="prac"] #pracview{display:block}
+.qcard{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0}
+.qcard p{margin:.3em 0}
+.qopts{display:flex;gap:8px;margin:6px 0}
+.qopts button{border-radius:999px}
+.qopts button.ok{background:#eaf6ef;border-color:#bfe0cc;color:var(--ok)}
+.qopts button.bad{background:#fdeeee;border-color:#e6c0c0;color:var(--bad)}
+.qwhy{font-size:13px;color:#4a463d;background:var(--wash);border-left:3px solid var(--alt);padding:6px 10px;border-radius:4px;display:none}
+.qprog{font-size:13px;color:var(--muted);margin:6px 0}
+.term{border-bottom:1px dashed var(--alt);cursor:help}
+.rail a.done::after{content:" ✓";color:var(--ok)}
+#prog{font-size:12px;color:var(--muted);white-space:nowrap}
+@media print{
+ body{overflow:visible;height:auto}
+ html,body{height:auto}
+ .top,.rail,.drawer,.grab,#bar,#topbtn,#sres,#pracview,#mapview{display:none !important}
+ .main{display:block;height:auto}
+ .stage{overflow:visible;height:auto;padding:0;max-width:100%}
+ .sec.read{display:block !important}
+ table{page-break-inside:avoid}
+}
+#mapview svg{max-width:100%;height:auto}
+body[data-v="map"] .sec.read{display:none}
+body[data-v="map"] #mapview{display:block}
+#topbtn{position:fixed;right:14px;bottom:14px;z-index:35;background:#fff;border:1px solid var(--line);
+ border-radius:50%;width:38px;height:38px;line-height:36px;text-align:center;color:var(--ink);cursor:pointer;display:none}
+@media(max-width:980px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .grab{display:none}
+  .rail{display:none}
+  .drawer{position:fixed;left:0;right:0;bottom:0;height:58vh;border-left:0;border-top:1px solid var(--line);
+    border-radius:16px 16px 0 0;transform:translateY(calc(100% - 44px));transition:transform .25s;z-index:30;
+    box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .drawer.open{transform:translateY(0)}
+  .stage{padding:16px 18px 70px}
+  .top{padding:8px 10px;gap:8px}
+  .top .sub{display:none}
+  .dtabs{justify-content:space-between}
+}
+</style>
+</head>
+<body data-v="read" data-mode="plain">
+<div id="bar"></div>
+<div class="top"><h1>有限系统的账</h1><span class="sub">一笔账、七条限度、一条生长链（内名：一炉图）</span><div class="seg"><button id="v-read" class="on">读</button><button id="v-map">图</button><button id="v-prac">练</button></div><span id="prog"></span><div class="sp"></div><button class="btn s" id="modebtn" title="大白话只显示入门与例子；核对者视图显示公式与表">核对者视图</button><div class="srch"><input class="q" id="sq" placeholder="搜：迟滞、归约、学习路径…"><div id="sres"></div></div><button class="btn s" id="drawerToggle">抽屉</button></div>
+<div class="main" id="main">
+<nav class="rail" id="rail"><div class="part">入门（先看例子）</div><a href="#s2">你在哪儿见过它</a><a href="#s3">往下读</a><a href="#s4">先别看公式：四笔账</a><a href="#s5">亲手点开关：哪一条旧预言先塌</a><a href="#s6">接下来看什么</a><a href="#s7">跨域随机游走：十个领域，二十个例子</a><a href="#s8">概念拆解：传统路径 对 本图路径</a><a href="#s9">怎么用这张图</a><div class="part">进阶：核对者视图（公式与表）</div><a href="#s10" class="advlink">一炉：一笔账</a><a href="#s11" class="advlink">六核心：六个提问，落在同一笔账上</a><a href="#s12" class="advlink">七条限度</a><a href="#s13" class="advlink">生长链：从一项到全卷</a><a href="#s14" class="advlink">派生量表</a><a href="#s15" class="advlink">阈值立方：三条比值的余量</a><div class="part">对照</div><a href="#s16" class="advlink">符号与定义</a><a href="#s17" class="advlink">归约：一般式 → 特例，或一物两名</a><a href="#s18">缺漏：空格有坐标</a><div class="part">判尺与外部</div><a href="#s19">四把尺：目标与原则，只判决</a><a href="#s20">外围落位：把既有理论放在坐标上</a><a href="#s21">外围理论纲要：到外面走一圈</a><div class="part">用与教</div><a href="#s22">三条分支</a><a href="#s23">常见问题</a><div class="part">卷</div><a href="#s24">卷目：每卷的一句限度句</a><a href="#s25">卷与卷的邻接</a><a href="#s26">覆盖审计：全卷在图里出现在哪几处</a><a href="#s27">卷目详解：每卷的主提问、机制与读数</a><div class="part">附录（纪律与复核）</div><a href="#s28">附录：纪律与复核</a></nav>
+<section class="stage" id="stage"><h2 class='parthead' style='border:0;padding:0;color:#b5651d;font-size:13px;letter-spacing:.08em'>入门（先看例子）</h2><section class="sec read"><span id="branch"></span><span id="growth"></span><span id="limits"></span><h1>有限系统的账</h1>
+<p><b>你眼前的一笔账，可能和别人的是同一笔。</b></p>
+<div class="hero"><div class="hh">有限系统的账</div><div class="hs">一笔账、七条限度、一条生长链（内名：一炉图）</div><div class="chips"><span>看见</span><span>记住</span><span>跟上</span><span>选择</span><span>讲述</span><span>临界</span><span>七条限度</span><span>四把尺</span><span>三条分支</span></div><div class="sm">一笔账的三种写法：粗码的泛函 · 真空球的基模型 · 启封的两条原理。读法：先用限度定位，再用生长看它从哪一步来，最后用四把尺判这一句能不能这么说。</div></div>
+</section><section class="sec read" id="s2"><h2>你在哪儿见过它</h2>
+<p>下面几条，你可能都遇过——只是它们通常被叫作不同的名字：</p>
+<ul><li>医院床位一过 85%，等床时间就非线性地长起来；不是谁不努力，是<b>容量</b>。</li><li>一个排名一公布，排后面的人就变了；不是被冤枉，是<b>标签会反过来改变被贴的人</b>。</li><li>更好的键盘、更好的标准推不开；不是它不好，是<b>换过来的钱没人付</b>。</li><li>省下来的工时记到了别人账上；不是消失，是<b>换了个名字</b>。</li></ul>
+<p>这四句，就是这张图的全部起点：<b>任何有限的东西——人、组织、理论——都要记这几笔账。</b></p>
+</section><section class="sec read" id="s3"><span id="concepts"></span><span id="walk"></span><span id="zero"></span><h2>往下读</h2>
+<p>依次是四节，先建立体感，再决定要不要进硬核区：</p>
+<ol><li><b>先别看公式：四笔账</b>（附「亲手点开关」沙盘）——一个大白话版本，一个符号也没有；</li><li><b>跨域随机游走</b>——十个领域、二十个例子，可以按限度筛、可以随机抽一个；</li><li><b>概念拆解</b>——四个晦涩概念，传统讲法与这里的讲法对照；</li><li><b>怎么用这张图</b>——导航、三种人三条路、每节一句话、名字与备选。</li></ol>
+<div class="note">顶栏：<b>读 / 图 / 练</b>；右上「核对者视图」一按，公式与符号表才出现。右抽屉：<b>速查 / 术语 / 自测</b>。完整纪律与免责在最后一节「附录：纪律与复核」。</div></section><section class="sec read" id="s4"><h2>先别看公式：四笔账</h2>
+<p>这一节<b>一个符号也不用</b>。读完它，你会知道这张图在说什么；公式与表，等你需要核对时再看。</p>
+<h3>第一笔：分得越细，越贵</h3>
+<ul><li>一句大白话：<b>判断越细，花的时间和力气越多；所以「分得粗」常常不是懒，是省。</b></li><li>你熟悉的例子：急诊医生一上午看三十个病人，记住的是「谁最危险」，不是「每个人说过什么」。</li><li>一眼能看到的后果：想让他分得更细，只有两条路——给他更多时间，或者接受更慢。（《遗忘的边界》《容量》《术语的账单》）</li><li>它推翻的旧直觉：「多上心就能分得清」。</li></ul>
+<h3>第二笔：贴了标签，对方就变了</h3>
+<ul><li>一句大白话：<b>一贴标签，被贴的人就按标签调整行为；标签反过来变成了事实。</b></li><li>你熟悉的例子：评级一降，融资变难，经营更差，评级再降；学校排名一公布，家长往哪儿搬。</li><li>一眼能看到的后果：<b>同一个动作，先做和后做不一样</b>；顺序不是礼节，是因果。</li><li>它推翻的旧直觉：「评价只是记录，不改变对象」。</li></ul>
+<h3>第三笔：换一套说法，要付一次钱</h3>
+<ul><li>一句大白话：<b>换标准、换口径、换一套说法，要付一次性的钱；付过之后，回不去了。</b></li><li>你熟悉的例子：键盘为什么是 QWERTY；一门语言为什么不容易换字；改一份报告的统计口径，重算一遍要多少工时。</li><li>一眼能看到的后果：<b>「更好的东西推不开」</b>——不是它不好，是没人替使用者付那笔重训的钱。</li><li>它推翻的旧直觉：「好就会赢」。</li></ul>
+<h3>第四笔：代价可以转嫁，但不会消失</h3>
+<ul><li>一句大白话：<b>省下来的那部分，记到了别人的账上；账不会消失，只会换一个名字。</b></li><li>你熟悉的例子：外卖平台把等待转给骑手；工厂把污染转给下游；机构把成本转给后来的人。</li><li>一眼能看到的后果：<b>在报表上看不见的，不等于不存在</b>；「改革成功了」要先问是谁付的钱。</li><li>它推翻的旧直觉：「省下来的，就是赚到的」。</li></ul>
+<div class="note">这四笔账，就是整张图的一炉。四笔之外还有三句禁令式的话（读不出就写不出、单样本借不到大数的尺、压缩必有损），一共七句——它们叫「七条限度」。<b>先不急，看完例子再回去。</b></div>
+</section><section class="sec read" id="s5"><h2>亲手点开关：哪一条旧预言先塌</h2>
+<p>想象一个理想世界：<b>东西无限、时间无限、人不会变、标签不起作用、换什么都不费钱</b>。在这个理想世界里，有五句话同时成立：</p>
+<ul><li>怎么切都一样好</li><li>没有滞后（改了就是改了）</li><li>操作可以换顺序，结果不变</li><li>没有棘轮（回得去）</li><li>没有不可通约（都能比）</li></ul>
+<p>现在<b>一条一条地把限制加回去</b>（点下面的开关），看哪一句先塌。这就是整张图的引擎：<b>加上一条限制，就有一条预言先塌，并掉出来一个量。</b></p>
+<div class="widget" id="switches"><div class="sw-list"><label class="sw"><input type="checkbox" data-k="L1"> 加上容量与预算（东西有限、时间有限）</label><label class="sw"><input type="checkbox" data-k="L2"> 加上「压缩必有损」</label><label class="sw"><input type="checkbox" data-k="L3"> 加上反身（标签改变被标签者）</label><label class="sw"><input type="checkbox" data-k="L4"> 加上换码成本（换一套说法要付一次钱）</label><label class="sw"><input type="checkbox" data-k="L5"> 加上「只有一份样本」</label><label class="sw"><input type="checkbox" data-k="L6"> 加上「测不出就写不出」</label><label class="sw"><input type="checkbox" data-k="L7"> 加上「账落在某人头上」</label></div><div class="sw-out"><b>五句旧预言</b><ul id="sw-pred"><li data-p="0">怎么切都一样好</li><li data-p="1">没有滞后（改了就是改了）</li><li data-p="2">操作可以换顺序，结果不变</li><li data-p="3">没有棘轮（回得去）</li><li data-p="4">没有不可通约（都能比）</li></ul></div><div class="sw-out"><b>被逼出来的量（掉出来的东西）</b><ul id="sw-gets"></ul></div><p><button id="sw-reset">复位</button> <span class="sm" id="sw-count"></span></p></div>
+<div class="note">这七个开关，对应后面「七条限度」；每一条都会掉出一个量：<code>v*</code>、<code>k*</code>、<code>κ</code>、<code>ρ</code>、<code>σ̃</code>、<code>θ</code>、<code>λ₂</code>。<b>你现在不用记它们</b>；想核对时再进「进阶：核对者视图」。</div>
+</section><section class="sec read" id="s6"><span id="cube"></span><span id="furnace"></span><h2>接下来看什么</h2>
+<ul><li>想看<b>你熟悉的领域</b>怎么被同一笔账算清：读「跨域随机游走」或「概念拆解」（就在下面几节）。</li><li>想直接看<b>结论清单</b>：读「七条限度」或「一页速查」（右抽屉）。</li><li>想核对公式与三种写法：把顶栏的「大白话」切到「核对者视图」，或读「一炉：一笔账」。</li><li>想动手：读「生长链」与「阈值立方」。</li></ul></section><section class="sec read" id="s7"><h2>跨域随机游走：十个领域，二十个例子</h2>
+<p>把七条限度拿到十个领域里各走两步。每个例子只做三件事：<b>指出它落在哪条限度上、给出能看到的东西、写清它在哪会断</b>。一律按 C 读（映射是读法），事实部分按 B。</p>
+<p><b>可以按限度筛（L1—L7），也可以按领域筛，或者按「随机抽一个」跳到任意一个例子。</b></p>
+<div class="widget" id="walkwidget"><div class="wbar"><button class="chip on" data-l="all">全部</button><button class="chip" data-l="L1">L1</button><button class="chip" data-l="L2">L2</button><button class="chip" data-l="L3">L3</button><button class="chip" data-l="L4">L4</button><button class="chip" data-l="L5">L5</button><button class="chip" data-l="L6">L6</button><button class="chip" data-l="L7">L7</button> <select id="wdom"><option value="all">全部领域</option><option value="医疗">医疗</option><option value="交通">交通</option><option value="生态">生态</option><option value="开源">开源</option><option value="金融">金融</option><option value="教育">教育</option><option value="法律">法律</option><option value="语言">语言</option><option value="认知">认知</option><option value="物理">物理</option></select> <button id="wrand">随机抽一个</button> <span class="sm" id="wcount"></span></div><div id="wspot" class="wspot" style="display:none"></div><div class="wlist" id="wlist"><div class="wcard" data-l="L1" data-d="医疗" data-i="0"><div class="whead"><span class="wtag">医疗</span><span class="wtag l">L1</span><b>床位占用率 85%</b></div><p class="sm">看得到：占用过线后等待时间非线性上升、周期性床位危机</p><p class="sm">断在：占用不到 85% 仍长期拥挤（说明另有来源）</p></div><div class="wcard" data-l="L6" data-d="医疗" data-i="1"><div class="whead"><span class="wtag">医疗</span><span class="wtag l">L6</span><b>诊断阈值</b></div><p class="sm">看得到：阈值一改，谁被叫回来就换一批</p><p class="sm">断在：阈值被当成实测临界（它其实是约定）</p></div><div class="wcard" data-l="L1" data-d="交通" data-i="2"><div class="whead"><span class="wtag">交通</span><span class="wtag l">L1</span><b>公路 v/c 与服务水平</b></div><p class="sm">看得到：v/c 过 1 后服务水平从 A—B 掉到 D—F</p><p class="sm">断在：v/c&gt;1 而服务水平仍是 A（需求被抑制或口径变了）</p></div><div class="wcard" data-l="L3" data-d="交通" data-i="3"><div class="whead"><span class="wtag">交通</span><span class="wtag l">L3</span><b>加一条路反而更慢（Braess）</b></div><p class="sm">看得到：新增路段让所有人选更短的路，均衡反而更差</p><p class="sm">断在：网络不是自利的（有调度）</p></div><div class="wcard" data-l="L4" data-d="生态" data-i="4"><div class="whead"><span class="wtag">生态</span><span class="wtag l">L4</span><b>1992 年鳕鱼禁渔</b></div><p class="sm">看得到：次年降到历史 1%，禁渔 18 年后（2010）只回到 10%；θ≈30</p><p class="sm">断在：只降外源、底泥未动却恢复（如伊利湖）</p></div><div class="wcard" data-l="L3" data-d="生态" data-i="5"><div class="whead"><span class="wtag">生态</span><span class="wtag l">L3</span><b>抗生素耐药</b></div><p class="sm">看得到：耐药株占比上升，停用后回落慢</p><p class="sm">断在：找到一种停用即恢复的耐药</p></div><div class="wcard" data-l="L4" data-d="开源" data-i="6"><div class="whead"><span class="wtag">开源</span><span class="wtag l">L4</span><b>npm left-pad（2016）</b></div><p class="sm">看得到：撤包致构建失败，两小时用备份恢复并改规则；十年后替代品份额 27.2%，保留比 2.7</p><p class="sm">断在：fork 成功且没付迁移钱（收益&gt;C）</p></div><div class="wcard" data-l="L3" data-d="开源" data-i="7"><div class="whead"><span class="wtag">开源</span><span class="wtag l">L3</span><b>标签重写</b></div><p class="sm">看得到：榜前 50 里 35 个建于发布之前，其中近三成连描述都被改写</p><p class="sm">断在：把描述快照回溯到建仓日，改写率显著低于 10/35</p></div><div class="wcard" data-l="L3" data-d="金融" data-i="8"><div class="whead"><span class="wtag">金融</span><span class="wtag l">L3</span><b>评级—融资正反馈</b></div><p class="sm">看得到：评级下调→融资成本上升→经营变差→再下调</p><p class="sm">断在：两种顺序结果相同（N=0）</p></div><div class="wcard" data-l="L3" data-d="金融" data-i="9"><div class="whead"><span class="wtag">金融</span><span class="wtag l">L3</span><b>央行前瞻指引</b></div><p class="sm">看得到：先沟通后操作与先操作后沟通，结果不同</p><p class="sm">断在：两种顺序结果相同</p></div><div class="wcard" data-l="L3" data-d="教育" data-i="10"><div class="whead"><span class="wtag">教育</span><span class="wtag l">L3</span><b>考试分数作为目标</b></div><p class="sm">看得到：指标一改，行为跟着改；改完的指标又成下一轮依据</p><p class="sm">断在：指标被改而行为不变</p></div><div class="wcard" data-l="L6" data-d="教育" data-i="11"><div class="whead"><span class="wtag">教育</span><span class="wtag l">L6</span><b>间隔与测试效应</b></div><p class="sm">看得到：抽取练习比重复阅读更持久</p><p class="sm">断在：换材料后效应消失</p></div><div class="wcard" data-l="L6" data-d="法律" data-i="12"><div class="whead"><span class="wtag">法律</span><span class="wtag l">L6</span><b>法律翻译的不可通约</b></div><p class="sm">看得到：三档判等落到不等价档</p><p class="sm">断在：被判不等价却仍能用同一量度比较（赔偿额）</p></div><div class="wcard" data-l="L4" data-d="法律" data-i="13"><div class="whead"><span class="wtag">法律</span><span class="wtag l">L4</span><b>先例锁定</b></div><p class="sm">看得到：改判成本随时间上升；判例网络越来越密</p><p class="sm">断在：出现一次无损的大规模改判</p></div><div class="wcard" data-l="L4" data-d="语言" data-i="14"><div class="whead"><span class="wtag">语言</span><span class="wtag l">L4</span><b>语义棘轮</b></div><p class="sm">看得到：5 年 +3908／−72（新词进、旧词出），保留比 54:1</p><p class="sm">断在：出现大批词被无痛淘汰</p></div><div class="wcard" data-l="L1" data-d="语言" data-i="15"><div class="whead"><span class="wtag">语言</span><span class="wtag l">L1</span><b>术语通胀</b></div><p class="sm">看得到：八十条术语只落在 7×7 账格的 27 格里</p><p class="sm">断在：新增术语带来新的账格（&gt;8）</p></div><div class="wcard" data-l="L3" data-d="认知" data-i="16"><div class="whead"><span class="wtag">认知</span><span class="wtag l">L3</span><b>情景记忆的重建偏斜</b></div><p class="sm">看得到：同一事件在自己／外界两栏的善恶折旧比不同</p><p class="sm">断在：两栏无系统差异</p></div><div class="wcard" data-l="L6" data-d="认知" data-i="17"><div class="whead"><span class="wtag">认知</span><span class="wtag l">L6</span><b>硬日志锚点</b></div><p class="sm">看得到：十一个记忆方案硬日志锚点拥有率 3/12；同源投票错误率仍 14%</p><p class="sm">断在：出现无锚点也能判真伪的可靠程序</p></div><div class="wcard" data-l="L2" data-d="物理" data-i="18"><div class="whead"><span class="wtag">物理</span><span class="wtag l">L2</span><b>热核与谱方差恒等式</b></div><p class="sm">看得到：κ_info=½Var(λ)（可证）；离散与连续之间缺一条代数桥</p><p class="sm">断在：找到那条代数桥（第一版的 1/3 常数已撤回）</p></div><div class="wcard" data-l="L6" data-d="物理" data-i="19"><div class="whead"><span class="wtag">物理</span><span class="wtag l">L6</span><b>接缝分布</b></div><p class="sm">看得到：三十条四类（逻辑矛盾 4／接口缺失 13／记账冲突 8／定理边界 5）；四条逻辑矛盾无一条被直接测量；覆盖最高 17/30</p><p class="sm">断在：找到一条纲领覆盖 ≥60% 的账目</p></div></div></div>
+<h3>怎么用这张沙盘</h3>
+<ul><li>先点 <b>L1—L7</b> 的小标签：只看挂在那条限度上的例子；再点「全部」回来。</li><li>或者用右边的下拉选一个<b>领域</b>（医疗、交通、生态、开源、金融、教育、法律、语言、认知、物理）。</li><li>不想挑，就按<b>随机抽一个</b>：页面会在上面亮出一个例子，并把列表滚到它。</li></ul>
+<h3>游走的三条规矩</h3>
+<ol><li><b>一例只挂一条主限度</b>：一例多链时，写清主限度与副限度（如 left-pad：主 L4、副 L6）。</li><li><b>给出能看到的东西</b>：数字、比例、序列；给不出就写「只有方向」。</li><li><b>写清在哪会断</b>：每条给一条断裂条件；写不出断裂条件的，降为比喻。</li></ol></section><section class="sec read" id="s8"><h2>概念拆解：传统路径 对 本图路径</h2>
+<p>这一节拆四个晦涩概念，各给两条路径：<b>传统教材路径</b>（定义 → 定理 → 例子）与<b>本图路径</b>（先给一个能自己回答的问题，再逐层加）。最后给一份可以做的对照实验（预注册，未执行）。</p>
+<div class="note">原型在《术语的账单》§9：还原的目的是让学习路径可以被排序，排序原则只有一条——<b>先建立能自己回答的问题，再增加层</b>；四周安排，每周只加一层，每周留一个自检问题。</div>
+<h3>概念一：信息瓶颈</h3>
+<p><b>传统路径</b>：先给定义 <code>min I(X;Z) − β·I(Z;Y)</code>，再讲压缩—相关权衡，再给率失真曲线，最后给例子。学习者先要接受「互信息」这个记号与「最小化」这个动作。</p>
+<p><b>本图路径</b>：先问一个能自己回答的问题——<b>「你要把一件事讲给别人，讲多简，别人还能用它猜对答案？」</b> 再加层：第一层，讲得越简，别人越难猜对（失真）；第二层，你可以选择讲「留什么」而不是「留多少」（相关）；第三层，这两者抢同一个预算，最优点由两价之比定（<code>v*</code>，粗码 A.2）；第四层，当你要兼顾很多个目标时，瓶颈出现（信息瓶颈）。每一步都给一个自检问题：「如果我只记这条，我会答错哪道题？」</p>
+<p><b>对比</b>：传统路径把「互信息」当前提；本图路径把它作为第三层的需要才引入。省在<b>入口可答</b>；险在<b>可能省略掉「最优解的存在性」这类严格条件</b>——所以每条结论要补一句「什么条件下不成立」。</p>
+<h3>概念二：临界慢化</h3>
+<p><b>传统路径</b>：先给「恢复到稳态的时间在临界点附近发散」这个现象，再给线性化、特征值、Lyapunov 指数，最后给物理例子（磁化率峰随系统尺寸升高）。</p>
+<p><b>本图路径</b>：先问——<b>「为什么有时候一件小事要很久才弹回来？」</b> 然后加层：第一层，一个系统被轻轻推一下，回到原处要多久（恢复时间）；第二层，如果回来得越来越慢，说明它在接近某条界线（预警窗口）；第三层，这条界线在数学上是什么（谱隙 <code>λ₂→0</code>，区分 §17.6）；第四层，它不预言「哪一天」（λ₂ 是线性量，粗码 A.7 边界①），只预言「近了」。</p>
+<p><b>对比</b>：省在<b>先给体感</b>（病房里交接班那句「这个人最近不太对」）；险在<b>把预警当预言</b>——「临界慢化不是一定崩溃」这句话要跟着讲。</p>
+<h3>概念三：路径依赖与锁定</h3>
+<p><b>传统路径</b>：先讲QWERTY的故事，再给「收益递增」与「多重均衡」，再给形式模型（锁定与退出成本），最后给反例。</p>
+<p><b>本图路径</b>：先问——<b>「为什么更好的东西推不开？」</b> 加层：第一层，换一套要付一次性的钱（<code>C</code>）；第二层，换与不换有一个宽 <code>2C</code> 的带：两套都站得住（粗码 A.8）；第三层，如果回来的路也贵，就出现迟滞（<code>θ&gt;1</code>，真空球 §2.3）；第四层，如果「谁能定名、谁敢释义、谁可执行」三件分开，账会落在没出声的那一侧（第 6 步）。</p>
+<p><b>对比</b>：省在<b>把「锁定」写成一条可以算的价格带</b>（<code>|D_A−D_B| ≤ C</code>）；险在<b>把故事当证据</b>——要跟一句「哪些数字是实测（保留比 2.7、54:1），哪些只是方向」。</p>
+<h3>概念四：泛性质与自由对象</h3>
+<p><b>传统路径</b>：先给范畴、对象、态射、交换图，再给「存在唯一映射」的泛性质定义，再给自由群、自由模、张量积的例子。</p>
+<p><b>本图路径</b>：先问——<b>「为什么数学家喜欢『用别人要什么来定义一个东西』？」</b> 加层：第一层，一个对象如果只靠「它对所有其他对象提出什么要求」来定，会怎样（唯一性）；第二层，唯一性就是硬判据（同构 §2.4：对象与态射的命名是自由的，复合律不是）；第三层，但一旦离开数学，唯一性常常缺席，这时它只剩「宽松框架」的意思（同构 §8.2：泛性质组十条里六条降为比喻）。</p>
+<p><b>对比</b>：省在<b>先说清「为什么这样定义」</b>；险在<b>把「通货性」当成跨域也成立</b>——实测兑换率是随领域变的。</p>
+<h3>概念拆解对照：预注册设计（未执行，C）</h3>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>概念</td><td>信息瓶颈、临界慢化、路径依赖与锁定、泛性质与自由对象</td></tr><tr><td>两条路径</td><td>A 传统教材路径（定义→定理→例子）；B 本图路径（问题→加层→自检）</td></tr><tr><td>分组</td><td>两组对照或同批切换；每组不少于 20 人（C：样本量待定）</td></tr><tr><td>因变量</td><td>学习时间；复述正确率；迁移题正确率；<b>负迁移率</b>（把比喻当证明的比例）</td></tr><tr><td>保护</td><td>同一批题、同一时长上限；评分盲化（评者不知组别）</td></tr><tr><td>否证线（数字写死）</td><td>若 B 组迁移题正确率 ≤ A 组，或 B 组负迁移率 &gt; A 组，则「降低学习难度」作废；只报方向，不报点值</td></tr><tr><td>等级</td><td>C（未执行）；执行前登记，执行后按七种状态之一记</td></tr></tbody></table>
+<div class="note"><b>为什么这条值得做</b>：它把「降维」从一句评价变成一次可被杀的实验。按 PROGRAM 第四条，先写死数字作废线，再去找人。</div></section><section class="sec read" id="s9"><span id="gaps"></span><h2>怎么用这张图</h2>
+<h3>这张图是什么</h3>
+<p>它把一批各自成卷的研究，按<b>同一笔账</b>重新排了一遍：<b>哪些账逃不掉（七条限度）、每一笔账会掉出什么量、这些问题在你熟悉的领域里长什么样。</b></p>
+<p>它不是目录，不是书评，也不是新的大一统理论。它只做三件事：把各卷的说法对成同一笔账；把不同的说法归成「特例」或「同一个东西的两个名字」；把<b>还没接上的地方</b>老实标出来。</p>
+<div class="fig"><svg viewBox="0 0 900 300" width="900" height="300" font-family="inherit" font-size="14">
+<text x="20" y="26" fill="#1f3b57" font-size="16">这张图的四层：地图 · 内容 · 尺 · 输出</text>
+<rect x="20" y="44" width="560" height="52" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="36" y="66" fill="#1f3b57">地图层</text><text x="140" y="66" fill="#6b6255">三条轴：限度 · 生长 · 卷</text>
+<text x="140" y="86" fill="#6b6255" font-size="12">回答：读哪一页、先问什么</text>
+<rect x="20" y="104" width="560" height="70" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="36" y="126" fill="#1f3b57">内容层</text><text x="140" y="126" fill="#6b6255">一炉 · 七限度 · 生长链 · 派生量表 · 符号 · 归约 · 缺漏 · 外围 · 卷目</text>
+<text x="140" y="148" fill="#6b6255" font-size="12">每一项都有一句断言、一个出处、一个等级</text>
+<rect x="20" y="182" width="560" height="52" rx="8" fill="#fdf6ee" stroke="#e6d2bd"/>
+<text x="36" y="204" fill="#b5651d">尺层</text><text x="140" y="204" fill="#6b6255">真→善→美 · 四价位 · PROGRAM 五条 · 理解/统摄/干预</text>
+<text x="140" y="224" fill="#6b6255" font-size="12">只判决，不进派生链</text>
+<rect x="20" y="242" width="560" height="44" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="36" y="268" fill="#1f3b57">输出层</text><text x="140" y="268" fill="#6b6255">对外接口 · 通俗降维 · 名言与流行说法 · 概念拆解对照</text>
+<text x="620" y="70" fill="#6b6255" font-size="12">等级：</text>
+<text x="620" y="90" fill="#1f7a4d" font-size="12">A 官方可复现</text>
+<text x="620" y="110" fill="#1f3b57" font-size="12">B 稳定公开估计</text>
+<text x="620" y="130" fill="#b5651d" font-size="12">C 稀疏 · 构造 · 思辨</text>
+<text x="620" y="170" fill="#6b6255" font-size="12">禁令：不写「由此导出」；</text>
+<text x="620" y="190" fill="#6b6255" font-size="12">不写件数；禁词不入正文；</text>
+<text x="620" y="210" fill="#6b6255" font-size="12">六量×一序不互配。</text>
+</svg><div class="figcap">本图示意（C）；文本出处见正文。</div></div>
+<h3>从这里开始</h3>
+<table><thead><tr><th>你想……</th><th>读哪一节</th></tr></thead><tbody><tr><td><b>先看自己熟悉的领域</b>（医疗、交通、生态、开源、金融、教育、法律、语言、认知、物理）</td><td>&lt;a href="#walk"&gt;跨域随机游走&lt;/a&gt;</td></tr><tr><td><b>看四个晦涩概念怎么讲</b>（信息瓶颈、临界慢化、路径依赖、泛性质）</td><td>&lt;a href="#concepts"&gt;概念拆解&lt;/a&gt;</td></tr><tr><td><b>不读符号，先懂这笔账</b></td><td>&lt;a href="#zero"&gt;先别看公式：四笔账&lt;/a&gt;（含「亲手点开关」沙盘）</td></tr><tr><td>想抓骨架（七句话）</td><td>&lt;a href="#limits"&gt;七条限度&lt;/a&gt;</td></tr><tr><td>想核对、要看公式与表</td><td>顶栏切到「核对者视图」，或读 &lt;a href="#furnace"&gt;一炉：一笔账&lt;/a&gt;</td></tr><tr><td>想动手</td><td>&lt;a href="#growth"&gt;生长链&lt;/a&gt; 与 &lt;a href="#cube"&gt;阈值立方&lt;/a&gt;</td></tr><tr><td>想拿去用</td><td>&lt;a href="#branch"&gt;三条分支&lt;/a&gt;（对外接口 · 通俗降维 · 名言与流行说法）</td></tr><tr><td>想找问题</td><td>&lt;a href="#gaps"&gt;缺漏&lt;/a&gt;</td></tr></tbody></table>
+<h3>三种人，三条路</h3>
+<table><thead><tr><th>你是什么人</th><th>先读哪几节</th></tr></thead><tbody><tr><td>第一次来</td><td>四笔账 → 跨域随机游走 → 概念拆解 → 七条限度</td></tr><tr><td>要核对</td><td>顶栏切到「核对者视图」→ 派生量表 → 归约 → 符号与定义 → 附录的复核清单</td></tr><tr><td>要拿去用</td><td>生长链 → 三条分支 → 概念拆解 → 四把尺里的评估表</td></tr></tbody></table>
+<h3>每节一句话（导读表）</h3>
+<table><thead><tr><th>小节</th><th>一句话</th><th>什么时候读</th></tr></thead><tbody><tr><td>先别看公式：四笔账</td><td>四个你见过的例子，讲清这笔账</td><td>第一次来</td></tr><tr><td>跨域随机游走</td><td>十个领域各两个例子，都挂回限度</td><td>先找体感</td></tr><tr><td>概念拆解</td><td>四个晦涩概念，两条学习路径对比</td><td>想教人、想学</td></tr><tr><td>一炉：一笔账</td><td>全系列是同一笔账的几种读法</td><td>切到核对者视图</td></tr><tr><td>六核心</td><td>六个提问落在同一笔账上</td><td>想懂完整骨架</td></tr><tr><td>七条限度</td><td>七句禁令式的话</td><td>想抓骨架</td></tr><tr><td>生长链</td><td>一项一项加进账里，看谁被逼出来</td><td>想懂「涌现」</td></tr><tr><td>派生量表</td><td>十三个量逐个给出定义、阈值、出处</td><td>要核对</td></tr><tr><td>阈值立方</td><td>三条比值的余量，越过哪条开哪种机制</td><td>想动手玩</td></tr><tr><td>符号与定义</td><td>先规范符号：撞名、借用、同物异名、约定</td><td>撞见同名不同物时</td></tr><tr><td>归约</td><td>各自的说法怎样归成特例或同义</td><td>想说「其实是一回事」之前</td></tr><tr><td>缺漏</td><td>空格有坐标：三处未接与两类计数冲突</td><td>想找问题</td></tr><tr><td>四把尺</td><td>只判决不进推导链的四套判据</td><td>想判一句能不能这么说</td></tr><tr><td>外围落位</td><td>既有理论放在坐标上，不是被吃掉</td><td>想接外面的文献</td></tr><tr><td>三条分支</td><td>对外接口、通俗降维、名言与流行说法</td><td>想对读者</td></tr><tr><td>卷目 / 卷目详解</td><td>每一卷的限度句与四栏</td><td>想回原文</td></tr><tr><td>卷与卷的邻接</td><td>二十余条边：共享同一个量或机制</td><td>想找跨卷关系</td></tr><tr><td>外围理论纲要</td><td>二百余条外部理论的落点与探针</td><td>想做落位</td></tr><tr><td>常见问题</td><td>十二个最常被问到的</td><td>想先读人话</td></tr><tr><td>附录</td><td>本图自己的否证线、纪律、复核清单</td><td>要复算</td></tr></tbody></table>
+<h3>名字</h3>
+<p>主名 <b>有限系统的账</b>；备选「有限系统论」（但自称「论」过头）；内名「一炉图」（同一笔账的三种写法对成一炉）。与合集《有限系统的取舍》成对：一本讲取舍，一本讲账。</p></section><h2 class='parthead' style='border:0;padding:0;color:#b5651d;font-size:13px;letter-spacing:.08em'>进阶：核对者视图（公式与表）</h2><section class="sec read adv" id="s10"><h2>一炉：一笔账</h2>
+<p>全系列不是许多个理论并列，而是<b>同一笔账的几种读法</b>。这笔账在《粗码》附录 A §A.10 写成了式子；在《真空球》写成了基模型与九条理想化；在《启封》写成了两条第一性原理。三处写法不同，问的是同一件事：<b>一个有限的东西，怎样把世界切成几块，切多细，跟别人怎么用同一套切法，以及错了谁付账。</b></p>
+<pre class="f">F(q) = w·D(q) + (T+λ)·R(q) + γ·qᵀL(A)q      约束 |q| ≤ K，换码付 C</pre>
+<div class="fig"><svg viewBox="0 0 900 260" width="900" height="260" font-family="inherit" font-size="14">
+<rect x="10" y="10" width="880" height="240" fill="none" stroke="#e2dccd"/>
+<text x="450" y="36" text-anchor="middle" fill="#1f3b57" font-size="16">一笔账：F(q) = w·D + (T+λ)·R + γ·qᵀL(A)q　（约束 |q| ≤ K，换码付 C）</text>
+<rect x="40" y="70" width="190" height="80" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="135" y="98" text-anchor="middle" fill="#1f3b57">w·D(q)</text>
+<text x="135" y="120" text-anchor="middle" fill="#6b6255">分错了付多少</text>
+<text x="135" y="140" text-anchor="middle" fill="#b5651d">看见</text>
+<rect x="250" y="70" width="190" height="80" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="345" y="98" text-anchor="middle" fill="#1f3b57">(T+λ)·R(q)</text>
+<text x="345" y="120" text-anchor="middle" fill="#6b6255">分细要谁的时间</text>
+<text x="345" y="140" text-anchor="middle" fill="#b5651d">记住 · 跟上</text>
+<rect x="460" y="70" width="190" height="80" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="555" y="98" text-anchor="middle" fill="#1f3b57">γ·qᵀL(A)q</text>
+<text x="555" y="120" text-anchor="middle" fill="#6b6255">跟别人不一样付多少</text>
+<text x="555" y="140" text-anchor="middle" fill="#b5651d">选择</text>
+<rect x="670" y="70" width="190" height="80" rx="8" fill="#fff" stroke="#e6d2bd"/>
+<text x="765" y="98" text-anchor="middle" fill="#1f3b57">块数上限与 C</text>
+<text x="765" y="120" text-anchor="middle" fill="#6b6255">容量与换码成本</text>
+<text x="765" y="140" text-anchor="middle" fill="#b5651d">临界</text>
+<text x="450" y="196" text-anchor="middle" fill="#6b6255">一项读成一个提问；六个提问不是六个并列视角，是同一笔账上的位置。</text>
+<text x="450" y="220" text-anchor="middle" fill="#6b6255">两套映射互相对得上：粗码第 3 章坐回泛函；守墓 §25.4 回到基模型六分量。</text>
+<text x="450" y="242" text-anchor="middle" fill="#b5651d" font-size="12">等级：泛函与一阶条件 A；六核心对应 C（构造）</text>
+</svg><div class="figcap">本图示意（C）；文本出处见正文。</div></div>
+<p>式中：<code>q</code> 是码（把世界切成 k 块的划分）；<code>D</code> 是失真（错多少）；<code>R</code> 是码率（分多细要多少刻度）；<code>w</code> 是失真的价格（错的代价有多重）；<code>T+λ</code> 是时间与力气的价格；<code>A</code> 是关系图（谁与谁常来往）；<code>γ</code> 是跟别人不一样的代价；<code>K</code> 是容量预算；<code>C</code> 是换码的一次性成本。</p>
+<h3>四项，各问一件事</h3>
+<table><thead><tr><th>项</th><th>问什么</th><th>落在哪个提问面</th><th>若删掉它</th></tr></thead><tbody><tr><td><code>w·D(q)</code></td><td>分错了要付多少</td><td>看见（一次区分动作）</td><td>就没有「分得对不对」，剩下只是切</td></tr><tr><td><code>(T+λ)·R(q)</code></td><td>分得细是拿谁的时间与力气换的</td><td>记住／跟上（容量与时钟）</td><td>就变成「无限细最好」，失真可以归零</td></tr><tr><td><code>γ·qᵀL(A)q</code></td><td>跟别人不一样要付多少</td><td>选择（阈值判决）</td><td>就退回单人世界，没有共用码，没有双稳</td></tr><tr><td>容量约束（码的块数上限 K）与换码 C</td><td>预算与换码成本</td><td>临界（2C 带与迟滞）</td><td>就没有上限，也没有「回不去」</td></tr></tbody></table>
+<p>这四项与六个人人都会问的问题（看见、记住、跟上、选择、讲述、临界）不是并列关系，而是<b>同一笔账上的位置</b>：《粗码》第 3 章把六个提问逐项坐回泛函（看见坐 <code>μ</code> 与 <code>v</code>；记住坐 <code>R</code> 的续费；跟上坐 <code>T</code>；选择坐 <code>w</code>；讲述坐 <code>γ</code> 的宏观影子；临界坐 <code>2C</code> 与临界慢化）；《守墓》§25.4 又把六个词坐回《真空球》基模型的六个分量。<b>两份映射互相对得上</b>——这是整张图最硬的连接点，也是「六个核心不是六个并列视角」这句话的意思。</p>
+<div class="note"><b>等级</b>：泛函与一阶条件是 A（可复算）；六核心与泛函的对应是 C（读法，不是原著的定理，《守墓》§25.4 自己标了 C，并且写明第六行「临界↔反身」整条是它的构造）。</div>
+<h3>六个原语</h3>
+<table><thead><tr><th>原语</th><th>为什么要有</th><th>出处</th></tr></thead><tbody><tr><td>一个划分 <code>q</code></td><td>任何判断先把世界切成有限几块</td><td>粗码 附录A A.1</td></tr><tr><td>一个失真价格 <code>w</code></td><td>错的代价有多重（是状态，不是性格）</td><td>粗码 术语表</td></tr><tr><td>一个预算与时间价格 <code>T+λ</code></td><td>有限的时间、注意力与力气</td><td>启封 P1 有限性</td></tr><tr><td>一张关系图 <code>A</code> 与耦合 <code>γ</code></td><td>人和人的码要能并用，共用要付钱</td><td>粗码 A.6／A.7</td></tr><tr><td>一个反身 <code>p(q)</code></td><td>标签一贴，世界就变（码改变分布）</td><td>真空球 §1.5，I4</td></tr><tr><td>一台重建算子 <code>Ψ̂</code></td><td>过去的账每次都是重新读出来的，不是回放</td><td>启封 P2 重建性</td></tr></tbody></table>
+<h3>三套写法互译</h3>
+<p>同一笔账有三套写法：粗码的泛函、真空球的基模型（含九条理想化）、启封的两条原理。逐项对：五对对得上，两项落空，两项部分。</p>
+<table><thead><tr><th>粗码</th><th>真空球</th><th>启封</th><th>判定</th></tr></thead><tbody><tr><td><code>w·D</code></td><td>Π 切法／κ</td><td>P1</td><td>对</td></tr><tr><td><code>(T+λ)·R</code></td><td>K 容量</td><td>P1</td><td>对</td></tr><tr><td><code>γ·qᵀL(A)q</code></td><td>π 选择／σ̃</td><td>P1</td><td>部分（真空球无关系网项）</td></tr><tr><td><code>C</code>（换码成本）</td><td>θ 快慢</td><td>—</td><td>部分（泛函无 C，基模型有 θ）</td></tr><tr><td>开关 M／A／N／L／G</td><td>有</td><td>—</td><td>只有真空球有</td></tr><tr><td><code>ν&lt;0</code>（代价可外置）</td><td>—</td><td>—</td><td>落空</td></tr><tr><td><code>−VOI</code>（好奇）</td><td>—</td><td>—</td><td>落空</td></tr></tbody></table>
+<div class="note"><b>落空的两项不是漏洞，是边界。</b> <code>−VOI</code>（好奇）与 <code>ν&lt;0</code>（代价可外置）只在粗码泛函里出现；真空球基模型与启封两条原理里没有对应项。要补，先写清借的是哪一条、在哪一条件下成立、失效时看到什么；写不出这三行，就按 C 级类比处理。</div>
+<h3>为什么这算「一炉」：三条验收</h3>
+<ul><li><b>压缩比</b>：三套生成器（六条公设、九条理想化、两条原理）压成一笔账的四项；原需 N 个独立定义，现需 M 个且 M&lt;N。</li><li><b>统一度</b>：六簇同物异名（见「符号与定义」一节）各自收成一条归约句；κ 的三种写法、θ 与 τ 的同一比、λ₂ 的同一算子，都能对回同一项。</li><li><b>可迁移性</b>：新领域能不能用同一张表填——判据是九问与十一步判定树（真空球 附录E），填不进任何一格就记 N/A，并写清第几问没过。</li></ul>
+<h3>三条误读</h3>
+<ol><li><b>把炉当「导出树」</b>。这笔账不是从公理推导出各卷的发动机；各卷是它在不同接触面上的截面。写成「由此导出某卷」按错处理（真空球 §0.5）。</li><li><b>把比值当轴</b>。κ、ρ、σ̃、θ 是比值的余量，不是可以自由调的旋钮；把开关当轴，画出来的是假斜率（真空球 第 2 章）。</li><li><b>把落空当漏洞</b>。两项落空标出的是这张图的量程：走出这个量程的东西，只能并列，不能换算。</li></ol></section><section class="sec read adv" id="s11"><h2>六核心：六个提问，落在同一笔账上</h2>
+<p>六个核心——<b>看见、记住、跟上、选择、讲述、临界</b>——不是六个并列的视角。它们是<b>同一笔账上的六个位置</b>。这一节把两件事说清：它们各自问什么、以及它们之间有没有依赖。</p>
+<h3>一句话版本</h3>
+<table><thead><tr><th>核心</th><th>一句提问</th><th>在炉里是哪一项或比值</th><th>主要做功的卷</th><th>常见误读</th></tr></thead><tbody><tr><td><b>看见</b></td><td>他看哪儿、看多细？</td><td><code>w·D</code> 与 <code>v</code>（分辨率）；<code>μ</code>（围着什么建）</td><td>区分的语言；术语的账单；领域的剖面；谁在切时间轴；接缝不在奇点（两侧有没有共同的可观察量）</td><td>把「看见」当「看到全部」；看见是切，切有成本</td></tr><tr><td><b>记住</b></td><td>能留下多少、按什么索引？</td><td><code>K</code>（容量）与 <code>R</code> 的续费；<code>ρ_ret</code>（保留）</td><td>遗忘的边界；容量的三个代理；记忆的锚点；锚点的下限；线外的残余</td><td>把「记住」当「存储」；记忆是续费，不是仓库</td></tr><tr><td><b>跟上</b></td><td>时钟对不对得齐？</td><td><code>T</code> 与 <code>θ</code>（慢．快比）；<code>τ</code> 时间错配</td><td>错位的时间；湘中驿道体系；谁在切时间轴；接缝不在奇点（有没有共同的时钟与因果结构）</td><td>把「来不及」当「累了」；两笔账、药方相反</td></tr><tr><td><b>选择</b></td><td>过不过线、让出哪一样？</td><td><code>γ*=δ</code>（双稳阈值）；<code>w</code>；<code>σ̃</code></td><td>选择的代价；轮换的让渡；开明君主与两层竞争；优化的边界（四前提：目标、空间、预算、停止）</td><td>把选择当「偏好」；选择是阈值判决</td></tr><tr><td><b>讲述</b></td><td>谁有资格说、信谁几分？</td><td><code>γ</code> 的宏观影子；<code>M</code>（不可通约）；四层置信度</td><td>诠释的权衡；热点的账单；同构的强度；心灵的分岔（每个流派让出什么）</td><td>把讲述当「修辞」；讲述管置信度与排序</td></tr><tr><td><b>临界</b></td><td>规则在哪一刻换？</td><td><code>2C</code> 带；<code>λ₂</code>；临界慢化</td><td>涌现的临界；区分的语言；裂图；被点燃的生态；优化的边界（停止规则）</td><td>把临界当「曲线陡」；看的是回不回得去</td></tr></tbody></table>
+<h3>六核心有依赖方向（不是六个并列）</h3>
+<p>这张图（《六张账单的对账》§2.1 的五层）要记住：</p>
+<table><thead><tr><th>层</th><th>是谁</th><th>它管什么</th></tr></thead><tbody><tr><td>起点</td><td>看见</td><td>没有划线就没有对象</td></tr><tr><td>两条约束轴</td><td>记住、跟上</td><td>一个管容量与索引，一个管时钟</td></tr><tr><td>枢纽</td><td>选择</td><td>把前三条约束收束成「至多取二」的价目表</td></tr><tr><td>元层</td><td>讲述</td><td>给关于对象的竞争命题分配置信度</td></tr><tr><td>门槛</td><td>临界</td><td>前五者共同作用时，规则在哪一刻换</td></tr></tbody></table>
+<div class="note"><b>读法</b>：看见是起点；记住与跟上两条轴；选择是枢纽；讲述是元层；临界是门槛。某一卷可以只做「看见」，却无法绕过「讲述」去给结论定级（对账里有三条命题就是因此被自己证伪）。</div>
+<h3>两套映射互相对得上（这是全图最硬的连接点）</h3>
+<table><thead><tr><th>核心</th><th>粗码第 3 章：坐在泛函哪一项</th><th>守墓 §25.4：回到基模型哪个分量</th></tr></thead><tbody><tr><td>看见</td><td><code>μ</code>（峰位）与 <code>v</code>（分辨率）</td><td><code>Π</code>：一套切法</td></tr><tr><td>记住</td><td><code>R</code> 的续费</td><td><code>K</code>：容量与预算</td></tr><tr><td>跟上</td><td><code>T</code>（时间价格）</td><td><code>T</code>：时间算子</td></tr><tr><td>选择</td><td><code>w</code>（错的代价）</td><td><code>π</code>：选择压力</td></tr><tr><td>讲述</td><td><code>γ</code> 的宏观影子</td><td><code>M</code>：语义层</td></tr><tr><td>临界</td><td><code>2C</code> 与临界慢化</td><td><code>R</code>：反身映射（<b>守墓自己标了 C：这一行是它的构造</b>）</td></tr></tbody></table>
+<div class="note">等级：前五行是读法（C）；第六行整行是《守墓》的构造（C），不得写成《真空球》的定理。</div>
+<h3>六核心 × 四轴（多对多，不是一一对应）</h3>
+<p>《真空球》附录E 表 E.4 给过一张位置表（主＝主要约束，次＝副约束，—＝不落）：</p>
+<table><thead><tr><th>核心</th><th>κ 容量</th><th>ρ 反身</th><th>σ̃ 选择</th><th>θ 快慢</th></tr></thead><tbody><tr><td>看见</td><td>主</td><td>—</td><td>次</td><td>—</td></tr><tr><td>记住</td><td>次</td><td>—</td><td>—</td><td>主</td></tr><tr><td>跟上</td><td>—</td><td>次</td><td>—</td><td>主</td></tr><tr><td>选择</td><td>—</td><td>—</td><td>主</td><td>次</td></tr><tr><td>讲述</td><td>—</td><td>主</td><td>次</td><td>—</td></tr><tr><td>临界</td><td>次</td><td>主</td><td>—</td><td>主</td></tr></tbody></table>
+<p><b>读法</b>：一行最多两个「主」，说明六核对四轴是<b>多对多</b>，不是一一对应。<b>同名不同物</b>已核：「记住」不等于 <code>κ</code>，「临界」不等于 <code>θ</code>（临界还要 <code>ρ&gt;1</code>）。</p>
+<h3>六核心的来路（谁是提问装置）</h3>
+<ul><li>《心灵的分岔》是六核心的<b>提问装置</b>（每个流派让出什么）。</li><li>《只能选两样》是六核心的<b>日常版</b>（同一把尺子量生活；十三个常见误解）。</li><li>每篇论文有「与六核心的接口」表（标：借用／修正／类比）。</li><li>《热点的账单》把它做成<b>诊断卡</b>；《注意力的主权》用它排三层。</li><li>《六张账单的对账》是<b>总账</b>：一百二十六条命题、七种状态、三种精度、五个尺度（个体层 0、谱系层 1）。</li></ul>
+<h3>一条禁令与一条边界</h3>
+<ul><li><b>禁令</b>：六量 × 一序（真→善→美）并排不配（《守墓》§28 写死：硬把六个词分给三个词，两边都会变形）。</li><li><b>边界</b>：不把六核心升成参数；它们不是泛函里的变量，是<b>提问的位置</b>（守墓 E.5 的读法：主／次，不对号入座）。</li></ul>
+<h3>一页看全：六核心 × 各卷（主核分布）</h3>
+<p>各卷「主核」的分布（取各卷题名页/摘要所标）：看见 6、跟上 6、记住 6、临界 5、选择 4、讲述 3（《接缝不在奇点》的分布）；《六张账单的对账》给出的五层读法把「起点—约束—枢纽—元层—门槛」串起来。</p>
+<table><thead><tr><th>核心</th><th>主核的卷（举例）</th></tr></thead><tbody><tr><td>看见</td><td>术语的账单；领域的剖面；谁在切时间轴；同构的强度</td></tr><tr><td>记住</td><td>遗忘的边界；线外的残余；容量的三个代理；记忆的锚点；锚点的下限</td></tr><tr><td>跟上</td><td>湘中驿道体系；错位的时间；接缝不在奇点</td></tr><tr><td>选择</td><td>选择的代价；轮换的让渡；开明君主与两层竞争；优化的边界</td></tr><tr><td>讲述</td><td>诠释的权衡；热点的账单；心灵的分岔；守墓</td></tr><tr><td>临界</td><td>涌现的临界；被点燃的生态；裂图；区分的语言</td></tr></tbody></table></section><section class="sec read adv" id="s12"><h2>七条限度</h2>
+<p><b>限度句不是数学公理。</b> 它是禁令式的句子：什么不可兼得、不可换算、不可外推。三条写法（粗码的公设、真空球的理想化、启封的两条原理）并起来约二十条，去重之后剩下七条。判据只有一条：<b>这一条若被撤掉，哪一条可观测的预言先破。</b></p>
+<table><thead><tr><th>限度</th><th>限度句</th><th>做功的卷</th><th>否证线</th><th>等级</th><th>三种写法出处</th></tr></thead><tbody><tr><td><b>L1 有限性</b></td><td>预算有限，就必须丢；丢要记账。</td><td>遗忘的边界、选择的代价、容量的三个代理、错位的时间</td><td>若存在 K 有限而不丢、仍收敛的系统（粗码 A.2 边界①）</td><td><span class="g gb">B／C</span></td><td>粗码 P1／P2：min w·D + (T+λ)R，s.t. |q| ≤ K；真空球 I1（K=∞）与 I2（c=τ=γ=0）；启封 P1：认知成本 E_cog；净代价 ℓ 与缓冲 R</td></tr><tr><td><b>L2 无损不可能</b></td><td>压缩必有损；损失必须写在箱外。</td><td>区分的语言、同构的强度、术语的账单</td><td>找到一次无损压缩（同构 §2.3 严格档判据）</td><td><span class="g gb">B</span></td><td>粗码 计数恒等式 δ=Δ/2^R；R ≥ log₂|A|；真空球 I2：c&gt;0，切法有价；启封 Ψ̂ 幂等 ⇒ 无逆元，账本回不到原件</td></tr><tr><td><b>L3 反身</b></td><td>标签一贴，被贴的人就变了。</td><td>错位的时间（5.10 权俘获 Φ）、守墓（评价权）、注意力的主权、热点的账单</td><td>两种顺序结果相同（N=0）</td><td><span class="g gb">B／C</span></td><td>粗码 P3 一致性；反身两式（对象端与测量端）；真空球 I4 → ρ（码→世界→码的环增益）；启封 P2 重建性：Ψ̂ 非可加（顺序改结果）</td></tr><tr><td><b>L4 不可逆</b></td><td>换码要付钱；付过之后回不去。</td><td>涌现的临界、错位的时间 7.5、裂图（棘轮）、守墓（守墓）</td><td>只付 C 就退出，或存量没动（真空球 §3 失败线）</td><td><span class="g gb">B</span></td><td>粗码 P4 换码成本 C；2C 带（A.8）；真空球 I5 → θ（迟滞到 θ&gt;θ* 才出现）；启封 η=ℓ/R 过 1 后账本翻面（符号反转）</td></tr><tr><td><b>L5 单样本不可摊销</b></td><td>只有一份样本，借不到大数的度规。</td><td>六张账单的对账（五尺度）、谁在切时间轴、领域的剖面</td><td>β 的尺度连续变换证据（跨两个数量级或块平均曲线）</td><td><span class="g gb">B</span></td><td>PROGRAM 第一条 尺度隔离；β 记 N/A 不记 0；粗码 势博弈要求 D 是度量（对称、次可加）；错位的时间 前现代不可直接外推</td></tr><tr><td><b>L6 测不出就写不出</b></td><td>N/A 不记 0；判据不得降级成计数。</td><td>对账的七种状态、领域的剖面（三精度）、线外的残余（必要条件）、锚点的下限（撤回）</td><td>找到一处把 N/A 记成 0 而结论不改的地方</td><td><span class="g gb">B</span></td><td>PROGRAM 第一条后段、第三条、第四条；真空球 闸一（准入）、闸二（阈值）；B1／B2 空白格；启封 约定阈值不得当测量（反例三）</td></tr><tr><td><b>L7 账落在某人头上</b></td><td>代价可以外置，但不会消失。</td><td>守墓（权力两成分）、轮换的让渡、热点的账单、错位的时间 5.10</td><td>换账判据：同一笔代价、可见性钉死后只换承担者，看 k* 变不变</td><td><span class="g gc">C</span></td><td>粗码 原理二 P6：ν&lt;0；换账判据；真空球 输出向量 w（w_c+w_τ+w_γ=1）；启封 η=ℓ/R；三只乘子（显化、托底、冷却）</td></tr></tbody></table>
+<h3>L1 有限性</h3>
+<p><b>限度句</b>：预算有限，就必须丢；丢要记账。</p>
+<p><b>它在炉里是什么</b>：容量约束 <code>|q| ≤ K</code> 与失真项 <code>w·D</code> 的取舍。一阶条件给 <code>v*=(T+λ)/(2w ln2)</code>：最优分辨率由两个价的比决定，不由「想分多细」决定。</p>
+<p><b>机制怎么长出来</b>：预算一紧，只能把某些情形归成同一块；归并就产生失真；失真按错误代价加权。于是「少记账」与「记错」是同一笔钱的两面。</p>
+<p><b>做功的卷</b>：遗忘的边界（容量—干扰曲线、多时间尺度级联）、选择的代价（至多取二）、容量的三个代理（三个槽位都是容量的痕迹，且两个不按直觉走）、错位的时间（租佃、复杂度、耦合三变量）。</p>
+<p><b>缺的读数</b>：容量本身从未被直接测过，只有三个代理；《遗忘的边界》自己写着 12 条可检验预言截至该版均无观测结果。</p>
+<p><b>否证线</b>：若出现一个 K 有限、又不丢、仍收敛的系统（粗码 A.2 边界①），这一条要改。</p>
+<p><b>常见误读</b>：把「有限」读成「努力就能克服」。限度是交易的条件，不是判决。</p>
+<h3>L2 无损不可能</h3>
+<p><b>限度句</b>：压缩必有损；损失写在箱子外面，不许藏起来。</p>
+<p><b>它在炉里是什么</b>：计数恒等式 <code>δ=Δ/2^R</code>（标注为约定，不是定理）与码率下界 <code>R ≥ log₂|A|</code>。任何把「理解」写成一个省的划分，都要同时写出省掉的那部分。</p>
+<p><b>机制怎么长出来</b>：要少占码率，只能让块更粗或块内的刻度更浅；两者抢同一个预算。抽象一旦发生，就同时出现「能替什么」与「替不了什么」。</p>
+<p><b>做功的卷</b>：区分的语言（压缩五步、四类损失）、同构的强度（四价位：严格／伴随／函子／比喻）、术语的账单（能数不等于能判）、学习的路径对比。</p>
+<p><b>缺的读数</b>：区分在连续情形的公理化条件（Hille–Yosida 型）只在图论上验过；「抽象够不够」没有一般判据。</p>
+<p><b>否证线</b>：找到一次无损压缩——判据是能给出互逆映射并验证两个复合回到单位（同构 §2.3 严格档）。</p>
+<p><b>常见误读</b>：把损失当成「不够努力」。损失是压缩的定义，不是失败。</p>
+<h3>L3 反身</h3>
+<p><b>限度句</b>：标签一贴，被贴的人就变了。</p>
+<p><b>它在炉里是什么</b>：<code>p=p(x∣q)</code>——世界的分布依赖你选的那套切法。放松这一条，参数掉出来叫环增益 <code>ρ</code>（码→世界→码）；《粗码》附录A A.12 给它两式：对象端「被贴标签的人按标签调整行为」，测量端「能被记进档案的，只能是共同体内能被指认的切点」。</p>
+<p><b>机制怎么长出来</b>（《错位的时间》§5.10 的链，全系列最完整的一条）：<code>Θ↑ → r/π↑ → 精英二分偏向寄生端 → 评价权俘获 Φ↑ → 选拔质量 q=q₀(1−Φ)↓ → 纠错与压力释放失效 → 张力积累 → 阈值重置</code>；且重置只清除状态、不改变结构。这条链现在有了三种名字（见「同物异名」）。</p>
+<p><b>做功的卷</b>：错位的时间 5.10、守墓（评价权、守墓三装置）、注意力的主权（算法治理）、热点的账单、启封（Ψ̂ 非可加）。</p>
+<p><b>缺的读数</b>：ρ 只有少数系统能算出（Program 附表：3 个点能算，其中 Ising 封顶）；多数记 N/A。</p>
+<p><b>否证线</b>：两种顺序结果相同（<code>N=0</code>）。顺序不是礼节，是因果。</p>
+<p><b>常见误读</b>：把「反身」当「反馈」（正反馈是反身的一种，不是它的全部）。</p>
+<h3>L4 不可逆</h3>
+<p><b>限度句</b>：换码要付钱；付过之后回不去。</p>
+<p><b>它在炉里是什么</b>：换码成本 <code>C</code> 的落实——A.8 给出一条宽 <code>2C</code> 的带：<code>|D_A−D_B| ≤ C</code> 时两套码都站得住，谁都不动。放慢成时间比 <code>θ=τ_slow/τ_fast</code>：只有 <code>θ&gt;1</code> 才长出迟滞（真空球 §2.3 改后的口径）。</p>
+<p><b>机制怎么长出来</b>：《错位的时间》§7.7 把耦合的速度也算了：传导时间从「天」压到「小时」，四十年掉一个数量级；平均距离下降，断裂距离也下降。慢的不是「病」，环加快才是；去与回不是同一条路。</p>
+<p><b>做功的卷</b>：涌现的临界、错位的时间（§7.5 可逆性）、裂图（棘轮是过程）、守墓（守墓）、启封（击穿比 η 过 1 后符号反转）。</p>
+<p><b>缺的读数</b>：θ 的高端多为量级估计（B），只有鳕鱼 30 有算术支撑（真空球 COVERAGE §3 自报）。</p>
+<p><b>否证线</b>：只付 C 就退出，或存量没动（真空球 §3 两种区的失败线）。</p>
+<p><b>常见误读</b>：把「慢」当「迟滞」——慢而不反身（床位、公路）只是慢，不是迟滞。</p>
+<h3>L5 单样本不可摊销</h3>
+<p><b>限度句</b>：只有一份样本，就借不到大数的度规。</p>
+<p><b>它在炉里是什么</b>：方法与引用规则。PROGRAM 第一条写死「依赖大数可摊销的宏观性质与依赖单样本不可摊销的性质，属于两套度规，不得跨界插值」；无规模自由度时记 <code>N/A (Singular)</code>，<b>严禁记 0</b>——0 在标度理论里有含义，不是占位符。</p>
+<p><b>机制怎么长出来</b>：一块历史断裂、一部文本，只有一个样本；把它塞进统计方程等于伪造连续可微的演化。</p>
+<p><b>做功的卷</b>：六张账单的对账（五个尺度，个体层 0 条）、谁在切时间轴（60 部来源、214 条顶层边界、模板复制）、领域的剖面、诠释的权衡（四层置信度）。</p>
+<p><b>缺的读数</b>：β 只在少数系统算得出（PROGRAM 附二：四行有 ΔBIC，五个系统无自然次序记 N/A）。</p>
+<p><b>否证线</b>：有人给出 β 的尺度连续变换证据链（跨两个数量级，或块平均曲线与断点检验）。</p>
+<p><b>常见误读</b>：把 N/A 读成「没做」。N/A 是「这一格测不了」，不是「还没测」。</p>
+<h3>L6 测不出就写不出</h3>
+<p><b>限度句</b>：N/A 不记 0；判据不得降级成计数。</p>
+<p><b>它在炉里是什么</b>：方法与闸门。三道：准入闸（无边界事件记 N/A）、阈值闸（σ*、θ* 未声明记不可判）、以及精度纪律（低一档的换算可以，高一档的换算不行）。</p>
+<p><b>机制怎么长出来</b>：一份口径看着可数，其实只在有阈值时才可判；判据换成计数，会把「必不必要」变成「流不流行」——《线外的残余》R1 要写「必要条件只能被单例否定」，就是为了防这一步。</p>
+<p><b>做功的卷</b>：对账（七种状态：成立、支持、部分、证伪、待检验、开放、撤回）、领域的剖面（三种精度、可写性纺锤）、线外的残余（必要条件检验 18/0）、锚点的下限（撤回 0.57 的可迁移常数）、被点燃的生态（五种口径两个方向）。</p>
+<p><b>缺的读数</b>：三处未接（见「缺漏」）。</p>
+<p><b>否证线</b>：找到一处把 N/A 记成 0 而结论不改的地方。</p>
+<p><b>常见误读</b>：把「测不出」当「不存在」。</p>
+<h3>L7 账落在某人头上</h3>
+<p><b>限度句</b>：代价可以外置，但不会消失。</p>
+<p><b>它在炉里是什么</b>：输出向量 <code>w=(w_c,w_τ,w_γ)</code>，和为 1；以及原理二 <code>w_i = w_own + ν·w_other</code>（<code>ν&lt;0</code> 的意思是「从别人的错误里获益」）。注意：<code>w</code> 是输出，不是轴——做成轴会丢掉「谁付」的分配信息。</p>
+<p><b>机制怎么长出来</b>：《错位的时间》§5.10 的精英寄生端；《守墓》第 16 章权力两成分（单方定义权＋不必为误判付代价）——六十例里 <code>force=1</code> 九行、<code>harm=1</code> 九行、两栏同现 9/9。</p>
+<p><b>做功的卷</b>：守墓（权力两成分）、轮换的让渡（授权包）、热点的账单、错位的时间。</p>
+<p><b>缺的读数</b>：原理二只有「两段已验、第三段未做」（符号已验；身份未验；与「码的粗细」的连接零检验）。</p>
+<p><b>否证线</b>：换账判据——同一笔代价、可见性钉死后只换承担者，读最优类别数，看 <code>k*</code> 会不会变粗。</p>
+<p><b>常见误读</b>：把「代价」当「抱怨」。它不是态度，是一栏可以查的账。</p>
+<h3>自测七问（一行答案在问号后）</h3>
+<ol><li>「分得越细越好」缺了哪一项？——缺 <code>(T+λ)·R</code>：分得要谁的时间。</li><li>什么叫「无损不可能」的判据？——存在互逆映射并验两个复合回到单位；否则只是比喻。</li><li>反身与普通反馈差在哪？——反身是「标签改变被标签者」这一条具体通道。</li><li>「慢」与「迟滞」差在哪？——慢而不反身只是慢；迟滞要 <code>θ&gt;1</code> 且有环。</li><li>什么时候记得 N/A 不记 0？——<code>β</code> 之类无规模自由度时；0 在标度理论里有含义。</li><li>判据为什么不能换成计数？——「必不必要」会被算成「流不流行」。</li><li>代价可外置以后，账去哪了？——换了名字落到另一张桌上；它不会消失。</li></ol></section><section class="sec read adv" id="s13"><h2>生长链：从一项到全卷</h2>
+<p>这一节回答「整个体系是怎么从公设自然涌现的」。写法只有一条：<b>把这一笔账一项一项加上去，看哪个量被逼出来，哪些卷在那个位置出现</b>。这不叫「由公设导出各卷」——那句话按真空球 §0.5 是错的；叫「各卷的某个量，是这一步的一个截面」。</p>
+<div class="fig"><svg viewBox="0 0 900 470" width="900" height="470" font-family="inherit" font-size="13.5">
+<text x="20" y="26" fill="#1f3b57" font-size="16">生长链：一项一项加进去，看谁被逼出来</text>
+<line x1="120" y1="50" x2="120" y2="440" stroke="#c7d3de"/>
+<text x="30" y="80" fill="#b5651d">1</text><text x="140" y="80" fill="#1f3b57">只放 w·D　→　失真与分辨率</text>
+<text x="30" y="128" fill="#b5651d">2</text><text x="140" y="128" fill="#1f3b57">加 (T+λ)·R　→　v*、k* 的两条标度律</text>
+<text x="30" y="176" fill="#b5651d">3</text><text x="140" y="176" fill="#1f3b57">加 γ·qᵀL(A)q　→　γ*=δ、β₁/β₂、λ₂</text>
+<text x="30" y="224" fill="#b5651d">4</text><text x="140" y="224" fill="#1f3b57">加换码成本 C　→　宽 2C 的带（迟滞）</text>
+<text x="30" y="272" fill="#b5651d">5</text><text x="140" y="272" fill="#1f3b57">加反身 p(q)　→　ρ、Φ 俘获、η 符号反转</text>
+<text x="30" y="320" fill="#b5651d">6</text><text x="140" y="320" fill="#1f3b57">加场域与两本账　→　L=Vol/Cap、Γ</text>
+<text x="30" y="368" fill="#b5651d">7</text><text x="140" y="368" fill="#1f3b57">加 Ψ̂（重建）　→　χ、η、三只乘子</text>
+<text x="30" y="416" fill="#b5651d">8</text><text x="140" y="416" fill="#1f3b57">加复制子与 Dyn　→　σ̃、保留、变异</text>
+<text x="620" y="80" fill="#6b6255" font-size="12">话术：不写「由此导出某卷」，</text>
+<text x="620" y="100" fill="#6b6255" font-size="12">只写「某卷的那个量是这一步的截面」。</text>
+<text x="620" y="140" fill="#6b6255" font-size="12">两项落空：−VOI、ν&lt;0</text>
+<text x="620" y="160" fill="#6b6255" font-size="12">三处未接：Γ、c、约定阈值</text>
+</svg><div class="figcap">本图示意（C）；文本出处见正文。</div></div>
+<div class="widget"><div class="stepbox" id="stepbox"></div><p><button id="prev">上一步</button> <button id="next">下一步</button> <span class="sm" id="stepno"></span></p><script>window.__GROWTH__=[{"n": 1, "add": "只放 w·D", "gets": "失真与分辨率；v* 的形状", "works": "术语的账单、领域的剖面、遗忘的边界（率失真面）", "src": "粗码 A.2", "grade": "B"}, {"n": 2, "add": "加 (T+λ)·R", "gets": "v*=(T+λ)/(2w ln2)；k* 的两条标度律（√ 与 ∛）", "works": "遗忘的边界（信息瓶颈）、容量的三个代理、记在/跟上、错位的时间（时间预算）、记忆的锚点与锚点的下限", "src": "粗码 A.2、A.4", "grade": "B"}, {"n": 3, "add": "加 γ·qᵀL(A)q", "gets": "γ*=δ 双稳阈值；两临界点 β₁=α/λₙ、β₂=α/λ₂；λ₂ 的 Cheeger 用法", "works": "选择的代价（子模性见证）、区分的语言（两阶段相变）、裂图（λ₂ 不动点）、涌现的临界（临界慢化）、谁在切时间轴（切线）、轮换的让渡（授权包）", "src": "粗码 A.6—A.7；区分 定理16.1—19.2", "grade": "A／B"}, {"n": 4, "add": "加换码成本 C", "gets": "宽 2C 的带：两套码都站得住，谁都不动", "works": "涌现的临界、裂图（棘轮）、错位的时间 7.5、守墓（守墓）、被点燃的生态、优化的边界（停止规则）", "src": "粗码 A.5；真空球 §2.3 S4a/S4b", "grade": "B"}, {"n": 5, "add": "加反身 p(q)", "gets": "环增益 ρ；评价权俘获 Φ；η=ℓ/R 的符号反转", "works": "错位的时间 5.10、守墓 14 章、注意力的主权、启封 10—11 章、心灵的分岔（流派让出）、热点的账单（标签）、开明君主与两层竞争", "src": "真空球 §2.1；启封 THEORY 命题4", "grade": "B／C"}, {"n": 6, "add": "加场域 Φ／H／A 与两本账", "gets": "L=Vol/Cap；纠错穿透率 Γ；两本账（付出与被计量）", "works": "裂图（公理0）、注意力的主权（17 章）、隔验、守墓（权力两成分）、接缝不在奇点（1＋跟上 两个核心）", "src": "裂图 DERIVATION 公理0—1；隔验 摘要", "grade": "C"}, {"n": 7, "add": "加 Ψ̂（重建）", "gets": "两栏偏斜 χ；击穿比 η；三只乘子", "works": "启封、守墓（真→善→美）、诠释的权衡（置信度）", "src": "启封 THEORY §1—4", "grade": "C"}, {"n": 8, "add": "加复制子与 Dyn", "gets": "选择强度 σ̃；保留与变异；红皇后", "works": "粗码（Dyn）、裂图（选择）、守墓（守墓的维持）", "src": "粗码 附录A A.6；Dyn 表", "grade": "B／C"}];</script></div>
+<h3>为什么用「生长」，不用「导出」</h3>
+<ul><li>「导出」预设了一条单向的推导树：根在上，卷在下。这批文本没有这样一棵树；《真空球》自己写着「反向分类，不是导出」，并写死「任何写作里出现『由此导出某书』的句式，按错处理」。</li><li>「生长」只主张一件事：<b>加一项，出现一个新量；这个量在各卷里被量过。</b> 每一处都标价位（严格／伴随／函子／比喻）与探针；给不出探针的边，按 C 级类比读。</li></ul>
+<h3>八步，逐条说清</h3>
+<p><b>第 1 步｜只放 <code>w·D</code></b>：只有失真，没有预算。这时「分得越细越好」，没有上限。被逼出来的东西只有一点：失真与分辨率的形状（<code>D ∝ v</code>，高斯时的率失真面）。这一步是《术语的账单》《领域的剖面》问的东西——把一件东西的数与它的账对上。</p>
+<p><b>第 2 步｜加 <code>(T+λ)·R</code></b>：给细化标价。一阶条件立刻给出 <code>v*=(T+λ)/(2w ln2)</code>；再给切点标价 <code>b</code>，给出 <code>k*</code> 的两条标度律：<code>b=0</code> 时 <code>k* ∝ (w/(T+λ))^{1/2}</code>（赌注翻倍，类别数 ×√2）；<code>b</code> 项支配时 <code>∝^{1/3}</code>（×2^{1/3}≈1.26）。<b>两条指数差得够远，所以这是「哪条律」的检验，不是「有没有效果」的检验</b>（粗码 A.4）。这一步同时逼出容量问题：《遗忘的边界》的信息瓶颈就是同一权衡的互信息版。</p>
+<p><b>第 3 步｜加 <code>γ·qᵀL(A)q</code></b>：人要用同一套切法。三项一起，出现三个新东西：<code>γ*=δ</code> 的双稳阈值（A.9：<code>γ&gt;δ</code> 双稳，<code>γ&lt;δ</code> 一方胜出）；两个临界耦合 <code>β₁=α/λₙ</code>、<code>β₂=α/λ₂</code>（区分 定理17.1）；谱隙 <code>λ₂</code> 的 Cheeger 用法（粗码 A.7）。<b>这一跨了三卷</b>：《选择的代价》的子模性见证（信息不能线性相加）、区分的两阶段相变（局部先醒、全局后醒）、裂图的 λ₂ 不动点（加固位置决定 λ₂ 动不动）、涌现的临界（临界慢化就是回到均衡变慢，近似 <code>1/λ₂</code>）。</p>
+<p><b>第 4 步｜加换码成本 <code>C</code></b>：A.8 给出一条宽 2C 的带——两套码都站得住，谁都不动。这一步逼出「回不去」：《涌现的临界》（三标记里的「回不回得去」）、裂图（棘轮是过程，不只是落点）、错位的时间 §7.5（可逆性）、守墓（守墓：不靠某个人关门，靠三装置）。</p>
+<p><b>第 5 步｜加反身 <code>p(q)</code></b>：码一贴，世界就变。环增益 <code>ρ</code> 出现；<code>ρ&gt;1</code> 时标签漂移、次序依赖。由此出来的机制链是《错位的时间》§5.10 的权俘获 Φ，与《启封》的击穿比 η 过 1 后账本翻面。这一步也把「评价权」的三个名字接上（错位的时间、守墓、注意力的主权）。</p>
+<p><b>第 6 步｜加场域 Φ／H／A 与两本账</b>：谁有资格命名、解释、执行；裂图给出 <code>L=Vol/Cap</code>（实际往来 ÷ 能被计入的部分），并一路推到等周指数与泄洪指数律；注意力写成两本账（付出的关注与被计量的关注）；《隔验》把验证分离写成 <code>Γ</code>（组织分离＋分布分离）。<b>这一步是整张图的边界</b>：粗码的泛函里场域是外生的，<code>c</code> 从未被测。</p>
+<p><b>第 7 步｜加 Ψ̂（重建）</b>：过去的账不是回放，是重新加权。<code>Ψ̂</code> 有三条性质：幂等（重读不添新）、非可加（顺序改结果）、单调（负事件增多时信任不升）。由此出来两栏偏斜 <code>χ</code>、击穿比 <code>η</code> 与三只乘子（显化、托底、冷却）。这一步是《启封》与《守墓》的对偶轴。</p>
+<p><b>第 8 步｜加复制子与 Dyn</b>：谁被留下。选择强度 <code>σ̃=σ/σ*</code>（<code>σ=|Δπ|/ε</code>）；保留与变异；红皇后。这一步给「同样的参数、不同的历史会停在不同的码上」一个动力学解释，也是 <code>A=1</code> 开关的来源（码不可互换）。</p>
+<h3>这条链不负责什么</h3>
+<ul><li>不负责<b>时刻</b>：各卷给的是方向、阈值与量级，不给年份（分期的 W6 出版年漂移就被撤回）。</li><li>不负责<b>证据</b>：各步的等级由各卷自己给；本图只搬运，不升级。</li><li>不负责<b>收尾</b>：三处未接（Γ、c、约定阈值）在这条链上没有位置，原因写在「缺漏」一节。</li></ul></section><section class="sec read adv" id="s14"><h2>派生量表</h2>
+<p>这一节把各卷用到的量收成一张表：<b>每个量都是泛函里的某个比值、某个一阶条件，或某个开关。</b> 阈值取 1 的，有量纲理由；不是 1 的，来自判决规则（见「约定阈值」）。</p>
+<div><input class="q" data-filter="tbd" placeholder="筛…"></div><table><thead><tr><th>记号</th><th>名</th><th>定义</th><th>在炉里</th><th>阈值</th><th>出处</th><th>等级</th></tr></thead><tbody id="tbd"><tr><td><code>v*</code></td><td>分辨率驻点</td><td>v*=(T+λ)/(2w ln2)</td><td>一阶条件（A.2）</td><td>—</td><td class="sm">粗码 附录A A.2</td><td><span class="g ga">A</span></td></tr><tr><td><code>k*</code></td><td>类别数上限</td><td>解 A.7：b=0 时 k*∝(w/(T+λ))^{1/2}，b 项支配时 ∝^{1/3}</td><td>一阶条件（A.7）</td><td>—</td><td class="sm">粗码 附录A A.4</td><td><span class="g ga">A</span></td></tr><tr><td><code>κ</code></td><td>负载／容量比</td><td>κ=|q|c/K；网络用 L=Vol/Cap</td><td>编码成本项 ÷ 预算</td><td>κ=1</td><td class="sm">真空球 §2.1；裂图 公理1</td><td><span class="g gb">B</span></td></tr><tr><td><code>ρ</code></td><td>反身增益</td><td>码→世界→码的环增益</td><td>∂p/∂q · ∂q/∂p（I4 的放松）</td><td>ρ=1</td><td class="sm">真空球 §2.1</td><td><span class="g gb">B／C</span></td></tr><tr><td><code>σ̃</code></td><td>选择强度</td><td>σ/σ*，σ=|Δπ|/ε</td><td>复制子项（Dyn）</td><td>σ̃=1</td><td class="sm">真空球 §2.1；粗码 A.6</td><td><span class="g gb">B</span></td></tr><tr><td><code>θ＝τ</code></td><td>慢快比</td><td>τ_slow/τ_fast＝T_min/T_available</td><td>换码成本项 ÷ 决策间隔</td><td>θ*=1</td><td class="sm">真空球 §2.1；选择 附录A 命题A.2；官制 同式</td><td><span class="g gb">B</span></td></tr><tr><td><code>γ*=δ</code></td><td>双稳阈值</td><td>一致性价 ＝ 准确度差；γ&gt;δ 双稳，γ&lt;δ 一方胜出</td><td>A.9 的最佳回应门槛</td><td>γ=δ</td><td class="sm">粗码 附录A A.6</td><td><span class="g ga">A／B</span></td></tr><tr><td><code>2C</code></td><td>换码带宽</td><td>|D_A−D_B| ≤ C 时两套码都站得住</td><td>A.8（两状态比较）</td><td>|ΔD|≤C</td><td class="sm">粗码 附录A A.5</td><td><span class="g ga">A</span></td></tr><tr><td><code>λ₂</code></td><td>谱隙</td><td>关系图拉普拉斯第二小特征值；越小越像各自成篇</td><td>γ qᵀL(A)q 的谱</td><td>λ₂→0</td><td class="sm">粗码 A.7；区分 定理16.1—18.2；裂图 ch18 起</td><td><span class="g ga">A／B</span></td></tr><tr><td><code>c</code></td><td>单缝容量</td><td>一条缝能吃多少次核实；k ≤ 2√c</td><td>容量面（未形式化）</td><td>L&gt;c</td><td class="sm">裂图 公理1、定理（会师）</td><td><span class="g gc">C（未测）</span></td></tr><tr><td><code>η</code></td><td>击穿比</td><td>η=ℓ/R（未补偿净代价 ÷ 可动用缓冲）</td><td>净代价项 ÷ 存量</td><td>η*=1（约定）</td><td class="sm">启封 THEORY 定义3</td><td><span class="g gc">C</span></td></tr><tr><td><code>χ</code></td><td>重建偏斜</td><td>χ_self≥0、χ_ext≤0：对自己善上浮，对外界恶放大</td><td>Ψ̂ 的两栏（P2 的导出）</td><td>符号（正／负）</td><td class="sm">启封 THEORY 命题1</td><td><span class="g gc">C</span></td></tr><tr><td><code>w</code></td><td>代价归属</td><td>w=(w_c,w_τ,w_γ)，和为 1</td><td>输出向量（不是轴）</td><td>—</td><td class="sm">真空球 §2.2</td><td><span class="g gb">B／C</span></td></tr></tbody></table>
+<h3>逐个说清</h3>
+<p><b>v*（分辨率驻点）</b>：<code>v*=(T+λ)/(2w ln2)</code>。两个价一起涨，它不变；一个涨一个落，它才动。读法：<code>w</code> 抬高（错的代价更重）→ 谷底左移（分得更细）；<code>T+λ</code> 抬高（时间更贵）→ 谷底右移（更粗）。边界三处：<code>w→0</code> 时解跑到 <code>v=Δ</code>（什么都不在乎的人不分类）；<code>T+λ→0</code> 只在形式上发散（受码率上界与切点成本限制）；非高斯信源时指数变、方向不变。出处：粗码附录 A §A.2。</p>
+<p><b>k*（类别数上限）</b>：解 <code>w = (T+λ)k²/(2ln2) + (T+λ)b·k³/2</code>。它给出「类别数有上限，且上限是算出来的」的全部依据；两条极限律的指数 1/2 与 1/3 可判。出处：粗码 A.4。</p>
+<p><b>κ（负载／容量比）</b>：<code>κ=|q|c/K</code>；网络用 <code>L=Vol/Cap</code>。它跨卷出现三次（真空球、裂图、启封 η），但量纲与分母不同（码的、缝的、人的）——所以归约到「伴随」档，不到严格（见「归约」R5）。阈值 1 的含义：需求超过容量。</p>
+<p><b>ρ（反身增益）</b>：码→世界→码的环增益；可测代理是脉冲响应比。阈值 1 的含义：环增益能否自持。只有少数系统能算，其余记 N/A，<b>不许记 0</b>。</p>
+<p><b>σ̃（选择强度）</b>：<code>σ/σ*</code>，<code>σ=|Δπ|/ε</code>（收益差／噪声）。<code>σ̃=1</code> 是阈值线；与 <code>γ*=δ</code> 同形（一个是选择对噪声，一个是一致性对准确度差）。</p>
+<p><b>θ（慢快比）＝ τ（时间错配）</b>：<code>θ=τ_slow/τ_fast</code>＝<code>T_min/T_available</code>。出处是两处：真空球 §2.1 与《选择的代价》附录A 命题A.2；《轮换的让渡》与《湘中驿道》都用同一个式子。阈值 <code>θ*=1</code> 的量纲理由：两边都是时间，比值 1 处「慢变量在一次决策间隔内追不上」。</p>
+<p><b>γ*=δ（双稳阈值）</b>：一致性价＝准确度差。<code>γ&gt;δ</code> 时两端（全 A、全 B）都是稳定态（双稳）；<code>γ&lt;δ</code> 时一方全局胜出。边界：<code>D</code> 不对称时势函数不存在，只能报方向。出处：粗码 A.6。</p>
+<p><b>2C（换码带宽）</b>：<code>|D_A−D_B| ≤ C</code> 时两套码都站得住。三处边界：谁付 C 未定（若别人付，C 可能反向成补贴）；C 随时间衰减（学习效应）则带宽收窄；两套码可以并存时，带宽只描述「何时不换」。</p>
+<p><b>λ₂（谱隙）</b>：关系图拉普拉斯的第二小特征值。<code>γ qᵀL(A)q = γ Σ_(i,j)∈E (qᵢ−qⱼ)²</code>，所以谱隙量的是「切得有多干净」。<code>λ₂</code> 小 = 存在一个几乎不带边的二分。边界：λ₂ 是线性量，不能读跳变时刻（粗码 A.7 边界①）。</p>
+<p><b>c（单缝容量）</b>：一条缝能吃多少次核实。<code>k ≤ 2√c</code> 的右边就是它。<b>未测</b>：裂图自报只有 B 级速率与 C 级换算。</p>
+<p><b>η（击穿比）</b>：<code>η=ℓ/R</code>（未补偿净代价 ÷ 可动用缓冲）。<code>η*=1</code> 是约定阈值（<code>ℓ=R</code> 即缓冲耗尽），不是测量值。过 1 之后账本翻面：过去的善被读成伪装。</p>
+<p><b>χ（重建偏斜）</b>：<code>χ_self ≥ 0</code>、<code>χ_ext ≤ 0</code>（对自己善上浮、对外界恶放大）；只取符号，不取数值。出处：启封 THEORY 命题1（C）。</p>
+<p><b>w（代价归属）</b>：<code>w=(w_c,w_τ,w_γ)</code>，和为 1。它是输出向量，不是轴：做成轴会丢掉「谁付」的分配。同一个区里，两个系统可以「塌得一样、付账的人不同」。</p>
+<h3>小模型：调三个价，看 v* 与 k* 怎么动</h3>
+<div class="widget"><div class="sl" id="model"><label>失真价格 w<input id="mw" type="range" min="0.2" max="6" step="0.05" value="1"></label><label>时间与力气 T+λ<input id="mt" type="range" min="0.2" max="6" step="0.05" value="1.2"></label><label>切点成本 b<input id="mb" type="range" min="0" max="0.6" step="0.01" value="0.05"></label><label>容量预算 K<input id="mk" type="range" min="0.4" max="6" step="0.05" value="1"></label></div><div class="outres">v*＝<b id="ov">—</b>　k*＝<b id="ok">—</b>　κ＝<b id="oq">—</b>　<span class="sm" id="ovs"></span>　<span class="sm" id="okn"></span></div><p class="sm">v*=(T+λ)/(2w ln2)；k* 解 w=(T+λ)k²/(2ln2)+(T+λ)b·k³/2；κ=|q|c/K（取 |q|c=1）。出处：粗码附录 A §A.2、§A.4；真空球 §2.1。参数域为示意，C 级。</p></div>
+<h3>怎么把读数放上去（例）</h3>
+<ul><li>床位占用率 85%、公路 <code>v/c=1</code>、AQL 1.5%：这些是 <code>κ=1</code> 的外部阈值（EXTCODE 照抄，不调一格）。</li><li>鳕鱼：<code>θ≈30</code>（恢复半衰期 ÷ 配额年度），1992 年降到历史 1%，禁渔 18 年后（2010）只回到 10%（真空球 ZONES，B：两点反推）。</li><li>语义棘轮：保留比 54:1；npm 事件后 3 个月使用量 −74%，十年后替代品份额 27.2%，保留比 2.7（真空球 ZONES，B）。</li><li>记忆的覆盖率交叉点 0.569（自举 95% 区间 0.44—0.74），且「0.57 是可迁移常数」已撤回（锚点的下限）。</li><li>没有读数的地方，记 N/A，不硬摆。</li></ul></section><section class="sec read adv" id="s15"><h2>阈值立方：三条比值的余量</h2>
+<p>这一节放一件会动的图：<b>三条轴是三个比值的余量，中心是 1 的位置；越过哪一条，哪种机制就开口。</b></p>
+<div class="widget"><div class="sl"><label>κ<input id="ck" type="range" min="0.25" max="4" step="0.01" value="1.6"></label><label>γ/δ<input id="cg" type="range" min="0.25" max="4" step="0.01" value="1.2"></label><label>θ<input id="ct" type="range" min="0.25" max="4" step="0.01" value="1.5"></label><button id="cauto">暂停旋转</button></div><canvas id="cubecanvas" width="560" height="420"></canvas><p class="sm" id="cube-read"></p><p class="sm">拖动旋转；滑块改数值。三轴是三个比值的余量，中心为 1。读数例：鳕鱼 θ 约 30；npm 保留比 2.7；语义棘轮 54:1；床位 85%、公路 v/c=1。任何一处没有读数就记 N/A。</p></div>
+<h3>为什么是立方，不是七区表</h3>
+<ul><li><b>七区表</b>（真空球 §2.3）是四轴加四开关的落点表；它回答「一个案例落在哪一区」。表里有两个空白格（B1 已有印尼一例；B2 与准入闸冗余，是结构零），还有 S6 开维。</li><li><b>本立方</b>只画三条阈值的余量：<code>κ</code>（负载／容量）、<code>γ/δ</code>（一致性价／准确度差）、<code>θ</code>（慢／快）。它回答「哪条阈值先过线、过了之后哪种机制出现」。<b>两表不互相替代。</b></li></ul>
+<h3>三条轴各是什么</h3>
+<table><thead><tr><th>轴</th><th>阈值 1 的含义</th><th>出处</th></tr></thead><tbody><tr><td>κ</td><td>需求超过容量</td><td>真空球 §2.1；裂图 公理1（<code>L&gt;c</code>）</td></tr><tr><td>γ/δ</td><td>一致性价压过准确度差 → 双稳</td><td>粗码 附录A §A.6（<code>γ*=δ</code>）</td></tr><tr><td>θ</td><td>慢变量追不上决策间隔 → 迟滞</td><td>真空球 §2.1；选择 附录A 命题A.2</td></tr></tbody></table>
+<div class="note">三条轴都是<b>比值</b>，不是旋钮：把开关当轴会画出假斜率（真空球 第 2 章）；把比值当「程度」会得到「有一点迟滞」这种原著里没有的东西（<code>|σ̃∈[0.8,1.25]|</code> 被定为边界带，不计入成立）。</div>
+<h3>八个卦限各开什么</h3>
+<p>按「越过」（&gt;1）与「没过」（&lt;1）分八格。下面只列机制名与否证线，不写读数；读数见各卷。</p>
+<table><thead><tr><th>κ</th><th>γ/δ</th><th>θ</th><th>开口的机制</th><th>在哪一卷做功</th></tr></thead><tbody><tr><td>&lt;1</td><td>&lt;1</td><td>&lt;1</td><td>怎么切都一样（真空区）</td><td>真空球 §2.3 S0</td></tr><tr><td>&gt;1</td><td>&lt;1</td><td>&lt;1</td><td>容量击穿（角点、排队）</td><td>遗忘的边界、容量的三个代理</td></tr><tr><td>&lt;1</td><td>&gt;1</td><td>&lt;1</td><td>双稳：两套码都站得住，可重选</td><td>选择的代价、区分的语言（两阶段相变）</td></tr><tr><td>&gt;1</td><td>&gt;1</td><td>&lt;1</td><td>容量击穿与双稳叠加：阈值一改就换边</td><td>开明君主、被点燃的生态</td></tr><tr><td>&lt;1</td><td>&lt;1</td><td>&gt;1</td><td>有记忆、无约束（空白格）</td><td>真空球 B1／B2</td></tr><tr><td>&gt;1</td><td>&lt;1</td><td>&gt;1</td><td>稀缺带迟滞：只付 C 就退出？</td><td>涌现的临界、错位的时间</td></tr><tr><td>&lt;1</td><td>&gt;1</td><td>&gt;1</td><td>锁定迟滞：同一参数、不同历史停在不同码</td><td>裂图（棘轮）、守墓（守墓）</td></tr><tr><td>&gt;1</td><td>&gt;1</td><td>&gt;1</td><td>三重叠加：改不动也回不去</td><td>真空球 S4b 与 S1 叠加的案例</td></tr></tbody></table>
+<div class="note"><b>读法提示</b>：这张表是「卦限 → 机制名」的索引，<b>不是相区表</b>。判定仍照十一步判定树（真空球 附录E E.2）：先过两道闸（准入、阈值），再问 M、G、κ、ρ、σ̃、θ、A、N。</div>
+<h3>把读数放上去</h3>
+<ul><li>有硬读数的：鳕鱼 <code>θ≈30</code>（两点反推，B）；npm 保留比 2.7；语义棘轮 54:1；床位 85%、公路 <code>v/c=1</code>（κ=1 的外部阈值）。</li><li>只有方向的：多数 σ̃ 与 θ 是高端的「候选 &gt;1」；只有两例远离 1。</li><li>没有读数的：记 N/A。<b>不要把 N/A 摆在轴上</b>（PROGRAM 附表第一条的边界带规则：N/A 一律画在坐标平面之外）。</li></ul>
+<h3>验收：这张图是否还在量它该量的东西</h3>
+<ul><li>三条轴的阈值来源都写明（判决规则或量纲），没有一条是「看起来差不多」。</li><li>滑块改数值时，下方读出会写「当前越过哪几条、开哪种机制」；没有越过任何一条时，写出「真空区（怎么切都一样）」。</li><li>阈值一改，落点随改；所以先声明阈值、再读数（PROTOCOL §2.1 三条纪律）。</li></ul></section><h2 class='parthead' style='border:0;padding:0;color:#b5651d;font-size:13px;letter-spacing:.08em'>对照</h2><section class="sec read adv" id="s16"><h2>符号与定义</h2>
+<p>这一节先规范符号与定义，再给四张对照表：<b>撞名（同名不同物）、借用（已经传播开的同义）、同物异名（一物多名）、约定阈值</b>。</p>
+<h3>规范三条</h3>
+<ol><li><b>字母是卷内的局部名。</b> 每卷在使用前把它的字母定义好就行；本图不给跨卷避让立规矩，也不改任何已发布原文。</li><li><b>本图的坐标只有一张。</b> 归约句只用这一套：<code>v*、k*、κ、ρ、σ̃、θ（＝τ）、γ*/δ、2C、λ₂、c、η、χ、w</code>。</li><li><b>新卷起字母，先查本章的撞名表。</b> 不是禁止撞名，是「撞了要标」：在本卷记号处写「本卷的 θ 指什么，别卷的 θ 指什么」。</li></ol>
+<h3>为什么这样定（三个例子）</h3>
+<ul><li><b>κ</b>：真空球＝容量紧度；粗码＝技术弹性；裂图＝捷径捕获率；错位的时间＝地缘耦合；区分＝谱方差；粗码第 9、11 章＝求新倾向。<b>同一个字母六种东西</b>，只能标，不能统一。</li><li><b>θ</b>：真空球＝快慢比；粗码＝制度信任、折现权重；裂图＝ℓ 的标度；区分＝区分阈值。<b>同一个字母五种东西。</b></li><li><b>τ</b>：错位的时间、选择的代价、轮换的让渡、湘中驿道＝时间错配（四卷同义）；粗码＝核实延迟；遗忘的边界＝时间常数。<b>同一个字母既撞名又传播</b>——这两种情况同时存在。</li></ul>
+<h3>撞名表：同名不同物</h3>
+<div><input class="q" data-filter="tbc" placeholder="筛…"></div><table><thead><tr><th>字母</th><th>各卷的义项</th></tr></thead><tbody id="tbc"><tr><td><code>κ</code></td><td>真空球 §2.1 容量紧度；粗码 ch19 技术弹性；裂图 ch25 捷径捕获率；错位的时间 ch7 地缘耦合；区分的语言 谱方差 κ=½Var(λ)；粗码 ch9/11 求新倾向</td></tr><tr><td><code>ρ</code></td><td>真空球 §2.1 反身增益；PROGRAM 残差率 ρ̂；粗码 Dyn 保留率 ρ_ret；粗码 ch19 替代供给；遗忘的边界 冗余或相关系数；守墓 领域内秩相关</td></tr><tr><td><code>τ</code></td><td>错位的时间 时间错配（＝慢快比）；粗码 ch18 核实延迟；遗忘的边界 时间常数；真空球 §1.5 延迟成本</td></tr><tr><td><code>θ</code></td><td>真空球 §2.1 快慢比；粗码 ch20 制度信任；裂图 ch3 ℓ 的标度；粗码 ch9 折现权重；区分的语言 区分阈值</td></tr><tr><td><code>λ</code></td><td>粗码 认知成本·疲劳；粗码 P1 率失真斜率 T+λ；区分／裂图 谱隙 λ₂ λ₃ λₙ；选择的代价 尺度；启封 三只乘子 λ₁λ₂λ₃</td></tr><tr><td><code>β</code></td><td>遗忘的边界 信息瓶颈压缩强度；PROGRAM 附二 块平均缩放指数；粗码 Dyn 复制子 β；区分的语言 临界耦合 β₁ β₂；粗码 ch8 学习曲线指数；裂图 阶宽指数</td></tr><tr><td><code>ψ</code></td><td>选择的代价·官制·生态·对账 交互惩罚（四卷同义）；粗码 折旧率；粗码 A.6 logit 系数</td></tr><tr><td><code>γ</code></td><td>粗码 一致性代价；裂图 ch18 抓取率；粗码 极化阈值 γ*=δ；粗码 ch3 宏观影子</td></tr><tr><td><code>σ</code></td><td>真空球 §2.1 选择强度；启封 先验强度；区分的语言 σ-代数；论文 残差标准差 s</td></tr><tr><td><code>μ</code></td><td>粗码 峰位；区分的语言 连续侧谱 μ_k；遗忘的边界 均值</td></tr><tr><td><code>π</code></td><td>真空球 §2.1 选择压力；粗码 ch14 标签使用率 π_L；错位的时间 ch5 生产回报率</td></tr><tr><td><code>Π</code></td><td>真空球 切法；粗码 ch3 注意；选择的代价 配置向量</td></tr><tr><td><code>Φ</code></td><td>粗码 ch3·ch16 场域的评价权；错位的时间 5.10 权俘获 Φ∈[0,1]</td></tr><tr><td><code>C</code></td><td>粗码 P4 换码成本；错位的时间 可控性；裂图 割边账 Cap；选择的代价·诠释 完备性</td></tr><tr><td><code>A</code></td><td>真空球 码可互换开关；选择的代价 可组合性；粗码 A.6 邻接矩阵；粗码 注意力／可达网络</td></tr><tr><td><code>K</code></td><td>真空球 容量与预算；粗码 Dyn 变异核；选择的代价 复杂度预算；裂图 K_code／K_island</td></tr><tr><td><code>L</code></td><td>裂图 负载 L=Vol/Cap；真空球 分层开关；粗码 ch8 队列长度；守墓 ch13 建制化层级</td></tr><tr><td><code>T</code></td><td>粗码 带宽价格；选择的代价 传递性；真空球 时间算子；错位的时间 T_policy</td></tr><tr><td><code>R</code></td><td>粗码 码率；区分的语言 谱各向异性 R=λₙ/λ₂；启封 缓冲 R；裂图 时标比</td></tr><tr><td><code>M</code></td><td>真空球 语义层与开关 M；粗码 可调用存量</td></tr><tr><td><code>N</code></td><td>真空球 非对易开关；各论文 样本量</td></tr><tr><td><code>H</code></td><td>粗码 集中度；粗码 场域三件之一 H；遗忘的边界 熵 H</td></tr><tr><td><code>U</code></td><td>粗码 ch3 顺序算子；真空球 ch16 层间算子</td></tr></tbody></table>
+<div class="note"><b>读法</b>：撞名表只是索引。用到某一卷时，回到那一卷回到它的章，照那一卷的定义读；<b>不要用一个字母把两卷的量并起来算</b>（《对账》§5 的三处误引就是这么发生的：把有刻度的量与无刻度的判断放进同一句话）。</div>
+<h3>借用表：已经传播开的同义</h3>
+<p>这一列证明：这套文本已经练成了传播符号的习惯。做法照旧，不必新立规矩。</p>
+<table><thead><tr><th>符号或装置</th><th>传播到哪几卷</th><th>等级</th></tr></thead><tbody><tr><td>τ 时间错配</td><td>错位的时间 → 选择的代价 → 轮换的让渡 → 湘中驿道体系（四卷同义）</td><td><span class="g gb">B</span></td></tr><tr><td>ψ 交互惩罚</td><td>选择的代价 → 轮换的让渡 → 被点燃的生态 → 六张账单的对账（四卷同义）</td><td><span class="g gb">B</span></td></tr><tr><td>三标记（序参量·临界慢化·宏观更好用）</td><td>涌现的临界 → 被点燃的生态 → 线外的残余</td><td><span class="g gb">B／C</span></td></tr><tr><td>C-A-T</td><td>选择的代价 → 诠释的权衡</td><td><span class="g gb">B／C</span></td></tr><tr><td>六核心（看见·记住·跟上·选择·讲述·临界）</td><td>全系列；粗码 ch3 逐项坐回泛函，守墓 §25.4 逐项回到基模型六分量</td><td><span class="g gc">C</span></td></tr><tr><td>四轴四开关</td><td>真空球 §2 → 守墓 §25 → 启封 ch8（引用并标等级）</td><td><span class="g gc">C</span></td></tr><tr><td>λ₂ 谱隙</td><td>区分的语言 16—18 章 → 裂图 18 章起</td><td><span class="g ga">A／B</span></td></tr><tr><td>Vol／Cap</td><td>裂图 第 2 章 → 注意力的主权（写明借第 2 章，并拆成 Vol_att／Cap_att）</td><td><span class="g gb">B</span></td></tr><tr><td>ν 代价外置</td><td>粗码 原理二 → 启封（主动避让：本卷不用 ν）</td><td><span class="g gc">C</span></td></tr><tr><td>w 代价归属向量</td><td>真空球 §2.2 → 启封（列为别卷已有记号，不重用）</td><td><span class="g gb">B／C</span></td></tr></tbody></table>
+<div class="note">最规范的一次是《注意力的主权》开头：明写「借同系列《裂图》第 2 章的记号」，并把 Vol 拆成 <code>Vol_att</code> 与 <code>Cap_att</code>。最规范的反面用法是《启封》：在 <code>THEORY.md</code> 与 ch8 写明「ν 是《粗码》已有的权重符号，本卷不用」。</div>
+<h3>同物异名：六簇</h3>
+<div class="card"><h4>评价权家族</h4><p class="sm">错位的时间 5.10 权俘获 Φ ／ 守墓 ch14 评价权 ／ 守墓 ch16 单方定义权＋代价转移 ／ 粗码 ch16 命名·解释·执行三件套 ／ 注意力的主权 算法治理 ／ 真空球 S4b（A=1）</p><p class="sm">守墓 ch14 已判「评价权是定义权的一种」</p><p><b>归约句</b>：评价权＝定义权的一种（守墓 ch14，B／C） <span class="g gb">B／C</span></p></div><div class="card"><h4>最弱一环家族</h4><p class="sm">启封 ch15 拓扑转嫁 ／ 裂图 ch16 谁付账 ／ 粗码 ch25 转移 ／ 错位的时间 5.10（Φ↑ → 落到不纠错的一侧）</p><p class="sm">量同：容量最薄处承担边际</p><p><b>归约句</b>：代价沿梯度落到最低存量处（4 卷同判据） <span class="g gc">C</span></p></div><div class="card"><h4>锚点家族</h4><p class="sm">线外的残余 解码器 ／ 记忆的锚点 硬日志锚点 ／ 同构的强度 检索层 ／ 被点燃的生态 前置闸 ／ 真空球 准入闸（闸一、闸二）</p><p class="sm">判据同：有没有一条非模型、可对账的硬记录</p><p><b>归约句</b>：锚点＝可对账的非模型记录（B／C） <span class="g gb">B／C</span></p></div><div class="card"><h4>不可逆家族</h4><p class="sm">真空球 S4a/S4b 迟滞 ／ 粗码 2C 带 ／ 裂图 棘轮是过程 ／ 错位的时间 3.10 超稳定结构 ／ 锁死（多卷出现）</p><p class="sm">同一机制名的五种写法；阈值都在「回来的代价高于坐在这里的代价」</p><p><b>归约句</b>：不可逆＝回来的代价高于留下的代价 <span class="g gb">B</span></p></div><div class="card"><h4>两本账家族</h4><p class="sm">裂图 Vol／Cap ／ PROGRAM 第二条 双账核算 ／ 注意力的主权 两本账（Vol_att／Cap_att）</p><p class="sm">同一对象：实际发生的与能被计入的</p><p><b>归约句</b>：两本账＝实际往来 ÷ 可入账部分（3 处同形，2 处同义） <span class="g gb">B</span></p></div><div class="card"><h4>压缩家族</h4><p class="sm">区分的语言 压缩五步四次损失 ／ 同构的强度 四价位 ／ 粗码 粗码／细码 ／ 遗忘的边界 信息瓶颈与率失真</p><p class="sm">同物但等级不同：数学／判据／经验／信息论</p><p><b>归约句</b>：压缩必有损，四卷同一件事的四种档位 <span class="g ga">A／B</span></p></div>
+<div class="note"><b>怎么用</b>：每一簇只写一条归约句（谁是谁的一种、或谁是同量的不同名）、一条判据、一个等级。不要把一簇写成一篇长文——一簇一条归约句，足够了。<br><br><b>边界</b>：「同物异名」是等价证明的候选对；「撞名」是必须阻断的假等价。两者不能混。</div>
+<h3>约定阈值</h3>
+<p>阈值不是缺口，是<b>第三类对象</b>：源在判决规则里，不在公设里。</p>
+<table><thead><tr><th>量</th><th>取值</th><th>依据</th><th>出处</th></tr></thead><tbody><tr><td><code>σ*</code></td><td>1；严一格取 2</td><td>ΔAIC/2；AIC=2 常规约定</td><td class="sm">PROTOCOL §2.1</td></tr><tr><td><code>σ*（检验）</code></td><td>1</td><td>效应量/SE；双侧 5% 时为 1.96SE</td><td class="sm">PROTOCOL §2.1</td></tr><tr><td><code>σ*（验收）</code></td><td>1</td><td>ISO 2859 的 AQL</td><td class="sm">PROTOCOL §2.1</td></tr><tr><td><code>σ*（预算）</code></td><td>1</td><td>成本效果差/影子价</td><td class="sm">PROTOCOL §2.1</td></tr><tr><td><code>θ*</code></td><td>1</td><td>量纲：两时间之比，1 处「慢变量一次追不上」</td><td class="sm">PROTOCOL §2.1</td></tr><tr><td><code>η*</code></td><td>1</td><td>ℓ=R 即缓冲耗尽（约定，不是测量）</td><td class="sm">启封 THEORY 定义3</td></tr><tr><td><code>保留比中性</code></td><td>1</td><td>无选择时的基准比</td><td class="sm">PROTOCOL §2.1</td></tr></tbody></table>
+<p>三条纪律（照 PROTOCOL §2.1）：</p>
+<ol><li><b>阈值先写，案例后看。</b> 先看数据再定 σ*，等于用 σ* 把案例挑进想去的区，作废。</li><li><b>换阈值＝换分类。</b> 必须单列一行敏感性：σ* 上下一档，区是否变。</li><li><b>模板不能追溯。</b> 已冻结的预测当时未声明阈值，就保持「不可判」，不用今天的模板回填昨天的区。</li></ol>
+<div class="note"><b>一个已知的计数冲突</b>：同名不同物，《六张账单的对账》写「十三处」，《真空球》第 33 章写「十四处」——两处都没把差的那一处对上（见「缺漏」G5）。本图不修这个数，只标出来。</div>
+<h3>定义规范：一个新词进图要过三关</h3>
+<ol><li><b>它是什么</b>：一句能被否证的话（不是形容词）。</li><li><b>它在炉里是哪一项或哪个比值</b>：对不上就记「未接」。</li><li><b>它的代理与等级</b>：代理能不能数、分母是什么、误差来自哪里；能到 A／B／C 哪一级。</li></ol></section><section class="sec read adv" id="s17"><h2>归约：一般式 → 特例，或一物两名</h2>
+<p>这一节回答「各自的说法能不能证明等价，或者归为特殊情况」。写法固定四栏：<b>一般式 → 特例或同义 → 价位 → 断裂探针</b>。</p>
+<div class="fig"><svg viewBox="0 0 900 250" width="900" height="250" font-family="inherit" font-size="14">
+<text x="20" y="26" fill="#1f3b57" font-size="16">归约写法：一般式 → 特例或同义 → 价位 → 断裂探针</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b5651d"/></marker></defs>
+<rect x="20" y="50" width="250" height="90" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="145" y="76" text-anchor="middle" fill="#1f3b57">一般式</text>
+<text x="145" y="98" text-anchor="middle" fill="#6b6255">出处：卷·章</text>
+<text x="145" y="120" text-anchor="middle" fill="#6b6255">（写死条件，不写「近似」）</text>
+<line x1="280" y1="95" x2="330" y2="95" stroke="#b5651d" marker-end="url(#ah)"/>
+<rect x="340" y="50" width="220" height="90" rx="8" fill="#fff" stroke="#c7d3de"/>
+<text x="450" y="76" text-anchor="middle" fill="#1f3b57">特例或同义</text>
+<text x="450" y="98" text-anchor="middle" fill="#6b6255">写死特例条件</text>
+<text x="450" y="120" text-anchor="middle" fill="#6b6255">或同一物的两个名字</text>
+<line x1="570" y1="95" x2="620" y2="95" stroke="#b5651d" marker-end="url(#ah)"/>
+<rect x="630" y="50" width="250" height="90" rx="8" fill="#fff" stroke="#e6d2bd"/>
+<text x="755" y="76" text-anchor="middle" fill="#1f3b57">价位</text>
+<text x="755" y="98" text-anchor="middle" fill="#6b6255">严格 / 伴随 / 函子 / 比喻</text>
+<text x="755" y="120" text-anchor="middle" fill="#6b6255">答不出判据就降一档</text>
+<text x="20" y="180" fill="#1f3b57">断裂探针（必要条件式）：给不出探针，就等于没有结构声明，只是修辞。</text>
+<text x="20" y="206" fill="#6b6255" font-size="13">实测：严格 12 · 伴随 5 · 函子 12 · 比喻 11（纺锤）；负迁移 17%／60%／50%／36%</text>
+<text x="20" y="232" fill="#6b6255" font-size="13">等级：A 可复算 · B 公开估计 · C 稀疏/构造/思辨</text>
+</svg><div class="figcap">本图示意（C）；文本出处见正文。</div></div>
+<div><input class="q" data-filter="tbr" placeholder="筛…"></div><table><thead><tr><th>号</th><th>一般式</th><th>特例或同义</th><th>价位</th><th>断裂探针</th><th>等级</th></tr></thead><tbody id="tbr"><tr><td><code>R1</code></td><td>完全图是特例：λ₂=λₙ 当且仅当 G=K_n（区分 定理18.2）</td><td>均匀码（完全图）</td><td>严格（定理）</td><td class="sm">加权图上 λ₂=λₙ 可出现在非完全图 → 适用范围写死「简单无权图」</td><td><span class="g ga">A</span></td></tr><tr><td><code>R2</code></td><td>错位的时间 6.2：Θ&lt;Θ* 时 S(I)=S₀+aI−bI²；Θ≥Θ* 退化为 c−dI</td><td>低租佃前提 = 某结论的未言明特例</td><td>函子式（丢结构）</td><td class="sm">Seshat 无可比 Θ 代理 → 条件机制未检验</td><td><span class="g gb">B</span></td></tr><tr><td><code>R3</code></td><td>θ（真空球 慢快比）＝τ（错位·选择·官制 的 T_min/T_available）</td><td>同一比值的不同名字</td><td>严格（同一式）</td><td class="sm">粗码 τ 是核实延迟，不是这一比；撞名已标</td><td><span class="g gb">B</span></td></tr><tr><td><code>R4</code></td><td>γ qᵀL(A)q ＝ 区分 的二次型 Q(u)=½⟨u,Au⟩ ＝ 裂图 的 λ₂</td><td>同一算子 L(A)</td><td>严格（同一算子）</td><td class="sm">区分用邻接、裂图 20 章起用拉普拉斯；同谱不同图（区分 18.7）</td><td><span class="g ga">A／B</span></td></tr><tr><td><code>R5</code></td><td>κ（真空球）＝ L=Vol/Cap（裂图）＝ η=ℓ/R（启封）</td><td>三条「负载/存量」比</td><td>伴随（同形异对象）</td><td class="sm">三个量纲与分母不同：码的、缝的、人的</td><td><span class="g gb">B</span></td></tr><tr><td><code>R6</code></td><td>信息瓶颈 ＝ 率失真面 ＝ 粗码 w·D+(T+λ)R</td><td>容量—相关权衡</td><td>伴随</td><td class="sm">瓶颈的 β 与 w/(T+λ) 可对应但常数不同</td><td><span class="g gb">B</span></td></tr><tr><td><code>R7</code></td><td>γ*=δ（粗码）与 σ̃=1（真空球）</td><td>阈值同形：选择压对噪声</td><td>函子式</td><td class="sm">一个用 δ=Δ/2^R，一个用 |Δπ|/ε</td><td><span class="g gb">B</span></td></tr><tr><td><code>R8</code></td><td>临界慢化（涌现 标记二）＝ 1/λ₂ 的线性化（区分 17.6）</td><td>回到均衡变慢</td><td>伴随</td><td class="sm">λ₂ 是线性量，不能读跳变时刻（粗码 A.7 边界①）</td><td><span class="g gb">B</span></td></tr></tbody></table>
+<h3>价位是什么（四个价位，判据与危险）</h3>
+<p>出处：《同构的强度》§2.3。每一档对应一个问题；答不出，就降一档。</p>
+<table><thead><tr><th>价位</th><th>判据问题</th><th>能拿来做什么</th><th>危险</th></tr></thead><tbody><tr><td>严格同构</td><td>你能写出互逆的 f 与 g，并验证两个复合都回到单位吗？</td><td>可以用来替换</td><td>数学等价与领域等价经常不同（十二音序列的逆行）</td></tr><tr><td>伴随／对偶</td><td>你能说出「一边的变化由另一边的什么决定」吗？</td><td>可以用来推理</td><td>方向一旦被抹平，它就断，而断的时候看起来仍像对的</td></tr><tr><td>函子式类同构</td><td>你能说出丢了哪一项，并举出「它在 B 领域起作用」的例子吗？</td><td>可以用来迁移（须带例外清单）</td><td>最容易被当成证明的一档</td></tr><tr><td>只是比喻</td><td>你能举出一个「照它操作就会错」的动作吗？</td><td>只能用来提问</td><td>几乎没有——读者会自动打折</td></tr></tbody></table>
+<div class="note"><b>实测分布是纺锤</b>：四十条跨域声明的强度是严格 12、伴随 5、函子 12、比喻 11（同构 §8.1）。中间（伴随）最薄——因为落在那一档需要有人真去比对结构。<b>负迁移率不随强度单调</b>：严格 17%、伴随 60%、函子 50%、比喻 36%（同构 §8.3）。最危险的是「看起来像证明」的两档。</div>
+<h3>八对归约逐条说</h3>
+<p><b>R1 完全图是特例</b>（区分 定理18.2）：<code>λ₂=λₙ</code> 当且仅当 <code>G≅Kₙ</code>（简单无权图）。所以「均匀码」不是反对相变，是相变的端点。<b>边界要写死：加权图上 <code>λ₂=λₙ</code> 可出现在非完全图。</b> 出处：区分 附录A A.10。</p>
+<p><b>R2 低租佃前提是特例</b>（错位的 ch6.2）：<code>Θ&lt;Θ*</code> 时 <code>S(I)=S₀+aI−bI²</code>（有内部最优）；<code>Θ≥Θ*</code> 退化为 <code>c−dI</code>。这不是说某个理论错了，是说它的结论有一个未言明的前提。<b>价位是函子式</b>：Seshat 没有可比的 Θ 代理，所以条件机制未检验（作者自评是待检验的机制假说，不是结论）。</p>
+<p><b>R3 θ 与 τ 是同一比值</b>：<code>θ=τ_slow/τ_fast</code>＝<code>T_min/T_available</code>。四卷同式（错位的时间、选择的代价、轮换的让渡、湘中驿道），阈值同是 1。<b>边界</b>：粗码的 τ 是核实延迟，不是这个比——撞名已标。</p>
+<p><b>R4 同一个算子 L(A)</b>：<code>γ qᵀL(A)q</code>（粗码）＝ 区分的二次型 <code>Q(u)=½⟨u,Au⟩</code> ＝ 裂图的 <code>λ₂</code>。<b>探针</b>：区分用邻接、裂图 20 章起用拉普拉斯；同谱不同图（区分 18.7），所以「谱看不见结构」要写在旁边。</p>
+<p><b>R5 三条「负载／存量」比</b>：κ（真空球）＝<code>L=Vol/Cap</code>（裂图）＝η=ℓ/R（启封）。<b>价位是伴随</b>：三个量纲与分母不同（码的、缝的、人的），不能并起来算。</p>
+<p><b>R6 信息瓶颈＝率失真面</b>：<code>w·D+(T+λ)R</code> 的互信息版。<b>探针</b>：瓶颈的 β 与 <code>w/(T+λ)</code> 可对应，但常数不同。</p>
+<p><b>R7 两个阈值同形</b>：<code>γ*=δ</code>（粗码）与 <code>σ̃=1</code>（真空球）。<b>价位是函子</b>：一个用 <code>δ=Δ/2^R</code>，一个用 <code>|Δπ|/ε</code>。</p>
+<p><b>R8 临界慢化＝1/λ₂ 的线性化</b>：涌现 标记二 与 区分 §17.6。<b>探针</b>：λ₂ 是线性量，不能读跳变时刻（粗码 A.7 边界①）。</p>
+<h3>为什么不说「导出」</h3>
+<ul><li>真空球 §0.5 已写死：「反向分类，不是导出」「任何写作里出现『由此导出某书』的句式，按错处理」。</li><li>归约只写「Y 是 X 在条件 Z 下的极限或特例（等级 C，探针：…）」；写不出探针的，降为比喻档。</li></ul>
+<h3>写法范例（照着写）</h3>
+<pre class="f">一般式：……（出处：卷·章）
+特例条件：……（写死条件，不写「近似」）
+价位：严格／伴随／函子／比喻（判据：见上表）
+断裂探针：若在 B 处观察到 ×××，则此归约在该处断
+等级：A／B／C</pre>
+<h3>自测四问</h3>
+<ol><li>一条同构声明最少要答四问里的哪几问？——对象、态射、复合律是否一样、什么算等价；答不出就降档。</li><li>为什么「复合律一样」是唯一硬判据？——对象与态射的命名是自由的，复合律不是。</li><li>负迁移率最高的两档是哪两档？——伴随（60%）与函子（50%）：看着像证明的两档。</li><li>归约与导出的区别是什么？——归约写「Y 是 X 在条件 Z 下的极限或特例」，并给探针；导出按真空球 §0.5 是错句。</li></ol></section><section class="sec read" id="s18"><h2>缺漏：空格有坐标</h2>
+<p>这一节把缺的格子一条一条列出来。<b>缺漏不是「还没覆盖完」，是这张图上的空格</b>：哪一条限度下没有读数，哪一个量没有源，哪一处计数对不上。</p>
+<table><thead><tr><th>号</th><th>缺口</th><th>是什么</th><th>现状</th><th>补它要什么</th><th>等级</th></tr></thead><tbody><tr><td><b>G1</b></td><td>纠错穿透率 Γ</td><td>组织分离＋分布分离；验证者与被验证者是不是同一批人</td><td>四档不可复现；组织分离不可操作；只保留分布分离（隔验）</td><td>外部锚（待核）：审计独立性／三线模型；数据泄漏与独立测试集；拜占庭容错 n≥3f+1</td><td><span class="g gc">C</span></td></tr><tr><td><b>G2</b></td><td>单缝容量 c</td><td>一条缝能吃多少次核实；k ≤ 2√c 的右边</td><td>裂图自标：无自测读数，只有 B 级速率与 C 级换算</td><td>外部锚（待核）：ISO 2859 的 OC 曲线与检出概率；代码评审容量量级；Cheeger 界与 λ₂ 相接</td><td><span class="g gc">C</span></td></tr><tr><td><b>G3</b></td><td>个体层 0 条、谱系层 1 条</td><td>总账 126 条的尺度分布：命题、共同体、制度三层有，个体与谱系空</td><td>个体层 0 条；谱系层 1 条且是反例</td><td>三条候选命题 I1—I3（可先用引文追溯与容量对照部分检验）</td><td><span class="g gb">B</span></td></tr><tr><td><b>G4</b></td><td>B1 真空白；B2 是结构零</td><td>B1：不可逆选择、无反馈（已有印尼一例）；B2：有记忆、无约束</td><td>B2 与准入闸冗余，不被塌陷案例占据；只保留让表完备</td><td>B1 不升区（要新机制＋可被打掉的线）；B2 不必找</td><td><span class="g gb">B</span></td></tr><tr><td><b>G5</b></td><td>同名不同物计数冲突</td><td>总账写十三处；真空球第 33 章写十四处</td><td>两处都没把差的那一处对上</td><td>对账时以「一处一行、原词＋现词」重列，行数由表定，不在正文写数</td><td><span class="g gb">B</span></td></tr><tr><td><b>G6</b></td><td>落空的两项</td><td>−VOI（好奇）与 ν&lt;0（代价可外置）在三套生成器里没有对应</td><td>本图谱核对结果：只在粗码泛函里出现</td><td>要么补真空球基模型与启封原理的对应项，要么标「接不上」</td><td><span class="g gc">C</span></td></tr><tr><td><b>G7</b></td><td>约定阈值不是缺口，是第三类对象</td><td>σ*、θ*=1、η*=1 的源在判决规则里，不在公设里</td><td>PROTOCOL §2.1 已按判决规则挂好三条纪律（先声明后编码、换阈值＝换分类、不得回填）</td><td>在图上单独设「约定层」；不找源，标「约定」</td><td><span class="g gb">B</span></td></tr></tbody></table>
+<h3>三类空格，处置不同（另有一类「悬置」，见下）</h3>
+<ul><li><b>真空白</b>（B1：不可逆选择、无反馈）：有坐标、无案例。已有印尼 1972—1988 一例（换标＋换代，无回退），但<b>不升格为区</b>：升格要两件事——新机制（不是新例子）＋能被打掉的线。</li><li><b>结构零</b>（B2：有记忆、无约束）：与准入闸冗余——没有约束、没有选择、没有反馈，就没有边界事件，准入闸会先把它挡在门外。所以它不会被塌陷案例占据；保留只为让表完备（真空球 ZONES）。</li><li><b>未接</b>（Γ、c、约定阈值）：三处追不到源的量。<b>注意：不是三处缺口</b>——Γ 与 c 落在同一层（场域与容量），约定阈值根本不该找源。</li></ul>
+<h3>三处未接，逐条说</h3>
+<p><b>Γ（纠错穿透率，《隔验》）</b>：验证者与被验证者是不是同一批人。拆成两个分量：<b>组织分离</b>（谁任命、谁付钱、谁能解雇）与<b>分布分离</b>（验证所用材料与被验证者作决定时依据的材料是否同源）。六轮盲编码的结果是：<b>四档不可复现、组织分离不可操作、分布分离可用</b>。于是落点比开头窄也更稳：在中古材料上，只有「材料从哪来」这一半测得出；「谁把人放上去」那一半测不出——而那一半正是所有门阀之争发生的地方。</p>
+<p>外锚（已填入「外围理论纲要」的三行借用表，题录待核，等级 C）：审计独立性与三线模型（谁任命、谁付钱、谁能解雇——与组织分离同一问）；机器学习里的数据泄漏与独立测试集（与分布分离同一问）；拜占庭容错 <code>n ≥ 3f+1</code>（只借「独立性需要比例条件」这个形状）。</p>
+<p><b>c（单缝容量，《裂图》）</b>：一条缝能吃多少次核实；<code>k ≤ 2√c</code> 的右边就是它。裂图自己标：<b>唯一真正没测的量</b>（附录 B.5 第 1 条、E.7 三档代理）。外锚（已填入「外围理论纲要」的三行借用表，题录待核）：验收抽样的 OC 曲线与检出概率（ISO 2859，有法定口径）；代码评审容量的行业量级；图论侧 c 与 λ₂ 的 Cheeger 界相接（区分 18.6 已给两面界）。</p>
+<p><b>约定阈值（σ*、θ*=1、η*=1）</b>：<b>不建议找源，建议立类。</b> 源在判决规则里（σ*：ΔAIC=2、t=1.96、ISO 2859 的 AQL、预算影子价、中性保留比 1；θ*=1 有量纲理由；η*=1 是「缓冲耗尽」的约定）。找外部源反而会把「约定」误升成「实测」——启封 ch7 反例三就把这一步判成错。</p>
+<h3>四类空格（一句话分辨）</h3>
+<table><thead><tr><th>类</th><th>定义</th><th>例</th></tr></thead><tbody><tr><td>真空白</td><td>有坐标、无案例</td><td>B1（已有印尼一例）</td></tr><tr><td>结构零</td><td>与准入闸冗余，不会被占据</td><td>B2</td></tr><tr><td>未接</td><td>有位置，缺形式化或读数</td><td>Γ、c、约定阈值</td></tr><tr><td><b>悬置</b></td><td><b>有直觉、有形式位置，缺可靠数据，按纪律不做方向量化</b></td><td>丰裕与无目的溢出、物理硬约束与暴力偶发、具身性</td></tr></tbody></table>
+<h3>悬置：三块「有位置、无读数」的区域（不是没想到，是在等数据）</h3>
+<p>写作时一律按守墓 25.7 与 PROGRAM 第四条：<b>没有数据，只写形式位置与方向，不赋数字、不排时刻、不落相区。</b></p>
+<table><thead><tr><th>区域</th><th>语料里已有的位置（不是空白）</th><th>现有代理</th><th>缺什么（为什么悬置）</th><th>处置与等级</th></tr></thead><tbody><tr><td><b>丰裕与无目的溢出</b>（好奇、游戏、不计代价的创造）</td><td>粗码 ch9 好奇（VOI，倒 U）、ch10 压缩进展、ch11 审美（压缩×连贯×新颖）、ch12 创造与保留；启封 孩子态零点；粗码 Dyn 的变异核 K（权重未估）</td><td>探索率、任务切换成本、VOI、变异核</td><td>没有跨域可比的「丰裕」度量；三写法互译里 −VOI 是落空项之一（真空球与启封无对应）</td><td>悬置：只写形式位置与方向；C</td></tr><tr><td><b>物理硬约束与暴力偶发</b>（资源断崖、疫病、硬冲突）</td><td>错位 ch7：κ 是唯一真正外生的变量；守墓 ch15 外生截断（exo_type）；真空球 阈值重置（只清状态不改结构）</td><td>床位 85%、v/c=1、AQL 等外部阈值；κ 的六重代理</td><td>冲击的时刻与幅度没有可复算序列；外生变量在泛函里未建模（只作边界条件）</td><td>悬置：只做方向与外生条件；不预测时刻；C</td></tr><tr><td><b>具身性与度规扭曲</b>（痛、疲、恐惧、衰老）</td><td>注意力的主权 ch7 忍功（耐受换控制）、ch10 走火入魔、ch11 次第与灌顶；启封 η=ℓ/R 的「缓冲」含身体那一份</td><td>耐受度、出偏门槛、缓冲 R</td><td>没有「痛感改变感知权重（度规）」的可测代理；生理指标不可得</td><td>悬置：只进 C 级情景，不进泛函定量；C</td></tr></tbody></table>
+<div class="note"><b>边界句（对外可照抄）</b>：本账本只算「<b>可编码、可归属代价</b>」的账；<b>不算无目的的溢出、纯物理的掀桌子、以及肉身对度规的扭曲</b>。这三块不是没有位置，是没有读数，按纪律悬置。<br><b>外部已有中间层尝试</b>（题录待核，可作外锚）：生态经济学的物质流与能量代谢（MFA／EROI）、计算神经科学的稳态负荷（allostatic load）、预测加工与自由能原理。语料已与自由能原理对话过（遗忘的边界 ch15），并为神经科学与意识理论划过边界（ch16）——借它们要照三行借法，且它们的数据基不在社会与认知尺度上。</div>
+<h3>两处计数冲突</h3>
+<ul><li><b>同名不同物：13 处（对账）对 14 处（真空球第 33 章）</b>。两处都没把差的那一处对上。本图不修这个数，只标出来；建议对账时以「一处一行、原词＋现词」重列，行数由表定，不在正文写数。</li><li><b>落空的两项</b>（−VOI、ν&lt;0）：本图的新发现。三套生成器里只有粗码的泛函有这两项；真空球基模型与启封两条原理没有对应。要么补对应项，要么把「接不上」写清。</li></ul>
+<h3>外锚怎么写（照 PROGRAM 第五条三行）</h3>
+<ol><li>借的是哪一条（原文）；</li><li>在哪一条件下成立（边界）；</li><li>失效时会发生什么（可观测的后果）。</li></ol>
+<div class="note">缺任一行，借用按类比处理，等级 C。<b>找不到就照实写「找不到」</b>，不写「可以类比」。</div>
+<h3>一条要说的</h3>
+<p>三处未接的共同归属不是「运气不好」，是这张图的一处结构：<b>粗码的泛函里场域（Φ／H／A）是外生的，c 是未测的。</b> 所以待接的地方不是三个点，是「一层没被形式化（场域）＋一个量没被测量（c）＋一类约定」。</p></section><h2 class='parthead' style='border:0;padding:0;color:#b5651d;font-size:13px;letter-spacing:.08em'>判尺与外部</h2><section class="sec read" id="s19"><h2>四把尺：目标与原则，只判决</h2>
+<p>这四样不是证明，也不在派生链上：它们用来判「这一条能不能这么说」「这一条边能到哪一档」「这张图该不该信」「这张图能摆平什么」。<b>放进派生链就会变成循环论证</b>，所以单列一页。</p>
+<h3>尺一：真 → 善 → 美（件层）</h3>
+<p>出处：《守墓》ch4—6；《注意力的主权》ch24—25（两卷独立得出同一顺序）。</p>
+<ul><li><b>真</b>＝可核与可错。判据是「别人能不能从那出发」（行动集扩张）；机制可以迟到、可以错、可以缺席，真照样成立。</li><li><b>善</b>＝把代价写清、交出去，并被接住。不是道德，是把「别人能不能从那出发」从自己身上挪到别人身上。</li><li><b>美</b>＝时间替真与善做的验收：三十年之后还有人从那里出发，那个东西就留在那里了；留下来的若只剩一个位置而没有人再出发，那不是美，那是名。</li></ul>
+<p><b>顺序不可颠倒</b>（反例两本都写了）：先要美 → 空格被修辞盖住；先要善 → 代价被安慰抹平；跳过真 → 三个词退化成修辞。<b>谁在承担代价</b>是每一件都要写的一栏。</p>
+<div class="note"><b>它让出的</b>：把「真善美」当现成尺子的资格（《注意力的主权》25.7）。它只用来问自己，没有资格裁判别人的人生。</div>
+<h3>尺二：同构四价位与断裂探针（边层）</h3>
+<p>见「归约」一节。三点必须写在旁边：<b>纺锤分布</b>（严格 12、伴随 5、函子 12、比喻 11）；<b>负迁移率</b>（17%／60%／50%／36%）；<b>母题的通货性有兑换率</b>——数学内部泛性质最通货，跨出数学十条里六条降为比喻（同构 §8.2）。</p>
+<h3>尺三：PROGRAM 五条（方法层）</h3>
+<table><thead><tr><th>条</th><th>条款</th><th>事故原型</th><th>准入判据</th></tr></thead><tbody><tr><td>第一条 尺度隔离</td><td>依赖大数可摊销的宏观性质与依赖单样本不可摊销的性质，属两套度规，不得跨界插值；无规模自由度时记 N/A，严禁记 0</td><td>把一次断裂、一部文本代入统计方程，赋 β=0</td><td>声称测算 β 者须出具尺度连续变换证据链（跨两个数量级或块平均曲线＋断点检验）</td></tr><tr><td>第二条 双账核算</td><td>预报解释力（收益账）必须同时报裁剪与丢弃（残差账）；只报收益账按方法学欺诈处理</td><td>用「理性预期＋代表性主体」换闭合解，把结构残差记成外生冲击</td><td>结论必须带两张表：Ledger_A 与 Ledger_B；没有 Ledger_B 的结论强降</td></tr><tr><td>第三条 防刷分准入</td><td>进入推断的统计量必须过三项：平稳性、参照系固定、残差结构</td><td>分区陷阱、iid 假象、纯白误读</td><td>β 报 ΔBIC 与断点置换；ρ̂ 参照系锁死为零阶均值；s 报残差结构</td></tr><tr><td>第四条 数字化的一票否决</td><td>每个假说必须在生效范围之外预设至少一条以离散数字表述的作废线</td><td>全唐诗 57,607 首：原命题与替代假说同时作废，只剩单峰</td><td>正文单列否决清单，句式固定；一旦触发就地记录死亡，不改假说去迎合数据</td></tr><tr><td>第五条 单向依赖与自抑</td><td>上层解释的失效不得反证底层定理；底层定理的特异点不得被抚平；借用要写三行</td><td>借哥德尔或量子纠缠的字面隐喻论证社会相对主义</td><td>每次借用写三行：借哪条、在哪一条件下成立、失效时会发生什么；缺一行按类比处理</td></tr></tbody></table>
+<div class="note"><b>它自己也有账</b>：（PROGRAM 前言）能通过 β 准入的只有 4 个坐标；能算出 ρ̂ 的只有 3 个点（Hopfield 0.12、裂图 0.18、Ising 1.00）；其余全部 N/A。<b>任何把本规程当成「给研究打分」的尺子来用的做法，都越过了它自己的准入。</b></div>
+<h3>尺四：理解／统摄／干预（体系层）</h3>
+<ul><li><b>理解</b>＝压缩与可写性。读数：压缩比（原需 N 个独立定义，现需 M 个且 M&lt;N）；可写性（核心能不能写成十行以内的规则或状态机）；可迁移性（新领域能不能填进同一张表）。</li><li><b>统摄</b>＝坐标定位，不是合并。《诠释的权衡》ch15 的原型：十个历史理论的三角定位，表里没有「更好」的行，只有「让出不同顶点」的行。<b>判词写死</b>：合并会丢失边界，分工能保留差异。<b>统摄必须报同构 §8.1 的纺锤</b>——不能只报自己这一侧。</li><li><b>干预</b>＝四套现成清单：真空球 §3（动哪条轴、谁付账、失败线）；错位的时间 ch16（时间预算与三层责任）；守墓 ch22（四种让人退场的办法）；启封 ch12（三只乘子：显化、托底、冷却）。<b>只写方向与谁付，不写时刻与幅度。</b></li></ul>
+<h3>两层不互算</h3>
+<table><thead><tr><th>层</th><th>用哪把尺</th><th>量什么</th></tr></thead><tbody><tr><td>件层</td><td>真 → 善 → 美</td><td>一件写得可不可核、账交不交、读不读得下去</td></tr><tr><td>边层</td><td>同构四价位与断裂探针</td><td>一条归约能到哪一档、在哪断</td></tr><tr><td>方法层</td><td>PROGRAM 五条</td><td>这一条能不能这么说</td></tr><tr><td>体系层</td><td>理解／统摄／干预</td><td>这张图该不该信、能摆平多少、能告诉人动哪一格</td></tr></tbody></table>
+<p>《守墓》§28 写死「六量×一序并排不配」：硬把六个核心分给三个词，两边都会变形。所以两层不互算。</p>
+<h3>内置上限</h3>
+<p><b>诊断的效力与复杂度成反比</b>（《涌现的临界》ch13）。它给了三条证据：<code>F(C)</code> 曲线（复杂度越高，可形式化程度越低）、五个应用的判定（严格 1、可能 2、类比 2）、不可通约（有些对象原则上无法被客观判定）。表如下：</p>
+<table><thead><tr><th>系统</th><th>能否定位临界点</th><th>能否测序参量</th><th>能否重复</th><th>诊断效力</th></tr></thead><tbody><tr><td>物理（固液气）</td><td>能</td><td>能</td><td>能</td><td>定理级</td></tr><tr><td>数学（图的谱）</td><td>能</td><td>能</td><td>能</td><td>定理级</td></tr><tr><td>认知（学习）</td><td>部分</td><td>部分</td><td>部分</td><td>诊断级</td></tr><tr><td>社会（时间错配）</td><td>部分</td><td>难</td><td>难</td><td>诊断级</td></tr><tr><td>知识（三角）</td><td>难</td><td>难</td><td>难</td><td>类比级</td></tr><tr><td>历史（诠释）</td><td>不能</td><td>不能</td><td>不能</td><td>隐喻级</td></tr></tbody></table>
+<div class="note">这句话是本图自己的刹车：<b>图越大，诊断越弱。</b> 所以这张图不做成「覆盖全领域」的图，只做成「生成链＋判据」的图。</div>
+<h3>评估表：两轴怎么落到具体一件上</h3>
+<p>只给有序判断与理由，不打分；两层不互算。</p>
+<table><thead><tr><th>对象</th><th>件层（真 → 善 → 美）</th><th>体系层（理解／统摄／干预）</th></tr></thead><tbody><tr><td>区分的语言</td><td>真：定理与反例可核（A）；善：代价写成损失清单；美：可读（图上的闭合式）</td><td>理解：压缩比高（二次型承载五领域）；统摄：同一算子接 λ₂；干预：只给条件不给时刻</td></tr><tr><td>错位的时间</td><td>真：多代理并发与边界写清（B／C）；善：写清谁承担（被抽取者、后代）；美：一章一句带走</td><td>理解：三变量一条链；统摄：权俘获 Φ 接上守墓的评价权；干预：时间预算与三层责任</td></tr><tr><td>守墓</td><td>真：六十行可复核、十四条旧写法留痕（A／B）；善：写「谁被写成材料」；美：让出「把真善美当现成尺子」</td><td>理解：六栏可判；统摄：S5 下界（文学与美学）接相图；干预：四种让人退场的办法</td></tr><tr><td>隔验</td><td>真：六轮失败照实写（B／C）；善：把测不出的一半写出来；美：落点更窄也更稳</td><td>理解：Γ 拆两分量；统摄：与组织分离／分布分离接上（待核）；干预：无（明确不做）</td></tr><tr><td>本图</td><td>真：每条标等级与出处，自己写了三条否证线；善：写清「谁被这张图漏掉」（缺漏一节）；美：不装饰、留空格</td><td>理解：三套写法压成一笔账；统摄：七条限度覆盖全卷但只到函子／比喻档；干预：只指四套清单，不越出量程</td></tr></tbody></table>
+<div class="note"><b>读法</b>：表格里没有「总分」一栏；也不该有。四把尺各判一栏，判不出来的写「—」。</div></section><section class="sec read" id="s20"><h2>外围落位：把既有理论放在坐标上</h2>
+<p>这一节回答「把所有的既有理论作为外围加入进去」。做法只有一条：<b>定位，不是合并。</b></p>
+<h3>判词先写好</h3>
+<p>《诠释的权衡》ch15 的原型：把十个历史理论放在三角坐标上，表里没有「更好」的行，只有「让出不同顶点」的行。它写死两句话——「统摄不是合并，而是分工」「合并会丢失边界，分工能保留差异」。落位照此办：<b>每个理论保留它自己的量纲、出处与原义；本图只标它的落点。</b></p>
+<h3>四条规则（照真空球 EXTCODE）</h3>
+<ol><li><b>工具外置</b>：每一条落点要写成一个领域内已在用的概念（量表、分级、法定阈值、标准条文）；写不出，记「自造」，等级封顶 C。</li><li><b>阈值照抄</b>：工具自带阈值（85%、v/c=1、ΔAIC=2、non-equivalence 档）一律照抄，不为了落区调一格；要调，单列敏感性一行。</li><li><b>映射先写</b>：从工具的分档到本图坐标的映射规则，必须在读案例事实之前写死。</li><li><b>盲度如实标</b>：每条写「盲／半盲／非盲」，并写一句「先看到了什么」。</li></ol>
+<h3>落位表</h3>
+<div><input class="q" data-filter="tbp" placeholder="筛…"></div><table><thead><tr><th>既有理论</th><th>落点</th><th>与哪卷接口</th><th>断裂探针</th><th>等级</th></tr></thead><tbody id="tbp"><tr><td>率失真理论（信息论）</td><td>w·D + (T+λ)·R 的失真面</td><td>遗忘的边界</td><td>非高斯 D∝v^α 时只变指数不变方向（粗码 A.2 边界③）</td><td><span class="g gb">B</span></td></tr><tr><td>信息瓶颈</td><td>同一面上的一条互信息版</td><td>遗忘的边界 ch4</td><td>β 的语义随任务变</td><td><span class="g gb">B</span></td></tr><tr><td>认知负荷理论</td><td>κ 的代理之一</td><td>遗忘的边界 ch14</td><td>「负荷」的度量不唯一（已记借用边界）</td><td><span class="g gc">C</span></td></tr><tr><td>势博弈与复制子方程</td><td>γ*=δ 的门槛</td><td>粗码 A.6</td><td>D 不对称时势函数不存在，只能报方向</td><td><span class="g gb">B</span></td></tr><tr><td>Cheeger／Alon–Boppana</td><td>λ₂ 的两面界</td><td>区分的语言 18.6</td><td>只给界，不给结构</td><td><span class="g ga">A</span></td></tr><tr><td>朗道理论与渗流</td><td>三标记的物理原型</td><td>涌现的临界 20—21 章</td><td>模型里的临界是干净的，真实系统有噪声</td><td><span class="g gb">B</span></td></tr><tr><td>不可能定理家族（阿罗／CAP／哥德尔）</td><td>C-A-T 三角</td><td>选择的代价 ch3</td><td>已自评：三角是该家族里最软的一个</td><td><span class="g gb">B</span></td></tr><tr><td>寻租与委托—代理</td><td>Θ 与精英二分</td><td>错位的时间 ch5</td><td>租佃份额无跨期同口径序列</td><td><span class="g gc">C</span></td></tr><tr><td>公共池塘与自主治理</td><td>监督概率与惩罚</td><td>粗码 A.6</td><td>γ 可执行性依赖第三方</td><td><span class="g gc">C</span></td></tr><tr><td>审计独立性／三线模型</td><td>Γ 的组织分离</td><td>隔验（待核）</td><td>机构审计量表能否搬到人物史料，未检</td><td><span class="g gc">C</span></td></tr><tr><td>数据泄漏与独立测试集</td><td>Γ 的分布分离</td><td>隔验（待核）</td><td>那里有标注者，这里没有</td><td><span class="g gc">C</span></td></tr><tr><td>验收抽样的检出概率</td><td>c 的容量口径</td><td>裂图（待核）</td><td>OC 曲线面对的是批次，不是接缝</td><td><span class="g gc">C</span></td></tr></tbody></table>
+<h3>怎么读这张表</h3>
+<ul><li><b>落点</b>一栏写的是「它落在哪一项或哪条限度上」，不是「它等于本图」。例如率失真理论落在 <code>w·D+(T+λ)R</code> 的失真面上；它不是这张图的一部分，是它对准的那个面。</li><li><b>与哪卷接口</b>一栏写的是哪一卷已经在用它；没有接口的写「待核」。</li><li><b>断裂探针</b>一栏是必要条件式：给不出探针的落位只是修辞，降比喻档。</li><li><b>等级</b>：A 官方可复现；B 稳定公开估计；C 稀疏、构造或思辨。</li></ul>
+<h3>落位不是「这也能解释」</h3>
+<p>《选择的代价》ch3 自己评过：与阿罗、CAP、哥德尔对照之后，「三角是不可能性定理家族里最软的那一个」。这句话要照着抄——<b>不要在落位时把别人的定理吹成本图的一部分</b>，也不要用落位去「解释」别人。</p>
+<div class="note"><b>三条要在写作时贴在手边的禁令</b>：<br>1. 不许写「这也能解释、那也能解释」；<br>2. 不许把比喻档当证明用；<br>3. 别人的量纲不许换成自己的量纲再比较。</div>
+<h3>待核的三个外锚（题录待核，C）</h3>
+<ul><li><b>审计独立性／三线模型</b> → Γ 的组织分离（谁任命、谁付钱、谁能解雇）。</li><li><b>数据泄漏与独立测试集</b> → Γ 的分布分离（同源材料 vs 样本外）。</li><li><b>ISO 2859 的 OC 曲线与检出概率</b> → c 的容量口径。</li></ul>
+<div class="note">每一条按三行借法写清：借哪条、边界、失效后果。<b>找不到就写找不到。</b></div></section><section class="sec read" id="s21"><h2>外围理论纲要：到外面走一圈</h2>
+<p>这一节把外面的理论请到坐标上。规则只有一条：<b>定位，不是合并</b>。每个理论保留自己的量纲、出处与原义；本图只标它的落点、与哪卷接口、以及<b>它会在哪一处断</b>。</p>
+<div class="note">题录以通行教材与经典论文为准；本表不写页码，<b>未逐条核过原书</b>，故落点判读一律按 C 读、理论本身的等级按 B 读。要引用时回原书补题录。</div>
+<h3>怎么用这个思维落位：四问</h3>
+<p>不要问「它像不像我们的东西」，要问四句：</p>
+<ol><li><b>它真正提供的是什么</b>：一条<b>切线</b>（它怎么切）、一个<b>比值</b>（它给什么命名）、一条<b>判据</b>（它怎么判）、还是一个<b>机制名</b>（它给一段过程起名）？</li><li><b>落点</b>：它落在哪条限度、哪个量上？</li><li><b>它会在哪断</b>：给一条探针（可观测），写死。</li><li><b>借它要删掉什么</b>：借义不取立场；删掉它的结论与它的量纲，只留那条切线或那个比值。</li></ol>
+<h3>精落位（按「借什么」排，十五行）</h3>
+<table><thead><tr><th>理论／作品</th><th>它真正提供的</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断（探针）</th><th>等级</th></tr></thead><tbody><tr><td>《哈佛中国史》（六卷，卜正民主编）</td><td><b>切线</b>：按主题切六个时段，不按朝代叙事</td><td>L5＋讲述（谁在切、切口在哪）</td><td>谁在切时间轴（切线、模板复制、排他性）</td><td>不重编口径（顶层切线数、边界年、命名类型）就当证据用 → 在此断</td><td>C（读法）；事实 B</td></tr><tr><td>技术封建主义（Varoufakis 等）</td><td><b>比值</b>：r/π（租金回报 ÷ 生产回报）</td><td>L7＋L3</td><td>错位的时间 ch5（Θ、r/π、精英二分、Φ）；裂图 ch2—3</td><td>云平台收入份额升而 r/π 不升（生产回报同向升）→ 此读法断</td><td>B／C</td></tr><tr><td>皮凯蒂 r&gt;g</td><td><b>比值</b>：资本回报 ÷ 增长率</td><td>L7（分配投影）</td><td>错位的时间 ch5（Θ 的六重代理之一）</td><td>r 与 g 的口径不能与 Θ 打通，且六重代理不共变 → 停在方向</td><td>B</td></tr><tr><td>黄宗智「内卷化」</td><td><b>判据</b>：边际投入递增、产出不增</td><td>L1＋L4</td><td>粗码 ch27 内卷与负卷；错位的时间</td><td>与「有效增长」分不开，且定义随学派移动 → 降到机制名</td><td>C</td></tr><tr><td>斯科特《国家的视角》</td><td><b>判据</b>：可读性（把复杂系统压成可读的简化）</td><td>L6＋可写性</td><td>领域的剖面 Q3；真空球 S1</td><td>概念不能测，案例为主 → 只能作判据不作读数</td><td>C</td></tr><tr><td>布迪厄「符号暴力」</td><td><b>机制名</b>：被支配者用支配者的分类看自己</td><td>L3（ρ 的反身环）</td><td>错位的时间 5.10；守墓 ch14</td><td>不可操作化（无代理、无分母）→ 只能作机制名</td><td>C</td></tr><tr><td>波兰尼「双向运动」</td><td><b>机制名</b>：市场扩张与社会保护来回摆</td><td>L7（ν 的摆动）</td><td>粗码 §1b</td><td>长周期、无同口径序列 → 方向</td><td>C</td></tr><tr><td>塔勒布「黑天鹅／反脆弱」</td><td><b>判据</b>：尾部不能用均值；凸性与凹性</td><td>L6（尾部不用均值）</td><td>线外的残余；对账（分层假象）</td><td>事后叙述偏差：事后讲得出、事前说不出 → 写探针</td><td>C</td></tr><tr><td>库恩「范式转移」</td><td><b>机制名</b>：中间相（两临界点之间的一段）</td><td>L4</td><td>守墓 ch25；涌现的临界</td><td>把「不可通约」说成「完全不可比」→ S5 被夸大</td><td>C</td></tr><tr><td>默顿「科学规范」</td><td><b>判据</b>：有组织的怀疑</td><td>L6 → Γ 的判据</td><td>隔验（待核）</td><td>与「组织分离」对应但缺可操作量表 → 只能作判据</td><td>C</td></tr><tr><td>卡斯特「网络社会」</td><td><b>比值</b>：传导时间 κt</td><td>L4（κ 的速度）</td><td>错位的时间 ch7</td><td>叙事多、序列少 → 只能给方向</td><td>C</td></tr><tr><td>韦伯「官僚制理想型」</td><td><b>判据</b>：等级—自由度（层级数×审批步数 ÷ 任期×否决点）</td><td>L3／场域</td><td>启封 ch18</td><td>理想型不是实测，且不同文献口径不一</td><td>C</td></tr><tr><td>索绪尔「能指与所指」</td><td><b>判据</b>：意义来自差异系统</td><td>L2（压缩）</td><td>区分的语言</td><td>任意性不能被否证 → 只能作判据</td><td>C</td></tr><tr><td>格兰诺维特「弱连带」</td><td><b>比值</b>：跨群桥数 ÷ 群内边数</td><td>L3／结构</td><td>裂图 ch15（跨格）；轮换的让渡</td><td>关系数据自陈为主、口径不一</td><td>C</td></tr><tr><td>奥斯特罗姆「公共池塘」</td><td><b>判据</b>：监督概率 × 惩罚可得性</td><td>L7（γ 可执行性）</td><td>粗码 A.6（p^san）</td><td>「可复制」有争议；跨案例不可加总</td><td>B</td></tr></tbody></table>
+<div class="note">记法：<b>一条切线 / 一个比值 / 一条判据 / 一个机制名</b>——四种只能借这四样之一；借不到就写「接不上」，不要用「很像」。</div>
+<h3>规则（照真空球 EXTCODE 的四条）</h3>
+<ol><li><b>工具外置</b>：落点要写成一个领域里已经在用的概念；写不出，记「自造」，等级封顶 C。</li><li><b>阈值照抄</b>：别人工具自带的阈值（85%、v/c=1、ΔAIC=2、AQL）不为了落区调一格。</li><li><b>映射先写</b>：工具分档到本图坐标的映射，必须在读案例之前写死。</li><li><b>盲度如实标</b>：每条写「先看到了什么」。</li></ol>
+<h3>信息论与统计</h3>
+<table><thead><tr><th>理论</th><th>一句话说它说什么</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>率失真理论（Shannon）</td><td>给定失真上界，所需码率有下界；给码率，最小失真有下界</td><td><code>w·D+(T+λ)R</code></td><td>遗忘的边界；粗码 A.2</td><td>非高斯信源时指数变、方向不变；常数依分布而变</td><td>B</td></tr><tr><td>信息瓶颈</td><td>压缩 <code>I(X;Z)</code> 与保留 <code>I(Z;Y)</code> 的权衡</td><td>同一失真面</td><td>遗忘的边界 ch4</td><td>β 的语义随任务变</td><td>B</td></tr><tr><td>最小描述长度（MDL）</td><td>最优模型＝能最短地压住数据的那个</td><td>码率项</td><td>区分的语言（压缩五步）</td><td>只在可枚举的模型族里可算</td><td>B</td></tr><tr><td>Kolmogorov 复杂度</td><td>最短程序长度；不可计算</td><td>码率下界</td><td>区分的语言 §2</td><td>不可计算，只能作上界</td><td>C</td></tr><tr><td>偏差—方差权衡</td><td>模型复杂度与泛化误差成 U 形</td><td><code>k*</code> 的两条标度律</td><td>粗码 A.4</td><td>过参数化模型里失效（双下降）</td><td>B</td></tr><tr><td>AIC／BIC</td><td>模型选择的惩罚项</td><td><code>σ*=ΔAIC/2</code> 的约定</td><td>真空球 PROTOCOL §2.1</td><td>是约定，不是测量</td><td>B</td></tr><tr><td>信号检测论</td><td>判别力 <code>d′</code> 与判据 <code>c</code> 分离</td><td>选择阈值 <code>σ*</code></td><td>真空球 S2</td><td>阈值依代价矩阵</td><td>B</td></tr><tr><td>Neyman–Pearson</td><td>固定一类错误，最小化另一类</td><td>判决规则</td><td>真空球 PROTOCOL</td><td>要先声明 α</td><td>B</td></tr><tr><td>贝叶斯更新</td><td>先验→后验</td><td>诠释的四层置信度</td><td>诠释的权衡 ch5</td><td>先验不可约；先验过了就无信息</td><td>B</td></tr></tbody></table>
+<h3>物理与复杂系统</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>朗道理论与临界指数</td><td>相变由序参量与对称破缺描述；临界指数有普适类</td><td>三标记、<code>λ₂</code></td><td>涌现 ch20</td><td>平均场指数与真实不符（有限尺度抹开）</td><td>B</td></tr><tr><td>Ising 模型</td><td>自旋互作用的相变模型</td><td>三标记的模板</td><td>涌现 ch20—22</td><td>模型里的临界是干净的，真实系统有噪声</td><td>B</td></tr><tr><td>渗流理论</td><td>占据率过阈值出现连通集团</td><td>临界阈值与 <code>λ₂</code></td><td>涌现 ch21；裂图 集群</td><td>连通不等于因果</td><td>B</td></tr><tr><td>Cheeger 不等式</td><td>谱隙与最稀疏割互相控制</td><td><code>λ₂</code> 的两面界</td><td>区分 18.6；粗码 A.7</td><td>只给界，不给结构</td><td>A</td></tr><tr><td>Alon–Boppana</td><td>正则图次小特征值的下界</td><td>谱隙界</td><td>区分 18.6</td><td>要正则性</td><td>A</td></tr><tr><td>自组织临界（Bak）</td><td>系统自己走到临界附近，出现雪崩分布</td><td>雪崩与临界</td><td>涌现；裂图 雪崩</td><td>分布形状不等于机制</td><td>C</td></tr><tr><td>幂律与重尾</td><td>规模分布呈幂律尾</td><td>规模与传播</td><td>裂图（雪崩）；错位（财富）</td><td>幂律常被过度拟合</td><td>B</td></tr><tr><td>Hopfield 网络容量</td><td>存储容量约 0.138N</td><td>容量与检索</td><td>遗忘的边界；PROGRAM 附二（ρ̂=0.12）</td><td>容量与检索精度是两件事</td><td>B</td></tr></tbody></table>
+<h3>博弈与选择</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>复制子方程（Taylor–Jonker）</td><td>频率依赖适应度下的份额动力学</td><td>选择强度 <code>σ̃</code></td><td>粗码 A.6</td><td>需 <code>D</code> 是度量</td><td>B</td></tr><tr><td>势博弈（Monderer–Shapley）</td><td>有势函数的博弈，最佳回应是梯度流</td><td><code>γ*=δ</code> 的门槛</td><td>粗码 A.6</td><td>对称性一破就不存在</td><td>A</td></tr><tr><td>Nash 均衡与双稳</td><td>最佳回应的不动点，可多重</td><td>双稳阈值</td><td>粗码 A.6</td><td>多重均衡要选点</td><td>B</td></tr><tr><td>阿罗不可能定理（1951）</td><td>满足若干公理的排序聚合不可得</td><td>C-A-T 的 C</td><td>选择的代价 ch3</td><td>已自评：三角是家族里最软的一个</td><td>B</td></tr><tr><td>CAP 定理</td><td>一致性、可用性、分区容忍至多取二</td><td>C-A-T 的对照</td><td>选择的代价 ch3</td><td>工程约定，不是定理</td><td>B</td></tr><tr><td>公地悲剧（Hardin）</td><td>个体理性导致集体损失</td><td>代价外置 <code>ν&lt;0</code></td><td>粗码 原理二</td><td>一次静态博弈</td><td>B</td></tr><tr><td>公共池塘自主治理（Ostrom）</td><td>社区可自定规则、监督、制裁</td><td><code>γ</code> 的可执行性、监督概率</td><td>粗码 A.6</td><td>可复制性有争议</td><td>B</td></tr><tr><td>集体行动逻辑（Olson）</td><td>小集团更易组织；选择性激励</td><td>选择性激励＝<code>w</code> 的重新分配</td><td>粗码 §1b</td><td>大集团易搭便车</td><td>B</td></tr><tr><td>寻租（Tullock）</td><td>资源用于争夺租金而非生产</td><td>Θ 与精英二分</td><td>错位的时间 ch5</td><td>租金可测性差</td><td>C</td></tr><tr><td>委托—代理</td><td>委托人与代理人的信息不对称</td><td>谁付账 <code>w</code></td><td>守墓 权力两成分</td><td>需可观测的代理行为</td><td>B</td></tr></tbody></table>
+<h3>社会学与历史</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>路径依赖（David；Arthur）</td><td>早期事件锁定；收益递增</td><td>不可逆、<code>2C</code> 带</td><td>裂图（棘轮）；守墓</td><td>要分清「锁定」与「效率」</td><td>B</td></tr><tr><td>符号暴力（布迪厄）</td><td>被支配者用支配者的分类看自己</td><td>反身、评价权</td><td>守墓 ch14；错位 5.10</td><td>概念难操作化</td><td>C</td></tr><tr><td>弱者的武器（斯科特）</td><td>日常抵抗（拖延、装傻、假服从）</td><td>两个 <code>w</code></td><td>粗码 §1b</td><td>需田野</td><td>C</td></tr><tr><td>战争与国家形成（蒂利）</td><td>战争→提取→国家能力</td><td><code>w</code> 的集中</td><td>粗码 §1b</td><td>单一路径争论</td><td>C</td></tr><tr><td>双向运动（波兰尼）</td><td>市场扩张与社会保护的摆动</td><td><code>ν</code> 的摆动</td><td>粗码 §1b</td><td>长周期，量化难</td><td>C</td></tr><tr><td>长时段（布罗代尔）</td><td>地理与结构的时间</td><td>慢变量</td><td>错位 ch4</td><td>概念不可测</td><td>C</td></tr><tr><td>系统功能分化（卢曼）</td><td>功能系统的沟通编码</td><td>多时钟社会</td><td>错位 ch4</td><td>难检验</td><td>C</td></tr><tr><td>社会加速（罗萨）</td><td>加速的三种趋向</td><td>时间错配 <code>τ</code></td><td>错位 ch4</td><td>量化难</td><td>C</td></tr><tr><td>科学规范（默顿）</td><td>普遍主义、公有性、无偏见、有组织的怀疑</td><td>验证分离 <code>Γ</code></td><td>隔验（待核）</td><td>与组织分离对应</td><td>C</td></tr><tr><td>普朗克原理</td><td>新真理靠对手退场取胜</td><td>中间相的长度</td><td>守墓 ch25</td><td>轶事，不是测量</td><td>C</td></tr><tr><td>范式转移（库恩）</td><td>常规科学→危机→革命</td><td>中间相与临界</td><td>涌现；守墓</td><td>不可通约被夸大</td><td>C</td></tr><tr><td>研究纲领（拉卡托斯）</td><td>硬核＋保护带</td><td>借用边界表</td><td>启封 ch27</td><td>进步／退化难判</td><td>C</td></tr><tr><td>思想集体（弗莱克）</td><td>认知风格由集体决定</td><td>评价权</td><td>守墓</td><td>历史案例少</td><td>C</td></tr></tbody></table>
+<h3>认知与教育</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>工作记忆（Baddeley）</td><td>多成分的工作记忆系统</td><td>容量 <code>K</code></td><td>遗忘的边界</td><td>容量数值分歧</td><td>B</td></tr><tr><td>7±2（Miller）／4±1（Cowan）</td><td>组块容量有上限</td><td>容量与组块</td><td>遗忘的边界；裂图 ch5</td><td>上限依材料与测量</td><td>B</td></tr><tr><td>遗忘曲线（艾宾浩斯）</td><td>遗忘随时间衰减；间隔重复有效</td><td>遗忘、间隔重复</td><td>遗忘的边界；概念拆解</td><td>材料是音节</td><td>B</td></tr><tr><td>重构记忆（Bartlett；Loftus）</td><td>回忆是重构，易被误导信息改写</td><td>Ψ̂ 重建性</td><td>启封 P2；记忆的锚点</td><td>实验人工化</td><td>B</td></tr><tr><td>认知负荷（Sweller）</td><td>工作记忆限制约束教学设计</td><td>容量／编码成本</td><td>遗忘的边界 ch14；概念拆解</td><td>「负荷」度量不唯一</td><td>C</td></tr><tr><td>测试效应与间隔重复</td><td>抽取练习比重复阅读更持久</td><td>学习路径设计</td><td>概念拆解对照实验</td><td>效应依材料</td><td>B</td></tr><tr><td>元认知</td><td>对自己认知的监控与调节</td><td>容量的自适应管理</td><td>遗忘的边界 ch13</td><td>自报偏差</td><td>B</td></tr></tbody></table>
+<h3>工程、医学与计算</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>可靠性（串并联取小）</td><td>串联系统可靠度相乘；最弱环</td><td><code>k ≤ 2√c</code> 的五道防线</td><td>裂图 ch8</td><td>独立性假设</td><td>B</td></tr><tr><td>失效模式分析（FMEA）</td><td>逐项列失效模式与后果</td><td>失败模式清单</td><td>各卷失败模式表</td><td>依赖专家编码</td><td>C</td></tr><tr><td>安全系数</td><td>用系数覆盖不确定性</td><td>阈值与余量</td><td>真空球 PROTOCOL</td><td>会掩盖不确定性来源</td><td>C</td></tr><tr><td>排队论</td><td>到达率、服务率、等待时间</td><td>容量击穿（S1）</td><td>真空球 S1；错位</td><td>泊松假设</td><td>B</td></tr><tr><td>诊断阈值与 NNT</td><td>阈值决定谁被叫回来；NNT 衡量效果</td><td><code>σ*</code></td><td>真空球 S2；医疗 AI ch30</td><td>阈值依代价矩阵</td><td>B</td></tr><tr><td>循证医学</td><td>证据分级与推荐</td><td>A／B／C 等级</td><td>全部</td><td>等级不等于可转移</td><td>B</td></tr><tr><td>缓存与局部性</td><td>时间／空间局部性</td><td>记忆与索引</td><td>遗忘的边界；记忆的锚点</td><td>只是类比</td><td>B</td></tr></tbody></table>
+<h3>三条禁令（贴在手边）</h3>
+<ol><li>不许写「这也能解释、那也能解释」；</li><li>不许把比喻档当证明用；</li><li>别人的量纲不许换成自己的量纲再比较。</li></ol>
+<h3>待核的三个外锚</h3>
+<ul><li><b>审计独立性／三线模型</b> → <code>Γ</code> 的组织分离（谁任命、谁付钱、谁能解雇）。</li><li><b>数据泄漏与独立测试集</b> → <code>Γ</code> 的分布分离（同源材料 vs 样本外）。</li><li><b>ISO 2859 的 OC 曲线与检出概率</b> → <code>c</code> 的容量口径。</li></ul>
+<div class="note">每条按三行写清：借哪一条（原文）；在哪一条件下成立（边界）；失效时会发生什么（可观测后果）。<b>找不到就写找不到。</b></div>
+<h3>哲学、语言学与人类学</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>证伪主义（波普尔）</td><td>科学命题须可被观察否证</td><td>否证线与七种状态</td><td>全部；PROGRAM 第四条</td><td>辅助假说可被任意修补（迪昂—蒯因）</td><td>B</td></tr><tr><td>迪昂—蒯因整体论</td><td>经验否证针对假说群，不针对单个命题</td><td>否证线的边界</td><td>各卷否证线总表</td><td>无法指明该改哪一条</td><td>B</td></tr><tr><td>无政府主义认识论（费耶阿本德）</td><td>方法多元</td><td>借用边界表</td><td>启封 ch27</td><td>难以操作</td><td>C</td></tr><tr><td>默会知识（波兰尼）</td><td>有些知识说不出来</td><td>可写性（四问之三）</td><td>领域的剖面</td><td>不可测</td><td>C</td></tr><tr><td>语言游戏与家族相似（维特根斯坦）</td><td>意义在用法；概念无共同本质</td><td>同物异名与四价位</td><td>归约；同构 §2.3</td><td>「家族相似」给不出判据</td><td>C</td></tr><tr><td>翻译不确定性（蒯因）</td><td>指称不可唯一确定</td><td>不可通约 M=1</td><td>真空球 S5</td><td>极端化后无法操作</td><td>C</td></tr><tr><td>技能获得五阶段（德雷福斯）</td><td>新手→胜任→专家</td><td>学习路径</td><td>概念拆解</td><td>阶段界线模糊</td><td>C</td></tr><tr><td>分散知识（哈耶克）</td><td>知识分散在个体手里</td><td>容量与分散</td><td>错位 ch4</td><td>量化难</td><td>C</td></tr><tr><td>价格作为信息（哈耶克）</td><td>价格汇总分散信息</td><td>信号与两本账</td><td>错位 ch5</td><td>价格里也有噪声</td><td>C</td></tr><tr><td>能指与所指（索绪尔）</td><td>符号任意；意义来自差异系统</td><td>压缩与区分</td><td>区分的语言</td><td>任意性不能被否证</td><td>C</td></tr><tr><td>普遍语法（乔姆斯基）</td><td>先天句法是先验</td><td>先验强度 σ</td><td>守墓（强先验）</td><td>争议大</td><td>C</td></tr><tr><td>言语冗余与熵（信息论）</td><td>语言的冗余是保险</td><td>码率 R</td><td>区分的语言；容量</td><td>语义层难进</td><td>B</td></tr><tr><td>合作原则（格赖斯）</td><td>会话含义靠合作假设</td><td>讲述与置信度</td><td>诠释的权衡</td><td>难编码</td><td>C</td></tr><tr><td>功能对等（奈达）</td><td>翻译用对等效果衡量</td><td>不可通约 M</td><td>真空球 S5</td><td>三档判等主观</td><td>C</td></tr><tr><td>洁净与危险（道格拉斯）</td><td>越界的分类引发禁忌</td><td>标签与分类</td><td>区分的语言</td><td>个案为主</td><td>C</td></tr><tr><td>深描（吉尔兹）</td><td>文化是意义的层叠</td><td>诠释四层</td><td>诠释的权衡</td><td>不可复现</td><td>C</td></tr><tr><td>结构主义（列维-斯特劳斯）</td><td>亲属与神话的二元结构</td><td>差异与结构</td><td>区分的语言</td><td>难被证伪</td><td>C</td></tr></tbody></table>
+<h3>政治、传播与媒介</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>官僚制理想型（韦伯）</td><td>等级、规则、专门化</td><td>等级—自由度反比</td><td>启封 ch18</td><td>理想型不是实测</td><td>C</td></tr><tr><td>寡头铁律（米歇尔斯）</td><td>组织倾向寡头</td><td>权力两成分</td><td>守墓 ch16</td><td>反例多</td><td>C</td></tr><tr><td>理性无知（唐斯）</td><td>选民不花成本去了解</td><td>成本转移 w</td><td>轮换的让渡</td><td>简化</td><td>C</td></tr><tr><td>国家的视角（斯科特）</td><td>国家的简化与读解</td><td>可写性与分类</td><td>真空球 S1；术语的账单</td><td>以案例为主</td><td>C</td></tr><tr><td>权力与分类（福柯）</td><td>权力通过分类与记录运作</td><td>评价权与标签</td><td>守墓 ch14；错位 5.10</td><td>难操作化</td><td>C</td></tr><tr><td>媒介即讯息（麦克卢汉）</td><td>媒介形式塑造感知</td><td>注意力三层</td><td>注意力的主权</td><td>技术决定论风险</td><td>C</td></tr><tr><td>娱乐至死（波斯特曼）</td><td>媒介形式重写内容样式</td><td>注意力预算</td><td>注意力的主权</td><td>时代偏向</td><td>C</td></tr><tr><td>议程设置／培养理论</td><td>媒介设定议题与长期观念</td><td>评价权与议程</td><td>热点的账单</td><td>因果识别难</td><td>C</td></tr><tr><td>沉默的螺旋</td><td>意见气候规训表达</td><td>反身与极化</td><td>启封 ch14</td><td>难测</td><td>C</td></tr><tr><td>编码与解码（霍尔）</td><td>三种解码位置</td><td>不可通约与置信度</td><td>诠释的权衡</td><td>难编码</td><td>C</td></tr></tbody></table>
+<h3>音乐、艺术、军事与训练</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>和声功能理论</td><td>功能与张力彼此牵引</td><td>压缩与关系</td><td>同构（旋律与和声）</td><td>只是函子档</td><td>C</td></tr><tr><td>申克分析</td><td>层次还原</td><td>压缩五步</td><td>同构（丢音色）</td><td>类比</td><td>C</td></tr><tr><td>图式与修正（贡布里希）</td><td>传统给图式，偏离来修正</td><td>先验与修正</td><td>守墓（强先验）</td><td>历史个案</td><td>C</td></tr><tr><td>艺术场域（布迪厄）</td><td>场域决定谁称得上艺术</td><td>场域与评价权</td><td>守墓 ch14</td><td>不可测</td><td>C</td></tr><tr><td>摩擦（克劳塞维茨）</td><td>战争的摩擦使计划失效</td><td>摩擦与延迟</td><td>启封 ch13</td><td>叙事化</td><td>C</td></tr><tr><td>OODA 循环（博伊德）</td><td>快速决策循环</td><td>时滞 τ／θ</td><td>错位的时间</td><td>轶事化</td><td>C</td></tr><tr><td>兰彻斯特平方律</td><td>集中兵力带来的平方优势</td><td>幂律与平方律</td><td>裂图（等周指数）</td><td>假设太强</td><td>C</td></tr><tr><td>相互确保与威慑</td><td>均衡与锁定</td><td>双稳与锁定</td><td>真空球 S4b</td><td>无法实验</td><td>C</td></tr><tr><td>超量恢复与周期化</td><td>训练负荷与恢复的节律</td><td>恢复时间 θ</td><td>启封 ch11</td><td>个案</td><td>C</td></tr><tr><td>刻意练习</td><td>有反馈的针对性练习</td><td>反馈环</td><td>概念拆解</td><td>效应量有争议</td><td>C</td></tr></tbody></table>
+<h3>农业、气候与环境</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>马尔萨斯</td><td>指数增长对有限资源</td><td>有限性 L1</td><td>错位的时间（Θ）</td><td>没算进技术变迁</td><td>C</td></tr><tr><td>绿色革命</td><td>技术提高承载</td><td>容量 K</td><td>错位的时间</td><td>环境代价</td><td>C</td></tr><tr><td>粮食价格级联</td><td>价格→不满→政治风险</td><td>级联与传导时间</td><td>错位 ch7</td><td>多因</td><td>C</td></tr><tr><td>地球系统临界要素</td><td>若干临界点同向</td><td>临界与迟滞</td><td>真空球 S4a；涌现</td><td>不可实验</td><td>B</td></tr><tr><td>湖泊富营养化</td><td>双稳与迟滞的样板</td><td>S4a 模型</td><td>真空球 ZONES（湖泊）</td><td>依磷负荷口径</td><td>B</td></tr><tr><td>臭氧层治理</td><td>一次成功的全球治理</td><td>干预表</td><td>真空球 INTERVENTIONS</td><td>单一例</td><td>C</td></tr><tr><td>临界慢化早期预警</td><td>时变自相关上升</td><td>λ₂</td><td>涌现的临界</td><td>假阳性多</td><td>B</td></tr></tbody></table>
+<h3>网络、计算与工程</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>无标度网络（Barabási–Albert）</td><td>优先连接长出幂律度分布</td><td>重尾与传播</td><td>裂图 网络</td><td>定义与样本有争议</td><td>B</td></tr><tr><td>小世界（Watts–Strogatz）</td><td>高聚集 + 短路长</td><td>结构与传播</td><td>裂图</td><td>玩具模型</td><td>B</td></tr><tr><td>弱连带优势（格兰诺维特）</td><td>弱连带来新信息</td><td>关系图 A</td><td>错位；轮换的让渡</td><td>难测</td><td>C</td></tr><tr><td>结构洞（伯特）</td><td>跨界者得利</td><td>跨格与转移</td><td>裂图 ch15</td><td>自陈为主</td><td>C</td></tr><tr><td>中心性指标</td><td>度、介数、接近</td><td>场域与位置</td><td>错位 ch5</td><td>指标太多</td><td>B</td></tr><tr><td>康威定律</td><td>系统结构映出组织沟通</td><td>关系图 A</td><td>裂图 层图</td><td>不可测</td><td>C</td></tr><tr><td>技术债</td><td>短期优化造长期成本</td><td>2C 与锁定</td><td>裂图 维护</td><td>隐喻难量化</td><td>C</td></tr><tr><td>拜占庭容错</td><td>独立验证需要比例条件</td><td>Γ 的阈值形态</td><td>隔验（待核）</td><td>是容错，不是求真</td><td>B</td></tr><tr><td>ACID 与事务</td><td>一致性权衡</td><td>C-A-T 的 C</td><td>选择的代价</td><td>工程约定</td><td>B</td></tr><tr><td>类型系统与抽象</td><td>保语义丢性能</td><td>压缩与四价位</td><td>同构（函子档）</td><td>只是类比</td><td>B</td></tr><tr><td>凯尔克霍夫原则</td><td>安全在密钥不在算法</td><td>验证分离</td><td>隔验</td><td>类比</td><td>C</td></tr></tbody></table>
+<h3>统计、因果与心理治疗</h3>
+<table><thead><tr><th>理论</th><th>一句话</th><th>落点</th><th>与哪卷接口</th><th>它会在哪断</th><th>等级</th></tr></thead><tbody><tr><td>辛普森悖论</td><td>聚合掩盖分层</td><td>分层与尺度</td><td>对账（分层假象）</td><td>已在对账里中过</td><td>B</td></tr><tr><td>潜在结果与反事实</td><td>因果需反事实</td><td>诠释与置信度</td><td>诠释的权衡</td><td>依赖假设</td><td>B</td></tr><tr><td>回归到均值</td><td>极端值后头会回归</td><td>指标失真</td><td>守墓（h 指数）</td><td>已用在中</td><td>B</td></tr><tr><td>幸存者偏差</td><td>样本选择偏</td><td>判据与 N</td><td>线外的残余</td><td>常见但难抓</td><td>B</td></tr><tr><td>古德哈特定律</td><td>指标一成为目标就失真</td><td>反身</td><td>错位 5.10；热点的账单</td><td>定性</td><td>B</td></tr><tr><td>坎贝尔定律</td><td>指标污染</td><td>反身</td><td>同上</td><td>定性</td><td>B</td></tr><tr><td>卢卡斯批判</td><td>政策一变，行为方程就变</td><td>反身 ρ</td><td>错位的时间</td><td>宏观专用</td><td>B</td></tr><tr><td>收缩估计（斯坦因）</td><td>分层用估计更好</td><td>分层与精度</td><td>对账</td><td>统计专用</td><td>B</td></tr><tr><td>假发现率</td><td>多重检验放大假发现</td><td>判据与阈值</td><td>各卷稳健性</td><td>常规</td><td>B</td></tr><tr><td>认知行为疗法（CBT）</td><td>认知归因改变情绪与行为</td><td>归因与置信度</td><td>守墓 ch23</td><td>疗效依条件</td><td>B</td></tr><tr><td>正念与减压（MBSR）</td><td>去中心化地看念头</td><td>注意力</td><td>注意力的主权 ch12</td><td>已写否证线</td><td>B</td></tr></tbody></table>
+<h3>两个例子：怎样把一个外部作品放上坐标</h3>
+<h4>例一 · 《哈佛中国史》（六卷，卜正民主编）</h4>
+<p>它做的是<b>一次切法选择</b>：六个时段，每卷按主题章（环境、宗教、战争、经济、家庭、思想）来写，而不是按朝代叙述。所以它的落点不是「多了一部中国史」，而是 <b>L5 单样本不可摊销</b> 加 <b>「讲述」</b>（谁在切、切口在哪）——与《谁在切时间轴》是同一个问题。</p>
+<table><thead><tr><th>项</th><th>写什么</th></tr></thead><tbody><tr><td>落点</td><td>L5＋「讲述」：切线与切口</td></tr><tr><td>与哪卷接口</td><td>谁在切时间轴（切线、模板复制、排他性）；领域的剖面（四问：瓶颈、置换、可写性、承担者）</td></tr><tr><td>它会在哪断</td><td>它不是史料，是一次切法选择；若把它当「证据」而不重编（顶层切线数、边界年、命名类型），就在「口径」处断</td></tr><tr><td>要写进承担者栏</td><td>主编体例与读者市场（写给谁看，决定切多粗、留什么主题）</td></tr><tr><td>等级</td><td>C（读法）；事实 B</td></tr></tbody></table>
+<p><b>用法</b>：要借它，只能借一条——「按主题切断代」是一种模板；然后问：这套模板的边界年落在哪、与别的模板重不重合（《谁在切时间轴》的 W1、W8 就是干这个的）。<b>不要借它的名声当论据。</b></p>
+<h4>例二 · 技术封建主义（techno-feudalism；Varoufakis 等）</h4>
+<p>它的一句话：云平台靠<b>收取地租</b>（rent）而不是生产利润来抽取剩余，使用者从「顾客」变成「依附者」。这正对《错位的时间》§5.10 的那条链：</p>
+<pre class="f">Θ↑（租佃份额上升）→ r/π↑（位置租回报 ÷ 生产回报）→ 精英二分向寄生端 → 评价权俘获 Φ↑ → 纠错失效</pre>
+<table><thead><tr><th>项</th><th>写什么</th></tr></thead><tbody><tr><td>落点</td><td>L7 账落在某人头上 ＋ L3 反身（<code>r/π</code>、<code>Φ</code>）</td></tr><tr><td>与哪卷接口</td><td>错位的时间 ch5（Θ、r/π、精英二分、Φ）；裂图 ch2—3（两本账：实际往来 vs 能计入的）；守墓 ch14、ch16（评价权、定义权）；热点的账单（平台）</td></tr><tr><td>它会在哪断</td><td>租金与生产回报如何分账？拿不到同口径的跨期序列（Θ 六重代理不共变），就只能停在方向；且多依据公司财报与「云收入」口径，按 B／C 读</td></tr><tr><td>断裂探针</td><td>若云平台收入份额上升而 <code>r/π</code> 不升（生产回报同向上升），则「寄生化」这条读法在此处断</td></tr><tr><td>等级</td><td>B／C</td></tr></tbody></table>
+<p><b>用法</b>：它给的是<b>一个比值的名字</b>（r/π），不是新公设。要接它，就把 r/π 落进错位的时间的第六重代理（企业规模分布／金融利润份额）里；接不上就写「接不上」，不要用「很像」代替。</p>
+<div class="note">两个例子合起来说明一条：<b>外部作品可以借的是「一条切线」或「一个比值」</b>，不是它的结论，更不是它的名声。落位要写出来的，是「与哪卷接口」与「它会在哪断」。</div>
+<h3>第二轮：经典文献落位（五十条）</h3>
+<div class="note">同一套四问：借什么（切线／比值／判据／机制名）；落点；断处；等级。只写那一句能被核对的主张，不写评价。</div>
+<table><thead><tr><th>名字</th><th>一条主张</th><th>借什么</th><th>落点</th><th>断处</th><th>等级</th></tr></thead><tbody><tr><td>亚当·斯密</td><td>分工受市场范围限制</td><td>判据</td><td>L1 容量／市场范围</td><td>现代分工还受技术与制度影响</td><td>C</td></tr><tr><td>科斯</td><td>企业边界由交易成本决定</td><td>判据</td><td>L7 协调成本 w_γ</td><td>交易成本难测</td><td>C</td></tr><tr><td>威廉姆森</td><td>资产专用性需要治理</td><td>判据</td><td>L4 锁定／2C</td><td>专用性度量主观</td><td>C</td></tr><tr><td>诺思</td><td>制度是博弈规则</td><td>判据</td><td>L4 与场域</td><td>制度质量口径不一</td><td>C</td></tr><tr><td>熊彼特</td><td>创造性破坏</td><td>机制名</td><td>L4 不可逆</td><td>时刻不可测</td><td>C</td></tr><tr><td>明斯基</td><td>稳定孕育不稳定</td><td>机制名</td><td>L3 反身</td><td>时点不可预言</td><td>C</td></tr><tr><td>凯恩斯</td><td>有效需求不足可致均衡失业</td><td>机制名</td><td>L3</td><td>宏观专用</td><td>C</td></tr><tr><td>科尔奈</td><td>软预算约束导致短缺</td><td>判据</td><td>L1／L6</td><td>体制变迁后失效</td><td>C</td></tr><tr><td>阿西莫格鲁</td><td>包容性／提取性制度决定长期增长</td><td>判据</td><td>L7／Θ</td><td>制度指数有争议</td><td>B</td></tr><tr><td>周黎安</td><td>晋升锦标赛激励官员</td><td>机制名</td><td>L7／Θ</td><td>后期修正多</td><td>C</td></tr><tr><td>沃勒斯坦</td><td>核心—半边缘—边缘的世界体系</td><td>判据</td><td>错位 ch7 的 κ</td><td>难被否证</td><td>C</td></tr><tr><td>彭慕兰</td><td>大分流在十八世纪之后</td><td>判据</td><td>诠释的权衡 ch9</td><td>证据争议</td><td>C</td></tr><tr><td>布伦纳</td><td>农业阶级结构决定发展路径</td><td>判据</td><td>L7</td><td>以案例为主</td><td>C</td></tr><tr><td>李嘉图／斯拉法</td><td>地租与利润的分割</td><td>比值 r/π</td><td>错位 ch5</td><td>两部门假设强</td><td>C</td></tr><tr><td>韦伯</td><td>新教伦理与资本主义精神</td><td>机制名</td><td>叙事与规范</td><td>争议大</td><td>C</td></tr><tr><td>涂尔干</td><td>分工产生有机团结；失范</td><td>判据</td><td>L7</td><td>概念不可测</td><td>C</td></tr><tr><td>齐美尔</td><td>社会距离</td><td>判据</td><td>L3</td><td>难量化</td><td>C</td></tr><tr><td>滕尼斯</td><td>共同体与社会两种结合</td><td>判据</td><td>L5</td><td>类型学非测量</td><td>C</td></tr><tr><td>帕森斯</td><td>结构功能（AGIL）</td><td>判据</td><td>L1</td><td>难证伪</td><td>C</td></tr><tr><td>默顿</td><td>显功能／潜功能；自证预言</td><td>机制名</td><td>L3 ρ</td><td>自证预言已被反身吸收</td><td>C</td></tr><tr><td>戈夫曼</td><td>前台／后台；框架</td><td>机制名</td><td>讲述</td><td>隐喻难量化</td><td>C</td></tr><tr><td>伯格与卢克曼</td><td>制度化的社会建构</td><td>机制名</td><td>L3</td><td>相对主义风险</td><td>C</td></tr><tr><td>加芬克尔</td><td>索引性</td><td>判据</td><td>L6</td><td>不可编码</td><td>C</td></tr><tr><td>拉斯韦尔</td><td>政治：谁得到什么</td><td>判据</td><td>L7</td><td>过泛</td><td>C</td></tr><tr><td>达尔</td><td>多元权力</td><td>判据</td><td>场域</td><td>忽略结构</td><td>C</td></tr><tr><td>李普哈特</td><td>共识民主的多种制度</td><td>判据</td><td>选择的三角</td><td>样本偏欧洲</td><td>C</td></tr><tr><td>米格代尔</td><td>强社会与弱国家</td><td>判据</td><td>场域／Γ</td><td>以案例为主</td><td>C</td></tr><tr><td>亨廷顿</td><td>制度化与参与</td><td>判据</td><td>L4／秩序</td><td>规范化</td><td>C</td></tr><tr><td>福山</td><td>信任与政治秩序</td><td>判据</td><td>L7 协调</td><td>文化解释</td><td>C</td></tr><tr><td>阿伦特</td><td>极权主义与孤独</td><td>机制名</td><td>L3／权力</td><td>不可测</td><td>C</td></tr><tr><td>皮亚杰</td><td>认知发展阶段</td><td>判据</td><td>学习路径</td><td>阶段界线</td><td>C</td></tr><tr><td>维果茨基</td><td>最近发展区与支架</td><td>判据</td><td>学习路径</td><td>难测</td><td>C</td></tr><tr><td>班杜拉</td><td>观察学习</td><td>机制名</td><td>讲述与模仿</td><td>实验人工化</td><td>C</td></tr><tr><td>卡尼曼与特沃斯基</td><td>启发式与偏差</td><td>判据</td><td>容量／选择</td><td>可复制性有争议</td><td>B</td></tr><tr><td>吉仁泽</td><td>生态理性：启发式在环境里是理性的</td><td>判据</td><td>容量／环境</td><td>「环境」定义依赖</td><td>C</td></tr><tr><td>塞利格曼</td><td>习得性无助</td><td>机制名</td><td>L4 锁定</td><td>动物模型外推</td><td>C</td></tr><tr><td>杜威</td><td>做中学</td><td>判据</td><td>学习路径</td><td>难操作</td><td>C</td></tr><tr><td>布鲁纳</td><td>螺旋课程</td><td>判据</td><td>学习路径（一周一层）</td><td>实施难</td><td>C</td></tr><tr><td>奥苏贝尔</td><td>先行组织者</td><td>判据</td><td>概念拆解</td><td>依材料</td><td>C</td></tr><tr><td>布卢姆</td><td>掌握学习</td><td>判据</td><td>自测与进度</td><td>时间成本</td><td>B</td></tr><tr><td>布莱克与威廉</td><td>形成性评价</td><td>判据</td><td>练一练（即时反馈）</td><td>效应依实施</td><td>B</td></tr><tr><td>比约克</td><td>合意困难</td><td>判据</td><td>学习路径</td><td>效应依材料</td><td>B</td></tr><tr><td>拉斯韦尔 5W</td><td>谁说什么、向谁、何效果</td><td>判据</td><td>讲述</td><td>线性模型</td><td>C</td></tr><tr><td>香农与韦弗</td><td>传输模型</td><td>判据</td><td>码率</td><td>忽略意义</td><td>B</td></tr><tr><td>英尼斯</td><td>媒介的时间／空间偏向</td><td>判据</td><td>注意力三层</td><td>技术决定论</td><td>C</td></tr><tr><td>罗杰斯</td><td>创新扩散的 S 曲线</td><td>判据</td><td>裂图 的 S 曲线</td><td>个体差异被抹平</td><td>B</td></tr><tr><td>哥德尔</td><td>系统内存在不可证命题</td><td>判据</td><td>L2／L6</td><td>不许拿来论证社会相对主义（PROGRAM 第五）</td><td>C</td></tr><tr><td>图灵</td><td>停机不可判定</td><td>判据</td><td>L6</td><td>类比滥用</td><td>C</td></tr><tr><td>诺特</td><td>对称与守恒</td><td>判据</td><td>同构（守恒与对称）</td><td>已在同构论文里标 B</td><td>B</td></tr><tr><td>贝叶斯</td><td>先验→后验</td><td>判据</td><td>诠释的四层置信度</td><td>先验不可约</td><td>B</td></tr><tr><td>庞加莱</td><td>初值敏感</td><td>判据</td><td>L6 预测边界</td><td>不等于不可预测</td><td>B</td></tr><tr><td>玻尔兹曼</td><td>熵是状态的计数</td><td>判据</td><td>L4</td><td>统计解释</td><td>B</td></tr><tr><td>普朗克</td><td>能量量子化</td><td>判据</td><td>阈值</td><td>微观专用</td><td>B</td></tr><tr><td>威耳逊</td><td>重整化群：尺度变换</td><td>判据</td><td>区分的连续极限；粗码四层</td><td>粗码已标「函子／比喻」</td><td>C</td></tr><tr><td>卡达诺夫</td><td>块自旋：粗粒化</td><td>判据</td><td>粗码四层；区分</td><td>类比</td><td>C</td></tr><tr><td>安德森</td><td>多者异也</td><td>判据</td><td>涌现的临界</td><td>不可定量</td><td>C</td></tr><tr><td>达尔文</td><td>变异＋选择</td><td>判据</td><td>复制子与选择</td><td>B</td></tr><tr><td>费雪</td><td>自然选择的基本定理</td><td>判据</td><td>选择强度 σ̃</td><td>B</td></tr><tr><td>汉密尔顿</td><td>亲缘选择 rB&gt;C</td><td>判据</td><td>代价归属 ν</td><td>B</td></tr><tr><td>特里弗斯</td><td>互惠利他</td><td>判据</td><td>对易共生</td><td>B</td></tr><tr><td>梅纳德·史密斯</td><td>演化稳定策略</td><td>判据</td><td>γ*=δ 的双稳</td><td>B</td></tr><tr><td>木村</td><td>中性演化与漂变</td><td>判据</td><td>L5 单样本</td><td>B</td></tr><tr><td>道金斯</td><td>模因：文化复制子</td><td>判据</td><td>第二种遗传</td><td>C</td></tr><tr><td>古尔德与列万廷</td><td>拱肩：非适应结构</td><td>判据</td><td>涌现／反例</td><td>C</td></tr><tr><td>布鲁克斯</td><td>人月神话：加人不线性提效</td><td>判据</td><td>L2 不可加</td><td>B</td></tr><tr><td>冯·诺依曼</td><td>存储程序体系</td><td>判据</td><td>抽象层级</td><td>B</td></tr><tr><td>迪杰斯特拉</td><td>分层与抽象</td><td>判据</td><td>四价位／抽象</td><td>B</td></tr><tr><td>塞麦尔维斯</td><td>洗手：干预先于机制</td><td>判据</td><td>守墓 ch4 的例子</td><td>B</td></tr><tr><td>科克伦</td><td>系统综述与效果评价</td><td>判据</td><td>证据分级</td><td>B</td></tr><tr><td>罗森鲍姆</td><td>倾向评分</td><td>判据</td><td>观察研究的因果</td><td>B</td></tr><tr><td>波斯塔</td><td>健壮性法则</td><td>判据</td><td>接口</td><td>C</td></tr></tbody></table>
+<h3>三处未接的外锚（已填入，题录待核）</h3>
+<p>把「缺漏」一节里三处未接的外锚写成可查的行；每条给三行借法（借哪条／边界／失效后果）。</p>
+<table><thead><tr><th>外锚</th><th>落点</th><th>接口</th><th>借来的可操作口径</th><th>三行借用</th><th>等级</th></tr></thead><tbody><tr><td>审计独立性／三线模型（内部审计、外部审计、管理层）</td><td>Γ 的组织分离</td><td>隔验（待核）</td><td>谁任命、谁付钱、谁能解雇——三问</td><td>借「独立性」这条判据；边界：那是机构审计，不是人物史料；失效后果：若史料只记任命书不记实际选任，组织分离仍不可操作（隔验第三轮就这样失败）</td><td>C</td></tr><tr><td>数据泄漏与独立测试集（机器学习复现研究）</td><td>Γ 的分布分离</td><td>隔验（待核）</td><td>同源材料＝泄漏；异源材料＝样本外</td><td>借「材料是否与结论同源」这一问；边界：那边有标注者，这里没有；失效后果：若史料可得性与结论方向相关，分布分离也会变成伪独立</td><td>C</td></tr><tr><td>ISO 2859 的 OC 曲线与检出概率（验收抽样）</td><td>c 的单缝容量</td><td>裂图（待核）</td><td>抽样量 n 与检出概率的曲线</td><td>借「每单位样本能检出什么」这个法定口径；边界：它面对批次，不是接缝；失效后果：若缝的核实不是随机抽取，OC 曲线不适用</td><td>C</td></tr></tbody></table>
+<div class="note">另有一条只借形状的：拜占庭容错 <code>n ≥ 3f+1</code> → Γ 的阈值形态。只借「独立性需要比例条件」这个形状；它是容错，不是求真。<br><b>这三行现在还是 C：题录未逐条核过原书。</b> 谁去核了，把题录补进 <code>docs/</code> 与本表，等级按核的结果改。</div></section><h2 class='parthead' style='border:0;padding:0;color:#b5651d;font-size:13px;letter-spacing:.08em'>用与教</h2><section class="sec read" id="s22"><h2>三条分支</h2>
+<p>对外接口 · 通俗降维 · 名言与流行说法。加一份概念拆解对照的预注册（下一节）。</p>
+<h3>一 · 对外接口：连接学术界、工程界、教育界</h3>
+<p><b>三张入口表</b>（都已存在，这里只做一张总入口）：</p>
+<ol><li><b>九问／十一步判定树</b>（真空球 附录E）：问九件事——谁被切、切法贵不贵（κ）；有没有反馈（ρ）；选择压多大（σ̃）；慢变量多慢（θ）；码能不能换（A）；操作共不共享状态（N）；有没有共同量度（M）；有没有新层（G）；谁付这笔账（w）。问不出，也能写 N/A，并说清第几问没过。</li><li><b>四价位与断裂探针</b>（同构 §2.3）：一条跨域声明先答四问——对象、态射、复合律是否一样、什么算等价；答不出就降档。</li><li><b>七种状态与三种精度</b>（对账 §2.2）：一条命题的处境是七种之一（成立、支持、部分、证伪、待检验、开放、撤回）；代理按三精度分校（计数、比值、判据）。</li></ol>
+<p><b>三种界面的读法</b>：</p>
+<ul><li><b>学术界</b>：先读「可核与可错」——这条断言能被打掉吗？阈值写了吗？第二张账（残差账）交了吗？</li><li><b>工程界</b>：先读四前提——有没有目标函数、搜索空间、预算与时钟、停止规则（《优化的边界》）；缺一即越界。</li><li><b>教育界</b>：先读四条读法（快读／普通／慢读／研究者四条路）；然后读「十三个常见误解」的四栏格式：哪里对／漏了什么／改成什么／例。</li></ul>
+<p><b>两条必须说的</b>：</p>
+<ul><li>接口是<b>引文接口</b>，原文改版会跟着失效（守墓 §28.5 反例一）。所以接口页要标引文版本日期；原文一改，接口就重写。</li><li>对外<b>不写件数</b>，只写指针。</li></ul>
+<h3>二 · 通俗降维：把体系整体翻译成生活语言</h3>
+<p><b>已存在的四本专题通俗</b>（两本通俗读本、两本科普）覆盖的是专题，不是总览；这一条的缺口是<b>体系总览的生活语言版</b>。</p>
+<p><b>规矩四条</b>：</p>
+<ol><li>一句一例：每句抽象话配一个具体人、一次具体事。</li><li>不引入新概念（等于偷加第七公设）；只用已有的六个提问与七条限度。</li><li>每句挂回卷章（可回查）。</li><li>报负迁移率：通俗版最容易出的事，是把比喻递给读者当证明（同构 §8.3：伴随档 60%、函子档 50%）。</li></ol>
+<p><b>格式照《只能选两样》ch11 的四栏</b>：哪里对／漏了什么／改成什么／例。表在下一段一并给。</p>
+<h3>三 · 名言与流行说法：不成理论但流行的说法</h3>
+<p><b>做法</b>：照守墓 ch28「旁支六域」的格式：每条只给「前提＋一句可核＋落位＋断裂条件」，一律标 C，不进主线否证线，不作证据，不预测。<b>借义不取立场</b>（守墓 ch28 引《周易·系辞》就写明「取其殊途同归，不取其占筮之说」）。</p>
+<p><b>纪律</b>：原文 A 级（有版本可查）；映射 C 级（本图的读法）；每条写断裂条件。</p>
+<div><input class="q" data-filter="tbq" placeholder="筛…"></div><table><thead><tr><th>流行说法</th><th>落在哪一卷</th><th>改成什么</th><th>例</th></tr></thead><tbody id="tbq"><tr><td>只要努力就来得及</td><td>错位的时间</td><td>先量两个时间：T_available 关上了，努力只改损失，不改来不来得及</td><td>手术后第三天回公司，不是不努力，是恢复期比假期长</td></tr><tr><td>记不住就是不用心</td><td>遗忘的边界</td><td>容量是硬约束：先问该丢什么，再问怎么记</td><td>一上午看三十个病人，记住的是谁最危险</td></tr><tr><td>只要把话说清楚，就不会吵了</td><td>诠释的权衡</td><td>先分层，再讲清：事实层要证据，诠释层谈意义</td><td>家属问为什么，医生答病理</td></tr><tr><td>重要的事就是质变</td><td>涌现的临界</td><td>用三标记量一量：序参量跃变、临界慢化、宏观更好用</td><td>一条街两年全换业态，未必上热搜，但确实不是原来那条街</td></tr><tr><td>数据不会骗人</td><td>六张账单的对账</td><td>先问三件事：谁定的口径、谁被漏掉、口径有没有变</td><td>同一份平均工资，税前税后含不含年终奖是三个故事</td></tr><tr><td>我全都要</td><td>选择的代价</td><td>三样里最多同时要两样；让出的那一样要问谁付账</td><td>装修又想便宜又想快又想好</td></tr><tr><td>划线是中立的</td><td>区分的语言</td><td>每条线都排除了一些人，而且被排除的人常常不知道</td><td>按成绩排座位，同时宣布了谁是前排的人</td></tr><tr><td>效率越高越好</td><td>优化的边界</td><td>先问四条：有目标函数吗、有搜索空间吗、有预算与时钟吗、有停止规则吗</td><td>没有退出条件的降糖、抗生素与停留时长</td></tr></tbody></table>
+<h3>名言重写：按「借什么」分三组，另加一栏「它不在说什么」</h3>
+<table><thead><tr><th>名言</th><th>借什么</th><th>借来做什么</th><th>它不在说什么</th></tr></thead><tbody><tr><td>「名不正，则言不顺」《论语·子路》</td><td>判据</td><td>先定义后使用（符号规范）</td><td>不是「正名就解决一切」；名与实仍可分离</td></tr><tr><td>「名可名，非常名」《老子》一章</td><td>判据</td><td>名字不是客体（同名不同物）</td><td>不是「不可知」；是可判但不可绑死</td></tr><tr><td>「天下同归而殊涂」《周易·系辞》</td><td>判据</td><td>同一笔账的多种截面</td><td>不是「殊途都能通」；要给探针</td></tr><tr><td>「吾生也有涯，而知也无涯」《庄子·养生主》</td><td>判据</td><td>有限性第一原理</td><td>不是「不必求知」；是先量时间再谈尽力</td></tr><tr><td>「没有免费的午餐」</td><td>判据</td><td>代价可外置但不会消失</td><td>不是「做什么都亏」；是要把两张账都写出来</td></tr><tr><td>「欲速则不达」《论语·子路》</td><td>判据</td><td>θ&gt;1 的迟滞：快决策追不上慢变量</td><td>不是「越慢越好」；是慢变量要动存量</td></tr><tr><td>「病来如山倒，病去如抽丝」</td><td>判据</td><td>降支与升支不重合（2C 带）</td><td>不是「病了就回不来」；回得来也慢</td></tr><tr><td>「由俭入奢易，由奢入俭难」《训俭示康》</td><td>例</td><td>不可逆的经典例</td><td>不是「节俭是德」；是换码成本</td></tr><tr><td>「刻舟求剑」《吕氏春秋》</td><td>例</td><td>标签滞后于变化</td><td>不是「古人蠢」；是标签是成本最低的记法</td></tr><tr><td>「掩耳盗铃」《吕氏春秋》</td><td>例</td><td>N/A 被记成 0</td><td>不是「自欺」；是「测不出就写不出」</td></tr><tr><td>「三人成虎」《战国策》</td><td>例</td><td>叙事重复改变被叙述者（ρ）</td><td>不是「谣言可怕」；是反身环</td></tr><tr><td>「盲人摸象」寓言</td><td>例</td><td>并列不排序（M=1）</td><td>不是「各说各话对」；是无共同量度时只能并列</td></tr><tr><td>「削足适履」《淮南子》</td><td>例</td><td>指标裁剪现实</td><td>不是「不要标准」；是先问指标失真</td></tr><tr><td>「温水煮青蛙」俗谚</td><td>例</td><td>没有预警窗口</td><td>不是「别怕慢」；是临界慢化</td></tr><tr><td>「物极必反」《吕氏春秋》</td><td>例</td><td>过阈值后符号反转（η 过 1）</td><td>不是「会反弹」；是账本翻面</td></tr><tr><td>「一鼓作气，再而衰，三而竭」《左传》</td><td>例</td><td>恢复时间与衰减</td><td>不是「势必竭」；是恢复曲线</td></tr><tr><td>「尽信书不如无书」《孟子·尽心下》</td><td>提醒</td><td>二手的等级审查（A/B/C）</td><td>不是「书都错」；是先问谁写、哪年、怎么取</td></tr><tr><td>「知己知彼」《孙子》</td><td>提醒</td><td>先看对方用哪把尺（置信度）</td><td>不是「情报万能」；是先定口径</td></tr><tr><td>「凡事预则立」《礼记·中庸》</td><td>提醒</td><td>预测要先写死（预注册）</td><td>不是「预测准」；是写死作废线</td></tr><tr><td>「不预则废」《礼记·中庸》</td><td>提醒</td><td>否证线先写</td><td>不是「不许改」；是改要留痕</td></tr></tbody></table>
+<h3>三条分支共用的一张表</h3>
+<table><thead><tr><th>分支</th><th>对谁</th><th>第一句话</th><th>禁止</th></tr></thead><tbody><tr><td>对外接口</td><td>学术界、工程界、教育界</td><td>「这条能被打掉吗？阈值在哪？」</td><td>写件数；把比喻当证明</td></tr><tr><td>通俗降维</td><td>普通读者</td><td>「一句话配一个人」</td><td>引入新概念；不挂回卷章</td></tr><tr><td>名言归类</td><td>教育、传播</td><td>「这句话哪里对、漏了什么、改成什么」</td><td>借立场；把流行说法当证据</td></tr></tbody></table>
+<h3>更多流行说法（三十条）</h3>
+<table><thead><tr><th>流行说法</th><th>落在哪一卷</th><th>改成什么</th><th>例</th></tr></thead><tbody><tr><td>「只要肯想办法，总有办法」</td><td>错位的时间</td><td>先量两个时间；关上了就谈降级，不谈冲刺</td><td>恢复期比假期长</td></tr><tr><td>「信息越多越好」</td><td>遗忘的边界</td><td>容量有限，先问该丢什么</td><td>一上午三十个病人</td></tr><tr><td>「多给年轻人机会就行了」</td><td>守墓</td><td>改的是四个把子里哪一个、谁付账</td><td>延迟专业化、资助人而非项目</td></tr><tr><td>「标准要高，执行要严」</td><td>裂图</td><td>标准是高还是唯一？谁在定这条线？</td><td>八股文是唯一合法格式</td></tr><tr><td>「进步就是不断优化」</td><td>优化的边界</td><td>有没有停止规则？有没有退出条件？</td><td>没有退出条件的降糖方案</td></tr><tr><td>「有了数据就能看清」</td><td>六张账单的对账</td><td>先问口径、问谁被漏掉、问口径变没变</td><td>同一份平均工资三个故事</td></tr><tr><td>「这是结构性问题」</td><td>守墓</td><td>说清是哪一个尺度（个人、学派、机构、国家）</td><td>只有两处有栏</td></tr><tr><td>「把话讲开就不吵了」</td><td>诠释的权衡</td><td>先分层：事实层要证据，诠释层谈意义</td><td>家属问「为什么」</td></tr><tr><td>「努力就有回报」</td><td>选择</td><td>看三样里让出哪一样，谁替你付账</td><td>装修三难</td></tr><tr><td>「我说的是事实」</td><td>同构的强度</td><td>那是什么呢：对象、态射、复合律、等价</td><td>两个「其实是一回事」</td></tr><tr><td>「这个是常识」</td><td>六张账单的对账</td><td>常识是还没算过账的东西</td><td>一条街换业态不算热搜</td></tr><tr><td>「现在人越来越浮躁」</td><td>注意力的主权</td><td>是预算被开采了，还是意志变弱了？</td><td>毫秒级触发钟</td></tr><tr><td>「机制体制问题」</td><td>轮换的让渡</td><td>是授权包太大，还是时滞太长？</td><td>兵权与诏令分开（121 例）</td></tr><tr><td>「技术会解决一切」</td><td>错位的时间</td><td>慢变量的位置决定谁排队、谁加价</td><td>产能以年记，价格以日计</td></tr><tr><td>「不忘初心」</td><td>启封</td><td>先问「原件」还在不在：回忆是重新加权，不是回放</td><td>同一笔支出当年叫「亏」</td></tr><tr><td>「要严惩造假」</td><td>线外的残余</td><td>先问解码器在不在，再问惩罚看得见看不见</td><td>必要的检验只能被单例否定</td></tr><tr><td>「换个思路就好了」</td><td>符号与定义</td><td>先问换的是哪一层：切法、成本、还是问题</td><td>换字段不换问题的三类</td></tr><tr><td>「我觉得这像…」</td><td>归约</td><td>像哪一档？给得出探针吗？</td><td>伴随 60% 的负迁移率</td></tr><tr><td>「多练就会了」</td><td>学习路径</td><td>练的是哪一层？先给能自己回答的问题</td><td>逐节自检问</td></tr><tr><td>「先把框架搭好」</td><td>区分的语言</td><td>框架是切法；切法有成本，先问切在哪</td><td>五种压缩损失</td></tr><tr><td>「经验就是财富」</td><td>遗忘的边界</td><td>经验是压缩过的码；旧码要花 2C 才能换</td><td>学新系统的重训钱</td></tr><tr><td>「要尊重历史」</td><td>谁在切时间轴</td><td>历史是一堆切线；先问谁在切、切口在哪</td><td>世界史前十占 69.7%</td></tr><tr><td>「大家都这么做」</td><td>选择的代价</td><td>一致性价 vs 准确度差：谁在收这笔钱</td><td>γ*=δ 的阈值</td></tr><tr><td>「我全都要」</td><td>选择的代价</td><td>三样里最多同时要两样；让出哪一样、谁付</td><td>便宜 + 快 = 天天返工</td></tr><tr><td>「让他冷静一下就好了」</td><td>启封</td><td>冷却只改一件事；还要显化与托底</td><td>三只乘子各改一样</td></tr><tr><td>「你太敏感了」</td><td>启封</td><td>先问击穿比 η 是多少：余数 ÷ 缓冲</td><td>缓冲耗尽的第七位</td></tr><tr><td>「只要公开透明就行」</td><td>守墓</td><td>公开只改信息，不改「谁任命、谁付钱、谁能解雇」</td><td>组织分离不可操作</td></tr><tr><td>「一切都会好的」</td><td>涌现的临界</td><td>判是不是相变看回不回得去</td><td>三标记中 0</td></tr><tr><td>「先立规矩再谈别的」</td><td>真空球</td><td>规矩是切法；先问切法有没有共同量度（M）</td><td>并列不排序</td></tr><tr><td>「这事很复杂，说不清」</td><td>领域的剖面</td><td>四问能压成四句话；压不出就先问瓶颈</td><td>二十领域八十字段</td></tr></tbody></table>
+<h3>名人名言（古今中外）</h3>
+<div class="note">做法：借义不取立场（守墓 ch28 引《周易·系辞》就写明「取其殊途同归，不取其占筮之说」）。原文 A 级；映射 C 级。每条只写它落在哪条限度上。</div>
+<table><thead><tr><th>名言</th><th>出处</th><th>落在哪条限度上</th><th>读法</th></tr></thead><tbody><tr><td>「天下同归而殊涂，一致而百虑」</td><td>《周易·系辞下》</td><td>L1 有限性</td><td>同一笔账的多种截面（守墓 ch28 的题记）</td></tr><tr><td>「名可名，非常名」</td><td>《老子》第一章</td><td>L2 无损不可能</td><td>名字是把手，抓的不是客体；同名不同物（启封 ch8 已引）</td></tr><tr><td>「名不正，则言不顺」</td><td>《论语·子路》</td><td>L6 测不出就写不出</td><td>标名先于推论（启封 ch8 已引）</td></tr><tr><td>「吾生也有涯，而知也无涯」</td><td>《庄子·养生主》</td><td>L1 有限性</td><td>启封 ch1 的题记：有限性第一原理</td></tr><tr><td>「自然喜欢把自己藏起来」</td><td>赫拉克利特 B123</td><td>L6</td><td>粗码的题记：量不出来就先承认</td></tr><tr><td>「会计当而已矣」</td><td>《孟子·万章下》</td><td>L7 账落在某人头上</td><td>裂图的题记：两本账</td></tr><tr><td>「三十年河东，三十年河西」</td><td>民间说法</td><td>L4 不可逆</td><td>迟滞／周期：回来了，但路径不同</td></tr><tr><td>「刻舟求剑」</td><td>《吕氏春秋》</td><td>L3 反身</td><td>世界变了，标记不动：标签滞后</td></tr><tr><td>「掩耳盗铃」</td><td>《吕氏春秋》</td><td>L6</td><td>不记 N/A 反记 0</td></tr><tr><td>「盲人摸象」</td><td>佛经寓言</td><td>L3/L6</td><td>每一摸都真，合起来是并列（M=1）</td></tr><tr><td>「削足适履」</td><td>《淮南子》</td><td>L7</td><td>用指标裁剪现实：指标失真</td></tr><tr><td>「三人成虎」</td><td>《战国策》</td><td>L3</td><td>叙事的重复改变被叙述者</td></tr><tr><td>「温水煮青蛙」</td><td>俗谚</td><td>L6</td><td>最危险的误读不是错了，是没有预警窗口（临界慢化）</td></tr><tr><td>「一鼓作气，再而衰，三而竭」</td><td>《左传》</td><td>L4</td><td>衰减与恢复时间</td></tr><tr><td>「物极必反」</td><td>《吕氏春秋》</td><td>L4</td><td>过阈值后符号反转</td></tr><tr><td>「欲速则不达」</td><td>《论语·子路》</td><td>L4</td><td>θ&gt;1 的迟滞：快决策追不上慢变量</td></tr><tr><td>「知其不可为而为之」</td><td>《论语·宪问》</td><td>L6</td><td>知道量程在哪，照做但标 C</td></tr><tr><td>「不见舆薪」</td><td>《孟子·梁惠王上》</td><td>L1</td><td>看得见大处看不见小处：分辨率的选择性</td></tr><tr><td>「必也正名乎」</td><td>《论语·子路》</td><td>L6</td><td>符号规范：先定义后使用</td></tr><tr><td>「名者，实之宾也」</td><td>《庄子·逍遥游》</td><td>L2</td><td>名字是客，实是主</td></tr><tr><td>「万物并作，吾以观复」</td><td>《老子》第十六章</td><td>L4</td><td>循环与不重复：螺旋不是周期</td></tr><tr><td>「大巧若拙」</td><td>《老子》第四十五章</td><td>L2</td><td>最好的压缩看起来简单（粗码）</td></tr><tr><td>「以约失之者鲜矣」</td><td>《论语·里仁》</td><td>L2</td><td>约束与约简</td></tr><tr><td>「心中有数」</td><td>俗语</td><td>L6</td><td>先有判据，再谈数字</td></tr><tr><td>「吃一堑，长一智」</td><td>俗谚</td><td>L3</td><td>经验通过失真被编码</td></tr><tr><td>「规矩是死的，人是活的」</td><td>俗谚</td><td>L6</td><td>规则与阈值都是约定，不是自然律</td></tr><tr><td>「他说他的，我做我的」</td><td>网络俗语</td><td>同构的强度</td><td>两套读法并列（S5 的日常版）</td></tr><tr><td>「病来如山倒，病去如抽丝」</td><td>俗谚</td><td>L4/L3</td><td>降支与升支不重合（2C 带）</td></tr><tr><td>「由俭入奢易，由奢入俭难」</td><td>司马光《训俭示康》</td><td>L4</td><td>不可逆的经典例</td></tr><tr><td>「前事不忘，后事之师」</td><td>《战国策·赵策》</td><td>L5</td><td>单样本的归纳风险</td></tr><tr><td>「尽信书不如无书」</td><td>《孟子·尽心下》</td><td>L6</td><td>二手的等级审查</td></tr><tr><td>「世界上没有免费的午餐」</td><td>经济学俗谚</td><td>L1/L7</td><td>代价可外置但不会消失（没有免费）</td></tr><tr><td>「所有的模型都是错的」</td><td>统计界俗语</td><td>L2</td><td>无损不可能；模型必有损</td></tr><tr><td>「幸存者偏差」</td><td>统计学俗名</td><td>L6</td><td>不被计数的那些样本</td></tr><tr><td>「帕金森定律：工作会膨胀到填满所有可用时间」</td><td>帕金森</td><td>L1</td><td>预算决定粒度（k 的上限）</td></tr><tr><td>「奥卡姆剃刀：如无必要，勿增实体」</td><td>奥卡姆</td><td>L2</td><td>压缩的损失要写出来</td></tr><tr><td>「麦特卡夫定律：网络价值随节点数平方增长」</td><td>梅特卡夫</td><td>L1</td><td>平方律与网络（粗码 L1 平方标度）</td></tr><tr><td>「康威定律：系统映出组织」</td><td>康威</td><td>L3</td><td>关系图即结构（裂图 层图）</td></tr><tr><td>「波斯特尔定律：发送上要保守，接收上要宽容」</td><td>波斯特尔</td><td>L6</td><td>接口的两侧不对称</td></tr><tr><td>「汉隆剃刀：能用无知解释的就别归恶意」</td><td>汉隆</td><td>L3</td><td>反身前的归因检查</td></tr><tr><td>「帕累托原则：八成的结果来自两成的原因」</td><td>帕累托</td><td>L2</td><td>压缩比：长尾</td></tr><tr><td>「黑天鹅：极少数事件决定结果」</td><td>塔勒布</td><td>L6</td><td>尾部风险不用均值</td></tr><tr><td>「灰犀牛：明显而被忽略的威胁」</td><td>典型</td><td>L4</td><td>慢变量与临界</td></tr><tr><td>「房间里的大象」</td><td>俗谚</td><td>L6</td><td>不得计入的部分（Cap 之外）</td></tr><tr><td>「薛定谔的猫」</td><td>物理比喻</td><td>L6</td><td>比喻只能用来提问（四价位最低档）</td></tr><tr><td>「测不准」</td><td>物理俗译</td><td>L6</td><td>误读例：不是测不准，是共轭量有界</td></tr><tr><td>「熵增不可逆」</td><td>热力学俗语</td><td>L4</td><td>时间箭头；误用为「社会一定有熵增」要拦</td></tr><tr><td>「格局打开」</td><td>网络俗语</td><td>尺层</td><td>判据不是眼界的形容词；问挂哪条限度</td></tr><tr><td>「别问我，我只是执行」</td><td>组织俗语</td><td>L7</td><td>命名、解释、执行分开后账没有一处能看全</td></tr><tr><td>「事情在变好之前会变坏」</td><td>俗谚</td><td>L4</td><td>迟滞的谷底（J 曲线）</td></tr><tr><td>「先定事后定人」</td><td>管理学俗语</td><td>L6</td><td>阈值先声明（PROTOCOL 三条）</td></tr><tr><td>「让数据说话」</td><td>商业俗语</td><td>L6</td><td>数据不会说口径</td></tr><tr><td>「多算一步」</td><td>俗语</td><td>四把尺</td><td>每加一步要问它落在哪一条</td></tr><tr><td>「说一千道一万，不如一个案例」</td><td>俗语</td><td>概念拆解</td><td>一句一例的学习原则</td></tr><tr><td>「凡事预则立」</td><td>《礼记·中庸》</td><td>结构化</td><td>预测必须先写死</td></tr><tr><td>「知己知彼」</td><td>《孙子》</td><td>L5/L3</td><td>先看对方用什么尺（置信度）</td></tr><tr><td>「不预则废」</td><td>《礼记·中庸》</td><td>预注册</td><td>否证线先写</td></tr><tr><td>「人无远虑，必有近忧」</td><td>《论语·卫灵公》</td><td>L4</td><td>慢变量与迟滞</td></tr><tr><td>「欲穷千里目，更上一层楼」</td><td>王之涣</td><td>生长链</td><td>一周一层（学习路径）</td></tr></tbody></table></section><section class="sec read" id="s23"><h2>常见问题</h2>
+<h3>1. 这张图是谁做的、是什么？</h3>
+<p>它是本系列各卷的<b>归并地图</b>，一份新作，等级 C（构造）。只做三件事：认出一笔账、把各卷的说法归成特例或同义、把缺的格子标出来。不改任何已发布原文。</p>
+<h3>2. 为什么叫「一炉」，而不是许多个理论？</h3>
+<p>因为三套写法对成了同一笔账：粗码的泛函、真空球的基模型与九条理想化、启封的两条原理。逐项对：五对对得上，两项落空，两项部分。判据是压缩比（三套压成一笔账）、统一度（六簇同物异名各一条归约句）、可迁移性（新领域能填进同一张表）。</p>
+<h3>3. 它和《真空球》的七区表是什么关系？</h3>
+<p>两表分工不同。七区表是四轴加四开关的<b>落点表</b>，回答「一个案例落在哪一区」；本图的阈值立方只画三条比值的余量，回答「哪条阈值先过线、开了哪种机制」。<b>两表不互相替代</b>，判定仍照十一步判定树。</p>
+<h3>4. 为什么不能写「由公设导出某卷」？</h3>
+<p>真空球 §0.5 写死了：「反向分类，不是导出」「任何写作里出现『由此导出某书』的句式，按错处理」。所以本图只写「某卷的某个量是这一步的截面（等级、探针见下）」。</p>
+<h3>5. 同一个字母几卷里意思不一样，怎么办？</h3>
+<p>字母是卷内的局部名，各卷在使用前定义好就行，本图不给跨卷避让立规矩。「符号与定义」一节给四张表：撞名（同名不同物）、借用（已传播的同义）、同物异名（一物多名）、约定阈值。<b>撞了要标，不要用一个字母把两卷的量并起来算。</b></p>
+<h3>6. 缺的三个格子（Γ、c、约定阈值）是真缺口吗？</h3>
+<p>不全是。<b>Γ 与 c 落在同一层</b>（场域与容量；粗码泛函里场域是外生的，<code>c</code> 是未测的）；<b>约定阈值根本不该找源</b>，是第三类对象（源在判决规则里）。所以是「一层没形式化＋一个量没测＋一类约定」。</p>
+<h3>7. 四把尺为什么只判不打分？</h3>
+<p>真→善→美在《守墓》ch4—6 与《注意力的主权》ch24—25 是有序的判据，不是三个并排的形容词；《守墓》25.7 已让出「把真善美当现成尺子」的资格。《守墓》§28 又写死「六量×一序并排不配」。所以四把尺只给有序判断与理由，两层不互算。</p>
+<h3>8. 我第一次看，从哪开始？</h3>
+<p>按「三种人三条路」：第一次来，读「三十秒版 → 一炉：一笔账 → 七条限度 → 缺漏」；要核对的，读「派生量表 → 归约 → 符号与定义 → 引文快照」；要用的，读「生长链 → 三条分支 → 概念拆解 → 评估表」。</p>
+<h3>9. 我看到一句话，怎么核？</h3>
+<p>三步：① 在表里找它的量或限度；② 顺「出处」回那一卷的那一章；③ 看引文快照日期是不是早于原文最近一次改版。附录里有一张复核清单，逐条列了要核的原文位置。</p>
+<h3>10. 为什么有些数只标 C？</h3>
+<p>因为结论强度不超过证据强度。C 是「稀疏、构造或思辨」：要么没有数据，要么是读法。C 级只作方向，不带小数。</p>
+<h3>11. 这张图什么时候会过期？</h3>
+<p>原文改版的时候。接口是引文接口（守墓 §28.5 反例一），原文一改，对应那一条就失效；页面顶部和页脚都有引文快照日期。改版后要重核附录里的复核清单，再重生成。</p>
+<h3>12. 怎么改这张图？</h3>
+<p>改源，不改 HTML：正文改 <code>_series/atlas/src/*.md</code>，表改 <code>_series/atlas/atlas.json</code>；然后跑生成器与校验器。校验会拦禁词、件数、外链、缺锚点、限度引用错。</p>
+<div class="note"><b>如遇到本图与原卷冲突</b>：以原文为准。本图不主张自己更对。</div></section><h2 class='parthead' style='border:0;padding:0;color:#b5651d;font-size:13px;letter-spacing:.08em'>卷</h2><section class="sec read" id="s24"><h2>卷目：每卷的一句限度句</h2>
+<p>这不是书目介绍：每行只记「这一卷把哪条限度写成了什么」，以及它给出的量。等级与登记行数以各卷原文为准。</p>
+<div><input class="q" data-filter="tbw" placeholder="筛…"></div><table><thead><tr><th>卷</th><th>类</th><th>挂哪条限度</th><th>它出的限度句</th><th>它给的量</th></tr></thead><tbody id="tbw"><tr><td>错位的时间</td><td>书</td><td>L4</td><td>多时钟对不齐是永久的；超过系统半衰期的干预无法归因</td><td>Θ、I、κ、V、τ、T_policy</td></tr><tr><td>遗忘的边界</td><td>书</td><td>L1</td><td>容量有限则必须丢；只主张同约束，不主张同构</td><td>信息瓶颈、容量—干扰曲线、多时间尺度</td></tr><tr><td>区分的语言</td><td>书</td><td>L2</td><td>区分有成本；阈值不是世界属性；连续不是无限精细</td><td>二次型、λ₂/λₙ、R=λₙ/λ₂、两临界点</td></tr><tr><td>选择的代价</td><td>书</td><td>L1</td><td>完备、可组合、可传递至多取二；三角是价目表不是定律</td><td>C-A-T、ψ</td></tr><tr><td>诠释的权衡</td><td>书</td><td>L6</td><td>诠释＝给竞争命题分配置信度；统摄是定位不是合并</td><td>四层置信度、坐标图</td></tr><tr><td>涌现的临界</td><td>书</td><td>L3</td><td>判是不是相变看回不回得去；效力与复杂度成反比</td><td>三标记、五步流程</td></tr><tr><td>只能选两样</td><td>读本</td><td>L1</td><td>六核心的日常版：同一把尺子量生活</td><td>六核心、十三个误解</td></tr><tr><td>心灵的分岔</td><td>科普</td><td>L3</td><td>每个流派让出什么</td><td>六次划线</td></tr><tr><td>热点的账单</td><td>读本</td><td>L6</td><td>六把尺子量一个热点；口径先问</td><td>诊断卡</td></tr><tr><td>注意力的主权</td><td>科普</td><td>L7</td><td>注意力是预算不是意志；付出与被计量是两本账</td><td>两本账、三层、主权五原则</td></tr><tr><td>粗码</td><td>论外·双子</td><td>L1</td><td>两条原理＋四接触面；六个提问坐在一个泛函上</td><td>泛函 J、v*、k*、2C、γ*=δ、ν&lt;0、Dyn</td></tr><tr><td>裂图</td><td>论外·双子</td><td>L1</td><td>账天生两本，对不上不会消失只会换地方</td><td>L=Vol/Cap、k≤2√c、λ₂、捷径捕获率</td></tr><tr><td>真空球</td><td>纲领</td><td>L6</td><td>把理想一条条抽掉；反向分类，不是导出</td><td>四轴四开关、七区、B1/B2 空格</td></tr><tr><td>守墓</td><td>纲领</td><td>L7</td><td>先验固化；真→善→美有序；六量×一序不互配</td><td>seal/be/force、Δt、权力两成分</td></tr><tr><td>启封</td><td>纲领</td><td>L4</td><td>只有两条原理：有限性、重建性</td><td>Ψ̂、χ、η、三只乘子</td></tr><tr><td>术语的账单</td><td>论文</td><td>L2</td><td>能数不等于能判</td><td>四问、账格</td></tr><tr><td>谁在切时间轴</td><td>论文</td><td>L5</td><td>分期是切线；交叉曲线是恒等式</td><td>边界年、模板复制、排他性</td></tr><tr><td>线外的残余</td><td>论文</td><td>L6</td><td>解码器是恢复的必要条件</td><td>必要条件检验（18/0）</td></tr><tr><td>湘中驿道体系</td><td>论文</td><td>L5</td><td>三种距离不可混算</td><td>GEPF 三层、交易额／支出</td></tr><tr><td>轮换的让渡</td><td>论文</td><td>L4</td><td>授权包而非 τ 决定失控</td><td>官制编码库、融合线</td></tr><tr><td>被点燃的生态</td><td>论文</td><td>L6</td><td>三标记可能不可判定</td><td>五种口径两个方向</td></tr><tr><td>优化的边界</td><td>论文</td><td>L6</td><td>四前提缺一即越界；停止规则越界最重</td><td>四前提、四出口</td></tr><tr><td>容量的三个代理</td><td>论文</td><td>L1</td><td>容量不是单向保护</td><td>三个槽位代理</td></tr><tr><td>领域的剖面</td><td>论文</td><td>L6</td><td>越写不出，代价越落在不在场者</td><td>四问、可写性</td></tr><tr><td>同构的强度</td><td>论文</td><td>L2</td><td>四价位；负迁移不随强度单调</td><td>四价位、断裂探针</td></tr><tr><td>记忆的锚点</td><td>论文</td><td>L6</td><td>死于记不住哪条是真的，不是死于存不下</td><td>三层架构、锚点</td></tr><tr><td>锚点的下限</td><td>论文</td><td>L6</td><td>架构有准入条件，不是更先进</td><td>覆盖率交叉点</td></tr><tr><td>开明君主与两层竞争</td><td>论文</td><td>L7</td><td>便宜是同名不同物：单位被换了</td><td>重放—判断价差、双层</td></tr><tr><td>接缝不在奇点</td><td>论文</td><td>L6</td><td>越叫根本的冲突，越没有实验接触</td><td>四类账目、纲领覆盖</td></tr><tr><td>六张账单的对账</td><td>论文</td><td>L6</td><td>六核心不是六个并列的词，是五层</td><td>七种状态、三种精度、五尺度</td></tr><tr><td>隔验</td><td>连接件</td><td>L6</td><td>验证者与被验证者是不是同一批人</td><td>纠错穿透率 Γ、四档作废</td></tr></tbody></table>
+<h3>限度与卷的对照</h3>
+<table><thead><tr><th>限度</th><th>做功的卷</th></tr></thead><tbody><tr><td>L1 有限性</td><td>遗忘的边界、选择的代价、容量的三个代理、错位的时间</td></tr><tr><td>L2 无损不可能</td><td>区分的语言、同构的强度、术语的账单</td></tr><tr><td>L3 反身</td><td>错位的时间（5.10）、守墓、注意力的主权、热点的账单</td></tr><tr><td>L4 不可逆</td><td>涌现的临界、错位的时间（7.5）、裂图、守墓、启封</td></tr><tr><td>L5 单样本不可摊销</td><td>六张账单的对账、谁在切时间轴、领域的剖面</td></tr><tr><td>L6 测不出就写不出</td><td>对账、领域的剖面、线外的残余、锚点的下限、被点燃的生态</td></tr><tr><td>L7 账落在某人头上</td><td>守墓、轮换的让渡、热点的账单、错位的时间</td></tr></tbody></table>
+<h3>读法</h3>
+<ul><li><b>一卷可能挂多条限度</b>：表里写的是「主限度」；真实的是「一件多链」（真空球 §4.11 的落位表：一部分有可入表的边界机制，一部分是载体，记 N/A）。<b>不要一件一区</b>。</li><li><b>载体不是案例</b>：《只能选两样》《容量的三个代理》《领域的剖面》《同构的强度》是载体（导览、方法、清单），没有边界事件，记 N/A 是对的。</li><li><b>不要用一卷的一个词去量另一卷</b>：撞名（同名不同物）与同物异名（一物多名）都登记在「符号与定义」一节。</li></ul>
+<h3>三条要提醒自己的</h3>
+<ol><li><b>各卷的等级是各卷自己给的</b>；本图只搬运，不升级。</li><li><b>各卷的否证线在原文里</b>，本图不替它改；要看「什么情况下它算错」，回原卷。</li><li><b>一节一句断言 + 一个指针</b>：这张图不做第二正文。</li></ol>
+</section><section class="sec read" id="s25"><h2>卷与卷的邻接</h2>
+<p>「各篇之间的关系」不是靠印象说的，写成边：<b>两卷共享同一个量、同一个机制或同一条限度</b>。下表十条边，每条给共享物与出处。</p>
+<table><thead><tr><th>边</th><th>共享物</th><th>出处</th></tr></thead><tbody><tr><td>粗码 ↔ 真空球</td><td>同一笔账的三项与九条理想化；κ、θ、σ̃、ρ 的写法</td><td>真空球 §1.5；粗码 附录A</td></tr><tr><td>粗码 ↔ 区分的语言</td><td>同一算子 <code>L(A)</code>；二次型；<code>β₁＝α/λₙ</code>、<code>β₂＝α/λ₂</code></td><td>粗码 A.7；区分 定理16.1—18.2</td></tr><tr><td>粗码 ↔ 裂图</td><td><code>λ₂</code> 的用法；容量与接缝；<code>k ≤ 2√c</code> 与 <code>k*</code></td><td>粗码 A.7；裂图 DERIVATION</td></tr><tr><td>真空球 ↔ 裂图</td><td>同一负载比（<code>κ</code> 与 <code>L=Vol/Cap</code>）；同一把 λ₂</td><td>真空球 §2.1；裂图 公理1</td></tr><tr><td>真空球 ↔ 守墓</td><td>六分量→六核心（六行里五行 C、第六行构造）；相图下界 S5</td><td>守墓 §25.4</td></tr><tr><td>错位的时间 ↔ 守墓</td><td>评价权俘获 Φ 与评价权三装置；「定义权」家族</td><td>错位 5.10；守墓 ch14、ch16</td></tr><tr><td>错位的时间 ↔ 选择的代价</td><td><code>τ=T_min/T_available</code> 与 <code>θ</code> 同形；三角的「让出」</td><td>选择 附录A 命题A.2</td></tr><tr><td>启封 ↔ 守墓</td><td>对偶轴：固化极与重建极；<code>seal</code> 是 <code>σ</code> 的经验读数</td><td>启封 ch4、THEORY 命题2</td></tr><tr><td>裂图 ↔ 注意力的主权</td><td>两本账（Vol／Cap）与 <code>Vol_att／Cap_att</code></td><td>注意力 记号处（明写借第 2 章）</td></tr><tr><td>线外的残余 ↔ 记忆的锚点 ↔ 同构</td><td>解码器／硬日志锚点／检索层（锚点家族）</td><td>三卷各自章节；见「同物异名」</td></tr><tr><td>六张账单的对账 ↔ 各卷</td><td>126 条命题的七种状态、三种精度、五个尺度</td><td>对账 §2、附录A</td></tr><tr><td>接缝不在奇点 ↔ 粗码</td><td>见 / 跟上 两个核心；「接缝」这个词本身</td><td>接缝 ch 引粗码；粗码 A.1 的切法</td></tr><tr><td>优化的边界 ↔ 真空球</td><td>四前提（目标／空间／预算／停止）与九问；停止规则</td><td>优化 摘要；真空球 附录E</td></tr><tr><td>优化的边界 ↔ 涌现的临界</td><td>停止规则＝临界门槛</td><td>优化 ch；涌现 三标记</td></tr><tr><td>心灵的分岔 ↔ 只能选两样</td><td>六核心的两个入口（提问装置与日常版）</td><td>只能选两样 前言</td></tr><tr><td>心灵的分岔 ↔ 守墓</td><td>流派「让出」与真善美的序</td><td>守墓 ch4—6</td></tr><tr><td>谁在切时间轴 ↔ 湘中驿道体系</td><td>切线／边界年与地名／制度的切法</td><td>两卷 数据与口径</td></tr><tr><td>容量的三个代理 ↔ 记忆的锚点 ↔ 锚点的下限</td><td>容量与代理；覆盖率与锚点</td><td>三卷 摘要</td></tr><tr><td>开明君主与两层竞争 ↔ 轮换的让渡</td><td>执行与方向；价目表与授权包</td><td>两卷 摘要</td></tr><tr><td>被点燃的生态 ↔ 涌现的临界</td><td>三标记与「不可判定」</td><td>生态 §5；涌现 ch2、18.5</td></tr><tr><td>同构的强度 ↔ 区分的语言</td><td>压缩五步与四价位；同构的四个价位</td><td>同构 §2.3；区分 ch2</td></tr><tr><td>术语的账单 ↔ 领域的剖面</td><td>同一套四问（瓶颈／置换／可写性／承担者）</td><td>两卷 §2</td></tr><tr><td>六张账单的对账 ↔ 全部</td><td>一百二十六条、七种状态、三种精度、五尺度</td><td>对账 §2、附录A</td></tr></tbody></table>
+<h3>怎么读这张邻接表</h3>
+<ul><li>一边就是一条<b>可以回原文核对的共享物</b>；没有共享物的，不画边（比如两本通俗读本之间不画）。</li><li>边不等于等价：共享物要按价位读（见「归约」）。</li><li><b>不要从邻接推因果</b>：邻接只说「同一样东西在两卷都出现」，不说谁先谁后。</li></ul>
+</section><section class="sec read" id="s26"><h2>覆盖审计：全卷在图里出现在哪几处</h2>
+<p>一张表看「每一卷都被用到」：挂哪条限度、在生长链第几步、六核心给谁做功、在哪几条邻接边上、在哪条外部接口上。</p>
+<table><thead><tr><th>卷</th><th>限度</th><th>生长步</th><th>六核心</th><th>邻接（与谁）</th><th>外部接口</th></tr></thead><tbody><tr><td>错位的时间</td><td>L4</td><td>5、6</td><td>选择·讲述·临界</td><td>守墓·选择·裂图·驿道</td><td>卡斯特 κt；皮凯蒂 r&gt;g</td></tr><tr><td>遗忘的边界</td><td>L1</td><td>1、2</td><td>记住·看见</td><td>容量代理·锚点·下限</td><td>信息瓶颈</td></tr><tr><td>区分的语言</td><td>L2</td><td>3</td><td>看见·临界</td><td>粗码·裂图·涌现</td><td>索绪尔；诺特</td></tr><tr><td>选择的代价</td><td>L1</td><td>2、3</td><td>选择</td><td>粗码·错位·官制</td><td>阿罗；CAP</td></tr><tr><td>诠释的权衡</td><td>L6</td><td>7</td><td>讲述</td><td>对账·同构</td><td>库恩；吉尔兹</td></tr><tr><td>涌现的临界</td><td>L4</td><td>3、4</td><td>临界</td><td>区分·裂图·错位·生态</td><td>朗道；伊辛；渗流</td></tr><tr><td>只能选两样</td><td>L1</td><td>—</td><td>六核心（六卷全）</td><td>分岔</td><td>通俗分支</td></tr><tr><td>心灵的分岔</td><td>L3</td><td>5</td><td>讲述</td><td>只能选两样·守墓</td><td>库恩</td></tr><tr><td>热点的账单</td><td>L6</td><td>5</td><td>看见·选择</td><td>注意力·守墓</td><td>议程设置</td></tr><tr><td>注意力的主权</td><td>L7</td><td>6</td><td>讲述·选择</td><td>裂图（Vol/Cap）·错位</td><td>麦克卢汉</td></tr><tr><td>粗码</td><td>L1</td><td>1—5</td><td>六核心全部</td><td>区分·裂图·真空球·接缝</td><td>率失真（Shannon）</td></tr><tr><td>裂图</td><td>L1</td><td>3、4、6</td><td>临界·选择</td><td>粗码·注意力·真空球</td><td>兰彻斯特；Cheeger</td></tr><tr><td>真空球</td><td>L6</td><td>3、4</td><td>临界</td><td>守墓·启封·各卷</td><td>概率；势博弈</td></tr><tr><td>守墓</td><td>L7</td><td>5、7</td><td>讲述·选择</td><td>启封（对偶）·错位·注意力</td><td>默顿；普朗克</td></tr><tr><td>启封</td><td>L4</td><td>7</td><td>记住·讲述</td><td>守墓（对偶）</td><td>重构记忆（Bartlett）</td></tr><tr><td>术语的账单</td><td>L2</td><td>1</td><td>看见</td><td>容量代理·同构</td><td>无</td></tr><tr><td>谁在切时间轴</td><td>L5</td><td>3</td><td>看见·讲述</td><td>驿道·守墓</td><td>哈佛中国史（切线）</td></tr><tr><td>线外的残余</td><td>L6</td><td>3</td><td>记住</td><td>锚点·同构</td><td>解码器（前置闸）</td></tr><tr><td>湘中驿道体系</td><td>L5</td><td>3、4</td><td>跟上</td><td>错位·遗忘的边界·分期</td><td>施坚雅（区域体系）</td></tr><tr><td>轮换的让渡</td><td>L4</td><td>3、4</td><td>选择</td><td>选择的代价·开明君主</td><td>周黎安</td></tr><tr><td>被点燃的生态</td><td>L6</td><td>4</td><td>临界</td><td>涌现·错位</td><td>罗杰斯（创新扩散）</td></tr><tr><td>优化的边界</td><td>L6</td><td>4</td><td>选择·临界</td><td>真空球（九问）·涌现</td><td>西蒙（有限理性）</td></tr><tr><td>容量的三个代理</td><td>L1</td><td>1、2</td><td>记住</td><td>遗忘的边界·对账</td><td>无</td></tr><tr><td>领域的剖面</td><td>L6</td><td>1</td><td>看见</td><td>术语·同构</td><td>维特根斯坦</td></tr><tr><td>同构的强度</td><td>L2</td><td>3</td><td>看见·讲述</td><td>区分·归约</td><td>数学大地图</td></tr><tr><td>记忆的锚点</td><td>L6</td><td>2</td><td>记住</td><td>容量代理·下限</td><td>重构记忆</td></tr><tr><td>锚点的下限</td><td>L6</td><td>2</td><td>记住</td><td>锚点·容量代理</td><td>布卢姆（掌握学习）</td></tr><tr><td>开明君主与两层竞争</td><td>L7</td><td>5</td><td>选择·讲述</td><td>轮换的让渡·错位</td><td>寻租（Tullock）</td></tr><tr><td>接缝不在奇点</td><td>L6</td><td>6</td><td>看见·跟上</td><td>粗码（见／跟上）·物理</td><td>量子引力</td></tr><tr><td>六张账单的对账</td><td>L6</td><td>—</td><td>六核心总账</td><td>全部</td><td>无</td></tr><tr><td>隔验</td><td>L6</td><td>6</td><td>讲述</td><td>守墓·注意力</td><td>审计独立性；数据泄漏（待核）</td></tr></tbody></table></section><section class="sec read" id="s27"><h2>卷目详解：每卷的主提问、机制与读数</h2>
+<p>把每卷压成四栏：<b>主提问、机制或链、关键读数、等级</b>。读数只抄各卷已给的数；没有数的写「无读数」。</p>
+<table><thead><tr><th>卷</th><th>主提问</th><th>机制或链</th><th>关键读数／等级</th></tr></thead><tbody><tr><td>错位的时间</td><td>为什么总是来不及；可控性的边界在哪</td><td>多时钟；<code>Θ↑→r/π↑→精英二分→评价权俘获 Φ↑→q↓→纠错失效→阈值重置</code>（只清状态不改结构）；复杂度的倒 U 条件于 Θ；传导时间压缩</td><td>Θ 六重代理不共变；传导时间从「天」到「小时」（约一个数量级）；三条事前登记未触发；B／C</td></tr><tr><td>遗忘的边界</td><td>容量有限时，记什么、丢什么</td><td>信息瓶颈；容量—干扰曲线；三个系统（大模型、智能体、人）同约束不同构；离线是必要结构</td><td>明确只主张「同约束」不主张「同构」；十二事可检验预言截至该版无观测；B／C</td></tr><tr><td>区分的语言</td><td>一次区分动作如何生成空间、形式与谱</td><td>一次区分→生成拓扑→σ-代数→二次型→图拉普拉斯→两临界点；<code>R=λₙ/λ₂</code> 是宽度</td><td>定理 16.1、17.1、18.2、19.1、19.2；三十六领域表露出十七个空格；A／B</td></tr><tr><td>选择的代价</td><td>完备、可组合、可传递能否同时要</td><td>C-A-T 至多取二；三个见证（子模性可证；<code>κ=½Var(λ)</code> 可证；<code>τ=T_min/T_available</code>）；三角是价目表不是定律</td><td>自评「三角是不可能性家族里最软的那一个」；「三」有人为成分；A／B／C</td></tr><tr><td>诠释的权衡</td><td>历史诠释能不能被同一坐标摆平</td><td>四层置信度（观察、推理、诠释、因果）；统摄＝定位不是合并（十个理论的三角表）</td><td>三十场争论的坐标；独立评分者一致性缺数据（待组织）；B／C</td></tr><tr><td>涌现的临界</td><td>哪些变化能叫相变，哪些只能叫比喻</td><td>三标记（序参量跃变、临界慢化、宏观更好用）；五步流程；效力与复杂度成反比</td><td>五书归位：严格 1、可能 2、类比 2；朗道、伊辛、渗流；区分级到隐喻级；B／C</td></tr><tr><td>只能选两样</td><td>六个核心怎么用到日子里</td><td>六核心的日常版；十三个常见误解的四栏格式</td><td>载体，无边界事件，记 N/A（落位表）</td></tr><tr><td>心灵的分岔</td><td>心理学流派史怎么写成一串划线</td><td>六次划线；每个流派让出什么；六核心的提问装置来源</td><td>载体／案例混编，主要作提问装置；C</td></tr><tr><td>热点的账单</td><td>六把尺子量一个热点，量得出什么</td><td>诊断卡；先问口径再谈结论；二十六张账单与五张长卡</td><td>方法与自检为主；C</td></tr><tr><td>注意力的主权</td><td>注意力是意志还是预算</td><td>三层（身体技术、宗教编码、政治经济）；两本账（<code>Vol_att/Cap_att</code>）；主权五原则；三条预言两条挂账、一条连账都没挂</td><td>借裂图第 2 章记号；让出「把真善美当现成尺子」；B／C</td></tr><tr><td>粗码</td><td>为什么越省力分得越粗；核实为何追不上</td><td>两条原理＋四接触面；泛函；<code>v*</code>、<code>k*</code>；<code>2C</code>；<code>γ*=δ</code>；<code>ν&lt;0</code>；Dyn；六核心全坐在泛函上</td><td>两段已验、第三段未做（原理二）；十三条不可核；缺概念三处；A／B／C</td></tr><tr><td>裂图</td><td>切开之后缝自己会怎样</td><td>两本账；<code>L=Vol/Cap</code>；等周指数；原位复发；<code>1−e^{−κm}</code>；审计的两次方；<code>k≤2√c</code>；<code>λ₂</code></td><td>捷径捕获率约 1.4%（<code>1/κ≈73</code>）；三处缺口（不对易、缩点、承载力）；<code>c</code> 未测；B／C</td></tr><tr><td>真空球</td><td>把理想一条条抽掉，先塌在哪</td><td>九条理想化→四轴四开关一输出；七区＋S6＋B1／B2；反向分类不是导出；九问、十一步树；三条停止线</td><td>覆盖矩阵 34 行（仅 L 未补满）；两条空白格（B2 是结构零）；十四处同名不同物；B／C</td></tr><tr><td>守墓</td><td>谁被什么写死了</td><td>六栏（<code>seal/be/force/cap</code> 等）；六种退场方式；三个 Δt；权力两成分；真→善→美序；六量×一序</td><td>六十例类型表；三个 Δt（3—14／5—32／75—121 年）；否证线五十六条；作品层四十六件；B／C</td></tr><tr><td>启封</td><td>记忆能不能被读成原件</td><td>两条原理（有限性、重建性）；<code>Ψ̂</code> 幂等、非可加、单调；<code>χ</code> 两栏偏斜；<code>η=ℓ/R</code>；三只乘子；乘积格；对易共生</td><td>阈值 <code>η*=1</code> 约定；<code>seal</code> 是 <code>σ</code> 的经验读数；未采同表四张；C</td></tr><tr><td>术语的账单</td><td>计算机术语能不能还原成账</td><td>四问（瓶颈、置换、可写性、承担者）；7×7 账格</td><td>八十条术语落 27 格；三角只覆 64%（36% 无让出）；可写性与层级秩相关只有 0.30；B</td></tr><tr><td>谁在切时间轴</td><td>六十部世界史怎么切时间</td><td>边界年是切线；模板复制；排他性；交叉曲线是恒等式</td><td>前十占 69.7%（模板级 75.0%）；四命题未获支持（W4 方向相反）；B</td></tr><tr><td>线外的残余</td><td>被埋没的理论为何被重新发现、为何永久沉默</td><td>解码器是恢复的必要条件；旧坐标决定回归路径；可重建性</td><td>恢复组 18/18 有解码器、非恢复 0/6；沉寂中位 37.5 年；解码器滞后 ≤5 年；B</td></tr><tr><td>湘中驿道体系</td><td>亲历记忆能不能接上一条驿道史</td><td>GEPF 三层（地理人口慢、经济中、财政制度快）；三种距离不可混算</td><td>驿铺 510+ 处、驿船 150+；交易额／支出约 114:1；H4 撤回（n=4，p=0.19）；B／C</td></tr><tr><td>轮换的让渡</td><td>官制循环为何不能靠「废除」终止</td><td>C-A-T 操作化；授权包而非 τ 决定失控；融合线预测崩解</td><td>内廷让 A 93%、外派让 T 60%；割据 12/31 对 1/25（p=0.003）；盲复测一致率 86.7%（κ=0.55）；B</td></tr><tr><td>被点燃的生态</td><td>一次开源爆发是不是「社区涌现」</td><td>三标记判定；五种口径；标签重写</td><td>五种口径两个方向（+62%／−36%／+46%／−61%）；三标记中 0、缺两格；两条 topic 线 Jaccard 0.7%；B</td></tr><tr><td>优化的边界</td><td>「优化」什么时候不是优化</td><td>四前提（目标函数、搜索空间、预算与时钟、停止规则）；缺一即越界</td><td>二十例：目标越界 7/20、停止规则越界 5 例全是不可逆损失；B</td></tr><tr><td>容量的三个代理</td><td>容量有没有可数的痕迹</td><td>三个槽位：分期、编码、标签</td><td>分期 <code>r=−0.245</code>；编码 <code>r=−0.682</code>（与撤县年数混淆不可判）；标签 <code>r=+0.932</code>（证伪直觉）；B</td></tr><tr><td>领域的剖面</td><td>一个复杂领域能不能压成四句话</td><td>四问（瓶颈、置换、可写性、承担者）</td><td>二十领域八十字段；拆分 19/20、合并 2/20；可写性 A6／B13／C1；B／C</td></tr><tr><td>同构的强度</td><td>「这两个其实是一回事」能不能判</td><td>四价位＋断裂探针；四问编码</td><td>严格 12、伴随 5、函子 12、比喻 11；复合层断裂 16/40；负迁移 17%／60%／50%／36%；B</td></tr><tr><td>记忆的锚点</td><td>长时自主账号为何几天就死</td><td>三层架构（硬日志书记员、异构回忆者、带锚裁判）</td><td>十一个方案无一同时具备三件；硬日志锚点拥有率 3/12；同源投票错误率仍 14%；B</td></tr><tr><td>锚点的下限</td><td>上篇那条「能延长到几周」要靠什么</td><td>机制模拟＋覆盖率阈值</td><td>交叉点 0.569（95% 区间 0.44—0.74）；污染让系统更自信；「0.57 是可迁移常数」撤回；C</td></tr><tr><td>开明君主与两层竞争</td><td>agent 让谁像「开明君主」</td><td>重放—判断价差（RJS）；「便宜」是同名不同物；双层</td><td>RJS 中位 34.5 倍（闭源 50、开放 19）；同能力价 20 个月降约 150 倍，但当月新模型标价中位只降 17%／8%；B</td></tr><tr><td>接缝不在奇点</td><td>量子与引力的裂缝到底在哪</td><td>三十条账目四类；可测性；纲领覆盖</td><td>逻辑矛盾 4/30 且无一条被直接测量；纲领覆盖最高 17/30；B／C</td></tr><tr><td>六张账单的对账</td><td>六核心各在哪可测、在哪失效</td><td>五层；七种状态；三种精度；五个尺度；十三处同名不同物</td><td>一百二十六条；A 3／B 63／C 60；已核销 86；证伪 10 加撤回 8；个体层 0、谱系层 1；B／C</td></tr><tr><td>隔验</td><td>验证者与被验证者是否同一批人</td><td>纠错穿透率 <code>Γ</code>＝组织分离＋分布分离；六轮盲编码</td><td>四档不可复现、组织分离不可操作、分布分离可用；三家四档一致 0.77—0.83，与作者只有 0.04—0.14；B／C</td></tr></tbody></table>
+<div class="note">读法：这表是路标；每一卷的完整论证、否证线与登记行数在那一卷原文里。</div></section><h2 class='parthead' style='border:0;padding:0;color:#b5651d;font-size:13px;letter-spacing:.08em'>附录（纪律与复核）</h2><section class="sec read" id="s28"><h2>附录：纪律与复核</h2>
+<h3>本图的三条否证线</h3>
+<table><thead><tr><th>号</th><th>线</th></tr></thead><tbody><tr><td>F-1</td><td>若某卷的核心量既不是泛函三项之一，也不是它们的比值或开关，则「一炉」主张收缩。</td></tr><tr><td>F-2</td><td>若同物异名六簇里有两簇经逐句核对不是同一物，归约图相应收缩，旧行留痕不删。</td></tr><tr><td>F-3</td><td>若三处未接里有一处在外部找到可操作量表与阈值，则补入并改等级；按三行借法写清借哪条、边界、失效后果。</td></tr></tbody></table>
+<h3>引文快照与复核清单</h3>
+<ul><li>引文快照：2026-12-24（见页脚）。</li><li>快照后若有原文改版，本图的引文接口会失效；改版后要重核下面这几处，再重生成。</li><li>复核清单（要核的原文）：</li><li>粗码 附录A §A.2—A.8、§A.10（v*、k*、2C、γ*=δ、L(A)、λ₂）；</li><li>真空球 §1.5（九条理想化）、§2.1—2.3（四轴、开关、七区）、§2.4（领域相图）、§4.11（落位表）、附录E（九问、十一步、位置表）；</li><li>选择的代价 附录A（子模性、κ_info=½Var(λ)、τ=T_min/T_available）；</li><li>区分的语言 附录A（定理 16.1、17.1、18.2、19.1、19.2）与 ch18（R=λₙ/λ₂）；</li><li>裂图 <code>analysis/DERIVATION.md</code>（公理0—1、定理1—4）与 <code>docs/TERMS.md</code>；</li><li>启封 <code>docs/THEORY.md</code>（P1、P2、命题1—6、定义3—4）；</li><li>守墓 §25.4（六分量→六核心）、§28（六量×一序不互配）、ch14（评价权）、ch16（权力两成分）；</li><li>对账 §2（五层、七状态、三精度）、§5（同名不同物）、§6（个体层 0、谱系层 1）、附录A（126 条）；</li><li>同构 §2.3（四价位）、§8.1—8.3（纺锤、母题、负迁移）；</li><li>涌现 ch13（效力与复杂度成反比）、ch20—21（朗道、伊辛、渗流）；</li><li>隔验 摘要（Γ、组织分离与分布分离、六轮结果）；</li><li>PROGRAM 五条（含附二的三张读数）；</li><li>守墓 <code>docs/codebook.md</code> §10（十四条自我否证记录，append-only）。</li></ul>
+<h3>构建与校验</h3>
+<pre class="f">python _series/tools/make_atlas.py           # 生成 合集/atlas/atlas.html
+python _series/tools/make_atlas.py --check   # 禁词、件数、外链、锚点、字段</pre>
+<ul><li>唯一源：<code>_series/atlas/src/*.md</code>（正文）与 <code>_series/atlas/atlas.json</code>（表）。</li><li>改内容改源，不改 HTML；改完跑 <code>--check</code>，再跑一次 <code>_series/lint/lint.py</code>（应为 0 error）。</li><li>本页不引外链（无 CDN、无外部字体、无外部脚本）；样式与脚本内联。</li></ul>
+<h3>与原卷的关系</h3>
+<ul><li>本图<b>不改任何已发布原文</b>；凡与原文冲突，<b>以原文为准</b>。</li><li>本图新增的判读（限度句的七条归并、三写法互译、撞名/借用/同物异名/约定四表、生长链、阈值立方、落空两项）<b>全部标 C</b>，并在正文里写了各自否证线。</li><li>本图不登记、不发布；它是一张派生地图，源在 <code>_series/atlas/</code>。</li></ul>
+<h3>纪律（原在首页，现统一收在这里）</h3>
+<ul><li><b>等级</b>：A 官方可复现；B 稳定公开估计；C 稀疏、构造或思辨。<b>结论强度不超过证据强度。</b></li><li><b>引文快照</b>：页脚写快照日期；引用的卷章以快照当日的原文为准。原文改版，接口失效。</li><li><b>禁词</b>：必然、注定、不可避免、无法消除、死路。张力写清，宿命不写。</li><li><b>件数</b>：对外不写件数，只写指针。</li><li><b>不造第七公设</b>：任何需要新公设才能讲通的句子，降为 C 级情景或删。</li><li><b>两层不互算</b>：真→善→美判一件；理解／统摄／干预判体系；六量×一序不互配（守墓 §28）。</li><li><b>不写「由此导出某卷」</b>：真空球 §0.5；只写「某卷的某个量是这一步的截面」。</li><li><b>四把尺只判决，不进派生链</b>。</li><li><b>本图是 C 级构造</b>：不改任何已发布原文；凡与原文冲突，以原文为准。</li></ul></section>
+<div id="pracview" class="sec"><h2>练一练：十四道判断（点选即判）</h2><p class="lead">点「对」或「错」；点完立刻告诉你对不对，并给一句为什么。答错的，按那句为什么回对应小节。本页用浏览器本地记忆；关掉浏览器就清空。</p><div class="qprog" id="qprog"></div><div class="qcard" data-a="0"><p><b>1.</b> 六核心是六个并列视角，任选其一即可。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">有依赖方向：看见是起点，记住与跟上两条约束，选择是枢纽，讲述是元层，临界是门槛。</p></div><div class="qcard" data-a="1"><p><b>2.</b> θ 与 τ（时间错配）是同一个比值。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">θ=τ_slow/τ_fast＝T_min/T_available，阈值同为 1；粗码的 τ 是核实延迟，不是这个比。</p></div><div class="qcard" data-a="0"><p><b>3.</b> 阈值立方与真空球的七区表是一回事。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">七区表是四轴四开关的落点表；立方只画三条比值的余量，用来看哪条阈值先过线。</p></div><div class="qcard" data-a="1"><p><b>4.</b> 同物异名（一物多名）是等价证明的候选对。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">同物异名可以写归约句；撞名（同名不同物）才是必须阻断的假等价。</p></div><div class="qcard" data-a="0"><p><b>5.</b> 单缝容量 c 已有可复算的读数。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">c 是唯一真正没测的量（裂图附录 B.5 第 1 条、E.7 三档代理）。</p></div><div class="qcard" data-a="0"><p><b>6.</b> 负迁移率随价位强度单调下降（越严格越少错）。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">实测严格 17%、伴随 60%、函子 50%、比喻 36%——不单调，最危险的是看着像证明的两档。</p></div><div class="qcard" data-a="0"><p><b>7.</b> 归约句可以写成「由 X 导出 Y」。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">真空球 §0.5 写死：反向分类不是导出；只能写「Y 是 X 在条件 Z 下的极限或特例」。</p></div><div class="qcard" data-a="0"><p><b>8.</b> 约定阈值属于缺口，应当到外部去找源头。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">约定阈值是第三类对象：源在判决规则里（σ*=ΔAIC/2、t=1.96、AQL、预算影子价、中性比 1；θ*=1 有量纲；η*=1 是约定）。</p></div><div class="qcard" data-a="0"><p><b>9.</b> 四把尺可以给一件东西打一个总分。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">四把尺只给有序与理由，两层不互算；《守墓》25.7 已让出「把真善美当现成尺子」。</p></div><div class="qcard" data-a="0"><p><b>10.</b> 六量（六核心）可以和一序（真→善→美）互相配对。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">《守墓》§28 写死「六量×一序并排不配」；硬配两边都会变形。</p></div><div class="qcard" data-a="1"><p><b>11.</b> 对外接口要标引文版本日期。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">接口是引文接口，原文改版会跟着失效（守墓 §28.5 反例一）。</p></div><div class="qcard" data-a="0"><p><b>12.</b> 两处空白格（B1 与 B2）都是真空白。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">B1 是真空白（有坐标、已有印尼一例）；B2 与准入闸冗余，是结构零，不会被塌陷案例占据。</p></div><div class="qcard" data-a="0"><p><b>13.</b> 判断是不是相变，看变化有多大。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">看回不回得去（三标记：序参量跃变、临界慢化、宏观更好用）。</p></div><div class="qcard" data-a="0"><p><b>14.</b> 「N/A」与「0」在标度理论里是同一回事。</p><div class="qopts"><button data-v="1">对</button><button data-v="0">错</button></div><p class="qwhy">PROGRAM 第一条：N/A 禁记 0；0 在标度理论里有确定含义（方差不随规模衰减）。</p></div></div><div id="mapview" class="sec"><svg viewBox="0 0 980 578" width="980" font-family="inherit"><text x="16" y="24" fill="#1f3b57" font-size="16">七条限度 ↔ 各卷（按「挂哪条限度」排）</text><rect x="16" y="40" width="200" height="58" rx="8" fill="#fff" stroke="#c7d3de"/><text x="28" y="64" fill="#1f3b57" font-size="14">L1 有限性</text><text x="28" y="84" fill="#6b6255" font-size="11">预算有限，就必须丢；丢要记账。</text><rect x="236" y="50" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="65" fill="#3a3a3a" font-size="12">遗忘的边界</text><rect x="323" y="50" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="331" y="65" fill="#3a3a3a" font-size="12">选择的代价</text><rect x="410" y="50" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="418" y="65" fill="#3a3a3a" font-size="12">只能选两样</text><rect x="497" y="50" width="42" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="505" y="65" fill="#3a3a3a" font-size="12">粗码</text><rect x="545" y="50" width="42" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="553" y="65" fill="#3a3a3a" font-size="12">裂图</text><rect x="593" y="50" width="107" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="601" y="65" fill="#3a3a3a" font-size="12">容量的三个代理</text><rect x="16" y="114" width="200" height="58" rx="8" fill="#fff" stroke="#c7d3de"/><text x="28" y="138" fill="#1f3b57" font-size="14">L2 无损不可能</text><text x="28" y="158" fill="#6b6255" font-size="11">压缩必有损；损失必须写在箱外。</text><rect x="236" y="124" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="139" fill="#3a3a3a" font-size="12">区分的语言</text><rect x="323" y="124" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="331" y="139" fill="#3a3a3a" font-size="12">术语的账单</text><rect x="410" y="124" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="418" y="139" fill="#3a3a3a" font-size="12">同构的强度</text><rect x="16" y="188" width="200" height="58" rx="8" fill="#fff" stroke="#c7d3de"/><text x="28" y="212" fill="#1f3b57" font-size="14">L3 反身</text><text x="28" y="232" fill="#6b6255" font-size="11">标签一贴，被贴的人就变了。</text><rect x="236" y="198" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="213" fill="#3a3a3a" font-size="12">涌现的临界</text><rect x="323" y="198" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="331" y="213" fill="#3a3a3a" font-size="12">心灵的分岔</text><rect x="16" y="262" width="200" height="58" rx="8" fill="#fff" stroke="#c7d3de"/><text x="28" y="286" fill="#1f3b57" font-size="14">L4 不可逆</text><text x="28" y="306" fill="#6b6255" font-size="11">换码要付钱；付过之后回不去。</text><rect x="236" y="272" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="287" fill="#3a3a3a" font-size="12">错位的时间</text><rect x="323" y="272" width="42" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="331" y="287" fill="#3a3a3a" font-size="12">启封</text><rect x="371" y="272" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="379" y="287" fill="#3a3a3a" font-size="12">轮换的让渡</text><rect x="16" y="336" width="200" height="58" rx="8" fill="#fff" stroke="#c7d3de"/><text x="28" y="360" fill="#1f3b57" font-size="14">L5 单样本不可摊销</text><text x="28" y="380" fill="#6b6255" font-size="11">只有一份样本，借不到大数的度规。</text><rect x="236" y="346" width="94" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="361" fill="#3a3a3a" font-size="12">谁在切时间轴</text><rect x="336" y="346" width="94" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="344" y="361" fill="#3a3a3a" font-size="12">湘中驿道体系</text><rect x="16" y="410" width="200" height="58" rx="8" fill="#fff" stroke="#c7d3de"/><text x="28" y="434" fill="#1f3b57" font-size="14">L6 测不出就写不出</text><text x="28" y="454" fill="#6b6255" font-size="11">N/A 不记 0；判据不得降级成计数。</text><rect x="236" y="420" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="435" fill="#3a3a3a" font-size="12">诠释的权衡</text><rect x="323" y="420" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="331" y="435" fill="#3a3a3a" font-size="12">热点的账单</text><rect x="410" y="420" width="55" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="418" y="435" fill="#3a3a3a" font-size="12">真空球</text><rect x="471" y="420" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="479" y="435" fill="#3a3a3a" font-size="12">线外的残余</text><rect x="558" y="420" width="94" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="566" y="435" fill="#3a3a3a" font-size="12">被点燃的生态</text><rect x="658" y="420" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="666" y="435" fill="#3a3a3a" font-size="12">优化的边界</text><rect x="745" y="420" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="753" y="435" fill="#3a3a3a" font-size="12">领域的剖面</text><rect x="832" y="420" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="840" y="435" fill="#3a3a3a" font-size="12">记忆的锚点</text><rect x="236" y="446" width="81" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="461" fill="#3a3a3a" font-size="12">锚点的下限</text><rect x="323" y="446" width="94" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="331" y="461" fill="#3a3a3a" font-size="12">接缝不在奇点</text><rect x="423" y="446" width="107" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="431" y="461" fill="#3a3a3a" font-size="12">六张账单的对账</text><rect x="536" y="446" width="42" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="544" y="461" fill="#3a3a3a" font-size="12">隔验</text><rect x="16" y="484" width="200" height="58" rx="8" fill="#fff" stroke="#c7d3de"/><text x="28" y="508" fill="#1f3b57" font-size="14">L7 账落在某人头上</text><text x="28" y="528" fill="#6b6255" font-size="11">代价可以外置，但不会消失。</text><rect x="236" y="494" width="94" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="244" y="509" fill="#3a3a3a" font-size="12">注意力的主权</text><rect x="336" y="494" width="42" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="344" y="509" fill="#3a3a3a" font-size="12">守墓</text><rect x="384" y="494" width="133" height="22" rx="6" fill="#faf8f3" stroke="#e2dccd"/><text x="392" y="509" fill="#3a3a3a" font-size="12">开明君主与两层竞争</text></svg><p class="sm">本图由 atlas.json 生成：左列七条限度，右侧是按「挂哪条限度」归的卷。它不是相区表，不写读数。</p></div></section>
+<div class="grab" id="grab"></div>
+<aside class="drawer" id="drawer">
+<div class="dtabs"><button data-p="p-cheat" class="on">速查</button><button data-p="p-gloss">术语</button><button data-p="p-quiz">自测</button></div>
+<div class="dbody"><div class="pane on" id="p-cheat"><h2>一页速查（可打印）</h2>
+<h3>一笔账</h3>
+<pre class="f">F(q) = w·D(q) + (T+λ)·R(q) + γ·qᵀL(A)q      约束 |q| ≤ K，换码付 C</pre>
+<h3>七条限度（一句一条）</h3>
+<table><thead><tr><th>号</th><th>一句</th></tr></thead><tbody><tr><td>L1</td><td>预算有限，就必须丢；丢要记账。</td></tr><tr><td>L2</td><td>压缩必有损；损失写在箱子外面。</td></tr><tr><td>L3</td><td>标签一贴，被贴的人就变了。</td></tr><tr><td>L4</td><td>换码要付钱；付过之后回不去。</td></tr><tr><td>L5</td><td>只有一份样本，就借不到大数的度规。</td></tr><tr><td>L6</td><td>N/A 不记 0；判据不得降级成计数。</td></tr><tr><td>L7</td><td>代价可以外置，但不会消失。</td></tr></tbody></table>
+<h3>十三个量与它们的阈值</h3>
+<p><code>v*=(T+λ)/(2w ln2)</code>　·　<code>k*</code> 解 A.7　·　<code>κ=|q|c/K</code>（阈值 1）　·　<code>ρ</code>（阈值 1）　·　<code>σ̃=σ/σ*</code>（阈值 1）　·　<code>θ=τ_slow/τ_fast</code>（阈值 1）　·　<code>γ*=δ</code>　·　<code>2C</code> 带　·　<code>λ₂</code>（越小越像各自成篇）　·　<code>c</code>（未测）　·　<code>η=ℓ/R</code>（约定阈值 1）　·　<code>χ_self≥0, χ_ext≤0</code>　·　<code>w=(w_c,w_τ,w_γ)</code> 和为 1</p>
+<h3>四价位（判据一句）</h3>
+<table><thead><tr><th>价位</th><th>判据</th></tr></thead><tbody><tr><td>严格同构</td><td>写出互逆映射并验两个复合回单位</td></tr><tr><td>伴随／对偶</td><td>说清一边的变化由另一边的什么决定</td></tr><tr><td>函子式</td><td>说清丢了哪一项并给它在 B 领域起作用的例子</td></tr><tr><td>只是比喻</td><td>举出一个「照它做就错」的动作</td></tr></tbody></table>
+<h3>四把尺（只判决）</h3>
+<ul><li>真 → 善 → 美（序不可颠倒；只问自己，不裁判别人）。</li><li>同构四价位＋断裂探针（必要条件式）。</li><li>PROGRAM 五条：尺度隔离／双账核算／防刷分准入／数字化一票否决／单向依赖与自抑。</li><li>理解／统摄／干预（体系层；不打分，只给有序与理由）。</li></ul>
+<h3>三条禁令</h3>
+<ol><li>不写「由此导出某卷」。</li><li>不写「这也能解释、那也能解释」。</li><li>不把一个字母在两卷里的量并起来算。</li></ol>
+<h3>三条要问的</h3>
+<ol><li>这一句挂在哪个量或哪条限度上？</li><li>它的等级是什么，代理能不能数，分母是什么？</li><li>它在什么条件下不成立（断裂条件）？</li></ol></div><div class="pane" id="p-gloss"><h2>概念词典</h2>
+<p>三十条常用词，尽量说人话；每条给一句定义、一个例子、一处出处。看正文遇到生词就回来查。</p>
+<table><thead><tr><th>词</th><th>一句定义</th><th>例子</th><th>出处</th></tr></thead><tbody><tr><td>码 q</td><td>把世界切成有限几块的那套切法</td><td>把「一小时」切成「上午／下午」</td><td>粗码 A.1</td></tr><tr><td>失真 D</td><td>切开之后一定会错的那一部分</td><td>把两段不同历史压成同一个时期名</td><td>粗码 A.1</td></tr><tr><td>码率 R</td><td>分得细要多少刻度</td><td>多切一刀就多一个刻度</td><td>粗码 A.3</td></tr><tr><td>容量 K</td><td>一次能装下多少格</td><td>工作记忆一次能抓几块</td><td>粗码 术语表</td></tr><tr><td>价格 w</td><td>错的代价有多重（是状态，不是性格）</td><td>对医生错的账，比对路人错的账重</td><td>粗码 术语表</td></tr><tr><td>价格 T+λ</td><td>时间与注意力有多贵</td><td>急诊医生的一分钟</td><td>粗码 术语表</td></tr><tr><td>分辨率 v</td><td>一格有多宽（越小越细）</td><td>用「年」还是用「月」切时间</td><td>粗码 A.2</td></tr><tr><td>驻点 v*</td><td>最优分辨率，由两价之比定</td><td><code>v*=(T+λ)/(2w ln2)</code></td><td>粗码 A.2</td></tr><tr><td>类别数 k*</td><td>类别数上限，由预算与切点成本定</td><td>一页表格最多几行</td><td>粗码 A.4</td></tr><tr><td>反身</td><td>标签一贴，被贴的人就变了</td><td>先贴「不合格」标签，再按标签调行为</td><td>真空球 I4</td></tr><tr><td>环增益 ρ</td><td>码→世界→码这一圈的放大倍数</td><td>评级低→融资难→经营更差→评级更低</td><td>真空球 §2.1</td></tr><tr><td>选择强度 σ̃</td><td>选择压对噪声的比</td><td>效果量÷标准误</td><td>真空球 §2.1</td></tr><tr><td>慢快比 θ</td><td>慢变量时间÷决策间隔</td><td>恢复半衰期÷配额年度</td><td>真空球 §2.1</td></tr><tr><td>时间错配 τ</td><td>事变需要多久÷可用多久（与 θ 同形）</td><td><code>T_min/T_available</code></td><td>选择 附录A</td></tr><tr><td>一致性价 γ</td><td>跟别人不一样要付的钱</td><td>不改作业格式就吃亏</td><td>粗码 A.6</td></tr><tr><td>双稳阈值 γ*=δ</td><td>一致性压过准确度差的门槛</td><td>两套码都站得住</td><td>粗码 A.6</td></tr><tr><td>换码带宽 2C</td><td>换与不换之间的那条带</td><td>差在 C 以内时谁都不动</td><td>粗码 A.5</td></tr><tr><td>谱隙 λ₂</td><td>关系图里「切得有多干净」</td><td>λ₂ 小＝几乎分成两半</td><td>粗码 A.7</td></tr><tr><td>单缝容量 c</td><td>一条缝能吃多少次核实</td><td>一次审计能查几笔</td><td>裂图</td></tr><tr><td>击穿比 η</td><td>未补偿净代价÷可用缓冲</td><td><code>η=ℓ/R</code></td><td>启封 定义3</td></tr><tr><td>重建偏斜 χ</td><td>对自己的账往上抬，对外的账往下压</td><td>同一笔支出，当年叫「亏」，今天叫「学费」</td><td>启封 命题1</td></tr><tr><td>代价归属 w</td><td>三份钱各归谁（编码、延迟、协调）</td><td><code>w_c+w_τ+w_γ=1</code></td><td>真空球 §2.2</td></tr><tr><td>限度句</td><td>禁令式的一句话：什么不可兼得</td><td>有限性：预算有限，就必须丢</td><td>本图 七条限度</td></tr><tr><td>一炉</td><td>本图给这笔账起的名字</td><td>同一个泛函的三种写法</td><td>本图 一炉</td></tr><tr><td>价位</td><td>一条归约能到哪一档</td><td>严格／伴随／函子／比喻</td><td>同构 §2.3</td></tr><tr><td>断裂探针</td><td>这条归约会在哪一处断</td><td>若观察到 ×××，则在此处断</td><td>同构 §2.3</td></tr><tr><td>七种状态</td><td>一条命题的处境</td><td>成立／支持／部分／证伪／待检验／开放／撤回</td><td>对账 §2.2</td></tr><tr><td>三种精度</td><td>代理分三档</td><td>计数／比值／判据</td><td>对账 §2.2</td></tr><tr><td>约定阈值</td><td>源在判决规则里、不在公设里的阈值</td><td>σ*=1（AIC=2）；θ*=1</td><td>PROTOCOL §2.1</td></tr><tr><td>同名不同物</td><td>同一个字母指不同的东西</td><td>κ 有六种意思</td><td>本图 符号与定义</td></tr><tr><td>同物异名</td><td>同一个东西有几个名字</td><td>评价权＝定义权的一种</td><td>本图 符号与定义</td></tr><tr><td>纺锤</td><td>强度分布的形状</td><td>严格与比喻各约三成，中间最薄</td><td>同构 §8.1</td></tr><tr><td>负迁移</td><td>把比喻当证明、照它做就错</td><td>伴随档 60%</td><td>同构 §8.3</td></tr></tbody></table>
+<div class="note">查不到就回原文；本表只作路标，不作定义。<b>一个词的判定以它自己那一卷为准</b>。</div></div><div class="pane" id="p-quiz"><h2>自测二十四题与四周安排</h2>
+<p>用来检查「是不是读懂了」。先做，后看答案。答不出的，回对应小节。</p>
+<h3>判断（对／错）</h3>
+<ol><li>六核心是六个并行视角，任选其一即可。</li><li><code>θ</code> 与 <code>τ</code>（时间错配）是同一个比值。</li><li>阈值立方与七区表是一回事。</li><li>三个同名不同物（撞名）可以直接统一成一个字母。</li><li>同物异名六簇是等价证明的候选对。</li><li>归约写「Y 是 X 在条件 Z 下的极限或特例」；「由 X 导出 Y」按错处理。</li><li><code>c</code>（单缝容量）已有可复算的读数。</li><li>约定阈值是缺口，应该到外部去找源头。</li><li>四把尺可以给一件东西打一个总分。</li><li>六量与一序可以互相配对（把六个核心分给真善美）。</li><li>负迁移率随价位强度单调下降（越严格越少错）。</li><li>对外接口要标引文版本日期，因为原文改版会让接口失效。</li></ol>
+<h3>填空</h3>
+<ol><li>一笔账四项：<code>w·D</code>、<code>(T+λ)·R</code>、____、约束 <code>|q|≤K</code> 与换码 <code>C</code>。</li><li>反身增益的阈值是 ____；双稳阈值写作 ____。</li><li><code>λ₂</code> 是关系图拉普拉斯的 ____ 小特征值。</li><li>「两本账」在裂图里写作 ____。</li><li>七种状态：成立、支持、部分、证伪、____、开放、撤回。</li><li>三种精度：计数、____、判据。</li><li>三处未接：<code>Γ</code>、____、约定阈值。</li><li>负迁移率最高的一档是 ____（档名），约 ____%。</li></ol>
+<h3>简答</h3>
+<ol><li>为什么真空球 §0.5 不许写「由此导出某书」？</li><li>缺漏里 B2 为什么是「结构零」而不是「真空白」？</li><li>为什么完整图是区分的特例？边界要写死什么？</li><li>为什么诊断的效力与复杂度成反比？这句话对本图意味着什么？</li></ol>
+<h3>答案</h3>
+<ol><li>错。六核心有依赖方向（看见是起点、记住与跟上两条约束、选择是枢纽、讲述是元层、临界是门槛）；某一篇可以不碰别的核心，但不能绕过讲述去定级。</li><li>对。<code>θ=τ_slow/τ_fast</code>＝<code>T_min/T_available</code>；阈值同为 1。粗码的 <code>τ</code> 是核实延迟，不是这个比。</li><li>错。七区表是四轴四开关的落点表；立方只画三条比值的余量，用来看哪条阈值先过线。</li><li>错。不做跨卷避让的规矩；撞了要标，不要用一个字母把两卷的量并起来算。</li><li>对。同物异名是等价证明的候选对；撞名是必须阻断的假等价。</li><li>对。真空球 §0.5 写死了；本图只写「某卷的某个量是这一步的截面」。</li><li>错。<code>c</code> 是唯一真正没测的量（裂图附录 B.5 第 1 条、E.7 三档代理）。</li><li>错。约定阈值是第三类对象：源在判决规则里（σ*＝ΔAIC/2、t=1.96、AQL、预算影子价、中性比 1；θ*=1 有量纲；η*=1 是约定）。</li><li>错。四把尺只给有序与理由；两层不互算。</li><li>错。《守墓》§28 写死「六量×一序并排不配」。</li><li>错。实测严格 17%、伴随 60%、函子 50%、比喻 36%，不随强度单调。</li><li>对。接口是引文接口（守墓 §28.5 反例一）。</li><li><code>γ·qᵀL(A)q</code>。</li><li>1；<code>γ*=δ</code>。</li><li>第二。</li><li><code>L=Vol/Cap</code>（实际往来 ÷ 能被计入的部分）。</li><li>待检验。</li><li>比值。</li><li><code>c</code>（单缝容量）。</li><li>伴随／对偶；约 60%。</li><li>因为那张图是「反向分类」：先从真空球形鸡出发，一条条抽掉理想化，看哪里塌；它不声称从公理长出了各卷。写成「导出」等于把 C 级构造写成 A 级定理。</li><li>因为 B2 与准入闸冗余：没有约束、没有选择、没有反馈，就没有边界事件，准入闸先把它挡在门外；它不会被塌陷案例占据，保留只为让表完备。</li><li><code>λ₂=λₙ</code> 当且仅当 <code>G≅Kₙ</code>（简单无权图）。边界要写死：加权图上 <code>λ₂=λₙ</code> 可出现在非完全图。</li><li>因为可形式化的程度随复杂度下降（五个应用的判定是严格 1、可能 2、类比 2；历史诠释只能到隐喻级）。对本图的意味：图越大，诊断越弱；所以本图只做生成链与判据，不做覆盖全领域的图。</li></ol>
+<h3>四周安排（照《术语的账单》§9 的原型）</h3>
+<table><thead><tr><th>周</th><th>加什么层</th><th>每周自检问题</th></tr></thead><tbody><tr><td>第一周</td><td>一笔账四项；七条限度</td><td>「这一句挂在哪一项或哪条限度上？」</td></tr><tr><td>第二周</td><td>十三个量与三个阈值；阈值立方</td><td>「这个量的阈值为什么是 1，或由哪条判决规则给？」</td></tr><tr><td>第三周</td><td>符号四表；归约写法</td><td>「这个同名是不是同一物？这条归约在哪会断？」</td></tr><tr><td>第四周</td><td>四把尺；缺漏；三条分支</td><td>「这一句能不能这么说？它缺什么？」</td></tr></tbody></table>
+<div class="note">每周只加一层，每周留一个自检问题；答不出就回看，不往上加。</div></div></div>
+</aside>
+</div>
+<div id="topbtn" title="回到顶部">↑</div>
+<div class="footnote" style="display:none">引文快照 2026-12-24 · 由 _series/tools/make_atlas.py 生成 · 唯一源 _series/atlas/src/*.md 与 atlas.json · 本图只做归并、对照与判据，不改原文；凡与原文冲突以原文为准；等级 A/B/C；禁词不入正文；对外不写件数。</div>
+<script>window.__ATLAS__={"t": "有限系统的账"};window.__SWITCHES__=[{"k": "L1", "name": "加上容量与预算（东西有限、时间有限）", "breaks": ["怎么切都一样好"], "gets": "v*（最优分辨率）、k*（类别数上限）", "gets_plain": "容量与预算有限（分得越细越贵）", "gets_sym": "v*、k*"}, {"k": "L2", "name": "加上「压缩必有损」", "breaks": ["怎么切都一样好"], "gets": "损失账（写在箱子外）", "gets_plain": "压缩必有损（损失要写出来）", "gets_sym": "损失账"}, {"k": "L3", "name": "加上反身（标签改变被标签者）", "breaks": ["操作可以换顺序，结果不变", "怎么切都一样好"], "gets": "ρ（反身增益）；次序依赖", "gets_plain": "反身：标签改变被标签者", "gets_sym": "ρ（环增益）"}, {"k": "L4", "name": "加上换码成本（换一套说法要付一次钱）", "breaks": ["没有滞后（改了就是改了）", "没有棘轮（回得去）"], "gets": "2C 带、θ（慢快比）", "gets_plain": "换码要付钱（换一套说法不便宜）", "gets_sym": "2C 带、θ（慢快比）"}, {"k": "L5", "name": "加上「只有一份样本」", "breaks": [], "gets": "N/A（不记 0）：不能借别处的尺", "gets_plain": "只有一份样本（借不到大数的尺）", "gets_sym": "N/A（不记 0）"}, {"k": "L6", "name": "加上「测不出就写不出」", "breaks": ["没有不可通约（都能比）"], "gets": "M=1 的并列；七种状态", "gets_plain": "测不出就写不出", "gets_sym": "M=1 的并列、七种状态"}, {"k": "L7", "name": "加上「账落在某人头上」", "breaks": ["怎么切都一样好"], "gets": "w（代价归属：谁付钱）", "gets_plain": "账落在某人头上（谁付钱）", "gets_sym": "w（代价归属）"}];window.__PREDS__=["怎么切都一样好", "没有滞后（改了就是改了）", "操作可以换顺序，结果不变", "没有棘轮（回得去）", "没有不可通约（都能比）"];</script>
+<script>
+(function(){
+  var D = window.__ATLAS__ || {};
+  var body = document.body;
+  // 视图：读 / 图
+  function setView(v){
+    body.setAttribute('data-v', v);
+    document.getElementById('v-read').className = (v==='read')?'on':'';
+    document.getElementById('v-map').className = (v==='map')?'on':'';
+    var vp = document.getElementById('v-prac');
+    if(vp) vp.className = (v==='prac')?'on':'';
+    document.querySelector('.stage').scrollTop = 0;
+  }
+  document.getElementById('v-read').onclick = function(){ setView('read'); };
+  document.getElementById('v-map').onclick = function(){ setView('map'); };
+  var vp = document.getElementById('v-prac');
+  if(vp) vp.onclick = function(){ setView('prac'); };
+  // 抽屉三格
+  var tabs = document.querySelectorAll('.dtabs button');
+  tabs.forEach(function(b){
+    b.onclick = function(){
+      tabs.forEach(function(x){ x.className = (x===b)?'on':''; });
+      document.querySelectorAll('.pane').forEach(function(p){
+        p.className = 'pane' + ((p.id===b.getAttribute('data-p'))?' on':'');
+      });
+    };
+  });
+  var dt = document.getElementById('drawerToggle');
+  if(dt) dt.onclick = function(){ document.getElementById('drawer').classList.toggle('open'); };
+  // 进度条 + 回顶
+  var stage = document.querySelector('.stage');
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var h = stage.scrollHeight - stage.clientHeight;
+    bar.style.width = (h>0 ? (stage.scrollTop/h*100) : 0) + '%';
+    var tb = document.getElementById('topbtn');
+    if(tb) tb.style.display = stage.scrollTop>500 ? 'block' : 'none';
+    sync();
+  }
+  stage.addEventListener('scroll', onScroll);
+  var tb = document.getElementById('topbtn');
+  if(tb) tb.onclick = function(){ stage.scrollTo({top:0, behavior:'smooth'}); };
+  // 轨道高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec.read'));
+  var done = {};
+  try{ done = JSON.parse(localStorage.getItem('atlas_done') || '{}'); }catch(e){}
+  function saveDone(){ try{ localStorage.setItem('atlas_done', JSON.stringify(done)); }catch(e){} }
+  function sync(){
+    if(document.body.getAttribute('data-v')!=='read') return;
+    var top = stage.getBoundingClientRect().top + 30;
+    var vis = secs.filter(function(s){ return s.offsetParent !== null; });
+    var cur = null, seen = 0;
+    vis.forEach(function(s){
+      if(s.getBoundingClientRect().top <= top){
+        cur = s.id;
+        if(!done[s.id]){ done[s.id] = 1; }
+      }
+      if(done[s.id]) seen++;
+    });
+    links.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      a.className = ((a.getAttribute('href')==='#'+cur)?'on ':'') + (done[id]?'done':'');
+    });
+    var pr = document.getElementById('prog');
+    if(pr) pr.textContent = '已读 ' + seen + '／' + vis.length;
+    saveDone();
+  }
+  links.forEach(function(a){
+    a.onclick = function(e){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(el.closest('#pracview') || el.closest('#mapview')){ setView('read'); }
+      if(el.classList.contains('sec') && !el.classList.contains('read')){
+        var drawer = document.getElementById('drawer');
+        var target = el.closest('.pane');
+        if(drawer) drawer.classList.add('open');
+        if(target){ document.querySelectorAll('.dtabs button').forEach(function(b){
+          b.className = (b.getAttribute('data-p')===target.id)?'on':''; });
+          document.querySelectorAll('.pane').forEach(function(p){
+            p.className = 'pane' + ((p===target)?' on':''); });
+        }
+        el.scrollIntoView({behavior:'smooth'});
+        e.preventDefault();
+        return;
+      }
+      setView('read');
+      e.preventDefault();
+      el.scrollIntoView({behavior:'smooth'});
+    };
+  });
+  onScroll();
+  // 搜索
+  var idx = [];
+  document.querySelectorAll('h2,h3').forEach(function(h){
+    if(!h.id) h.id = 'h' + idx.length;
+    idx.push({id:h.id, t:h.textContent});
+  });
+  var sq = document.getElementById('sq'), sres = document.getElementById('sres');
+  if(sq){
+    sq.addEventListener('input', function(){
+      var q = sq.value.trim().toLowerCase();
+      if(!q){ sres.style.display='none'; return; }
+      var hit = idx.filter(function(x){ return x.t.toLowerCase().indexOf(q)>=0; }).slice(0,20);
+      sres.innerHTML = hit.map(function(x){ return '<a href="#'+x.id+'">'+x.t+'</a>'; }).join('') ||
+        '<a>没有找到</a>';
+      sres.style.display='block';
+    });
+    sres.addEventListener('click', function(e){
+      if(e.target.tagName==='A' && e.target.getAttribute('href')){
+        var id = e.target.getAttribute('href').slice(1);
+        var el = document.getElementById(id);
+        if(el){ setView('read'); el.scrollIntoView({behavior:'smooth'}); }
+        sres.style.display='none'; sq.value='';
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('click', function(e){ if(!sq.contains(e.target)&&!sres.contains(e.target)) sres.style.display='none'; });
+  }
+  // 可拖动分隔
+  var grab = document.getElementById('grab');
+  if(grab){
+    var drag=false;
+    grab.addEventListener('pointerdown', function(e){ drag=true; grab.setPointerCapture(e.pointerId); });
+    grab.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var w = Math.max(240, Math.min(640, window.innerWidth - e.clientX));
+      document.documentElement.style.setProperty('--drawer', w+'px');
+      document.querySelector('.main').style.gridTemplateColumns =
+        '250px minmax(0,1fr) 5px ' + w + 'px';
+    });
+    grab.addEventListener('pointerup', function(){ drag=false; });
+  }
+  // 表内过滤
+  document.querySelectorAll('[data-filter]').forEach(function(inp){
+    var t = document.getElementById(inp.getAttribute('data-filter'));
+    if(!t) return;
+    inp.addEventListener('input', function(){
+      var q = inp.value.trim().toLowerCase();
+      t.querySelectorAll('tr').forEach(function(tr){
+        tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q)>=0) ? '' : 'none';
+      });
+    });
+  });
+  // 生长链
+  var G = window.__GROWTH__ || [];
+  if(G.length){
+    var i=0, box=document.getElementById('stepbox'), info=document.getElementById('stepno');
+    function draw(){
+      var s=G[i], g=String(s.grade||'');
+      box.innerHTML = '<div class="sm">第 '+s.n+' 步／共 '+G.length+' 步</div>' +
+        '<h4 style="margin:4px 0;color:#1f3b57">加：'+s.add+'</h4>' +
+        '<p>被逼出来：'+s.gets+' <span class="g '+(g[0]==='A'?'ga':(g[0]==='B'?'gb':'gc'))+'">'+g+'</span></p>' +
+        '<p>出现于：'+s.works+'</p><p class="sm">出处：'+s.src+'</p>';
+      if(info) info.textContent='第 '+s.n+' 步';
+      document.getElementById('prev').disabled=(i===0);
+      document.getElementById('next').disabled=(i===G.length-1);
+    }
+    document.getElementById('prev').onclick=function(){ if(i>0){i--;draw();} };
+    document.getElementById('next').onclick=function(){ if(i<G.length-1){i++;draw();} };
+    draw();
+  }
+  // 小模型
+  function bisectK(w, Tl, b){
+    if(b<=0) return Math.sqrt(2*Math.LN2*w/Tl);
+    var lo=1e-4, hi=1e4;
+    for(var k=0;k<80;k++){ var m=(lo+hi)/2;
+      var f=Tl*m*m/(2*Math.LN2)+Tl*b*m*m*m/2-w; if(f<0) lo=m; else hi=m; }
+    return (lo+hi)/2;
+  }
+  var mv=document.getElementById('model');
+  if(mv){
+    var w=document.getElementById('mw'), Tl=document.getElementById('mt'),
+        b=document.getElementById('mb'), Kk=document.getElementById('mk');
+    function drawM(){
+      var W=+w.value, T=+Tl.value, B=+b.value, KK=+Kk.value;
+      var v=T/(2*W*Math.LN2), kstar=bisectK(W,T,B), kap=1/KK;
+      document.getElementById('ov').textContent=v.toFixed(3);
+      document.getElementById('ok').textContent=kstar.toFixed(2);
+      document.getElementById('oq').textContent=kap.toFixed(2);
+      document.getElementById('ovs').textContent=(v>1?'更细':'更粗');
+      document.getElementById('okn').textContent=(kstar>3?'类别多，切点贵':'类别少，粗码');
+    }
+    [w,Tl,b,Kk].forEach(function(x){ x.addEventListener('input', drawM); });
+    drawM();
+  }
+  // 阈值立方
+  var cv=document.getElementById('cubecanvas');
+  if(cv){
+    var ctx=cv.getContext('2d'), rot={x:-0.55,y:0.62}, drag=false, last=null, auto=true;
+    var pt={k:1.6,g:1.2,t:1.5};
+    function norm(v){ var t=Math.log(Math.max(1e-3,v))/Math.LN2/2; return Math.max(-1,Math.min(1,t)); }
+    function proj(x,y,z){
+      var cx=Math.cos(rot.y), sy=Math.sin(rot.y);
+      var X=x*cx-z*sy, Z=x*sy+z*cx;
+      var cx2=Math.cos(rot.x), sx2=Math.sin(rot.x);
+      var Y=y*cx2-Z*sx2, Z2=y*sx2+Z*cx2;
+      var d=4.2/(4.2-Z2);
+      return {x:cv.width/2+X*d*150, y:cv.height/2+Y*d*150};
+    }
+    function line(a,b){ var p=proj(a[0],a[1],a[2]), q=proj(b[0],b[1],b[2]);
+      ctx.strokeStyle='#c7c0ae'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+    function face(pts,fill){ ctx.beginPath();
+      pts.forEach(function(v,i){ var p=proj(v[0],v[1],v[2]); if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
+      ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); }
+    function draw(){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      face([[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1]],'rgba(31,59,87,0.07)');
+      face([[0,-1,-1],[0,1,-1],[0,1,1],[0,-1,1]],'rgba(181,101,29,0.07)');
+      face([[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]],'rgba(31,122,77,0.06)');
+      var V=[]; for(var i=0;i<8;i++){ V.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1]); }
+      var E=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+      E.forEach(function(e){ line(V[e[0]],V[e[1]]); });
+      ctx.font='13px sans-serif'; ctx.fillStyle='#6b6255';
+      [[1.18,0,0,'κ'],[0,1.18,0,'γ/δ'],[0,0,1.18,'θ']].forEach(function(a){
+        var p=proj(a[0],a[1],a[2]); ctx.fillText(a[3],p.x,p.y); });
+      var p=proj(norm(pt.k),norm(pt.g),norm(pt.t));
+      ctx.beginPath(); ctx.arc(p.x,p.y,7,0,Math.PI*2); ctx.fillStyle='#b5651d'; ctx.fill();
+      ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle='#1f3b57';
+      ctx.fillText('κ='+pt.k.toFixed(2)+'  γ/δ='+pt.g.toFixed(2)+'  θ='+pt.t.toFixed(2), p.x+10, p.y-8);
+      var el=document.getElementById('cube-read');
+      if(el){
+        var on=[];
+        if(pt.k>1) on.push('κ>1：容量击穿（稀缺区）');
+        if(pt.g>1) on.push('γ/δ>1：双稳（两套码都站得住）');
+        if(pt.t>1) on.push('θ>1：迟滞（慢变量追不上决策）');
+        el.textContent = on.length ? '当前越过：'+on.join('；')+'。' : '当前都在 1 以下：真空区（怎么切都一样）。';
+      }
+    }
+    ['ck','cg','ct'].forEach(function(id){
+      var e=document.getElementById(id);
+      if(e) e.addEventListener('input', function(){ pt[id[1]]=+e.value; draw(); });
+    });
+    function local(e){ var r=cv.getBoundingClientRect();
+      return {x:(e.clientX-r.left)*cv.width/r.width, y:(e.clientY-r.top)*cv.height/r.height}; }
+    cv.addEventListener('pointerdown', function(e){ drag=true; last=local(e); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function(e){
+      if(!drag) return; var p=local(e);
+      rot.y += (p.x-last.x)*0.008; rot.x += (p.y-last.y)*0.008; last=p; draw(); });
+    cv.addEventListener('pointerup', function(){ drag=false; });
+    (function tick(){ if(auto && !drag){ rot.y += 0.0035; draw(); } requestAnimationFrame(tick); })();
+    var ab=document.getElementById('cauto');
+    if(ab) ab.onclick=function(){ auto=!auto; ab.textContent=auto?'暂停旋转':'自动旋转'; };
+    draw();
+  }
+  // 大白话 / 核对者视图
+  var mb = document.getElementById('modebtn');
+  function applyMode(m){
+    document.body.setAttribute('data-mode', m);
+    if(mb) mb.textContent = (m==='full') ? '大白话视图' : '核对者视图';
+    try{ localStorage.setItem('atlas_mode', m); }catch(e){}
+    if(window.__swredraw) window.__swredraw();
+  }
+  try{ var sm = localStorage.getItem('atlas_mode'); if(sm) applyMode(sm); }catch(e){}
+  if(mb) mb.onclick = function(){
+    applyMode(document.body.getAttribute('data-mode')==='full' ? 'plain' : 'full');
+  };
+  // rail 点击 adv 链接时自动切到核对者视图
+  document.querySelectorAll('.rail a.advlink').forEach(function(a){
+    a.addEventListener('click', function(){ applyMode('full'); });
+  });
+  // 开关沙盘
+  var sww = document.getElementById('switches');
+  if(sww){
+    var SW = window.__SWITCHES__ || [], PRED = window.__PREDS__ || [];
+    var st = {};
+    try{ st = JSON.parse(localStorage.getItem('atlas_sw') || '{}'); }catch(e){}
+    function swdraw(){
+      var on = {}; var gets = [];
+      var mode = document.body.getAttribute('data-mode') || 'plain';
+      SW.forEach(function(sw){
+        if(st[sw.k]){
+          if(mode === 'full') gets.push(sw.k + '：' + (sw.gets_sym || sw.gets));
+          else gets.push(sw.gets_plain || sw.gets);
+          sw.breaks.forEach(function(b){ on[b]=1; });
+        }
+      });
+      sww.querySelectorAll('#sw-pred li').forEach(function(li){
+        var t = li.textContent;
+        var broken = !!on[t];
+        var wasNew = broken && !li.getAttribute('data-seen');
+        li.className = broken ? ('gone' + (li.getAttribute('data-seen')?'':' new')) : '';
+        if(broken) li.setAttribute('data-seen','1');
+      });
+      var ul = document.getElementById('sw-gets');
+      if(ul) ul.innerHTML = gets.length ? gets.map(function(x){ return '<li>'+x+'</li>'; }).join('')
+                                       : '<li class="sm">还没有开关被打开：先点一条，看哪一句先塌。</li>';
+      var c = document.getElementById('sw-count');
+      if(c) c.textContent = '已开 ' + gets.length + '／' + SW.length + ' 个开关';
+      try{ localStorage.setItem('atlas_sw', JSON.stringify(st)); }catch(e){}
+    }
+    SW.forEach(function(sw){
+      var cb = sww.querySelector('input[data-k="'+sw.k+'"]');
+      if(!cb) return;
+      if(st[sw.k]) cb.checked = true;
+      cb.addEventListener('change', function(){ st[sw.k] = cb.checked ? 1 : 0; swdraw(); });
+    });
+    var rb = document.getElementById('sw-reset');
+    if(rb) rb.onclick = function(){
+      st = {}; sww.querySelectorAll('input[data-k]').forEach(function(x){ x.checked = false; });
+      sww.querySelectorAll('#sw-pred li').forEach(function(li){ li.className=''; li.removeAttribute('data-seen'); });
+      swdraw();
+    };
+    window.__swredraw = swdraw;
+    swdraw();
+  }
+  // 跨域游走：按限度／领域筛 + 随机抽
+  var ww = document.getElementById('walkwidget');
+  if(ww){
+    var curL = 'all';
+    function wapply(){
+      var dom = document.getElementById('wdom').value;
+      var n = 0;
+      ww.querySelectorAll('.wcard').forEach(function(c){
+        var ok = (curL==='all' || c.getAttribute('data-l')===curL) &&
+                 (dom==='all' || c.getAttribute('data-d')===dom);
+        c.style.display = ok ? '' : 'none';
+        if(ok) n++;
+      });
+      var el = document.getElementById('wcount');
+      if(el) el.textContent = '显示 ' + n + '／' + ww.querySelectorAll('.wcard').length + ' 个例子';
+    }
+    ww.querySelectorAll('.chip').forEach(function(ch){
+      ch.onclick = function(){
+        curL = ch.getAttribute('data-l');
+        ww.querySelectorAll('.chip').forEach(function(x){ x.className = (x===ch)?'chip on':'chip'; });
+        wapply();
+      };
+    });
+    var wd = document.getElementById('wdom');
+    if(wd) wd.onchange = wapply;
+    var wr = document.getElementById('wrand');
+    if(wr) wr.onclick = function(){
+      var vis = Array.prototype.slice.call(ww.querySelectorAll('.wcard')).filter(function(c){ return c.style.display !== 'none'; });
+      if(!vis.length) return;
+      var c = vis[Math.floor(Math.random()*vis.length)];
+      var spot = document.getElementById('wspot');
+      if(!spot) return;
+      spot.style.display = 'block';
+      spot.innerHTML = '<div class="sm">随机抽到的一个例子</div>' + c.innerHTML;
+      c.scrollIntoView({behavior:'smooth', block:'center'});
+    };
+    wapply();
+  }
+  // 练一练
+  var qwrap = document.getElementById('pracview');
+  if(qwrap){
+    var qdone = {};
+    try{ qdone = JSON.parse(localStorage.getItem('atlas_quiz') || '{}'); }catch(e){}
+    function qsync(){
+      var cards = qwrap.querySelectorAll('.qcard'), ok = 0, ans = 0;
+      cards.forEach(function(c){
+        if(qdone[c.getAttribute('data-i')]){
+          ans++; if(qdone[c.getAttribute('data-i')]==='1') ok++;
+        }
+      });
+      var el = document.getElementById('qprog');
+      if(el) el.textContent = '已答 ' + ans + '／' + cards.length + '；答对 ' + ok + '。';
+    }
+    qwrap.querySelectorAll('.qcard').forEach(function(c, idx){
+      c.setAttribute('data-i', idx);
+      var a = c.getAttribute('data-a');
+      var why = c.querySelector('.qwhy');
+      c.querySelectorAll('.qopts button').forEach(function(b){
+        b.onclick = function(){
+          var v = b.getAttribute('data-v');
+          c.querySelectorAll('.qopts button').forEach(function(x){ x.className=''; });
+          b.className = (v===a) ? 'ok' : 'bad';
+          why.style.display = 'block';
+          qdone[idx] = (v===a) ? '1' : '0';
+          try{ localStorage.setItem('atlas_quiz', JSON.stringify(qdone)); }catch(e){}
+          qsync();
+        };
+      });
+    });
+    qsync();
+  }
+  // 术语悬浮：把术语表里的词在正文第一次出现处加上提示
+  (function(){
+    var gloss = document.getElementById('p-gloss');
+    if(!gloss) return;
+    var map = {};
+    gloss.querySelectorAll('tr').forEach(function(tr){
+      var tds = tr.querySelectorAll('td');
+      if(tds.length >= 2){
+        var k = tds[0].textContent.trim();
+        if(k.length >= 2 && k.length <= 10 && !map[k]) map[k] = tds[1].textContent.trim();
+      }
+    });
+    var keys = Object.keys(map);
+    var used = {};
+    var stageEl = document.querySelector('.stage');
+    if(!stageEl) return;
+    var walker = document.createTreeWalker(stageEl, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      if(!n.parentNode) return;
+      if(/^(CODE|PRE|A|SCRIPT|STYLE)$/.test(n.parentNode.tagName)) return;
+      var txt = n.nodeValue;
+      for(var ki=0; ki<keys.length; ki++){
+        var k = keys[ki];
+        if(used[k]) continue;
+        var i = txt.indexOf(k);
+        if(i < 0) continue;
+        used[k] = 1;
+        var par = n.parentNode;
+        var span = document.createElement('span');
+        span.className = 'term';
+        span.title = k + '：' + map[k];
+        span.appendChild(document.createTextNode(k));
+        par.insertBefore(document.createTextNode(txt.slice(0, i)), n);
+        par.insertBefore(span, n);
+        par.insertBefore(document.createTextNode(txt.slice(i + k.length)), n);
+        par.removeChild(n);
+        break;
+      }
+    });
+  })();
+})();
+</script>
+</body>
+</html>

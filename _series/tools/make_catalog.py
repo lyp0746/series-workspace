@@ -213,6 +213,15 @@ def build_html(drop: str, date: str):
             html.append("".join(cards))
         html.append("</div>")
 
+    # 图谱（非 registry 件，无 PDF；只在工作台目录里）
+    if os.path.exists(os.path.join(drop, "工作台", "有限系统的账.html")):
+        html.append('<h2>图谱（1 件）</h2><div class="wall">'
+                    '<div class="card"><div class="k">图谱</div>'
+                    '<h3>有限系统的账</h3>'
+                    '<div class="m">内名 一炉图 · 单文件 · 离线</div>'
+                    '<div class="acts"><a class="b1" href="工作台/有限系统的账.html">工作台 →</a></div>'
+                    '</div></div>')
+
     html.append(f'<footer>件数与 DOI 以 <code>_zenodo/registry.json</code> 为准；'
                 f'页数为 {date} 实测印刷版。本目录不含构建中间件与旧版三套页面。</footer>')
     html.append("</body></html>\n")

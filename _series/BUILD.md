@@ -147,3 +147,14 @@ Reader / Explorer / Learn 三张页面已合成一张：`<repo>/assets/<slug>-st
 ## 论文 release 的图件
 
 **release/ 不放图件副本**（2026-12-11 起）：图件唯一来源是各仓 `assets/figures/`；发布 HTML 已 base64 内联，PDF 自带矢量/位图。各仓 `release.sh` 里原来的 `cp ... fig*.png` 行已删；清理掉的 143 张副本（21.0 MB）记在 `_series/review/DELETIONS.md`。
+
+## 图谱（有限系统的账 / 内名 一炉图）
+
+单文件百科式长页面，外形照工作台（顶栏「读／图／练」分段、左轨目录、右抽屉三格：速查／术语／自测）。
+
+- 名字：**有限系统的账**（备选：有限系统论；内名：一炉图）。与合集《有限系统的取舍》成对。
+- 唯一源：`_series/atlas/src/*.md`（正文）与 `_series/atlas/atlas.json`（表与十四道判断题）。
+- 生成：`"$PY" _series/tools/make_atlas.py` → `合集/atlas/atlas.html`（内联 CSS 与 JS，无外链）。
+- 校验：`"$PY" _series/tools/make_atlas.py --check`（禁词、件数、外链、锚点、字段、限度引用）。
+- 交互：生长链步进器、v*/k* 小模型、阈值立方（3D）、十四道判断题即时判、术语悬浮提示、已读进度。
+- 纪律：改内容改源，不改 HTML；不写件数；每个判断带等级；四把尺只判决，不进派生链。

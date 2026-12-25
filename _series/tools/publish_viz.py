@@ -83,6 +83,8 @@ def items():
         out.append((b, f"assets/{b}-station.html", f"{cn.get(b, b)}.html"))
     for repo, _fn in PAPERS:
         out.append((repo, f"assets/{repo}-station.html", f"{cn.get(repo, repo)}.html"))
+    # 图谱（一炉图）：新作，non-registry；只投到交付目录，不做 release 副本（派生件只存一处）。
+    out.append(("合集/atlas", "atlas.html", "有限系统的账.html"))
     return out
 
 
@@ -102,8 +104,9 @@ def main(argv):
         rel_dst = os.path.join(rel_dir, rel_name)
         drop_dst = os.path.join(DROP, name)
         if not check:
-            os.makedirs(rel_dir, exist_ok=True)
-            shutil.copy2(src, rel_dst)
+            if repo != "合集/atlas":
+                os.makedirs(rel_dir, exist_ok=True)
+                shutil.copy2(src, rel_dst)
             shutil.copy2(src, drop_dst)
         rows.append((name, os.path.getsize(src) / 1024, sha16(src)))
     if not check:
