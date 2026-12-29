@@ -1,6 +1,6 @@
 # 校阅账（lint v2）
 
-规则：`_series/spec/skeleton.md` v2　｜　对象：31 件（10 书 / 15 篇）
+规则：`_series/spec/skeleton.md` v2　｜　对象：32 件（10 书 / 15 篇）
 **error 0　warn 0**
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
@@ -10,7 +10,7 @@
 | constraint-collapse | ok | 243,889 / 6,162 | 6 |  |
 | distinction-evolution | ok | 85,733 / 7,575 | 4 |  |
 | emergence-critical | ok | 90,276 / 9,120 | 6 |  |
-| entropy-spiral | ok | 142,969 / 22,074 | 6 |  |
+| entropy-spiral | ok | 142,992 / 22,074 | 6 |  |
 | graph-fracture | ok | 262,506 / 14,548 | 6 |  |
 | hotspot-bills | ok | 51,891 / 5,361 | 4 |  |
 | impossibility-triangle | ok | 79,613 / 35,833 | 4 |  |
@@ -20,6 +20,7 @@
 | mind-forks | ok | 139,776 / 12,038 | 5 |  |
 | prior-entrenchment | ok | 206,945 / 9,982 | 6 |  |
 | resolution-grain | ok | 406,899 / 22,469 | 6 |  |
+| settlement-time | ok | 53,673 / 0 | 0 |  |
 | BureauRotationCession | ok | 38,496 / 4,773 | 6 |  |
 | CapacityProxies | ok | 20,944 / 2,252 | 6 |  |
 | ComputingDemystified | ok | 25,774 / 1,595 | 6 |  |

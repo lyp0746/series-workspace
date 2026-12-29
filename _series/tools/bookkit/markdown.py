@@ -76,14 +76,31 @@ def inline(node) -> str:
         return f"[{inner}]({href})" if href else inner
     if name in ("sub", "sup"):
         return f"<{name}>{inner}</{name}>"
+    if name == "math":
+        return _one_line(math_text(node))
     return inner
+
+
+def math_text(node) -> str:
+    """把 MathML 摊平成单行纯文本（Markdown 不保留公式标记）。"""
+    if isinstance(node, NavigableString):
+        return str(node)
+    if not isinstance(node, Tag):
+        return ""
+    name = node.name.lower()
+    if name == "mfrac":
+        kids = [c for c in node.children if isinstance(c, Tag)]
+        if len(kids) >= 2:
+            return math_text(kids[0]) + "/" + math_text(kids[1])
+        return ""
+    return "".join(math_text(c) for c in node.children)
 
 
 def inline_nodes(nodes) -> str:
     return "".join(inline(n) for n in nodes)
 
 
-_INLINE_TAGS = {"b", "strong", "i", "em", "code", "a", "sub", "sup", "span", "br"}
+_INLINE_TAGS = {"b", "strong", "i", "em", "code", "a", "sub", "sup", "span", "br", "math"}
 
 
 def is_inline(el) -> bool:
