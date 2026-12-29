@@ -65,6 +65,7 @@ _series/ghtok
 /graph-fracture/
 /prior-entrenchment/
 /memory-reconstruction/
+/settlement-time/
 
 # 凭据：只放仓外（~/.zenodo_token 或 ZENODO_TOKEN），不入版本
 zenodo_token.txt

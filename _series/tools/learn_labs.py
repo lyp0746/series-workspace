@@ -261,3 +261,46 @@ for _k in ["BureauRotationCession", "CapacityProxies", "ComputingDemystified", "
            "MemoryAnchor", "MemoryStressTest", "MonarchCompetition", "OptimizationBoundary",
            "SeamLedger", "SleepingResidue", "WorldPeriodization"]:
     LABS.setdefault(_k, PAPER_LABS)
+
+LABS["settlement-time"] = [
+    {"kind": "num", "title": "桥③ 慢基线：tempo = a / b",
+     "formula": "tempo = a / b　（>1 感快，<1 感慢；b 是慢变量，弛豫时间常数 τ）",
+     "expr": "(a / b)", "params": [
+         {"k": "a", "label": "近期事件率 a", "min": 0.05, "max": 1.5, "step": 0.05, "value": 1.0},
+         {"k": "b", "label": "校准基线 b（慢）", "min": 0.05, "max": 1.5, "step": 0.05, "value": 0.1}],
+     "out": {"k": "tempo", "label": "tempo = a / b", "dp": 2, "hint": "tempo>1 感快；<1 感慢"},
+     "plot": {"x": "a"},
+     "note": "S3 示意（模型值不是读数）：消费中 a=1.00 → tempo 由 1.46 趋 1.00；戒断后 a=0.05 而 b 还没落 → tempo 掉到 0.06，约 2.7τ 才回到基线 ±10%。"},
+    {"kind": "num", "title": "桥⑤ 可归类度阈值：P(进入深度沉浸)",
+     "formula": "c = (1 − u)·c_max；P = 1 / (1 + exp((c − θ) / s))；u_c = 1 − θ / c_max",
+     "expr": "1 / (1 + Math.exp(((1 - u) * cmax - th) / s))", "params": [
+         {"k": "u", "label": "可归类度 u", "min": 0, "max": 1, "step": 0.01, "value": 0},
+         {"k": "th", "label": "阈值 θ", "min": 0.3, "max": 0.9, "step": 0.05, "value": 0.6},
+         {"k": "s", "label": "陡度 s", "min": 0.01, "max": 0.2, "step": 0.01, "value": 0.05},
+         {"k": "cmax", "label": "c_max", "min": 0.5, "max": 1.5, "step": 0.1, "value": 1.0}],
+     "out": {"k": "P", "label": "P(深度沉浸)", "dp": 3, "hint": "u≈0（白噪音）→ 进不去；u 高（歌词/对话）→ 可进"},
+     "plot": {"x": "u"},
+     "note": "θ=0.6、c_max=1 时 u_c=0.40（S5 示意）。白噪音不是打断，是不可识别 → 无法归入可忽略背景 → 进不了「忽略外部」。"},
+    {"kind": "num", "title": "桥② η：期望嵌套层数 = 1 / (1 − η)",
+     "formula": "可达 k 阶概率 = η^(k−1)；期望嵌套层数 = 1 / (1 − η)（η<1）；η=1 为阈值",
+     "expr": "eta >= 0.999 ? 999 : 1 / (1 - eta)", "params": [
+         {"k": "eta", "label": "序参量 η = g_rec / g_decay", "min": 0.05, "max": 0.99, "step": 0.01, "value": 0.5}],
+     "out": {"k": "layers", "label": "期望嵌套层数", "dp": 2, "hint": "η→1 发散＝相变（人类断层）"},
+     "plot": {"x": "eta"},
+     "note": "S7 示意：η=0.10→1.11；0.50→2.00；0.80→5.00；0.95→20.0；0.99→100.0；η=1 发散。η 本身不是读数（0/1/3 级无实验）。"},
+    {"kind": "num", "title": "桥④ δ 尖峰：A(1 min) = A₀·e^(−1/τ_d)，A₀ = PE·(1 − f)",
+     "formula": "A₀ = PE·(1 − f)；A(t) = A₀·e^(−t/τ_d)；尖峰后记忆 τ_m ∝ 锚点数 n_a",
+     "expr": "PE * (1 - f) * Math.exp(-1 / td)", "params": [
+         {"k": "PE", "label": "预测误差 PE", "min": 0, "max": 1, "step": 0.05, "value": 1.0},
+         {"k": "f", "label": "先验固化 f", "min": 0, "max": 1, "step": 0.05, "value": 0.0},
+         {"k": "td", "label": "尖峰时间常数 τ_d（分钟）", "min": 0.2, "max": 3, "step": 0.1, "value": 1.0}],
+     "out": {"k": "A1", "label": "A(1 min)", "dp": 3, "hint": "尖峰之后记忆看锚点数 n_a"},
+     "note": "S6 示意（模型值不是读数）：梦（PE 1.00、f 0.00）A₀=1.00；小说首读 f=0.10 → 0.90；再读 f=0.90 → 0.01；现实极端加 n_a=5 才有长尾。"},
+    {"kind": "pick", "title": "这个现象站在 ℱ 的哪一项",
+     "prompt": "给一个现象，先问它站在哪一项，再谈机制。",
+     "options": [{"label": "[失配]：预测／检索不确定性（KL 项）", "w": 1},
+                 {"label": "[耗散]：熵输出与代价锚（βΣ）", "w": 1},
+                 {"label": "[容量]：编码代价与容量约束（λC≤K）", "w": 1},
+                 {"label": "[换序]：元层的边界／次序／调用（π）", "w": 1}],
+     "verdict": "四项可以同时成立，但要分开写；说不出站在哪一项的现象，按展示或删（第 24 章的分栏纪律）。"},
+]
