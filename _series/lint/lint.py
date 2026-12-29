@@ -861,7 +861,9 @@ def main():
     only = {int(x) for x in a.rules.split(",")} if a.rules else None
     n_books = sum(1 for it in all_items if it.kind == "book")
     n_papers = sum(1 for it in all_items if it.kind == "paper")
-    # 系列计数以 registry 为准：粗码/裂图（双子篇）不进 registry，也不计入“九本书”。
+    # 表头计数以工作区实扫为准（目录是唯一真值）；r12 另用 registry 已注册数，
+    # 因为粗码/裂图（双子篇）不进 registry，正文里的「系列共十本书」指的是已注册的那批。
+    reg_books, reg_papers = n_books, n_papers
     reg = os.path.join(ROOT, "_zenodo", "registry.json")
     if os.path.exists(reg):
         try:
@@ -870,7 +872,7 @@ def main():
             nb = sum(1 for it in all_items if it.repo in slugs and it.kind == "book")
             np_ = sum(1 for it in all_items if it.repo in slugs and it.kind == "paper")
             if nb and np_:
-                n_books, n_papers = nb, np_
+                reg_books, reg_papers = nb, np_
         except Exception:
             pass
 
@@ -882,7 +884,7 @@ def main():
                    r11_dup_h3, r25_crossrefs, r26_subsection_numbers, r29_formulas,
                    r27_chapter_numbers, r28_internal_counts, r30_book_section_gaps):
             findings += fn(it)
-        findings += r12_series_count(it, n_books, n_papers)
+        findings += r12_series_count(it, reg_books, reg_papers)
         findings += r13_narrative(it) + r16_banwords(it) + r17_reverse_power(it)
         findings += r21_ledger(it) + r22_appendix_patch(it) + r24_word_limits(it)
         if not it.files:

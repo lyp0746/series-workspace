@@ -6,13 +6,13 @@
 ## 0 一页流程图
 
 ```
-书（11 本）  <书>/source/*.html ─┬─ build_book.py --pdf          → output/book.pdf
+书（16 本）  <书>/source/*.html ─┬─ build_book.py --pdf          → output/book.pdf
                                  ├─ build_book.py --ereader --pdf → output/book-ereader.pdf
                                  ├─ build_epub.py                 → output/book.epub（图片位图化）
                                  └─ build_markdown.py             → output/markdown/
                                  → release/（投递包）
 合集(1)     合集/build_collection.py → release/00-印刷版.pdf / 01-电子版.pdf / 合集.epub
-论文(15)    <篇>/source/paper.md → analysis/assemble.py → generate_publication_suite.py → release.sh
+论文(16)    <篇>/source/paper.md → analysis/assemble.py → generate_publication_suite.py → release.sh
 校阅        _series/lint/lint.py → _series/lint/REPORT.md
 可视化      make_station / publish_viz（工作台内已含结构图）
 ```
@@ -87,28 +87,28 @@ cd 合集 && "$PY" build_collection.py          # 印刷 + 电子（先量页，
 Reader / Explorer / Learn 三张页面已合成一张：`<repo>/assets/<slug>-station.html`。
 
 ```bash
-"$PY" _series/tools/make_station.py --all      # 26 件 → <repo>/assets/<slug>-station.html
-"$PY" _series/tools/publish_viz.py             # 只分发工作台，按中文名投到 工作台/
+"$PY" _series/tools/make_station.py --all      # 32 件 → <repo>/assets/<slug>-station.html
+"$PY" _series/tools/publish_viz.py             # 只分发工作台，按中文名投到 工作台/（含图鉴共 33 件）
 ```
 
 交付目录（一页 + 八个文件夹，**不再有 reader/explorer/learn 三套旧页**）：
 
 ```
 李毅芃作品集/
-  作品总目录.html         （make_catalog.py 生成，36 张卡片）
-  工作台/                31 个中文名 html（13 书 + 15 篇 + 隔验 + 真空球 + 守墓 + 启封）
+  作品总目录.html         （make_catalog.py 生成，38 张卡片）
+  工作台/                33 个中文名 html（16 书 + 16 篇 + 图鉴《有限系统的账》1 页）
   专著（10本）/          10 个 PDF（全部 10 本书的印刷版）
-  工作论文（15篇）/      15 个 PDF
+  工作论文（15篇）/      15 个 PDF（第 16 篇《隔验》归论外）
   双子卷/                粗码、裂图（印刷版）
-  研究纲领（3本）/       真空球、守墓、启封（印刷版）
+  研究纲领（4本）/       真空球、守墓、启封、结算（印刷版）
   论外·连接件/           隔验（PDF；工作台在 工作台/隔验.html）
-  合集/                  合集 PDF（2077 页 A4／2492 页 B5）
+  合集/                  合集 PDF（2073 页 A4／2490 页 B5）
   单行本/                中道周行集、得鹿梦鱼、风至录、封域记
 ```
 
 - 同步规则：PDF 一律从各仓 `release/` 的印刷版复制（论文取 `release/00-*.pdf`），合集取 `合集/release/00-合集-印刷版.pdf`；单行本取 `合集/单行本/out/`。文件名＝中文题名＋副题。
-- 工作台：`make_station.py --all`（30 件，真空球走 `refresh_station_data.py`）→ `publish_viz.py`（31 件）→ `make_catalog.py`（总目录 36 张卡片）。
-- 2026-12-21 实测：工作台 31 页、PDF 36 件（专著 10、论文 15、单行本 4、双子卷 2、研究纲领 3、论外 1、合集 1）＋ 总目录 1 页。
+- 工作台：`make_station.py --all`（32 件，真空球走 `refresh_station_data.py`）→ `publish_viz.py`（33 件，含图鉴）→ `make_catalog.py`（总目录 38 张卡片）。
+- 2026-12-30 实测：工作台 33 页（32 件 + 图鉴 1）、PDF 37 件（专著 10、论文 15、单行本 4、双子卷 2、研究纲领 4、论外 1、合集 1）＋ 总目录 1 页（37 张 PDF 卡 + 图鉴 1 卡 = 38 张卡片）；合集 2073 页 A4／2490 页 B5（重建于六篇论文附录改制之后）。
 
 - 左轨：读（章正文，逐章）｜图（部×章结构图，块宽＝字数，点块跳章）。
 - 右轨（可拖宽；窄屏变底部抽屉）：沙盘（式子+滑杆，参数存在 `theory_os_v1_<slug>_params`）／裁决（登记簿，随章过滤）／问（读者自己的 API）。

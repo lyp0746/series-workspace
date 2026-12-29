@@ -87,9 +87,10 @@ def main(argv):
     # 双子卷 / 研究纲领 / 论外连接件
     groups = [
         ("双子卷", [("graph-fracture", "裂图"), ("resolution-grain", "粗码")]),
-        ("研究纲领（3本）", [("constraint-collapse", "真空球"),
+        ("研究纲领（4本）", [("constraint-collapse", "真空球"),
                        ("prior-entrenchment", "守墓"),
-                       ("memory-reconstruction", "启封")]),
+                       ("memory-reconstruction", "启封"),
+                       ("settlement-time", "结算")]),
         ("论外·连接件", [("ExternalVerification", "隔验")]),
     ]
     for folder, legs in groups:

@@ -15,10 +15,10 @@
 | 09 | 书 | `hotspot-bills` | 热点的账单 | 180 | 10.5281/zenodo.24740306 | 10.5281/zenodo.23440911 | lyp0746/hotspot-bills |
 | 10 | 论文 | `ComputingDemystified` | 术语的账单 | 75 | 10.5281/zenodo.24740356 | 10.5281/zenodo.23531430 | （无仓库） |
 | 11 | 论文 | `WorldPeriodization` | 谁在切时间轴 | 68 | 10.5281/zenodo.24740412 | 10.5281/zenodo.23573011 | （无仓库） |
-| 12 | 论文 | `SleepingResidue` | 线外的残余 | 75 | 10.5281/zenodo.24740492 | 10.5281/zenodo.23601748 | （无仓库） |
+| 12 | 论文 | `SleepingResidue` | 线外的残余 | 76 | 10.5281/zenodo.24740492 | 10.5281/zenodo.23601748 | （无仓库） |
 | 13 | 论文 | `HunanRelaySystem` | 明清湘中驿道体系的 GEPF 三层分析 | 75 | 10.5281/zenodo.24740530 | 10.5281/zenodo.23480795 | （无仓库） |
-| 14 | 论文 | `BureauRotationCession` | 轮换的让渡 | 109 | 10.5281/zenodo.24740596 | 10.5281/zenodo.23497841 | （无仓库） |
-| 15 | 论文 | `HarnessEcology` | 被点燃的生态 | 73 | 10.5281/zenodo.24740695 | 10.5281/zenodo.23601731 | （无仓库） |
+| 14 | 论文 | `BureauRotationCession` | 轮换的让渡 | 108 | 10.5281/zenodo.24740596 | 10.5281/zenodo.23497841 | （无仓库） |
+| 15 | 论文 | `HarnessEcology` | 被点燃的生态 | 74 | 10.5281/zenodo.24740695 | 10.5281/zenodo.23601731 | （无仓库） |
 | 16 | 论文 | `OptimizationBoundary` | 优化的边界 | 64 | 10.5281/zenodo.24740881 | 10.5281/zenodo.23611781 | （无仓库） |
 | 17 | 论文 | `CapacityProxies` | 容量的三个代理 | 62 | 10.5281/zenodo.24740798 | 10.5281/zenodo.23611798 | （无仓库） |
 | 18 | 论文 | `LedgerReconciliation` | 六张账单的对账 | 89 | 10.5281/zenodo.24741100 | 10.5281/zenodo.23611757 | （无仓库） |
@@ -27,7 +27,7 @@
 | 21 | 论文 | `IsomorphismStrength` | 同构的强度 | 74 | 10.5281/zenodo.24741071 | 10.5281/zenodo.23663026 | （无仓库） |
 | 22 | 论文 | `MemoryAnchor` | 记忆的锚点 | 73 | 10.5281/zenodo.24740926 | 10.5281/zenodo.23665881 | （无仓库） |
 | 23 | 论文 | `MemoryStressTest` | 锚点的下限 | 69 | 10.5281/zenodo.24740987 | 10.5281/zenodo.23667928 | （无仓库） |
-| 24 | 合集 | `合集` | 有限系统的取舍：系列合集 | 2074/2491 | 10.5281/zenodo.25303131 | 10.5281/zenodo.23613406 | lyp0746/series-workspace |
+| 24 | 合集 | `合集` | 有限系统的取舍：系列合集 | 2073/2490 | 10.5281/zenodo.25303131 | 10.5281/zenodo.23613406 | lyp0746/series-workspace |
 | 25 | 论文 | `SeamLedger` | 接缝不在奇点 | 77 | 10.5281/zenodo.24741125 | 10.5281/zenodo.23888992 | （无仓库） |
 | 26 | 书 | `attention-sovereignty` | 注意力的主权 | 305 | 10.5281/zenodo.25302895 | 10.5281/zenodo.25302892 | lyp0746/attention-sovereignty |
 
