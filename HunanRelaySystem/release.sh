@@ -10,7 +10,6 @@ cp "$STEM.html" "$OUT/hunan-relay-system-paper.html"
 cp "$STEM.md"   "$OUT/hunan-relay-system-paper.md"
 cp README.md    "$OUT/README.md"
 cp stations.csv "$OUT/stations.csv"
-# 旧页已停用（三合一）：cp interactive/hunan-explorer.html "$OUT/hunan-explorer.html"
 {
   echo "明清湘中驿道 GEPF — release manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

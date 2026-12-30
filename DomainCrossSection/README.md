@@ -39,7 +39,7 @@ PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" data/domains.py               # 打印四张分布的原始计数
 "$PY" analysis/make_figures.py      # 8 图 + 8 表 + domains.csv
 "$PY" analysis/assemble.py          # 把表填进 source/paper.md
-"$PY" analysis/build_explorer.py    # 交互页
+"$PY" _series/tools/make_station.py DomainCrossSection   # 工作台（读/图/沙盘/裁决/问）
 "$PY" analysis/audit.py             # 校对
 "$PY" generate_publication_suite.py # Markdown → HTML → A4 PDF
 bash release.sh

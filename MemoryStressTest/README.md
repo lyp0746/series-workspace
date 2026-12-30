@@ -49,7 +49,7 @@ PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" data/experiment.py        # 主对照 + 覆盖率扫描 + 81 组敏感性 + 阈值重扫
 "$PY" analysis/make_figures.py  # 10 图 + 13 表（全部读 results/）
 "$PY" analysis/assemble.py
-"$PY" analysis/build_explorer.py
+"$PY" _series/tools/make_station.py MemoryStressTest   # 工作台（读/图/沙盘/裁决/问）
 "$PY" analysis/audit.py
 "$PY" generate_publication_suite.py
 bash release.sh

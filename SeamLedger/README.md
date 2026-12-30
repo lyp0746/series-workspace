@@ -37,7 +37,7 @@
 PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" analysis/make_figures.py      # 8 图 + 11 表 + seams.csv
 "$PY" analysis/assemble.py          # 注入表占位符
-"$PY" analysis/build_explorer.py    # 单文件交互页
+"$PY" _series/tools/make_station.py SeamLedger   # 工作台（读/图/沙盘/裁决/问）
 "$PY" generate_publication_suite.py # HTML + A4 PDF
 bash release.sh                     # release/ 打包
 ```

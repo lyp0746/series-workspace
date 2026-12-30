@@ -11,7 +11,6 @@ cp "$SRC.html" "$OUT/term-bills-paper.html"
 cp "$SRC.md"   "$OUT/term-bills-paper.md"
 cp README.md   "$OUT/README.md"
 cp data/concepts.csv "$OUT/concepts.csv"
-# 旧页已停用（三合一）：cp interactive/term-explorer.html "$OUT/term-explorer.html" 2>/dev/null || true
 {
   echo "术语的账单 — release manifest"
   echo "生成时间: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

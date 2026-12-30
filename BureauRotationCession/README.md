@@ -90,7 +90,7 @@ python generate_publication_suite.py # PDF + HTML
 
 ## 唐宋对照样本（交互）
 
-`interactive/control-explorer.html`：67 个唐宋官职类型的逐条记录、筛选器与结局构成图。
+`assets/BureauRotationCession-station.html`（工作台）：67 个唐宋官职类型的逐条记录、筛选器与结局构成图，左轨读／图、右轨沙盘／裁决／问。
 结果：两条线的变化概率无显著差异（IRR 0.70，95% CI 0.25—1.91），但割据只出现在外派（5/31 对 0/20）；
 路径决定的是失败形态，不是变化概率。
 

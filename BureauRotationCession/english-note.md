@@ -1200,7 +1200,7 @@ P1 是框架命题，不承担经验内容；P2、P3 是本文的核心机制；
 
 这条修正也解释了为什么"换一个皇帝"或"换一个总理"常常不解决问题：换的是人，不是"哪条线让出哪一项"的配置。
 
-**边界。** 这是类型级样本，不是每一次任命；事件年份取正史与制度史通行系年（B/C）；未控制品级、朝代与外部冲击；样本 67 个类型、24 次事件，功效有限，只能作方向。逐条记录、筛选器与图表见交互文件 `interactive/control-explorer.html`；数据与复算脚本为 `data/control_tangsong.csv` 与 `analysis/control_sample.py`。
+**边界。** 这是类型级样本，不是每一次任命；事件年份取正史与制度史通行系年（B/C）；未控制品级、朝代与外部冲击；样本 67 个类型、24 次事件，功效有限，只能作方向。逐条记录、筛选器与图表见工作台 `assets/BureauRotationCession-station.html`；数据与复算脚本为 `data/control_tangsong.csv` 与 `analysis/control_sample.py`。
 
 ### 12.5　编码信度：15 个边界案例的盲复测
 

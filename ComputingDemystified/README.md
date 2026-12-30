@@ -61,7 +61,7 @@ data/families.py                  72 个机制家族与覆盖核对
 data/concepts.csv                 导出，供复核与二次编码
 analysis/make_figures.py          fig01—fig12 + CSV
 analysis/assemble.py              注入账本表与家族覆盖表 → 术语的账单_从芯片到Agent的八十个计算机概念.md
-analysis/build_explorer.py        interactive/term-explorer.html
+_series/tools/make_station.py       assets/ComputingDemystified-station.html
 generate_publication_suite.py     MD → HTML → A4 PDF
 目录与图表清单.md                 写作前骨架：节次、图表编号、对应数据
 release.sh                        组装 release/（仅读者面文件）
@@ -73,7 +73,7 @@ release.sh                        组装 release/（仅读者面文件）
 PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 
 "$PY" analysis/make_figures.py            # 图 + concepts.csv
-"$PY" analysis/build_explorer.py          # 交互页
+"$PY" _series/tools/make_station.py ComputingDemystified   # 工作台（读/图/沙盘/裁决/问）
 "$PY" analysis/assemble.py                # 注入账本表
 "$PY" generate_publication_suite.py --md 术语的账单_从芯片到Agent的八十个计算机概念.md   # PDF + HTML
 bash release.sh                           # release/（暂不发布）

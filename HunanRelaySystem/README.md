@@ -47,7 +47,7 @@
 2. 地名分析是县际截面，不是面板；不能读成"每年下降 2.82%"。
 3. 数量均为 B/C 级估计；四条线路 n=4，只作描述。
 4. 第 4.9 节三项稳健性检验：GIS 28 节点、地名逐一剔除、成本蒙特卡洛；两项头条数字被降级（见正文）。
-5. 交互探索器：`interactive/hunan-explorer.html`（网络／地名／成本）。
+5. 工作台：`assets/HunanRelaySystem-station.html`（读／图／沙盘／裁决／问；由 `_series/tools/make_station.py HunanRelaySystem` 生成）。
 
 ## 文件
 

@@ -9,7 +9,6 @@ cp "$SRC.pdf"  "$OUT/00-sleeping-residue.pdf"
 cp "$SRC.html" "$OUT/sleeping-residue.html"
 cp "$SRC.md"   "$OUT/sleeping-residue.md"
 cp README.md   "$OUT/README.md"
-# 旧页已停用（三合一）：cp interactive/sleeping-residue-explorer.html "$OUT/sleeping-residue-explorer.html"
 cp cases.csv   "$OUT/cases.csv" 2>/dev/null || true
 {
   echo "线外的残余 — release manifest"

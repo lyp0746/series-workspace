@@ -1,5 +1,13 @@
 # 系列级版本记
 
+## 2026-12-30　旧页面口径清零
+
+- **删生成器**：`ComputingDemystified`／`HarnessEcology`／`WorldPeriodization` 的 `analysis/build_explorer.py`、`HunanRelaySystem`／`BureauRotationCession` 的 `analysis/make_interactive.py`——产物（`interactive/*-explorer.html`）早已不存在，工作台改由 `_series/tools/make_station.py` 生成。
+- **删空目录**：`constraint-collapse`／`memory-reconstruction`／`prior-entrenchment`／`settlement-time` 的 `interactive/` 占位目录；工作台均在 `assets/`。
+- **改文档**：11 本 README 的「可视化阅读台」旧表（reader／explorer 两页）合并为「可视化工作台」单页；`resolution-grain`、`graph-fracture` 的仓库地图与 `MASTER.md`、各论文 README／正文／`上传前检查清单` 的 `interactive/*-explorer.html` 引用一律改为 `assets/<slug>-station.html`；命令块统一为 `_series/tools/make_station.py <slug>`。
+- **计数与指针**：`README.md` 补齐单行本 4 册（增《封域记》）、工作台 32 页／图鉴共 33 页；`_zenodo/REGISTRY.md` 未入册说明改指 `works`；`spec/skeleton.md` 计数来源改指 `registry`；`spec/APPENDIX-MAP.md` 不再逐本追加执行记录。
+- 删账见 `review/DELETIONS.md`；lint 32 件 error 0 / warn 0。
+
 ## 2026-12-09（二）　各产物文件夹清理
 
 - 删各书 `notes/` 与 `.commitmsg`；删 15 篇论文根目录 133 个重复 `fig*.png`；删 6 篇论文 `_temp/_combined.html`。

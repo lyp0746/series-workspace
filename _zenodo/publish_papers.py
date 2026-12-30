@@ -6,7 +6,7 @@
 raise SystemExit(__doc__ or "deprecated: use _zenodo/republish_book.py")
 
 
-"""发布/重发十四篇论文：文件来自各自 release/；标题含英文；关联共用库 + 六本专著 DOI。"""
+"""发布/重发十五篇论文：文件来自各自 release/；标题含英文；关联共用库 + 六本专著 DOI。"""
 import io, json, os, re, sys, glob, urllib.request, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import api

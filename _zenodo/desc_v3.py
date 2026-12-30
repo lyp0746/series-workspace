@@ -230,7 +230,7 @@ def build(slug):
         gap = " " if txt[:1].isascii() and txt[:1].isalpha() else ""
         return "<p><b>%s</b>%s%s</p>\n" % (lab, gap, txt)
     body = "".join(para(lab, txt) for lab, txt in d["paras"])
-    series = ("<p><b>系列 / Series。</b>同一作者的独立研究系列：九本书与十四篇工作论文。"
+    series = ("<p><b>系列 / Series。</b>同一作者的独立研究系列：十本书与十五篇工作论文。"
               "<b>系列入口与外部登记库：</b>https://github.com/lyp0746/knowledge-tradeoffs；"
               "源码与复现脚本：https://github.com/lyp0746</p>")
     return body, body + series

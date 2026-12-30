@@ -1408,7 +1408,7 @@ GEPF 的闭环有四条通道，本文对每一条给出证据与限度：
 | `make_figures_gepf.py` | 7 幅图 | fig01—fig07 |
 | `analysis/gis_pilot.py` | GIS 试点 | 28 节点 |
 | `analysis/robustness.py` | 稳健性检验 | — |
-| `analysis/make_interactive.py` | 交互页 | `interactive/hunan-explorer.html` |
+| `_series/tools/make_station.py` | 工作台 | `assets/HunanRelaySystem-station.html` |
 
 **M2 步骤。**
 
@@ -1417,7 +1417,7 @@ PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" make_figures_gepf.py            # 7 图
 "$PY" analysis/gis_pilot.py           # GIS 试点（28 节点）
 "$PY" analysis/robustness.py          # 三项稳健性
-"$PY" analysis/make_interactive.py    # 交互页
+"$PY" _series/tools/make_station.py HunanRelaySystem   # 工作台（读/图/沙盘/裁决/问）
 "$PY" generate_publication_suite.py   # PDF + HTML
 bash release.sh
 ```

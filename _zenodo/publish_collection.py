@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# ⚠️ 已停用（2026-12-30）：REC／日期／DESC 均钉在第七版（2026-10-30），与现行合集（十卷 ＋ 十五篇，见 _zenodo/registry.json 的 collection）不一致。
+# 发合集新版本请用：python _zenodo/republish_book.py go 合集
+# 只改描述/关联/许可请用：python _zenodo/patch_meta.py 合集 --desc 合集.html --rel coll
 # ⚠️ 已停用（2026-10-31）：本脚本走 actions/newversion + legacy 键名（license/keywords），
 # 新版本草稿是 RDM 形态，这两个键会被静默丢弃——2026-10-30 那批 20 件就是这样丢了 CC BY 4.0。
 # 发新版本请用：  python _zenodo/republish_book.py go <slug>

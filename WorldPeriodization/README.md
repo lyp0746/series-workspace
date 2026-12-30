@@ -49,7 +49,7 @@ analysis/stats.py          W1—W10 + R1 + 敏感性
 analysis/kappa.py          Cohen's κ
 analysis/make_figures.py   fig01—fig17
 analysis/assemble.py       注入表 2、表 8、表 9、表 10
-analysis/build_explorer.py interactive/periodization-explorer.html
+_series/tools/make_station.py assets/WorldPeriodization-station.html
 analysis/review_probe.py   审阅用探针（ARI、模板、门、恒等式、归一化、BH）
 docs/codebook.md           编码手册（先定后编）
 docs/review-2026-10-23.md  审阅意见与修订记录
@@ -63,7 +63,7 @@ PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" analysis/kappa.py
 "$PY" analysis/make_figures.py
 "$PY" analysis/assemble.py
-"$PY" analysis/build_explorer.py
+"$PY" _series/tools/make_station.py WorldPeriodization   # 工作台（读/图/沙盘/裁决/问）
 "$PY" generate_publication_suite.py --md 谁在切时间轴_六十部世界史分期与一份自证方案.md
 bash release.sh
 ```

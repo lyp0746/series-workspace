@@ -6,12 +6,6 @@ import api, republish_book as R
 ROOT = R.ROOT
 
 def update(slug, did, doi):
-    p = os.path.join(ROOT, 'inventory.tsv')
-    lines = io.open(p, encoding='utf-8').read().split('\n')
-    for i, l in enumerate(lines):
-        if l.startswith('BOOK\t%s\t' % slug):
-            c = l.split('\t'); c[5] = doi; lines[i] = '\t'.join(c)
-    io.open(p, 'w', encoding='utf-8').write('\n'.join(lines))
     for f in ('CITATION.cff', 'README.md'):
         q = os.path.join(ROOT, slug, f)
         if os.path.exists(q):

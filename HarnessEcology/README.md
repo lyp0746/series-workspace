@@ -42,8 +42,8 @@
 | `source/paper.md` | 正文源，带 `<!--TABLE_xxx-->` 占位符 |
 | `fig01.png`–`fig10.png` | 全部图，由 `analysis/make_figures.py` 生成 |
 | `data/counts.json` + `data/raw/*.json` | 103 条查询的扁平结果与原始响应（含抓取时刻） |
-| `data/ledger.csv` | 交互页的单一数据源 |
-| `interactive/harness-explorer.html` | 单文件台账浏览（离线可用） |
+| `data/ledger.csv` | 工作台的单一数据源 |
+| `assets/HarnessEcology-station.html` | 工作台（读／图／沙盘／裁决／问，离线可用） |
 | `目录与图表清单.md` | 节次、图/表编号与数据来源 |
 | `上传前检查清单.md` | 归档前核对项与三条硬约束 |
 | `versions/CHANGELOG.md` | 内部版本记录（不进发布包） |
@@ -59,7 +59,7 @@ PY="/mnt/d/0_Code/Iris Series/.venv/Scripts/python.exe"
 "$PY" analysis/fetch_ladder.py      # 8 条星标阶梯
 "$PY" analysis/fetch_repos.py       # 官方仓库元数据（core API）
 "$PY" analysis/make_figures.py      # 10 图 + 5 表 + 三份 csv
-"$PY" analysis/build_explorer.py    # 交互页
+"$PY" _series/tools/make_station.py HarnessEcology   # 工作台（读/图/沙盘/裁决/问）
 "$PY" analysis/assemble.py          # 表注入 → 被点燃的生态_两个社区与三个标记.md
 "$PY" generate_publication_suite.py  # 根目录 PDF + HTML
 bash release.sh

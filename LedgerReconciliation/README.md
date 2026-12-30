@@ -29,7 +29,7 @@
 | `source/paper.md` | 正文源（含表占位符） |
 | `fig01`–`fig08` | 图，由 `analysis/make_figures.py` 生成 |
 | `ledger.csv` / `data/ledger.py` | 编码库（单一来源，126 条 × 9 列） |
-| `interactive/ledger-reconciliation-explorer.html` | 交互浏览（同一份 CSV，单文件） |
+| `assets/LedgerReconciliation-station.html` | 工作台（读／图／沙盘／裁决／问，同一份 CSV，单文件） |
 | `versions/CHANGELOG.md` | 内部版本记录 |
 
 ## 复现

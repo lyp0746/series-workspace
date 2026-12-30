@@ -120,3 +120,28 @@ deleted _series/lint/audit_deep.py — 旧深审计脚本，无引用（lint.py 
 deleted _series/**/__pycache__ — 派生字节码 — rebuild with: 运行任一工具自动生成（不入版本）
 deleted _zenodo/draft_memory-reconstruction.json — 首版草稿中间文件（已发布，published_memory-reconstruction-2026-12-21.json 留档） — rebuild with: 无
 deleted graph-fracture/source/front_abstract.html — 与引擎自动生成的「内容提要」页重复，且写着「未发布稿」 — rebuild with: 无（内容见 book.json abstract 与 back_guide 的三类读者）
+
+deleted _tmp_fix.log — 术语块重排的调试日志，无引用 — 不重建
+deleted _series/review/REPORT-2026-11.md — 2026-11-05 状态快照（九书十四篇、23 件口径），已被 _series/lint/REPORT.md（32 件）取代 — 不重建
+deleted _series/review/ITEMS.md — 23 件逐件报告，与现行 32 件冲突，结论已在各仓 CHANGELOG 与 lint REPORT — 不重建
+deleted _series/review/REVIEW-2026-11-12.md — 24 件七维审阅账，件数口径过期 — 不重建
+deleted _series/review/PLAN-ARCHIVE.md — 已执行的 PLAN 存档；篇号／字数均为当时值，与「不放 PLAN.md、删不归档」纪律冲突 — 不重建（结论在各仓 CHANGELOG 与 docs/）
+deleted _series/review/COHERENCE.md、COHERENCE.json — 2026-12-15 重生成的 24 件口径审计，与现行 32 件冲突（2026-12-05 已删过一轮） — rebuild with: PY _series/tools/coherence_audit.py
+deleted _series/review/LESSONS-viz-console.md — 阅读台／结构图时代的工程经验（make_reader.py 1,700 行、reader/explorer 重复拷贝），两种页面已退役；通则已并入 AGENTS §8-12 与技能 §6 — 不重建
+deleted _series/tools/make_explorers.py — 结构图时代生成器，全仓零引用，产物（*-explorer.html）已不存在 — rebuild with: 无（工作台由 make_station.py 生成）
+deleted _series/tools/inject_formula_lab.py — 公式推演台注入器，页面已退役，零引用 — rebuild with: 无
+deleted _series/tools/zenodo_add_console.py — 把阅读台挂进 Zenodo 描述的旧脚本，零引用 — rebuild with: 无
+deleted _zenodo/resolution-grain.PENDING.md — 自相矛盾（同时写「已发布 24393431」与「尚未建记录、未注册 DOI」）；发布回执在 published_resolution-grain*.json 与 REGISTRY.md — 不重建
+deleted _patch_skills*.py（9 个一次性改写脚本）— 本轮技能与 BUILD.md 口径对齐的临时中间物，执行后无引用 — 不重建
+deleted ~/.pi/agent/skills/series-film/SKILL.backup-2026-12-13.md — 同一技能 2026-12-13 的旧副本（镜头字段、pipeline 清单、检查命令均已过时），现行版为同目录 SKILL.md — 不重建
+deleted ComputingDemystified/analysis/build_explorer.py — 结构地图／交互页时代生成器，产物（interactive/term-explorer.html）已不存在 — rebuild with: 无（工作台由 PY _series/tools/make_station.py ComputingDemystified 生成）
+deleted HarnessEcology/analysis/build_explorer.py — 同上，产物 harness-explorer.html 已不存在 — rebuild with: 无（工作台由 PY _series/tools/make_station.py HarnessEcology 生成）
+deleted WorldPeriodization/analysis/build_explorer.py — 同上，产物 periodization-explorer.html 已不存在 — rebuild with: 无（工作台由 PY _series/tools/make_station.py WorldPeriodization 生成）
+deleted HunanRelaySystem/analysis/make_interactive.py — 同上，产物 interactive/hunan-explorer.html 已不存在 — rebuild with: 无（工作台由 PY _series/tools/make_station.py HunanRelaySystem 生成）
+deleted BureauRotationCession/analysis/make_interactive.py — 同上，产物 interactive/control-explorer.html 已不存在；数据脚本 control_sample.py 保留 — rebuild with: 无（工作台由 PY _series/tools/make_station.py BureauRotationCession 生成）
+deleted constraint-collapse/interactive/ — 空占位目录（仅一句「待建」说明），工作台已在 assets/ — rebuild with: PY _series/tools/make_station.py constraint-collapse
+deleted memory-reconstruction/interactive/ — 空占位目录，工作台已在 assets/ — rebuild with: PY _series/tools/make_station.py memory-reconstruction
+deleted prior-entrenchment/interactive/ — 空目录，工作台已在 assets/ — rebuild with: PY _series/tools/make_station.py prior-entrenchment
+deleted settlement-time/interactive/ — 空占位目录，工作台已在 assets/ — rebuild with: PY _series/tools/make_station.py settlement-time
+deleted _p6.py/_p7.py/_p8.py/_p9.py/_p10.py/_p11.py/_dump.py/_dump2.py/_dump2.txt — 本轮旧页面口径对齐的一次性脚本与抓取输出，执行后无引用 — 不重建
+deleted BureauRotationCession\release.sh、CapacityProxies\release.sh、ComputingDemystified\release.sh、HarnessEcology\release.sh、HunanRelaySystem\release.sh、LedgerReconciliation\release.sh、MonarchCompetition\release.sh、OptimizationBoundary\release.sh、SleepingResidue\release.sh、WorldPeriodization\release.sh 各 1 行注释（`# 旧页已停用（三合一）：cp interactive/*-explorer.html ...`）— 被注释的 explorer 页与其 `interactive/` 目录均已不存在，行内路径是死引用 — 不重建（工作台由 PY _series/tools/make_station.py <slug> 生成）
