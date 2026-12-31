@@ -5,16 +5,16 @@
 
 | 件 | 等级 | 字数(正文/附录) | 附录 | 主要问题 |
 |---|---|---:|---:|---|
-| attention-sovereignty | ok | 139,619 / 6,993 | 5 |  |
-| capacity-cascade | ok | 107,398 / 13,532 | 5 |  |
+| attention-sovereignty | ok | 141,274 / 10,618 | 5 |  |
+| capacity-cascade | ok | 107,410 / 13,534 | 5 |  |
 | constraint-collapse | ok | 243,889 / 6,162 | 6 |  |
 | distinction-evolution | ok | 85,733 / 7,575 | 4 |  |
 | emergence-critical | ok | 90,276 / 9,120 | 6 |  |
-| entropy-spiral | ok | 142,992 / 22,074 | 6 |  |
+| entropy-spiral | ok | 142,993 / 22,070 | 6 |  |
 | graph-fracture | ok | 262,506 / 14,548 | 6 |  |
-| hotspot-bills | ok | 51,891 / 5,361 | 4 |  |
-| impossibility-triangle | ok | 79,613 / 35,833 | 4 |  |
-| interpretation-tradeoff | ok | 102,481 / 19,815 | 4 |  |
+| hotspot-bills | ok | 51,887 / 5,361 | 4 |  |
+| impossibility-triangle | ok | 79,613 / 35,840 | 4 |  |
+| interpretation-tradeoff | ok | 102,481 / 19,787 | 4 |  |
 | knowledge-tradeoffs | ok | 46,136 / 4,344 | 2 |  |
 | memory-reconstruction | ok | 188,503 / 9,419 | 6 |  |
 | mind-forks | ok | 139,776 / 12,038 | 5 |  |
