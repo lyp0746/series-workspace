@@ -768,8 +768,8 @@ cat,cat_txt,shadow,cross,grade,cgrade,note
 - `data/concepts.csv`：由脚本导出，供复核与二次编码。
 - `analysis/make_figures.py`：生成 fig01—fig12 与 CSV。
 - `analysis/assemble.py`：把账本表注入正文，生成 `术语的账单_从芯片到Agent的八十个计算机概念.md`。
-- `analysis/build_explorer.py`：生成交互页。
-- `interactive/term-explorer.html`：按层、瓶颈、顶点、等级筛选；点开一条看四问、影子与等级。数据与 CSV 同源。
+- `_series/tools/make_station.py`：生成工作台（读／图／练三合一），产物为本仓 `assets/ComputingDemystified-station.html`。
+- `assets/ComputingDemystified-station.html`：按层、瓶颈、顶点、等级筛选；点开一条看四问、影子与等级。数据与 CSV 同源。
 - 随机性：图 4 的噪声与图 6a 的权重视为构造数据，种子固定；图 7 为闭式算例，无随机性。
 - 统计：Spearman 秩相关与 Fisher 精确检验用 SciPy 计算；所有 p 值未做多重比较校正，且比较是事后选择的，只作方向，不作结论。
 - 许可：正文 CC BY 4.0；脚本与数据同许可。

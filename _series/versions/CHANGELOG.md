@@ -1,5 +1,12 @@
 # 系列级版本记
 
+## 2027-01-01　十六篇论文收口：悬空引用清零、文件清单对齐
+
+- **悬空引用清零**：16 篇逐篇扫描三级小节号（`### x.y`）与二级章号（`## n`）引用，12 篇有改，改后一律指向实存标题——`SeamLedger`（3.3／3.4 → 3.2）、`MemoryAnchor`（第 18 章 → 第 7 章；7.5 → 8.3；8.5 → 5.5；4.8 → 附录 E）、`CapacityProxies`（2.3／2.4 → 2.2；残余篇 9.5 → 10.5）、`DomainCrossSection`（5.4 → 9.4；5.1／5.2 → 9.1／9.2；7.6 → 11.7）、`IsomorphismStrength`（10.3 → 10.2；10.6 → 10.3，删冗余 10.4／10.5）、`MemoryStressTest`（10.3 → 10.1；9.4 → 9.2；8.5 → 8.1；6.4 → 6.3；7.4 → 7.2）、`OptimizationBoundary`（2.6 → 2.1；6.4 → 第 9 章）、`SleepingResidue`（3.4／8.3 → 4.4／8.4）、`HunanRelaySystem`（4.9.1—4.9.3 → 4.13.1—4.13.3；第 5 章 → 第 10 章；该文 9.5 → 10.5）、`ExternalVerification`（第 16 节 → 第 16 章）。余下跨篇引用（"该文 10.5 节""残余篇 10.5"一类）是对外部作品的引用，按原样保留。
+- **文件清单与复现命令对齐**（8 篇）：`BureauRotationCession` 的五个脚本补 `analysis/` 前缀、交互页改 `assets/…-station.html`；`CapacityProxies` 的 `schemes.csv` 指向 `WorldPeriodization/data/`，`counties.csv`／`periods.csv` 实为 `data/proxies.py` 的 `COUNTIES`／`PERIODS`；`ComputingDemystified` 删掉已不存在的 `analysis/build_explorer.py` 与 `interactive/term-explorer.html`，改指 `_series/tools/make_station.py` 与 `assets/` 工作台；`DomainCrossSection`、`ExternalVerification`、`HunanRelaySystem`、`MemoryStressTest`、`SleepingResidue` 同理补齐路径。`HunanRelaySystem` 根目录 md 与 `source/paper.md` 逐行同步（此前差 4 行）。
+- **重建**：14 篇重出 PDF／HTML／`release/`；32 页工作台重生成；作品集投放 33 件（15.0 MB）。
+- 删本轮扫描脚本 7 个（`_series/tools/_*_tmp.py`、`_audit_tmp.txt`），无引用。
+
 ## 2026-12-30　旧页面口径清零
 
 - **删生成器**：`ComputingDemystified`／`HarnessEcology`／`WorldPeriodization` 的 `analysis/build_explorer.py`、`HunanRelaySystem`／`BureauRotationCession` 的 `analysis/make_interactive.py`——产物（`interactive/*-explorer.html`）早已不存在，工作台改由 `_series/tools/make_station.py` 生成。

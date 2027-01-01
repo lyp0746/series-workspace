@@ -1200,7 +1200,7 @@ P1 是框架命题，不承担经验内容；P2、P3 是本文的核心机制；
 
 这条修正也解释了为什么"换一个皇帝"或"换一个总理"常常不解决问题：换的是人，不是"哪条线让出哪一项"的配置。
 
-**边界。** 这是类型级样本，不是每一次任命；事件年份取正史与制度史通行系年（B/C）；未控制品级、朝代与外部冲击；样本 67 个类型、24 次事件，功效有限，只能作方向。逐条记录、筛选器与图表见交互文件 `interactive/control-explorer.html`；数据与复算脚本为 `data/control_tangsong.csv` 与 `analysis/control_sample.py`。
+**边界。** 这是类型级样本，不是每一次任命；事件年份取正史与制度史通行系年（B/C）；未控制品级、朝代与外部冲击；样本 67 个类型、24 次事件，功效有限，只能作方向。逐条记录、筛选器与图表见工作台 `assets/BureauRotationCession-station.html`（读／图／练三合一，含筛选器）；数据与复算脚本为 `data/control_tangsong.csv` 与 `analysis/control_sample.py`。
 
 ### 12.5　编码信度：15 个边界案例的盲复测
 
@@ -1865,7 +1865,7 @@ P1 是框架命题，不承担经验内容；P2、P3 是本文的核心机制；
 
 **D4 样本。** 主样本 121 例（`cases.csv`）；唐宋对照 67 类（`control_tangsong.csv`）；明清对照 42 类（`control_extended.csv`）；合并 109 类（`control_all.csv`）；断裂事件 28 起（`rupture_events.csv`、`event_leadlag.csv`）。
 
-**D5 复算。** `analysis/control_sample.py`（发生率/IRR/KM）、`control_extended.py`（品级/边疆）、`merge_samples.py`（合并 logit）、`reliability_audit.py`（κ）、`event_history.py`、`leadlag.py`。全部只依赖 numpy/scipy。
+**D5 复算。** `analysis/control_sample.py`（发生率/IRR/KM）、`analysis/control_extended.py`（品级/边疆）、`analysis/merge_samples.py`（合并 logit）、`analysis/reliability_audit.py`（κ）、`analysis/event_history.py`、`analysis/leadlag.py`。全部只依赖 numpy/scipy。
 
 **D6 信度与边界。** 盲复测为同一编码者（κ=0.55），不是独立第二编码者；对照样本为类型级，未控制时间与外部冲击；领先—滞后的 onset 为本文编码（B/C）。任何引用本文数字的研究，应先复算再引用。
 
