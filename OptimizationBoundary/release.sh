@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-SRC="优化的边界_四前提与越界的二十个案例"
+SRC="优化的边界_四前提与越界的二十四个案例"
 OUT="release"
 rm -rf "$OUT"; mkdir -p "$OUT"
 cp "$SRC.pdf"  "$OUT/00-optimizationboundary.pdf"

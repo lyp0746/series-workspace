@@ -2,7 +2,7 @@
 import pathlib
 BASE = pathlib.Path(__file__).resolve().parent.parent
 SRC, DATA = BASE/"source", BASE/"data"
-OUT = BASE/"优化的边界_四前提与越界的二十个案例.md"
+OUT = BASE/"优化的边界_四前提与越界的二十四个案例.md"
 def rd(p): return p.read_text(encoding="utf-8").strip()
 def main():
     t = (SRC/"paper.md").read_text(encoding="utf-8")

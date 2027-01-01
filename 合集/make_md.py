@@ -12,7 +12,7 @@ PAPERS = [("ComputingDemystified","术语的账单_从芯片到Agent的八十个
           ("HunanRelaySystem","明清湘中驿道体系_GEPF三层分析.md","论文四　明清湘中驿道体系的 GEPF 三层分析"),
           ("BureauRotationCession","轮换的让渡_中国官制三千年.md","论文五　轮换的让渡"),
           ("HarnessEcology","被点燃的生态_两个社区与三个标记.md","论文六　被点燃的生态"),
-          ("OptimizationBoundary","优化的边界_四前提与越界的二十个案例.md","论文七　优化的边界"),
+          ("OptimizationBoundary","优化的边界_四前提与越界的二十四个案例.md","论文七　优化的边界"),
           ("CapacityProxies","容量的三个代理_分期槽位与编码槽位与标签槽位.md","论文八　容量的三个代理"),
           ("DomainCrossSection","领域的剖面_四个问题与二十个领域的审计.md","论文十　领域的剖面"),
           ("IsomorphismStrength","同构的强度_对偶与泛性质与不变量与四十条断裂探针.md","论文十一　同构的强度"),

@@ -2,7 +2,7 @@
 """gh_release_renew.py — 一个仓库一个 release、一个 tag（日期作 tag），旧的删掉、新的上传。
 
 规则（AGENTS §7 / _series/BUILD.md §7）：
-  · 一个版本一个 tag：tag = `<YYYY-MM-DD>`（合集仓沿用 `edition-<YYYY-MM-DD>`）；
+  · 一个版本一个 tag：tag = `<YYYY-MM-DD>`（全部仓库统一，不带 edition 前缀）；
   · 同名资产不能覆盖 → 先 DELETE release、再 DELETE tag ref，然后新建 release 并上传；
   · 资产名沿用上一次 release 的清单（不猜），逐个从本地 `release/`（或论文/单行本/合集）解析。
 
@@ -197,7 +197,7 @@ def renew(tok, repo, date, dry=False):
     for rel in rels:
         old_tag = rel["tag_name"]
         assets = sorted(ASSET_NAMES.get(repo) or [a["name"] for a in rel.get("assets", [])])
-        new_tag = ("edition-" + date) if old_tag.startswith("edition-") else date
+        new_tag = date
         name = rel["name"]
         if old_tag in name:
             name = name.replace(old_tag, new_tag)

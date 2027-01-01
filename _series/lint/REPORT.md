@@ -33,7 +33,7 @@
 | MemoryAnchor | ok | 20,371 / 4,633 | 5 |  |
 | MemoryStressTest | ok | 17,797 / 2,933 | 6 |  |
 | MonarchCompetition | ok | 21,918 / 4,964 | 5 |  |
-| OptimizationBoundary | ok | 21,239 / 4,399 | 6 |  |
+| OptimizationBoundary | ok | 21,920 / 4,603 | 6 |  |
 | SeamLedger | ok | 25,954 / 1,255 | 5 |  |
 | SleepingResidue | ok | 24,751 / 3,180 | 6 |  |
 | WorldPeriodization | ok | 17,761 / 9,672 | 5 |  |
