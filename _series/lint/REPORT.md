@@ -24,7 +24,7 @@
 | BureauRotationCession | ok | 39,447 / 3,897 | 4 |  |
 | CapacityProxies | ok | 21,404 / 2,256 | 6 |  |
 | ComputingDemystified | ok | 26,376 / 1,559 | 5 |  |
-| DomainCrossSection | ok | 22,987 / 3,916 | 5 |  |
+| DomainCrossSection | ok | 22,989 / 3,916 | 5 |  |
 | ExternalVerification | ok | 39,107 / 5,206 | 5 |  |
 | HarnessEcology | ok | 20,769 / 2,052 | 6 |  |
 | HunanRelaySystem | ok | 27,883 / 2,907 | 5 |  |

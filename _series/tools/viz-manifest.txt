@@ -11,7 +11,7 @@
 心灵的分岔.html	619	f538e36752773867
 接缝不在奇点.html	159	b2c038a6db057c6f
 明清湘中驿道体系的 GEPF 三层分析.html	167	333c8ce90e2dc4ef
-有限系统的账.html	292	bdae5201212e37a0
+有限系统的账.html	292	b1f54fbafc534fce
 术语的账单.html	152	98b7f4cce29c213e
 注意力的主权.html	625	e16bfadde858f2f6
 涌现的临界.html	502	4795054c2c558795
@@ -31,4 +31,4 @@
 错位的时间.html	716	e951cf939e26443f
 锚点的下限.html	130	a7525cebb80f754d
 隔验.html	220	58bfcf047c5dbc53
-领域的剖面.html	149	f536de37aa091339
+领域的剖面.html	149	7e2571d3c3e0de36
