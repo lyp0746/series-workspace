@@ -13,7 +13,7 @@
 接缝不在奇点.html	159	b2c038a6db057c6f
 明清湘中驿道体系的 GEPF 三层分析.html	167	333c8ce90e2dc4ef
 有限系统的账.html	292	bdae5201212e37a0
-术语的账单.html	152	a29e9bc3690e289a
+术语的账单.html	152	98b7f4cce29c213e
 注意力的主权.html	625	e16bfadde858f2f6
 涌现的临界.html	502	4795054c2c558795
 热点的账单.html	302	5125e866a1e44e64
@@ -25,7 +25,7 @@
 裂图.html	1354	6b552518a949b922
 记忆的锚点.html	143	b9de87073be3db4c
 诠释的权衡.html	460	b2d036b766916dce
-谁在切时间轴.html	115	617ecc42946e0aaf
+谁在切时间轴.html	115	99c4b7af98d2d01b
 轮换的让渡.html	223	fdaa93ce11abee16
 选择的代价.html	443	77dbaadcd6154c74
 遗忘的边界.html	526	a83299a488b92ac9

@@ -36,4 +36,4 @@
 | OptimizationBoundary | ok | 21,239 / 4,399 | 6 |  |
 | SeamLedger | ok | 25,954 / 1,255 | 5 |  |
 | SleepingResidue | ok | 24,751 / 3,180 | 6 |  |
-| WorldPeriodization | ok | 17,760 / 9,672 | 5 |  |
+| WorldPeriodization | ok | 17,761 / 9,672 | 5 |  |

@@ -79,7 +79,7 @@ Four negative results are reported: reduction explains mechanism but does not pr
 
 ### 1.5 八十条术语的账本：先摆出来
 
-八十条术语逐条摊开要四十页，所以先给两张概览。**表甲是八层的分布与各层的账型，表乙是四条统计结论**——逐条编码在第 13 章的总表与 `concepts.csv` 里。
+八十条术语逐条摊开要四十页，所以先给两张概览。**表甲是八层的分布与各层的账型，表乙是五条统计结论**——逐条编码在第 13 章的总表与 `concepts.csv` 里。
 
 **表甲　八层：各多少条、稀缺什么、账型是什么**
 
@@ -94,7 +94,7 @@ Four negative results are reported: reduction explains mechanism but does not pr
 | 大模型 | 12 | 显存带宽、算力 | 纯资源账（7/12 无让出） |
 | Agent | 11 | 信任、权限 | 权限账（10/11 让出顶点） |
 
-**表乙　四条可以算的结论（含负面结果）**
+**表乙　五条可以算的结论（含负面结果）**
 
 | 结论 | 数字 | 性质 |
 |---|---|---|
